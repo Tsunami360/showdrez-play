@@ -38,11 +38,9 @@ The Lichess team"""
           ).some
         )
 
-  def welcomePM(user: User): Funit = fuccess:
-    alsoSendAsPrivateMessage(user): lang =>
-      given Lang = lang
-      import lila.core.i18n.I18nKey as trans
-      trans.onboarding.welcome.txt() // showdrez-play: sem o pedido de doação ao Lichess
+  // showdrez-play: nenhuma mensagem automática de boas-vindas (a conversa com
+  // "lichess" não aparece para quem acabou de se cadastrar).
+  def welcomePM(user: User): Funit = funit
 
   def emailAlreadyInUse(email: EmailAddress): Funit =
     given Lang = lila.core.i18n.defaultLang
