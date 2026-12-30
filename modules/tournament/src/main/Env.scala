@@ -125,7 +125,10 @@ final class Env(
 
   wire[TournamentNotify]
 
-  wire[TournamentScheduler]
+  // showdrez-play: os torneios automáticos (grade oficial do Lichess) podem ser desligados
+  // com tournament.scheduler.enabled = false. Padrão: ligado, como no Lichess.
+  if appConfig.getOptional[Boolean]("tournament.scheduler.enabled").getOrElse(true) then
+    wire[TournamentScheduler]
 
   scheduler.scheduleWithFixedDelay(1.minute, 1.minute): () =>
     tournamentRepo.countCreated.foreach(lila.mon.tournament.created.update(_))

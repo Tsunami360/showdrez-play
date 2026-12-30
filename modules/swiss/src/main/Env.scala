@@ -109,8 +109,11 @@ final class Env(
   LilaScheduler("Swiss.checkOngoingGames", _.Every(10.seconds), _.AtMost(15.seconds), _.Delay(20.seconds)):
     api.checkOngoingGames.logFailure(logger)
 
-  LilaScheduler("Swiss.generate", _.Every(3.hours), _.AtMost(15.seconds), _.Delay(15.minutes)):
-    officialSchedule.generate.logFailure(logger)
+  // showdrez-play: os suíços oficiais automáticos podem ser desligados com
+  // swiss.official.enabled = false. Padrão: ligado, como no Lichess.
+  if appConfig.getOptional[Boolean]("swiss.official.enabled").getOrElse(true) then
+    LilaScheduler("Swiss.generate", _.Every(3.hours), _.AtMost(15.seconds), _.Delay(15.minutes)):
+      officialSchedule.generate.logFailure(logger)
 
   private val payoutsDmUrl = "/swiss/(\\w{8})".r.unanchored
 
