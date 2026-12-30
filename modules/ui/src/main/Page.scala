@@ -13,7 +13,7 @@ case class OpenGraph(
     url: Url,
     `type`: String = "website",
     image: Option[Url] = None,
-    siteName: String = "lichess.org",
+    siteName: String = "showdrez", // showdrez-play (og:site_name)
     extra: List[PairOf[String]] = Nil
 )
 

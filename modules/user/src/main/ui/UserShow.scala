@@ -104,7 +104,7 @@ final class UserShow(helpers: Helpers, bits: UserBits):
   def newPlayer(u: User)(using Translate) =
     import trans.onboarding as tro
     div(cls := "new-player")(
-      h2(tro.welcomeToLichess()),
+      h2(tro.welcome()), // showdrez-play: sem "ao lichess.org"
       p(tro.thisIsYourProfilePage()),
       p(
         if u.kid.yes then trans.site.kidModeIsEnabled()
@@ -118,7 +118,7 @@ final class UserShow(helpers: Helpers, bits: UserBits):
         li(a(href := routes.Puzzle.home)(tro.improveWithChessTacticsPuzzles())),
         li(a(href := s"${routes.Lobby.home}#ai")(tro.playTheArtificialIntelligence())),
         li(a(href := s"${routes.Lobby.home}#hook")(tro.playOpponentsFromAroundTheWorld())),
-        li(a(href := routes.User.list)(tro.followYourFriendsOnLichess())),
+        li(a(href := routes.User.list)(trans.site.players())), // showdrez-play
         li(a(href := routes.Tournament.home)(tro.playInTournaments())),
         li(
           tro.learnFromXAndY(
@@ -126,7 +126,7 @@ final class UserShow(helpers: Helpers, bits: UserBits):
             a(href := routes.Video.index)(trans.learn.videos())
           )
         ),
-        li(a(href := routes.Pref.form("display"))(tro.configureLichess())),
+        li(a(href := routes.Pref.form("display"))(trans.preferences.preferences())), // showdrez-play
         li(tro.exploreTheSiteAndHaveFun())
       )
     )

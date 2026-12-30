@@ -18,27 +18,20 @@ object lobby:
   def about(using ctx: Context)(using Translate) =
     div(cls := "about-side")(
       ctx.blind.option(h2(trans.site.about())),
-      trans.site.xIsAFreeYLibreOpenSourceChessServer(
-        "Lichess",
-        a(cls := "blue", href := routes.Plan.features)(trans.site.really.txt())
-      ),
-      " ",
-      a(href := "/about")(trans.site.aboutX("Lichess"), "...")
+      // showdrez-play: texto do Showdrez no lugar do "Lichess é um servidor…", com o crédito ao Lichess
+      "Partidas e torneios do Showdrez. Feito com o lila, o servidor de xadrez livre do ",
+      a(href := "https://lichess.org", targetBlank)("Lichess"),
+      ". ",
+      a(href := "https://github.com/Tsunami360/showdrez-play", targetBlank)(trans.site.sourceCode())
     )
 
   def aboutLinks(using ctx: Context)(using Translate) =
     div(cls := "lobby__about")(
       ctx.blind.option(h2(trans.site.about())),
-      a(href := "/about")(trans.site.aboutX("Lichess")),
-      a(href := "/faq")(trans.faq.faqAbbreviation()),
-      a(href := "/contact")(trans.contact.contact()),
-      a(href := "/app")(trans.site.mobileApp()),
-      a(href := "/terms-of-service")(trans.site.termsOfService()),
-      a(href := "/privacy")(trans.site.privacy()),
-      // showdrez-play: código-fonte desta versão modificada (AGPL-3.0), baseada no Lichess (lila)
+      // showdrez-play: sem os links do Lichess (sobre, FAQ, contato, app, termos, anúncios, redes
+      // sociais). Ficam o código-fonte desta versão modificada (AGPL-3.0) e o crédito ao Lichess.
       a(href := "https://github.com/Tsunami360/showdrez-play", targetBlank)(trans.site.sourceCode()),
-      a(href := "/ads")(trans.site.blockAds()),
-      lila.web.ui.bits.connectLinks
+      a(href := "https://lichess.org", targetBlank)("Baseado no Lichess")
     )
 
   val app = div(cls := "lobby__app")(

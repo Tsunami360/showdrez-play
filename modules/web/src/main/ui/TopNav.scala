@@ -19,7 +19,7 @@ final class TopNav(helpers: Helpers):
           "/",
           frag(
             span(cls := "play")(trans.site.play()),
-            span(cls := "home")("lichess.org")
+            span(cls := "home")("showdrez") // showdrez-play
           )
         ),
         div(role := "group")(
@@ -30,9 +30,7 @@ final class TopNav(helpers: Helpers):
               a(href := langHref(routes.Tournament.home))(trans.arena.arenaTournaments()),
               a(href := langHref(routes.Swiss.home))(trans.swiss.swissTournaments()),
               a(href := langHref(routes.Simul.home))(trans.site.simultaneousExhibitions()),
-              hasDgt.option(a(href := routes.DgtCtrl.index)(trans.dgt.dgtBoard())),
-              (ctx.kid.no && !ctx.userIs(_.isPatron)).option:
-                a(cls := "community-patron mobile-only", href := routes.Plan.index())(trans.patron.donate())
+              hasDgt.option(a(href := routes.DgtCtrl.index)(trans.dgt.dgtBoard()))
             )
         )
       ),
@@ -71,7 +69,7 @@ final class TopNav(helpers: Helpers):
           linkTitle(broadcastUrl, trans.site.watch()),
           div(role := "group")(
             a(href := routes.RelayTour.index())(trans.broadcast.broadcasts()),
-            a(href := langHref(routes.Tv.index))("Lichess TV"),
+            a(href := langHref(routes.Tv.index))("TV"), // showdrez-play
             a(href := routes.Tv.games)(trans.site.currentGames()),
             (ctx.kid.no && ctx.noBot).option(a(href := routes.Streamer.index())(trans.site.streamersMenu())),
             ctx.noBot.option(a(href := langHref(routes.Video.index))(trans.site.videoLibrary()))
@@ -85,9 +83,7 @@ final class TopNav(helpers: Helpers):
           ctx.me.map(me => a(href := routes.Relation.following(me.username))(trans.site.friends())),
           a(href := routes.Team.home())(trans.team.teams()),
           ctx.kid.no.option(a(href := routes.ForumCateg.index)(trans.site.forum())),
-          ctx.kid.no.option(a(href := langHref(routes.Ublog.communityAll()))(trans.site.blog())),
-          (ctx.kid.no && ctx.userIs(_.isPatron))
-            .option(a(cls := "community-patron", href := routes.Plan.index())(trans.patron.donate()))
+          ctx.kid.no.option(a(href := langHref(routes.Ublog.communityAll()))(trans.site.blog()))
         )
       ),
       st.section(

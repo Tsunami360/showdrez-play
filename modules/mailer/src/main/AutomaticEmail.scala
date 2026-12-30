@@ -42,7 +42,7 @@ The Lichess team"""
     alsoSendAsPrivateMessage(user): lang =>
       given Lang = lang
       import lila.core.i18n.I18nKey as trans
-      s"""${trans.onboarding.welcome.txt()}\n${trans.site.lichessPatronInfo.txt()}"""
+      trans.onboarding.welcome.txt() // showdrez-play: sem o pedido de doação ao Lichess
 
   def emailAlreadyInUse(email: EmailAddress): Funit =
     given Lang = lila.core.i18n.defaultLang
