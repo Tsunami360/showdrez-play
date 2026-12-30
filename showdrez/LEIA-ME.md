@@ -35,7 +35,12 @@ do lila no commit de origem, mais os commits `showdrez: …` por cima dele.
    "purple", que já existe no lila.
 3. **Link de código-fonte** — aponta para este repositório (exigência da AGPL para versões
    modificadas oferecidas pela rede).
-4. **`showdrez/`** — Dockerfiles das duas imagens (servidor e assets, no mesmo formato das
+4. **Marca do Showdrez na página inicial e no menu** — sem os textos e links próprios do Lichess
+   (sobre, doação, loja, app, redes sociais, "Lichess TV", "lichess.org" no menu e no login,
+   pedido de doação nas boas-vindas). O crédito ao Lichess fica visível na página inicial
+   ("Baseado no Lichess") junto com o link do código-fonte. Textos de ajuda e páginas internas
+   herdados do Lichess (FAQ, contato, patrono etc.) ainda citam o Lichess.
+5. **`showdrez/`** — Dockerfiles das duas imagens (servidor e assets, no mesmo formato das
    oficiais), script de build, script dos usuários de sistema do MongoDB e exemplos de
    configuração/compose (sem segredos).
 
