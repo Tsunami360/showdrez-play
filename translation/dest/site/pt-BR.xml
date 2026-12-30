@@ -853,6 +853,7 @@ Amigos jogando: %2$s</string>
   <string name="boardReset">Restaurar as cores padrão</string>
   <string name="pieceSet">Estilo das peças</string>
   <string name="showLess">Exibir menos</string>
+  <string name="showMore">Ver mais</string>
   <string name="embedInYourWebsite">Incorporar no seu site</string>
   <string name="usernameAlreadyUsed">Este nome de usuário já está registado, por favor, escolha outro.</string>
   <string name="usernamePrefixInvalid">O nome de usuário deve começar com uma letra.</string>
