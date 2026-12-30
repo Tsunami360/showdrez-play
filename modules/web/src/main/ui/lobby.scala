@@ -22,7 +22,7 @@ object lobby:
       // Lichess e o link do código-fonte (exigência da AGPL)
       strong("Showdrez Play"),
       ": construído sobre o ",
-      a(href := "https://github.com/Tsunami360/showdrez-play", targetBlank)("código-fonte"),
+      a(cls := "about-side__source", href := "https://github.com/Tsunami360/showdrez-play", targetBlank)("código-fonte"),
       " do ",
       a(href := "https://lichess.org", targetBlank)("Lichess"),
       ", usado conforme a licença AGPL."
