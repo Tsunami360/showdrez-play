@@ -63,7 +63,8 @@ final class TournamentList(helpers: Helpers, ui: TournamentUi)(
                   )
                 )
             ),
-            h2(trans.site.lichessTournaments()),
+            // showdrez-play: sem a grade automática, o título "Torneios do Lichess" só aparece se houver algum
+            scheduled.nonEmpty.option(h2(trans.site.lichessTournaments())),
             div(cls := "scheduled")(
               scheduled.map: tour =>
                 tour.schedule
