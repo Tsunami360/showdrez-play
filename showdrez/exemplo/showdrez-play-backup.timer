@@ -1,0 +1,10 @@
+[Unit]
+Description=Backup diário do MongoDB do showdrez-play (04:00 de Brasília)
+
+[Timer]
+OnCalendar=*-*-* 07:00:00 UTC
+Persistent=true
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target

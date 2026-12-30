@@ -27,6 +27,8 @@ RUN --mount=type=cache,target=/root/.cache \
 FROM eclipse-temurin:21-jre
 WORKDIR /lila
 COPY --from=build /src/target/universal/stage/ .
+# a pasta conf/ inteira, como na imagem oficial (base.conf, rotas, logger.dev.xml, version.conf)
+COPY --from=build /src/conf/ conf/
 COPY --from=build /src/conf/application.conf.default conf/application.conf
 RUN chmod +x bin/lila
 CMD ["bin/lila", "-Dconfig.file=conf/application.conf"]

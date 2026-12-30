@@ -1,0 +1,42 @@
+
+# showdrez-play — piloto fechado do lila (30/12/2026). Senha do piloto: basic auth.
+# Portas do fork só em 127.0.0.1 (9663 lila, 9664 lila_ws, 9665 assets).
+showdrez.com {
+	basic_auth {
+		piloto __HASH__
+	}
+	encode gzip
+	handle_path /oops/* {
+		rewrite * /public/oops{path}
+		reverse_proxy 127.0.0.1:9665
+	}
+	handle_path /images/* {
+		rewrite * /public/images{path}
+		reverse_proxy 127.0.0.1:9665
+	}
+	@websockets {
+		header Connection *Upgrade*
+		header Upgrade websocket
+	}
+	reverse_proxy @websockets 127.0.0.1:9664
+	reverse_proxy 127.0.0.1:9663 {
+		header_up Host showdrez.com
+	}
+	log {
+		output file /var/log/caddy/showdrez-play.log {
+			roll_size 10mb
+			roll_keep 5
+		}
+		format json
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+}
+
+www.showdrez.com {
+	redir https://showdrez.com{uri} permanent
+}

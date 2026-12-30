@@ -1,0 +1,10 @@
+[Unit]
+Description=Backup diário do MongoDB do showdrez-play
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/showdrez-play-backup.sh
+Nice=10
+IOSchedulingClass=idle

@@ -1,0 +1,56 @@
+# showdrez-play — piloto fechado do lila (Lichess) em showdrez.com, KVM 1.
+# Imagens OFICIAIS do lila, sem modificação, travadas por digest (testadas localmente em 30/12/2026).
+# REGRA: portas só em 127.0.0.1. MongoDB e Redis sem porta nenhuma.
+# Atualizar: ver README-piloto.md (inclui recriar o volume de assets).
+name: showdrez-play
+services:
+  lila:
+    image: ghcr.io/lichess-org/lila-server@sha256:0ba50647c02bd4ffff11226614db7d7d8bd14eeae35177e7a98618a955f9f306
+    restart: unless-stopped
+    mem_limit: 1536m
+    environment:
+      LILA_DOMAIN: showdrez.com
+      LILA_URL: https://showdrez.com
+      JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=65
+    volumes:
+      - ./conf/lila.conf:/lila/conf/application.conf:ro
+      - ./bbp:/opt/bbpPairings:ro
+      - lila-assets:/lila/public
+    ports: ["127.0.0.1:9663:9663"]
+    depends_on: [mongodb, redis, lila_assets]
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "5" } }
+  lila_ws:
+    image: ghcr.io/lichess-org/lila-ws@sha256:4dec2f39562b26ed0a2b49756dd557c48dcbf1b6e44efd8d371a51d0792d3647
+    restart: unless-stopped
+    mem_limit: 512m
+    environment:
+      JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=60
+      CONFIG_FORCE_csrf.origin: https://showdrez.com
+      CONFIG_FORCE_mongo_uri: mongodb://mongodb:27017/lichess?appName=lila-ws
+      CONFIG_FORCE_redis.uri: redis://redis
+    ports: ["127.0.0.1:9664:9664"]
+    depends_on: [mongodb, redis]
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "5" } }
+  lila_assets:
+    image: ghcr.io/lichess-org/lila-assets@sha256:ba1d2f2d78255c07c2d708e6e16d79cd14d24c9309a22dea4e5ad0993d6b8559
+    restart: unless-stopped
+    mem_limit: 64m
+    volumes: ["lila-assets:/usr/share/nginx/html/public"]
+    ports: ["127.0.0.1:9665:80"]
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
+  mongodb:
+    image: mongo@sha256:dc23b0dde2221277b581dd76933f39f8a765fee9dbd99b9deb19184c063c061f
+    restart: unless-stopped
+    mem_limit: 512m
+    command: ["--wiredTigerCacheSizeGB", "0.25"]
+    volumes: ["mongo-data:/data/db"]
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
+  redis:
+    image: redis@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71
+    restart: unless-stopped
+    mem_limit: 128m
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
+volumes:
+  mongo-data:
+  lila-assets:

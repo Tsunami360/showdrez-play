@@ -1,1 +1,59 @@
-showdrez-play — LEIA-ME provisório (completado antes de publicar)
+# showdrez-play
+
+**showdrez-play** é uma versão modificada do **[lila](https://github.com/lichess-org/lila)**, o
+servidor do [Lichess](https://lichess.org), usada pelo Showdrez em https://showdrez.com.
+
+Todo o mérito do servidor de xadrez é do Lichess e de seus colaboradores. O Lichess é software
+livre, sem anúncios e sem fins lucrativos; considere [apoiá-lo](https://lichess.org/patron).
+
+## Licença
+
+O lila é distribuído sob a **GNU Affero General Public License v3.0 ou posterior (AGPL-3.0)**,
+e esta versão modificada também: veja [`LICENSE`](../LICENSE) e [`COPYING.md`](../COPYING.md),
+que valem para todo este repositório, inclusive as exceções de licença dos assets (imagens,
+sons, peças e tabuleiros, alguns sob CC BY-NC-SA e outras licenças), descritas em `COPYING.md`.
+
+O código-fonte completo e correspondente ao que roda em showdrez.com é este repositório: a árvore
+do lila no commit de origem, mais os commits `showdrez: …` por cima dele.
+
+"Lichess" é marca do Lichess; o showdrez-play não é afiliado ao Lichess nem endossado por ele.
+
+## Origem
+
+- Base: `lichess-org/lila`, commit `53afa0384d624781fe8afa2440eac69437ff9d15` (30/12/2026),
+  o mesmo da imagem oficial `ghcr.io/lichess-org/lila-server` usada antes da imagem própria.
+- Nossas mudanças: todos os commits cujo título começa com `showdrez:`.
+  `git log --oneline 53afa03..HEAD` lista todas.
+
+## O que mudou em relação ao lila
+
+1. **Torneios automáticos desligáveis** — `tournament.scheduler.enabled` e
+   `swiss.official.enabled` (padrão: ligados, como no Lichess). O showdrez-play desliga os dois:
+   só existem torneios criados por pessoas.
+2. **Temas com as cores do Showdrez** — tema escuro roxo (padrão para contas novas e visitantes)
+   e tema claro, mudando só as variáveis de cor em `ui/lib/css/theme/`. Tabuleiro padrão: o
+   "purple", que já existe no lila.
+3. **Link de código-fonte** — aponta para este repositório (exigência da AGPL para versões
+   modificadas oferecidas pela rede).
+4. **`showdrez/`** — Dockerfiles das duas imagens (servidor e assets, no mesmo formato das
+   oficiais), script de build, script dos usuários de sistema do MongoDB e exemplos de
+   configuração/compose (sem segredos).
+
+Nada mais foi alterado. O lila-ws, o MongoDB e o Redis são as imagens oficiais, sem mudança.
+
+## Como construir
+
+```bash
+showdrez/build.sh servidor   # imagem showdrez-play-server (pesado: sbt com até 8 GB)
+showdrez/build.sh assets     # imagem showdrez-play-assets
+```
+
+Configuração de exemplo: `showdrez/exemplo/`. Os segredos de produção NÃO estão neste
+repositório: cada instalação gera os seus (veja `showdrez/exemplo/gerar-conf.sh`).
+
+## Uso de IA
+
+As mudanças deste repositório foram feitas com ajuda do **Claude Code** (Anthropic), revisadas e
+testadas pelo mantenedor do Showdrez. Este repositório **não** é uma contribuição ao Lichess; para
+contribuir com o Lichess, siga o [`AI_POLICY.md`](../AI_POLICY.md) e o
+[`CONTRIBUTING.md`](../CONTRIBUTING.md) deles.

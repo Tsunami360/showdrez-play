@@ -1,0 +1,47 @@
+include "base"
+include "version"
+
+# showdrez-play — piloto fechado. Os valores __SEGREDO_n__ são trocados no servidor
+# por valores aleatórios (openssl rand) pelo gerar-conf.sh; este arquivo final é 600.
+
+net.site.name = "showdrez"
+net.domain = ${?LILA_DOMAIN}
+net.socket.domains = [ ${?LILA_DOMAIN} ]
+net.asset.base_url = ${?LILA_URL}
+net.base_url = ${?LILA_URL}
+net.email = ""
+net.crawlable = false
+
+mongodb.uri = "mongodb://mongodb?appName=lila"
+redis.uri = "redis://redis"
+
+# Suíço: motor bbpPairings v6.0.0 oficial (Apache 2.0), montado só leitura.
+swiss.bbpairing = "/opt/bbpPairings/bbpPairings.exe"
+
+search.enabled = false
+
+# showdrez-play: só torneios criados por pessoas (sem a grade automática do Lichess)
+tournament.scheduler.enabled = false
+swiss.official.enabled = false
+
+# Sem e-mail no piloto: nada sai (mock), e a conta não pede confirmação.
+mailer.primary.mock = true
+security.email_confirm.enabled = false
+
+hcaptcha.enabled = false
+
+# A base do lila traz segredos PÚBLICOS de desenvolvimento. Todos trocados:
+api.token = "__SEGREDO_1__"
+user.password.bpass.secret = "__SEGREDO_2__"
+security.password_reset.secret = "__SEGREDO_3__"
+security.email_confirm.secret = "__SEGREDO_4__"
+security.email_change.secret = "__SEGREDO_5__"
+security.login_token.secret = "__SEGREDO_6__"
+security.turnstile_cookie.secret = "__SEGREDO_7__"
+storm.secret = "__SEGREDO_8__"
+oauth.signedClients.takex3.secrets = [ "__SEGREDO_9__" ]
+memo.picfit.secretKey = "__SEGREDO_10__"
+
+plan.stripe.keys.public = "pk_test_123"
+plan.stripe.keys.secret = "sk_test_123"
+plan.payPal.keys.public = "sb"
