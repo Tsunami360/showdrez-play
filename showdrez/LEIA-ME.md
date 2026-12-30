@@ -54,6 +54,11 @@ código para outro site deve trocar o nome e o logo pelos seus.
 6. **`showdrez/`** — Dockerfiles das duas imagens (servidor e assets, no mesmo formato das
    oficiais), script de build, script dos usuários de sistema do MongoDB e exemplos de
    configuração/compose (sem segredos).
+7. **Textos em português** — página 404 e a frase "não aceita novas mensagens"; e nenhuma
+   mensagem automática de boas-vindas para contas novas.
+8. **Páginas do site** (`showdrez/paginas/`) — Termos de Uso, Política de Privacidade, Sobre,
+   Fair play e Dicas de evento, em Markdown, gravadas no CMS do lila (coleção `cms_page`) por
+   `showdrez/paginas/paginas.sh`, sem mudar código.
 
 Nada mais foi alterado. O lila-ws, o MongoDB e o Redis são as imagens oficiais, sem mudança.
 

@@ -1,0 +1,87 @@
+---
+chave: privacy
+titulo: Política de Privacidade do Showdrez Play
+---
+*Versão de [DATA DE PUBLICAÇÃO]. Rascunho em revisão.*
+
+Esta política explica quais dados o **Showdrez Play** ([showdrez.com](https://showdrez.com)) coleta, para quê, onde ficam guardados, por quanto tempo e como você exerce seus direitos pela Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018).
+
+Ela vale só para o showdrez.com. Outros sites do Showdrez, como o showdrez.com.br, têm política própria.
+
+## Quem somos
+
+O responsável pelos dados (controlador) é **Daniel Aguiar de Souza**, microempreendedor individual (MEI), CNPJ [CNPJ]. Contato para assuntos de privacidade: [E-MAIL DE CONTATO].
+
+O Showdrez Play usa o **lila**, o software livre do Lichess, com alterações nossas. O código está em [github.com/Tsunami360/showdrez-play](https://github.com/Tsunami360/showdrez-play), então qualquer pessoa pode conferir o que o sistema faz. **O Showdrez Play é independente do Lichess, e seus dados não são enviados ao Lichess.**
+
+## O que coletamos, e por quê
+
+**Dados que você informa:**
+
+- **Nome de usuário, e-mail e senha:** para criar e acessar a conta. A senha é guardada cifrada (hash); nós não conseguimos lê-la. Hoje o site **não envia e-mails**: o endereço fica guardado para identificar a conta e para uso futuro, como recuperação de senha [A CONFIRMAR].
+- **Perfil (opcional):** biografia, país, links e o que mais você preencher.
+- **Preferências:** idioma, tema, tabuleiro, peças e outras configurações.
+
+**Dados gerados pelo uso:**
+
+- **Partidas:** lances, tempos de relógio, resultado, rating e data. **As partidas são públicas:** qualquer visitante pode ver e baixar as partidas de qualquer jogador.
+- **Torneios e equipes:** inscrições, resultados e equipes de que você participa.
+- **Mensagens:** o chat das partidas, dos torneios e das equipes, e as mensagens privadas entre usuários. As mensagens privadas não são públicas, mas ficam guardadas no servidor, e o administrador tem acesso técnico ao banco de dados.
+- **Denúncias** que você fizer ou que forem feitas sobre você.
+
+**Dados de segurança, coletados automaticamente:**
+
+- **Sessões de login:** a cada login, guardamos o endereço IP, o navegador (user agent), a data e um código que identifica o navegador (impressão digital em forma de hash). Isso serve para manter você conectado, mostrar suas sessões ativas e investigar contas múltiplas, invasões e trapaças.
+- **Registros de acesso do servidor:** o servidor web registra o IP, o endereço visitado, a data e o navegador de cada acesso, para segurança e diagnóstico de falhas.
+
+**Bases legais:** a execução do serviço que você pediu (conta, partidas, torneios) e o legítimo interesse em manter o site seguro e as partidas justas (registros de segurança e fair play).
+
+## Onde os dados ficam: transferência internacional
+
+Os dados ficam num **servidor alugado da Hostinger, localizado nos Estados Unidos** (Boston), num banco de dados **MongoDB**. Por isso, ao usar o site, seus dados são transferidos para fora do Brasil.
+
+A Hostinger atua como operadora: hospeda o servidor e não usa os dados para fins próprios. [A CONFIRMAR: indicar o mecanismo da LGPD que ampara a transferência, por exemplo as cláusulas contratuais da Hostinger.]
+
+## Com quem compartilhamos
+
+- **Não vendemos dados** e não fazemos publicidade.
+- O único serviço de terceiros que recebe os seus dados é a **Hostinger**, como hospedagem.
+- **Ficam públicos por natureza do serviço:** seu nome de usuário, perfil, partidas, ratings, participação em torneios e equipes, e o chat público.
+- Podemos fornecer dados a autoridades quando a lei exigir.
+
+## Cookies e armazenamento no navegador
+
+- Usamos **um cookie essencial** (`lila2`) para manter a sessão de login e guardar preferências. Sem ele, o site não funciona.
+- O navegador também guarda algumas preferências da interface no armazenamento local (localStorage).
+- **Não usamos cookies de publicidade nem de medição de acessos**, e o site não carrega rastreadores de terceiros.
+
+## Por quanto tempo guardamos
+
+- **Conta, partidas, perfil e mensagens:** enquanto a conta existir.
+- **Sessões de login:** enquanto a conta existir [A CONFIRMAR: definir prazo menor].
+- **Registros de bloqueio por abuso:** apagados automaticamente em 90 dias.
+- **Registros de acesso do servidor:** guardados até atingirem o limite de tamanho dos arquivos, e então apagados automaticamente. O prazo varia com o movimento do site [A CONFIRMAR: prazo aproximado].
+- **Cópias de segurança (backup) do banco:** feitas diariamente no mesmo servidor e guardadas por 7 dias.
+
+## Seus direitos, e como exercê-los
+
+Pela LGPD (art. 18), você pode pedir: confirmação de que tratamos seus dados, acesso, correção, portabilidade, informação sobre com quem compartilhamos, e exclusão.
+
+- **Acesso e portabilidade:** baixe seus dados pessoais nas configurações da conta (página "Dados pessoais", em [/account/personal-data](/account/personal-data)).
+- **Correção:** edite o perfil e as preferências nas configurações.
+- **Exclusão:** peça em [/account/delete](/account/delete). A conta é apagada **7 dias depois do pedido**, e as cópias de segurança que ainda a contenham são descartadas em até 7 dias depois disso. O que acontece com as partidas jogadas contra outras pessoas: [A CONFIRMAR].
+- **Outros pedidos:** escreva para [E-MAIL DE CONTATO]. Responderemos em até [A CONFIRMAR] dias.
+
+Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).
+
+## Segurança
+
+O acesso ao servidor é restrito; o banco de dados não fica exposto à internet; a conexão com o site é cifrada (HTTPS); e as senhas são guardadas cifradas. Nenhum sistema é totalmente seguro. Se houver um incidente que possa causar risco ou dano relevante, avisaremos os afetados e a ANPD, como a lei exige.
+
+## Menores de idade
+
+[A CONFIRMAR: idade mínima e regra para menores.] Pela LGPD, dados de crianças (até 12 anos incompletos) só podem ser tratados com o consentimento de um dos pais ou responsável. O site oferece um **modo infantil**, nas configurações da conta, que limita a comunicação com outros usuários.
+
+## Mudanças nesta política
+
+Quando a política mudar, atualizaremos a data no topo desta página. Mudanças importantes serão avisadas no site.
