@@ -6,7 +6,7 @@
 // SEM SENHA (sem bpass): ninguém consegue entrar com estas contas.
 //
 // Uso (no servidor):
-//   docker compose exec -T mongodb mongosh --quiet lichess < showdrez/mongo/usuarios-sistema.js
+//   docker compose exec -T mongodb mongosh --quiet lichess --eval "$(cat usuarios-sistema.js)"
 //
 // Lista baseada em modules/core/src/main/userId.scala (UserId.*) e nos usuários
 // especiais do lila-db-seed. "ghost" NÃO é criado: no lila ele marca contas apagadas.
