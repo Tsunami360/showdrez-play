@@ -1,0 +1,10 @@
+.git
+**/node_modules
+target
+project/target
+project/project
+modules/*/target
+public/compiled
+public/css
+public/hashed
+public/npm
