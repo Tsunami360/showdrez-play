@@ -18,11 +18,14 @@ object lobby:
   def about(using ctx: Context)(using Translate) =
     div(cls := "about-side")(
       ctx.blind.option(h2(trans.site.about())),
-      // showdrez-play: texto do Showdrez no lugar do "Lichess é um servidor…", com o crédito ao Lichess
-      "Partidas e torneios do Showdrez. Feito com o lila, o servidor de xadrez livre do ",
+      // showdrez-play: texto do Showdrez no lugar do "Lichess é um servidor…", com o crédito ao
+      // Lichess e o link do código-fonte (exigência da AGPL)
+      strong("Showdrez Play"),
+      ": construído sobre o ",
+      a(href := "https://github.com/Tsunami360/showdrez-play", targetBlank)("código-fonte"),
+      " do ",
       a(href := "https://lichess.org", targetBlank)("Lichess"),
-      ". ",
-      a(href := "https://github.com/Tsunami360/showdrez-play", targetBlank)(trans.site.sourceCode())
+      ", usado conforme a licença AGPL."
     )
 
   def aboutLinks(using ctx: Context)(using Translate) =
