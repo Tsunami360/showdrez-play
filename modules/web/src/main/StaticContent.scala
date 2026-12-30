@@ -30,33 +30,19 @@ Allow: /game/export/gif/thumbnail/
 
   val manifest = Json.obj(
     "name" -> net.domain,
-    "short_name" -> "Lichess",
+    "short_name" -> "showdrez", // showdrez-play
     "start_url" -> "/",
     "display" -> "standalone",
-    "background_color" -> "#161512",
-    "theme_color" -> "#161512",
-    "description" -> "The (really) free, no-ads, open source chess server.",
+    "background_color" -> "#0f0e11",
+    "theme_color" -> "#0f0e11",
+    "description" -> "Partidas e torneios de xadrez do Showdrez.",
     "icons" -> List(32, 64, 128, 192, 256, 512, 1024).map: size =>
       Json.obj(
         "src" -> s"//${net.domain}/assets/logo/lichess-favicon-$size.png",
         "sizes" -> s"${size}x$size",
         "type" -> "image/png"
-      ),
-    "related_applications" -> Json.arr(
-      Json.obj(
-        "platform" -> "play",
-        "url" -> mobileAndroidUrl,
-        "id" -> mobileAndroidId
-      ),
-      Json.obj(
-        "platform" -> "itunes",
-        "url" -> mobileIosUrl
-      ),
-      Json.obj(
-        "platform" -> "ios",
-        "url" -> mobileIosUrl
       )
-    )
+    // showdrez-play: sem "related_applications" (os apps do Lichess para celular)
   )
 
   def appStoreUrl(using req: Req): Url =

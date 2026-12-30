@@ -36,6 +36,16 @@
     display: none;
     font-size: 24px;
 
+    // showdrez-play: a coroa do Showdrez no lugar do cavalo da fonte de ícones do Lichess
+    &::before {
+      content: '';
+      display: block;
+      width: 1em;
+      height: 1em;
+      background-color: currentColor;
+      mask: url('../logo/lichess.svg') center / contain no-repeat;
+    }
+
     @media (min-height: at-least($tall)) {
       font-size: 36px;
     }
