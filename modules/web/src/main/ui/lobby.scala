@@ -35,7 +35,8 @@ object lobby:
       a(href := "/app")(trans.site.mobileApp()),
       a(href := "/terms-of-service")(trans.site.termsOfService()),
       a(href := "/privacy")(trans.site.privacy()),
-      a(href := "/source")(trans.site.sourceCode()),
+      // showdrez-play: código-fonte desta versão modificada (AGPL-3.0), baseada no Lichess (lila)
+      a(href := "https://github.com/Tsunami360/showdrez-play", targetBlank)(trans.site.sourceCode()),
       a(href := "/ads")(trans.site.blockAds()),
       lila.web.ui.bits.connectLinks
     )

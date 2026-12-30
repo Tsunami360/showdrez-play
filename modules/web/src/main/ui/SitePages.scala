@@ -208,7 +208,7 @@ final class SitePages(helpers: Helpers):
           }
         )
 
-  private val repoRoot = "https://github.com/lichess-org/lila"
+  private val repoRoot = "https://github.com/Tsunami360/showdrez-play" // showdrez-play: fork AGPL do lila
 
   def source(pageTitle: String, rendered: Frag, version: Option[WebConfig.LilaVersion])(using
       Context
