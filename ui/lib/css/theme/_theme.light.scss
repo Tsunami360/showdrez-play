@@ -9,8 +9,10 @@ html.light {
   --c-body-gradient: hsl(var(---site-hue) 12% 84%);
   --c-font: hsl(0 0% 30%);
   --c-font-dim: hsl(0 0% 47%);
-  --c-primary: hsl(209 77% 46%);
-  --c-brag: hsl(var(---site-hue) 74% 48%);
+  --c-primary: hsl(263 70% 50%); // showdrez-play: #6d28d9
+  --c-link: var(--c-primary);
+  --c-link-clear: hsl(263 69% 42%); // showdrez-play: #5b21b6
+  --c-brag: hsl(37deg 74% 48%); // showdrez-play: dourado fixo
   --c-brag-hover: hsl(from var(--c-brag) h 100 30);
   --c-shade: hsl(0 0% 84%);
   --c-inaccuracy: hsl(202 78% 40%);

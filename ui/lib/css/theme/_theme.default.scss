@@ -2,7 +2,8 @@
 // $c-<color-name>: var(--c-<color-name>);
 
 :root {
-  ---site-hue: 37deg;
+  // showdrez-play: matiz roxo do Showdrez (#7c3aed = 262deg) no lugar do marrom do Lichess
+  ---site-hue: 262deg;
   --c-bg: hsl(var(---site-hue) 7% 10%);
   --c-bg-box: var(--c-bg);
   --c-bg-high: var(--c-bg);
@@ -46,16 +47,16 @@
   --c-border-page: hsl(0 0% 18%);
   --c-border-tour: color-mix(in oklab, var(--c-border-page) 50%, var(--c-bg-page));
   --c-border-light: hsl(0 0% 40%);
-  --c-primary: hsl(209 79% 56%);
+  --c-primary: hsl(262 83% 58%); // showdrez-play: #7c3aed
   --c-primary-clear: color-mix(in oklab, var(--c-clearer) 20%, var(--c-primary));
   --c-secondary: hsl(88 62% 37%);
   --c-secondary-dim: color-mix(in oklab, var(--c-dimmer) 20%, var(--c-secondary));
   --c-secondary-dimmer: color-mix(in oklab, var(--c-dimmer) 40%, var(--c-secondary));
-  --c-link: var(--c-primary);
+  --c-link: hsl(255 92% 76%); // showdrez-play: #a78bfa (contraste ≥ 4.5:1 no fundo escuro)
   --c-link-dim: var(--c-primary-dim);
-  --c-link-clear: var(--c-primary-clear);
+  --c-link-clear: hsl(252 95% 85%); // showdrez-play: #c4b5fd
   --c-over: white;
-  --c-brag: hsl(var(---site-hue) 74% 43%);
+  --c-brag: hsl(37deg 74% 43%); // showdrez-play: dourado fixo (era derivado do matiz)
   --c-brag-hover: hsl(from var(--c-brag) h 100 70);
   --c-contours: color-mix(in oklab, var(--c-brag) 80%, var(--c-shade));
   --c-accent: hsl(22 100% 42%);

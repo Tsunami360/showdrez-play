@@ -23,6 +23,9 @@ sealed trait ThemeObject:
 
 object Theme extends ThemeObject:
 
+  // showdrez-play: o tabuleiro roxo (que já existe no lila) é o padrão
+  override def default = allByName.getOrElse("purple", all.head)
+
   val all = List(
     Theme("brown", "brown.png", Featured.Yes), // 52/1 poll votes [for]/[against]
     Theme("wood", "wood.jpg"), // 14/20

@@ -448,14 +448,14 @@ object Pref:
 
   def create(user: User) = default.copy(
     id = user.id,
-    bg = Bg.SYSTEM,
+    bg = Bg.DARK, // showdrez-play: escuro roxo é o padrão
     agreement =
       Agreement.current // if user.createdAt.isAfter(Agreement.changedAt) then Agreement.current else 0
   )
 
   lazy val default = Pref(
     id = UserId(""),
-    bg = Bg.SYSTEM,
+    bg = Bg.DARK, // showdrez-play: escuro roxo é o padrão
     bgImg = none,
     is3d = false,
     theme = Theme.default.name,
