@@ -3,17 +3,17 @@ package views.base
 import lila.app.UiEnv.{ *, given }
 
 def notFound(msg: Option[String]) =
-  Page(msg | "Page not found").css("bits.not-found"):
+  Page(msg | "Página não encontrada").css("bits.not-found"):
     main(cls := "not-found page-small box box-pad")(
       header(
         h1("404"),
         div(
-          strong("Page not found!"),
+          strong("Página não encontrada!"), // showdrez-play: textos em português
           msg.map(em(_)),
           p(
-            "Return to ",
-            a(href := routes.Lobby.home)("the homepage"),
-            span(cls := "or-play")(", or play this mini-game")
+            "Volte para a ",
+            a(href := routes.Lobby.home)("página inicial"),
+            span(cls := "or-play")(" ou jogue este minijogo")
           )
         )
       ),
@@ -27,19 +27,19 @@ def notFound(msg: Option[String]) =
         ),
         p(cls := "credits")(
           a(href := "https://github.com/Saturnyn/ChessPursuit")("ChessPursuit"),
-          " courtesy of ",
+          " por cortesia de ",
           a(href := "https://github.com/Saturnyn")("Saturnyn")
         )
       )
     )
 
 def notFoundEmbed(msg: Option[String])(using EmbedContext) =
-  views.base.embed.site(title = msg | "Page not found", cssKeys = List("bits.not-found-embed"))(
+  views.base.embed.site(title = msg | "Página não encontrada", cssKeys = List("bits.not-found-embed"))(
     main(cls := "not-found page-small box box-pad")(
       header(
         h1("404"),
         div(
-          strong("Page not found!"),
+          strong("Página não encontrada!"),
           msg.map(em(_))
         )
       )
