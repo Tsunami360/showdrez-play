@@ -10,7 +10,7 @@ Ela vale só para o showdrez.com. Outros sites do Showdrez, como o showdrez.com.
 
 ## Quem somos
 
-O responsável pelos dados (controlador) é **Daniel Aguiar de Souza**, microempreendedor individual (MEI), CNPJ [CNPJ]. Contato para assuntos de privacidade: [E-MAIL DE CONTATO].
+O responsável pelos dados (controlador) é **Daniel Aguiar de Souza**, microempreendedor individual (MEI), CNPJ [CNPJ]. Contato para assuntos de privacidade: danielaguiaroficial@gmail.com.
 
 O Showdrez Play usa o **lila**, o software livre do Lichess, com alterações nossas. O código está em [github.com/Tsunami360/showdrez-play](https://github.com/Tsunami360/showdrez-play), então qualquer pessoa pode conferir o que o sistema faz. **O Showdrez Play é independente do Lichess, e seus dados não são enviados ao Lichess.**
 
@@ -18,7 +18,7 @@ O Showdrez Play usa o **lila**, o software livre do Lichess, com alterações no
 
 **Dados que você informa:**
 
-- **Nome de usuário, e-mail e senha:** para criar e acessar a conta. A senha é guardada cifrada (hash); nós não conseguimos lê-la. Hoje o site **não envia e-mails**: o endereço fica guardado para identificar a conta e para uso futuro, como recuperação de senha [A CONFIRMAR].
+- **Nome de usuário, e-mail e senha:** para criar e acessar a conta. A senha é guardada cifrada (hash); nós não conseguimos lê-la. Hoje o site **não envia e-mails**: o endereço fica guardado para identificar a conta e será usado na recuperação de senha quando o envio de e-mails for ativado.
 - **Perfil (opcional):** biografia, país, links e o que mais você preencher.
 - **Preferências:** idioma, tema, tabuleiro, peças e outras configurações.
 
@@ -40,7 +40,7 @@ O Showdrez Play usa o **lila**, o software livre do Lichess, com alterações no
 
 Os dados ficam num **servidor alugado da Hostinger, localizado nos Estados Unidos** (Boston), num banco de dados **MongoDB**. Por isso, ao usar o site, seus dados são transferidos para fora do Brasil.
 
-A Hostinger atua como operadora: hospeda o servidor e não usa os dados para fins próprios. [A CONFIRMAR: indicar o mecanismo da LGPD que ampara a transferência, por exemplo as cláusulas contratuais da Hostinger.]
+A Hostinger atua como operadora: hospeda o servidor e não usa os dados para fins próprios. [A CONFIRMAR: mecanismo da LGPD que ampara a transferência.]
 
 ## Com quem compartilhamos
 
@@ -58,9 +58,9 @@ A Hostinger atua como operadora: hospeda o servidor e não usa os dados para fin
 ## Por quanto tempo guardamos
 
 - **Conta, partidas, perfil e mensagens:** enquanto a conta existir.
-- **Sessões de login:** enquanto a conta existir [A CONFIRMAR: definir prazo menor].
+- **Sessões de login:** enquanto a conta existir, inclusive as sessões já encerradas. São apagadas quando a conta é excluída.
 - **Registros de bloqueio por abuso:** apagados automaticamente em 90 dias.
-- **Registros de acesso do servidor:** guardados até atingirem o limite de tamanho dos arquivos, e então apagados automaticamente. O prazo varia com o movimento do site [A CONFIRMAR: prazo aproximado].
+- **Registros de acesso do servidor:** guardamos no máximo 60 MB de registros. Os mais antigos são apagados automaticamente quando esse limite enche e, em qualquer caso, depois de 90 dias. Com o movimento atual, isso equivale a poucos dias.
 - **Cópias de segurança (backup) do banco:** feitas diariamente no mesmo servidor e guardadas por 7 dias.
 
 ## Seus direitos, e como exercê-los
@@ -69,8 +69,13 @@ Pela LGPD (art. 18), você pode pedir: confirmação de que tratamos seus dados,
 
 - **Acesso e portabilidade:** baixe seus dados pessoais nas configurações da conta (página "Dados pessoais", em [/account/personal-data](/account/personal-data)).
 - **Correção:** edite o perfil e as preferências nas configurações.
-- **Exclusão:** peça em [/account/delete](/account/delete). A conta é apagada **7 dias depois do pedido**, e as cópias de segurança que ainda a contenham são descartadas em até 7 dias depois disso. O que acontece com as partidas jogadas contra outras pessoas: [A CONFIRMAR].
-- **Outros pedidos:** escreva para [E-MAIL DE CONTATO]. Responderemos em até [A CONFIRMAR] dias.
+- **Exclusão:** peça em [/account/delete](/account/delete). A conta é apagada **7 dias depois do pedido**, e as cópias de segurança que ainda a contenham são descartadas em até 7 dias depois disso. Na exclusão:
+  - são apagados o perfil, as preferências, as sessões de login, as partidas contra o computador e as suas mensagens no chat das partidas;
+  - **as partidas contra outras pessoas continuam no site**, com o seu nome de usuário, porque também pertencem ao histórico do adversário e dos torneios;
+  - as mensagens privadas que você enviou continuam na caixa de entrada de quem as recebeu;
+  - fica um registro mínimo da conta excluída, com o nome de usuário, o e-mail e as datas de criação e exclusão. Por isso, o nome de usuário não pode ser usado de novo;
+  - se a conta tiver marca de trapaça ou punição em vigor, guardamos mais dados (como o e-mail e as sessões de login) para impedir que a pessoa volte a jogar com outra conta.
+- **Outros pedidos:** escreva para danielaguiaroficial@gmail.com. Responderemos em até 15 dias.
 
 Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).
 
@@ -80,7 +85,7 @@ O acesso ao servidor é restrito; o banco de dados não fica exposto à internet
 
 ## Menores de idade
 
-[A CONFIRMAR: idade mínima e regra para menores.] Pela LGPD, dados de crianças (até 12 anos incompletos) só podem ser tratados com o consentimento de um dos pais ou responsável. O site oferece um **modo infantil**, nas configurações da conta, que limita a comunicação com outros usuários.
+Não há idade mínima para criar conta. Crianças menores de 12 anos só podem usar o Showdrez Play com o consentimento de um dos pais ou responsável (LGPD, art. 14). Menores de 18 anos devem ter a autorização dos responsáveis. Recomendamos ativar o modo infantil nas configurações da conta. O **modo infantil** limita a comunicação com outros usuários.
 
 ## Mudanças nesta política
 
