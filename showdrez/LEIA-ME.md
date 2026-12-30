@@ -18,6 +18,11 @@ do lila no commit de origem, mais os commits `showdrez: …` por cima dele.
 
 "Lichess" é marca do Lichess; o showdrez-play não é afiliado ao Lichess nem endossado por ele.
 
+**A marca Showdrez não está sob a AGPL.** O nome "Showdrez" e o logo da coroa (os arquivos em
+`showdrez/marca/` e as imagens que `showdrez/marca/gerar.mjs` grava em `public/logo/`) são marca de
+Daniel Aguiar de Souza. A AGPL vale para o código; ela não dá licença de uso da marca. Quem quiser usar este
+código para outro site deve trocar o nome e o logo pelos seus.
+
 ## Origem
 
 - Base: `lichess-org/lila`, commit `53afa0384d624781fe8afa2440eac69437ff9d15` (30/12/2026),
@@ -40,7 +45,13 @@ do lila no commit de origem, mais os commits `showdrez: …` por cima dele.
    pedido de doação nas boas-vindas). O crédito ao Lichess fica visível na página inicial
    ("Baseado no Lichess") junto com o link do código-fonte. Textos de ajuda e páginas internas
    herdados do Lichess (FAQ, contato, patrono etc.) ainda citam o Lichess.
-5. **`showdrez/`** — Dockerfiles das duas imagens (servidor e assets, no mesmo formato das
+5. **Logo do Showdrez no lugar do cavalo do Lichess** — favicon, ícones de "instalar como app",
+   selo de notificação, logo da tela de login, imagem de compartilhamento (og:image), ícone do
+   cabeçalho e a marca-d'água da página inicial. As imagens são geradas por
+   `showdrez/marca/gerar.mjs` por cima dos arquivos de `public/logo/` **mantendo os nomes
+   `lichess-*`**, para não mexer em cada referência do código. O manifesto do app também troca
+   nome, descrição e cores, e deixa de indicar os apps do Lichess para celular.
+6. **`showdrez/`** — Dockerfiles das duas imagens (servidor e assets, no mesmo formato das
    oficiais), script de build, script dos usuários de sistema do MongoDB e exemplos de
    configuração/compose (sem segredos).
 
