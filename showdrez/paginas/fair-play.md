@@ -21,7 +21,7 @@ Xadrez só tem graça quando os dois lados jogam limpo. No Showdrez Play, **dura
 
 ## Se você suspeitar de alguém
 
-Use a opção de denúncia no perfil do jogador ou escreva para danielaguiaroficial@gmail.com, com o link da partida. As denúncias são analisadas pela administração do Showdrez Play, sem prazo garantido.
+Use a opção de denúncia no perfil do jogador ou escreva para showdrez@gmail.com, com o link da partida. As denúncias são analisadas pela administração do Showdrez Play, sem prazo garantido.
 
 ## O que acontece com quem trapaceia
 

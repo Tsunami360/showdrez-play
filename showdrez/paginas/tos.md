@@ -8,7 +8,7 @@ Estes termos valem para quem usa o **Showdrez Play**, em [showdrez.com](https://
 
 ## 1. Quem é o responsável
 
-O Showdrez Play é mantido por **Daniel Aguiar de Souza**, microempreendedor individual (MEI), CNPJ [CNPJ]. Contato: danielaguiaroficial@gmail.com.
+O Showdrez Play é mantido por **Daniel Aguiar de Souza**, microempreendedor individual (MEI), CNPJ [CNPJ]. Contato: showdrez@gmail.com.
 
 ## 2. O que é o Showdrez Play
 
@@ -78,4 +78,4 @@ Podemos atualizar estes termos. A data da versão em vigor fica no topo desta p�
 
 Estes termos seguem a lei brasileira. Foro: Fortaleza/CE, ressalvado o direito do consumidor de usar o foro do próprio domicílio.
 
-Dúvidas: danielaguiaroficial@gmail.com.
+Dúvidas: showdrez@gmail.com.

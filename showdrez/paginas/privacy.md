@@ -10,7 +10,7 @@ Ela vale só para o showdrez.com. Outros sites do Showdrez, como o showdrez.com.
 
 ## Quem somos
 
-O responsável pelos dados (controlador) é **Daniel Aguiar de Souza**, microempreendedor individual (MEI), CNPJ [CNPJ]. Contato para assuntos de privacidade: danielaguiaroficial@gmail.com.
+O responsável pelos dados (controlador) é **Daniel Aguiar de Souza**, microempreendedor individual (MEI), CNPJ [CNPJ]. Contato para assuntos de privacidade: showdrez@gmail.com.
 
 O Showdrez Play usa o **lila**, o software livre do Lichess, com alterações nossas. O código está em [github.com/Tsunami360/showdrez-play](https://github.com/Tsunami360/showdrez-play), então qualquer pessoa pode conferir o que o sistema faz. **O Showdrez Play é independente do Lichess, e seus dados não são enviados ao Lichess.**
 
@@ -75,7 +75,7 @@ Pela LGPD (art. 18), você pode pedir: confirmação de que tratamos seus dados,
   - as mensagens privadas que você enviou continuam na caixa de entrada de quem as recebeu;
   - fica um registro mínimo da conta excluída, com o nome de usuário, o e-mail e as datas de criação e exclusão. Por isso, o nome de usuário não pode ser usado de novo;
   - se a conta tiver marca de trapaça ou punição em vigor, guardamos mais dados (como o e-mail e as sessões de login) para impedir que a pessoa volte a jogar com outra conta.
-- **Outros pedidos:** escreva para danielaguiaroficial@gmail.com. Responderemos em até 15 dias.
+- **Outros pedidos:** escreva para showdrez@gmail.com. Responderemos em até 15 dias.
 
 Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).
 

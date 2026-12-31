@@ -8,7 +8,7 @@ Ele é construído sobre o **lila**, o software livre que faz o [Lichess](https:
 
 O Showdrez Play é independente: não é afiliado ao Lichess nem endossado por ele.
 
-Responsável: Daniel Aguiar de Souza. Contato: danielaguiaroficial@gmail.com.
+Responsável: Daniel Aguiar de Souza. Contato: showdrez@gmail.com.
 
 - [Termos de Uso](/terms-of-service)
 - [Política de Privacidade](/privacy)
