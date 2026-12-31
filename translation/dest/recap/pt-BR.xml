@@ -42,10 +42,10 @@
 	<string name="malwarePopups" comment="Label of something Lichess blocks or doesn't do">Pop-ups</string>
 	<string name="malwareNoSell">Nós não vendemos seus dados pessoais</string>
 	<string name="malwareNoAbuse">Não utilizamos seu dispositivo contra você</string>
-	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s partidas jogadas no Lichess em %2$s</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s partidas jogadas no Showdrez em %2$s</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s delas foram suas.</string>
 	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">você</string>
-	<string name="thanksTitle">Obrigado por jogar no Lichess!</string>
+	<string name="thanksTitle">Obrigado por jogar no Showdrez!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">Estamos felizes por você estar aqui. Tenha um grande %s!</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">gasto jogando</string>
 	<string name="shareableMostPlayedOpponent">oponente que você mais disputou</string>
@@ -57,6 +57,6 @@
 	</plurals>
 	<string name="donateNotToday">Hoje não</string>
 	<string name="donateChangedMyMind">Mudei de ideia</string>
-	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Sua Recapitulação de Lichess</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Sua Recapitulação de Showdrez</string>
 	<string name="recapReady" comment="%s is the year of the recap">Sua recapitulação de %s está pronta!</string>
 </resources>

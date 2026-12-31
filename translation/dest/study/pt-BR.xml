@@ -64,7 +64,7 @@
   <string name="downloadGame">Baixar partida</string>
   <string name="studyUrl">URL de estudo</string>
   <string name="currentChapterUrl">URL do capítulo atual</string>
-  <string name="pasteToEmbedChapterInForumOrBlog" comment="youCanPasteThisInTheForumToEmbed&#10;&#10;The thing you are pasting is a link to a study. This will make it appear in the correct section as well.&#10;&#10;Please note this used to say &quot;in the forum to embed&quot;. It was then changed to include &quot;or a Lichess Blog&quot;. A further update was made to say &quot;or your Lichess blog&quot;, since you can only create blog posts as an individual.">Você pode colar isto no fórum ou no seu blog do Lichess para incorporar o capítulo.</string>
+  <string name="pasteToEmbedChapterInForumOrBlog" comment="youCanPasteThisInTheForumToEmbed&#10;&#10;The thing you are pasting is a link to a study. This will make it appear in the correct section as well.&#10;&#10;Please note this used to say &quot;in the forum to embed&quot;. It was then changed to include &quot;or a Lichess Blog&quot;. A further update was made to say &quot;or your Lichess blog&quot;, since you can only create blog posts as an individual.">Você pode colar isto no fórum ou no seu blog do Showdrez para incorporar o capítulo.</string>
   <string name="startAtInitialPosition">Começar na posição inicial</string>
   <string name="startAtX">Começar em %s</string>
   <string name="embedInYourWebsite">Incorporar em seu site ou blog</string>
@@ -158,7 +158,7 @@
   <string name="youCompletedThisLesson">Parabéns! Você completou essa lição.</string>
   <string name="perPage">%s por página</string>
   <string name="getTheTour">Perdido(a)? Faça o tour!</string>
-  <string name="welcomeToLichessStudyTitle">Bem-vindo(a) aos Estudos do Lichess!</string>
+  <string name="welcomeToLichessStudyTitle">Bem-vindo(a) aos Estudos do Showdrez!</string>
   <string name="welcomeToLichessStudyText">Este é um tabuleiro de análise compartilhado.&lt;br&gt;&lt;br&gt;Use para analisar jogos,&lt;br&gt;discutir posições com amigos&lt;br&gt;e, claro, ter aulas de xadrez!&lt;br&gt;&lt;br&gt;Vejamos como usar esse poderoso recurso.</string>
   <string name="sharedAndSaveTitle" comment="As in: shared with other members and saved to database">Compartilhado e salvo</string>
   <string name="sharedAndSavedText">Outros membros podem ver suas jogadas em tempo real!&lt;br&gt;E tudo fica salvo para sempre.</string>
