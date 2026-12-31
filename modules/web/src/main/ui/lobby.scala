@@ -73,7 +73,7 @@ object lobby:
       ),
       br,
       br,
-      "or",
+      "ou", // showdrez-play: o lila não tem chave de tradução para este "or"
       br,
       br,
       form(method := "post", action := routes.Round.resign(pov.fullId))(

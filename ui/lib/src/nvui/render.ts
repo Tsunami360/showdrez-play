@@ -284,8 +284,8 @@ const keysWithPiece = (pieces: Pieces, role?: Role, color?: Color, pov?: Color):
 const augmentLichessComment = (comment: TreeComment, style: MoveStyle): string =>
   comment.by === 'lichess'
     ? comment.text.replace(
-        /([^\s]+) was best\./,
-        (_, san) => `Best move was ${renderSan(san, undefined, style)}`,
+        /([^\s]+) (?:was best|era melhor)\./,
+        (_, san) => `O melhor lance era ${renderSan(san, undefined, style)}`,
       )
     : comment.text;
 

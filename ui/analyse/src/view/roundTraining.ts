@@ -119,7 +119,7 @@ export function puzzleLink(ctrl: AnalyseCtrl): VNode | undefined {
           href: `/training/${puzzle.key}/${ctrl.bottomColor()}`,
         },
       },
-      ['Recommended puzzle training', h('br'), puzzle.name],
+      ['Treino de problemas recomendado', h('br'), puzzle.name] // showdrez-play: texto fixo no lila,
     ),
   );
 }

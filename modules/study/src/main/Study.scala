@@ -143,7 +143,7 @@ object Study:
     val owner = StudyMember(id = me.userId, role = StudyMember.Role.Write)
     Study(
       id = id | makeId,
-      name = name | StudyName(s"${me.username}'s Study"),
+      name = name | StudyName(s"Estudo de ${me.username}"), // showdrez-play
       members = StudyMembers(Map(me.userId -> owner)),
       position = Position.Ref(StudyChapterId(""), UciPath.root),
       ownerId = me.userId,

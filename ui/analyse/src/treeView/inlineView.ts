@@ -74,11 +74,11 @@ export class InlineView {
               'comment',
               {
                 class: {
-                  inaccuracy: comment.text.startsWith('Inaccuracy.'),
-                  mistake:
-                    comment.text.startsWith('Mistake.') ||
-                    comment.text.startsWith('Checkmate is now unavoidable.'),
-                  blunder: comment.text.startsWith('Blunder.'),
+                  inaccuracy: /^(Inaccuracy|Imprecisão)\./.test(comment.text),
+                  mistake: /^(Mistake|Erro|Checkmate is now unavoidable|O xeque-mate agora é inevitável)\./.test(
+                    comment.text,
+                  ),
+                  blunder: /^(Blunder|Capivarada)\./.test(comment.text),
                   ...classes,
                 },
               },

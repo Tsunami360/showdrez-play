@@ -14,19 +14,21 @@ sealed trait Advice:
     withEval.so(evalComment.so(c => s"($c) ")) +
       (this.match
         case MateAdvice(seq, _, _, _) => seq.desc
-        case CpAdvice(judgment, _, _) => judgment.toString) + "." +
+        case CpAdvice(judgment, _, _) => judgment.ptName) + "." +
       info.variation.headOption.so: move =>
-        s" $move was best."
+        s" $move era melhor." // showdrez-play: comentário em português (o cliente reconhece os dois idiomas)
 
   def evalComment: Option[String] =
     List(prev.evalComment, info.evalComment).flatten.mkString(" → ").nonEmptyOption
 
 object Advice:
 
-  enum Judgement(val glyph: Glyph, val name: String):
-    case Inaccuracy extends Judgement(Glyph.MoveAssessment.dubious, "Inaccuracy")
-    case Mistake extends Judgement(Glyph.MoveAssessment.mistake, "Mistake")
-    case Blunder extends Judgement(Glyph.MoveAssessment.blunder, "Blunder")
+  // showdrez-play: `name` continua em inglês (vai no JSON); `ptName` é o texto do comentário,
+  // com os mesmos termos da tradução pt-BR do lila (site.inaccuracy/mistake/blunder).
+  enum Judgement(val glyph: Glyph, val name: String, val ptName: String):
+    case Inaccuracy extends Judgement(Glyph.MoveAssessment.dubious, "Inaccuracy", "Imprecisão")
+    case Mistake extends Judgement(Glyph.MoveAssessment.mistake, "Mistake", "Erro")
+    case Blunder extends Judgement(Glyph.MoveAssessment.blunder, "Blunder", "Capivarada")
     override def toString = name
     def isMistakeOrBlunder = this == Judgement.Mistake || this == Judgement.Blunder
   object Judgement:
@@ -61,15 +63,15 @@ private[tree] object CpAdvice:
 sealed abstract private[tree] class MateSequence(val desc: String)
 private[tree] case object MateCreated
     extends MateSequence(
-      desc = "Checkmate is now unavoidable"
+      desc = "O xeque-mate agora é inevitável"
     )
 private[tree] case object MateDelayed
     extends MateSequence(
-      desc = "Not the best checkmate sequence"
+      desc = "Não é a melhor sequência de mate"
     )
 private[tree] case object MateLost
     extends MateSequence(
-      desc = "Lost forced checkmate sequence"
+      desc = "Perdeu a sequência de mate forçado"
     )
 
 private[tree] object MateSequence:
