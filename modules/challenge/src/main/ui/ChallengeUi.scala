@@ -9,6 +9,7 @@ import lila.core.game.GameRule
 import lila.core.relation.Relation
 import lila.core.user.WithPerf
 import lila.ui.*
+import lila.ui.CartaoPt
 import lila.ui.ScalatagsTemplate.{ *, given }
 
 final class ChallengeUi(helpers: Helpers):

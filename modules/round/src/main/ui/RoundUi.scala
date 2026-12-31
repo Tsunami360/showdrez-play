@@ -67,36 +67,35 @@ final class RoundUi(helpers: Helpers, gameUi: lila.game.ui.GameUi):
             )
     )
 
+  // showdrez-play: em português (é o texto do cartão quando alguém compartilha a partida)
   def describePov(pov: Pov)(using Translate) =
     import pov.*
-    val p1 = playerText(game.whitePlayer, withRating = true)
-    val p2 = playerText(game.blackPlayer, withRating = true)
-    val plays = if game.finishedOrAborted then "played" else "is playing"
-    val speedAndClock =
-      if game.sourceIs(_.Import) then "imported"
+    import lila.ui.CartaoPt
+    val p1 = CartaoPt.jogador(playerText(game.whitePlayer, withRating = true))
+    val p2 = CartaoPt.jogador(playerText(game.blackPlayer, withRating = true))
+    def nome(p: lila.core.game.Player) = CartaoPt.jogador(playerText(p))
+    val tipo =
+      if game.sourceIs(_.Import) then "importada"
       else
-        game.clock.fold(chess.Speed.Correspondence.name): c =>
-          s"${chess.Speed(c.config).name} (${c.config.show})"
-
-    val rated = game.rated.name
+        val ritmo = CartaoPt.ritmo(chess.Speed(game.clock.map(_.config))).toLowerCase
+        val relogio = game.clock.so(c => s" (${c.config.show})")
+        s"$ritmo$relogio, ${CartaoPt.modalidade(game.rated)}"
     val variant =
-      if game.variant == chess.variant.FromPosition
-      then "position setup chess"
-      else if game.variant.exotic
-      then game.variant.name
-      else "chess"
+      if game.variant == chess.variant.FromPosition then ", a partir de uma posição"
+      else game.variant.exotic.so(s", ${game.variant.name}")
     import chess.Status.*
     val result = (game.winner, game.loser, game.status) match
-      case (Some(w), _, Mate) => s"${playerText(w)} won by checkmate"
+      case (Some(w), _, Mate) => s"${nome(w)} venceu por xeque-mate"
       case (_, _, Aborted | NoStart) => gameUi.abortReason(game).txt()
-      case (_, Some(l), Resign | Timeout | Cheat | NoStart) => s"${playerText(l)} resigned"
-      case (_, Some(l), Outoftime) => s"${playerText(l)} ran out of time"
-      case (Some(w), _, UnknownFinish | VariantEnd) => s"${playerText(w)} won"
-      case (_, _, Draw | Stalemate | UnknownFinish) => "Game is a draw"
-      case _ if game.finished => "Game ended"
-      case _ => "Game is still ongoing"
-    val moves = (game.ply.value - game.startedAtPly.value + 1) / 2
-    s"$p1 $plays $p2 in a $rated $speedAndClock game of $variant. $result after ${pluralize("move", moves)}. Click to replay, analyse, and discuss the game!"
+      case (_, Some(l), Resign | Timeout | Cheat | NoStart) => s"${nome(l)} abandonou"
+      case (_, Some(l), Outoftime) => s"${nome(l)} perdeu no tempo"
+      case (Some(w), _, _) => s"${nome(w)} venceu"
+      case (_, _, Draw | Stalemate | UnknownFinish) => "Empate"
+      case _ if game.finished => "Partida encerrada"
+      case _ => "Partida em andamento"
+    val moves = CartaoPt.quantos((game.ply.value - game.startedAtPly.value + 1) / 2, "lance", "lances")
+    val convite = if game.finishedOrAborted then "Veja e analise a partida." else "Clique para assistir."
+    s"$p1 x $p2. Partida $tipo$variant. $result, $moves. $convite"
 
   def povChessground(pov: Pov)(using ctx: Context): Frag =
     val orient = pov.color

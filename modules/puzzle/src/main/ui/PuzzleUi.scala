@@ -54,7 +54,7 @@ final class PuzzleUi(helpers: Helpers, val bits: PuzzleBits)(
           image = routeUrl(routes.Export.puzzleThumbnail(puzzle.id)).some,
           title =
             if isStreak then "Puzzle Streak"
-            else s"Chess tactic #${puzzle.id} - ${puzzle.color.name.capitalize} to play",
+            else s"Problema de xadrez #${puzzle.id} • ${puzzle.color.fold("Brancas", "Pretas")} jogam",
           url = routeUrl(routes.Puzzle.show(puzzle.id.value)),
           description =
             if isStreak then trans.puzzle.streakDescription.txt()
@@ -63,7 +63,7 @@ final class PuzzleUi(helpers: Helpers, val bits: PuzzleBits)(
                 trans.puzzle.findTheBestMoveForWhite.txt(),
                 trans.puzzle.findTheBestMoveForBlack.txt()
               )
-              s"Problemas do Showdrez: $findMove. Jogado por ${puzzle.plays} pessoas." // showdrez-play
+              s"$findMove Problema já jogado ${lila.ui.CartaoPt.quantos(puzzle.plays, "vez", "vezes")}." // showdrez-play
         )
       )
       .hrefLangs(langPath)
