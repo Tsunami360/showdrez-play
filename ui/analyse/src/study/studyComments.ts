@@ -3,7 +3,7 @@ import { h, type VNode } from 'snabbdom';
 import { licon } from 'lib/licon';
 import { richHTML } from 'lib/richText';
 import { bind, confirm } from 'lib/view';
-import { profileUrl } from 'lib/view/userLink';
+import { displayName, displayTitledName, profileUrl } from 'lib/view/userLink';
 
 import type AnalyseCtrl from '@/ctrl';
 import { nodeFullName } from '@/view/util';
@@ -18,14 +18,14 @@ export type Author = AuthorObj | string;
 
 function authorDom(author: Author): string | VNode {
   if (!author) return 'Unknown';
-  if (typeof author === 'string') return author;
-  return h('span.user-link.ulpt', { attrs: { 'data-href': profileUrl(author.id) } }, author.name);
+  if (typeof author === 'string') return displayName(author);
+  return h('span.user-link.ulpt', { attrs: { 'data-href': profileUrl(author.id) } }, displayTitledName(author.name));
 }
 
 export const isAuthorObj = (author: Author): author is AuthorObj => typeof author === 'object';
 
 export const authorText = (author?: Author): string =>
-  !author ? 'Unknown' : typeof author === 'string' ? author : author.name;
+  !author ? 'Unknown' : typeof author === 'string' ? displayName(author) : displayTitledName(author.name);
 
 export function currentComments(ctrl: AnalyseCtrl, includingMine: boolean): VNode | undefined {
   const node = ctrl.node;

@@ -37,9 +37,9 @@ final class TvUi(helpers: lila.ui.Helpers)(
       .js(PageModule("round", Json.obj("data" -> data)))
       .css("bits.tv.single")
       .graph(
-        title = s"Watch the best ${channel.name.toLowerCase} games of lichess.org",
+        title = s"Watch the best ${channel.name.toLowerCase} games of showdrez.com",
         description =
-          s"Sit back, relax, and watch the best ${channel.name.toLowerCase} Lichess players compete on Lichess TV",
+          s"Sit back, relax, and watch the best ${channel.name.toLowerCase} Showdrez players compete on Showdrez TV",
         url =
           routeUrl(if channel == Tv.Channel.Best then routes.Tv.index else routes.Tv.onChannel(channel.key))
       )
@@ -122,7 +122,7 @@ final class TvUi(helpers: lila.ui.Helpers)(
                     .get(c)
                     .fold[Frag](raw(" - ")): p =>
                       frag(
-                        p.user.title.fold[Frag](p.user.name)(t => frag(t, nbsp, p.user.name)),
+                        p.user.title.fold[Frag](p.user.name)(t => frag(lila.core.TituloBr.sigla(t), nbsp, p.user.name)),
                         ratingTag(
                           " ",
                           p.rating

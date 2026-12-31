@@ -42,7 +42,7 @@ final class LiveStreams(val streams: List[Stream]):
 object LiveStreams:
 
   case class WithTitles(live: LiveStreams, titles: Map[UserId, chess.PlayerTitle]):
-    def titleName(s: Stream) = s"${titles.get(s.streamer.userId).fold("")(_.value + " ")}${s.streamer.name}"
+    def titleName(s: Stream) = s"${titles.get(s.streamer.userId).fold("")(t => lila.core.TituloBr.sigla(t) + " ")}${s.streamer.name}"
     def excludeUsers(userIds: List[UserId]) = copy(live = live.excludeUsers(userIds))
 
   given alleycats.Zero[WithTitles] = alleycats.Zero(WithTitles(LiveStreams(Nil), Map.empty))

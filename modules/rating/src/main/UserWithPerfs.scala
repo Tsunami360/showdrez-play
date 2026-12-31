@@ -11,7 +11,7 @@ object UserWithPerfs:
     def hasVariantRating = lila.rating.PerfType.variants.exists(p.perfs.apply(_).latest.nonEmpty)
     def titleUsernameWithBestRating =
       p.title.fold(p.usernameWithBestRating): t =>
-        s"$t ${p.usernameWithBestRating}"
+        s"${lila.core.TituloBr.sigla(t)} ${p.usernameWithBestRating}"
     def lightPerf(key: PerfKey) =
       val perf = p.perfs(key)
       LightPerf(p.light, key, perf.intRating, perf.progress)

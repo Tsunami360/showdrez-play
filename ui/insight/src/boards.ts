@@ -26,7 +26,7 @@ const miniGame = (game: Game) =>
         h('strong', game.user2.name),
         h('br'),
         h('rating', game.user2.rating),
-        game.user2.title ? ' ' + game.user2.title : '',
+        game.user2.title ? ' ' + displayTitle(game.user2.title) : '',
       ]),
     ]),
   ]);

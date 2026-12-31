@@ -39,7 +39,7 @@ export const userLine = (u: Pick<AnyUser, 'line' | 'patronColor' | 'moderator'>)
           moderator: !!u.moderator,
           ...(u.patronColor ? { [`paco${u.patronColor}`]: true } : {}),
         },
-        attrs: u.patronColor ? { title: 'Lichess Patron' } : {},
+        attrs: u.patronColor ? { title: 'Apoiador do Showdrez' } : {},
       })
     : undefined;
 
@@ -60,6 +60,12 @@ const titulosBr: Record<string, [string, string]> = {
 export const displayTitle = (title: string): string => titulosBr[title]?.[0] ?? title;
 export const displayTitleName = (title: string): string | undefined => titulosBr[title]?.[1];
 
+// "NM Fulano" -> "MN Fulano": o lila-ws (oficial) manda título e nome juntos, com o código internacional
+export const displayTitledName = (s: string): string => {
+  const i = s.indexOf(' ');
+  return i > 0 && titulosBr[s.slice(0, i)] ? displayTitle(s.slice(0, i)) + s.slice(i) : s;
+};
+
 export const userTitle = ({ title }: Pick<AnyUser, 'title'>): VNode | undefined =>
   title
     ? h(
@@ -69,7 +75,11 @@ export const userTitle = ({ title }: Pick<AnyUser, 'title'>): VNode | undefined 
       )
     : undefined;
 
-export const fullName = (u: AnyUser): MaybeVNodes => [userTitle(u), u.name, userFlair(u)];
+// a conta de sistema continua se chamando "lichess" no banco; na tela é a equipe do Showdrez
+export const displayName = (name: string): string =>
+  name.toLowerCase() === 'lichess' ? 'Equipe Showdrez' : name;
+
+export const fullName = (u: AnyUser): MaybeVNodes => [userTitle(u), displayName(u.name), userFlair(u)];
 
 export const userRating = (u: Pick<AnyUser, 'rating' | 'provisional' | 'brackets'>): string | undefined => {
   if (u.rating) {

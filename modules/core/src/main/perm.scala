@@ -99,7 +99,7 @@ enum Permission(val key: String, val alsoGrants: List[Permission], val name: Str
       extends Permission("SETTINGS", "Settings base permission") // tho most settings require SUPER_ADMIN
   case Streamers extends Permission("STREAMERS", "Manage streamers")
   case Verified extends Permission("VERIFIED", "Verified badge")
-  case Pages extends Permission("PAGES", "Lichess pages")
+  case Pages extends Permission("PAGES", "Showdrez pages")
   case Feed extends Permission("DAILY_FEED", "Feed updates")
   case MonitoredCheatMod extends Permission("MONITORED_MOD_CHEAT", "Monitored mod: cheat")
   case MonitoredBoostMod extends Permission("MONITORED_MOD_BOOST", "Monitored mod: boost")

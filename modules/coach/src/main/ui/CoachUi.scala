@@ -35,7 +35,7 @@ final class CoachUi(helpers: Helpers)(
       heightA := cssSize,
       cls := "picture",
       src := thumbnailUrl(c.coach),
-      alt := s"${c.user.titleUsername} Lichess coach picture"
+      alt := s"${c.user.titleUsername} Showdrez coach picture"
     )
 
   def widget(c: Coach.WithUser, link: Boolean)(using Context) =
@@ -119,7 +119,7 @@ final class CoachUi(helpers: Helpers)(
 
   def show(c: Coach.WithUser, studies: Seq[Frag], posts: Seq[Frag])(using ctx: Context) =
     val profile = c.coach.profile
-    val coachName = s"${c.user.title.so(t => s"$t ")}${c.user.realNameOrUsername}"
+    val coachName = s"${c.user.title.so(t => s"${lila.core.TituloBr.sigla(t)} ")}${c.user.realNameOrUsername}"
     val title = trc.xCoachesStudents.txt(coachName)
     Page(title)
       .css("bits.coach")

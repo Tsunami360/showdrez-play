@@ -42,6 +42,10 @@ trait UserHelper:
     case p: Perf => renderRating(p)
     case p: UserPerfs => ratingApi.bestRated(p).map(_.perf).so(renderRating)
 
+  // showdrez-play: a conta de sistema "lichess" aparece como a equipe do Showdrez
+  private def nomeNaTela(name: UserName): String =
+    if name.id.is(UserId.lichess) then "Equipe Showdrez" else name.value
+
   def anonUserSpan(cssClass: Option[String] = None, modIcon: Boolean = false) =
     span(cls := List("offline" -> true, "user-link" -> true, ~cssClass -> cssClass.isDefined))(
       if modIcon then frag(moderatorIcon, UserName.anonMod)
@@ -108,7 +112,7 @@ trait UserHelper:
     )(
       withOnline.so(lineIcon(user.patronAndColor)),
       titleTag(user.title),
-      user.name,
+      nomeNaTela(user.name),
       user.flair.map(userFlair)
     )
 
@@ -152,7 +156,7 @@ trait UserHelper:
   )(using Translate) = frag(
     withOnline.so(lineIcon(user)),
     withTitle.option(titleTag(user.title)),
-    name | user.username,
+    name | nomeNaTela(user.username),
     withFlair.so(userFlair(user)),
     withPerfRating.map(userRating)
   )
@@ -176,7 +180,7 @@ trait UserHelper:
     )(
       withOnline.so(if modIcon then moderatorIcon else lineIcon(patron)),
       titleTag(title),
-      truncate.fold(username.value)(username.value.take),
+      truncate.fold(nomeNaTela(username))(nomeNaTela(username).take),
       flair.map(userFlair)
     )
 
@@ -189,7 +193,7 @@ trait UserHelper:
     )(
       withOnline.so(lineIcon(user)),
       user.map(titleTag),
-      name
+      nomeNaTela(name)
     )
 
   def userUrl(username: UserName, params: String = ""): Option[String] =
@@ -265,7 +269,7 @@ trait UserHelper:
       title := s"${trans.patron.lichessPatron.txt()} (${p.tier.name})"
     )
 
-  val moderatorIcon: Frag = iconTag(cls := "line moderator", title := "Lichess Mod")
+  val moderatorIcon: Frag = iconTag(cls := "line moderator", title := "Showdrez Mod")
   @targetName("lineIconPatron")
   private def lineIcon(p: Option[PatronTier.AndColor])(using Translate): Frag =
     p.fold(lineIcon)(patronIcon)

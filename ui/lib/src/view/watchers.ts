@@ -3,7 +3,7 @@ import { numberFormat } from '@/i18n';
 import { licon } from '@/licon';
 import { pubsub } from '@/pubsub';
 
-import { profileUrl } from './userLink';
+import { displayTitledName, profileUrl } from './userLink';
 
 export interface Data {
   nb: number;
@@ -20,7 +20,7 @@ export function watchers(element: HTMLElement, withUserList = true): void {
   element.dataset.watched = '1';
   const $innerElement = $('<div class="chat__members__inner">').appendTo(element);
   const $numberEl = $(
-    `<div class="chat__members__number" data-icon="${licon.User}" title="Spectators"></div>`,
+    `<div class="chat__members__number" data-icon="${licon.User}" title="Espectadores"></div>`,
   ).appendTo($innerElement);
   const $listEl = $('<div>').appendTo($innerElement);
   const listEl = $listEl[0] as HTMLElement;
@@ -45,7 +45,7 @@ export function watchers(element: HTMLElement, withUserList = true): void {
       if (get(listEl, 'prevUsers') !== currUsers) {
         set(listEl, 'prevUsers', currUsers);
         const tags = data.users.map(u =>
-          u ? `<a class="user-link ulpt" href="${profileUrl(name(u))}">${u}</a>` : i18n.site.anonymous,
+          u ? `<a class="user-link ulpt" href="${profileUrl(name(u))}">${displayTitledName(u)}</a>` : i18n.site.anonymous,
         );
         $listEl.html(tags.join(', '));
       }

@@ -165,7 +165,7 @@ trait GameHelper:
       )
     else if pk == PerfKey.correspondence then
       link(
-        href = s"${routes.Main.faq}#correspondence",
+        href = routes.Lobby.home.url,
         title = PerfKey.correspondence.perfDesc.txt(),
         name = PerfKey.correspondence.perfTrans
       )

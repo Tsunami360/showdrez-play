@@ -6,6 +6,7 @@ import { pubsub } from 'lib/pubsub';
 import { storedSet, type StoredSet } from 'lib/storage';
 import { bind, dataIcon, onInsert, snabDialog, type Dialog } from 'lib/view';
 import { userComplete } from 'lib/view/userComplete';
+import { displayTitledName } from 'lib/view/userLink';
 
 import type { AnalyseSocketSend } from '../socket';
 import { titleNameToId } from '../view/util';
@@ -90,7 +91,7 @@ function view(ctrl: StudyInviteFormCtrl) {
             h(
               'span.button.button-metal',
               { key: username, hook: bind('click', () => ctrl.invite(username)) },
-              username,
+              displayTitledName(username),
             ),
           ),
         )

@@ -176,7 +176,7 @@ object Streamer:
     def streamer: Streamer
     def user: User
     def subscribed: Boolean
-    def titleName = s"${user.title.fold("")(t => s"$t ")}${streamer.name}"
+    def titleName = s"${user.title.fold("")(t => s"${lila.core.TituloBr.sigla(t)} ")}${streamer.name}"
 
   case class WithUser(streamer: Streamer, user: User, subscribed: Boolean = false) extends WithContext
   case class WithUserAndStream(
