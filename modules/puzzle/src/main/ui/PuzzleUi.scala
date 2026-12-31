@@ -63,7 +63,7 @@ final class PuzzleUi(helpers: Helpers, val bits: PuzzleBits)(
                 trans.puzzle.findTheBestMoveForWhite.txt(),
                 trans.puzzle.findTheBestMoveForBlack.txt()
               )
-              s"Lichess tactic trainer: $findMove. Played by ${puzzle.plays} players."
+              s"Problemas do Showdrez: $findMove. Jogado por ${puzzle.plays} pessoas." // showdrez-play
         )
       )
       .hrefLangs(langPath)

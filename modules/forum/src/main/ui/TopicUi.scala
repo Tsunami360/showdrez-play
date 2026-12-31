@@ -246,7 +246,7 @@ final class TopicUi(helpers: Helpers, bits: ForumBits, postUi: PostUi)(
           st.section(cls := "warning")(
             h2(dataIcon := Icon.CautionTriangle, cls := "text")(trans.site.important()),
             p("Describe your issue above the report. Unsolicited diagnostics will be ignored."),
-            p("Only you and the Lichess moderators can see this forum.")
+            p("Só você e a moderação do Showdrez podem ver este fórum.") // showdrez-play
           ),
           postForm(cls := "form3", action := routes.ForumTopic.create(categ.id))(
             form3.group(form("post")("text"), trans.site.message())(f =>
