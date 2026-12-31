@@ -2,7 +2,7 @@
 chave: privacy
 titulo: Política de Privacidade do Showdrez Play
 ---
-*Versão de [DATA DE PUBLICAÇÃO]. Rascunho em revisão.*
+*Versão de 31/12/2026. Rascunho em revisão.*
 
 Esta política explica quais dados o **Showdrez Play** ([showdrez.com](https://showdrez.com)) coleta, para quê, onde ficam guardados, por quanto tempo e como você exerce seus direitos pela Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018).
 

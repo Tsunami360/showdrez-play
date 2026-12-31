@@ -2,7 +2,7 @@
 chave: tos
 titulo: Termos de Uso do Showdrez Play
 ---
-*Versão de [DATA DE PUBLICAÇÃO]. Rascunho em revisão.*
+*Versão de 31/12/2026. Rascunho em revisão.*
 
 Estes termos valem para quem usa o **Showdrez Play**, em [showdrez.com](https://showdrez.com). Ao criar uma conta ou jogar no site, você concorda com eles. Se não concordar, não use o serviço.
 
