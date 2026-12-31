@@ -85,7 +85,8 @@ def home(homepage: Homepage)(using ctx: Context) =
           puzzle.map(p => views.puzzle.bits.dailyLink(p)())
         ),
         views.ublog.ui.homeCarousel(ublogPosts),
-        views.feed.lobbyUpdates(lastUpdates),
+        // showdrez-play: sem atualizações publicadas, o bloco ficava só com "Ver mais »" para uma página vazia
+        lastUpdates.nonEmpty.option(views.feed.lobbyUpdates(lastUpdates)),
         lobby.toursAndSimuls(
           views.tournament.ui.enterable(tours),
           simuls.nonEmpty.option(views.simul.ui.allCreated(simuls, withName = false))
