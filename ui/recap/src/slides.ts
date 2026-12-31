@@ -4,7 +4,7 @@ import perfIcons from 'lib/game/perfIcons';
 import { percentFormat } from 'lib/i18n';
 
 import { makeBoard, parsePgnMoves } from './board';
-import { grandPianoGrams, lotrSeconds, ounceGrams, pieceGrams, poundGrams, totalGames } from './constants';
+import { grandPianoGrams, lotrSeconds, ounceGrams, pieceGrams, poundGrams } from './constants';
 import {
   countSpan,
   easeInOut,
@@ -15,7 +15,6 @@ import {
   pieceSrc,
   pluralLabel,
   raw,
-  type Raw,
   setText,
   trHtml,
   userLabel,
@@ -24,7 +23,7 @@ import {
 import type { Recap, SlideCtx, SlideDef, Sources } from './interfaces';
 import { countAll, countUp, typeText } from './scope';
 import { formatDuration, perfLabel } from './util';
-import { galaxy, layoutBubbles, pilePieces } from './visuals';
+import { layoutBubbles, pilePieces } from './visuals';
 
 const logo = () => site.asset.url('logo/lichess-white.svg');
 

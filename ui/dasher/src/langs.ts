@@ -1,6 +1,6 @@
 import { type VNode } from 'snabbdom';
 
-import { a, button, div, form, span, svgIcon } from 'lib/view';
+import { button, div, form, span } from 'lib/view';
 
 import { PaneCtrl } from './interfaces';
 import { header } from './util';
