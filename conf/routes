@@ -943,6 +943,7 @@ POST  /verify-title/:id                controllers.TitleVerify.update(id: TitleR
 POST  /verify-title/:id/cancel         controllers.TitleVerify.cancel(id: TitleRequestId)
 POST  /verify-title/:id/process        controllers.TitleVerify.process(id: TitleRequestId)
 POST  /upload/image/verify-title/:id   controllers.TitleVerify.image(id: TitleRequestId, tag: String)
+GET   /verify-title/:id/image/:tag     controllers.TitleVerify.imageShow(id: TitleRequestId, tag: String)
 
 # Technical
 GET   /run/captcha/$id<\w{8}>          controllers.Main.captchaCheck(id: GameId)

@@ -14,7 +14,7 @@ import lila.memo.{ CacheApi, PicfitApi }
 
 final class TitleApi(
     coll: Coll,
-    picfitApi: PicfitApi,
+    imageStore: TitleImageStore, // showdrez-play: fotos no MongoDB, não no picfit
     cacheApi: CacheApi,
     baseUrl: BaseUrl,
     userApi: UserApi
@@ -76,8 +76,10 @@ final class TitleApi(
     val newReq = req.update(data)
     coll.update.one(bid(req.id), newReq).inject(newReq)
 
-  def delete(req: TitleRequest): Funit =
-    coll.delete.one(bid(req.id)).void
+  def delete(req: TitleRequest): Funit = for
+    _ <- image.deleteAll(req) // showdrez-play: cancelar apaga as fotos
+    _ <- coll.delete.one(bid(req.id)).void
+  yield ()
 
   def countPending: Fu[Int] =
     coll.countSel(bdoc(s"$statusField.n" -> Status.pending.toString))
@@ -94,7 +96,13 @@ final class TitleApi(
     newReq.status match
       case Status.feedback(feedback) => sendFeedback(req.userId, feedback)
       case _ =>
-    coll.update.one(bid(req.id), newReq).inject(newReq)
+    for
+      _ <- coll.update.one(bid(req.id), newReq)
+      // showdrez-play (LGPD): aprovado ou recusado, as fotos são apagadas na hora
+      done <- (newReq.status.is(_.approved) || newReq.status.is(_.rejected)) match
+        case true => image.deleteAll(newReq)
+        case false => fuccess(newReq)
+    yield done
 
   def tryAgain(req: TitleRequest) =
     coll.update.one(bid(req.id), req.tryAgain).void
@@ -152,37 +160,42 @@ $baseUrl/verify-title
     lila.common.Bus.pub(SystemMsg.mustRead(to, pm))
 
   object image:
-    def ref(req: TitleRequest, tag: String) =
-      s"title-request.$tag:${req.id}"
+    private val tags = Set("idDocument", "selfie")
+
+    def get(req: TitleRequest, tag: String): Fu[Option[TitleImageStore.Stored]] =
+      if !tags.contains(tag) then fuccess(none)
+      else req.focusImage(tag).get.so(imageStore.get)
 
     def upload(req: TitleRequest, picture: PicfitApi.FilePart, tag: String)(using me: Me): Fu[TitleRequest] =
-      if !Set("idDocument", "selfie").contains(tag) then fufail(s"Invalid tag $tag")
+      if !tags.contains(tag) then fufail(s"Invalid tag $tag")
       else
         for
-          image <- picfitApi.uploadFile(
-            picture,
-            userId = me.userId,
-            ref(req, tag).some,
-            requestAutomod = false
-          )
-          _ <- coll.updateField(bid(req.id), tag, image.id)
-        yield req.focusImage(tag).replace(image.id.some)
+          id <- imageStore.save(req.id, me.userId, tag, picture)
+          _ <- req.focusImage(tag).get.so(imageStore.delete)
+          _ <- coll.updateField(bid(req.id), tag, id)
+        yield req.focusImage(tag).replace(id.some)
 
     def delete(req: TitleRequest, tag: String): Fu[TitleRequest] = for
-      _ <- picfitApi.pullRef(ref(req, tag))
+      _ <- req.focusImage(tag).get.so(imageStore.delete)
       _ <- coll.unsetField(bid(req.id), tag)
     yield req.focusImage(tag).replace(none)
 
+    def deleteAll(req: TitleRequest): Fu[TitleRequest] = for
+      _ <- imageStore.deleteByRequest(req.id)
+      _ <- coll.unsetField(bid(req.id), "idDocument")
+      _ <- coll.unsetField(bid(req.id), "selfie")
+    yield req.copy(idDocument = none, selfie = none)
+
+  /* showdrez-play: varredura de segurança. Apaga foto de pedido que não existe mais,
+   * de pedido já aprovado, recusado ou arquivado, e qualquer foto com mais de 30 dias. */
   private[title] def cleanupOldPics: Funit = for
-    oldPics <- coll
-      .find:
-        bdoc(
-          updatedAtField -> lt(nowInstant.minusMonths(1)),
-          or("idDocument".exists(true), "selfie".exists(true))
-        )
-      .sort(sort.asc(updatedAtField))
-      .cursor[TitleRequest]()
-      .list(20)
-    _ <- oldPics.sequentiallyVoid(image.delete(_, "idDocument"))
-    _ <- oldPics.sequentiallyVoid(image.delete(_, "selfie"))
+    pics <- imageStore.listAll
+    _ <- pics.sequentiallyVoid: (picId, reqId, at) =>
+      coll
+        .byId[TitleRequest](TitleRequestId(reqId))
+        .flatMap:
+          case None => imageStore.delete(lila.core.id.ImageId(picId))
+          case Some(req) if req.approved || req.status.is(_.rejected) || req.imported => image.deleteAll(req).void
+          case Some(req) if at.isBefore(nowInstant.minusDays(30)) => image.deleteAll(req).void
+          case _ => funit
   yield ()

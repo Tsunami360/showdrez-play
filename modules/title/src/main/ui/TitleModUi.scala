@@ -2,7 +2,6 @@ package lila.title
 package ui
 
 import lila.core.config.NetDomain
-import lila.core.id.ImageId
 import lila.ui.*
 import lila.ui.ScalatagsTemplate.{ *, given }
 
@@ -26,9 +25,10 @@ final class TitleModUi(helpers: Helpers)(ui: TitleUi)(using NetDomain):
   def show(req: TitleRequest, user: User, fide: Option[Frag], similar: List[TitleRequest], modZone: Frag)(
       using Context
   ) =
-    def pictureIfGranted(idOpt: Option[ImageId]) =
-      idOpt.flatMap: id =>
-        Granter.opt(_.TitleRequest).option(a(href := ui.thumbnail.raw(id))(ui.thumbnail(id.some, 500)))
+    def pictureIfGranted(tag: String) =
+      req.focusImage(tag).get.flatMap: _ =>
+        val u = ui.thumbnail.url(req, tag)
+        Granter.opt(_.TitleRequest).option(a(href := u, targetBlank)(ui.thumbnail(u.some, 500)))
     Page(s"${user.username}'s title verification")
       .css("bits.titleRequest")
       .css(Granter.opt(_.AccountInfo).option("mod.user"))
@@ -95,12 +95,12 @@ final class TitleModUi(helpers: Helpers)(ui: TitleUi)(using NetDomain):
                   case Some(url) => a(href := url.toString, targetBlank)(url.toString)
                   case None => "None")
               ),
-              pictureIfGranted(req.idDocument).map: idPic =>
+              pictureIfGranted("idDocument").map: idPic =>
                 tr(
                   th("ID document"),
                   td(idPic)
                 ),
-              pictureIfGranted(req.selfie).map: selfiePic =>
+              pictureIfGranted("selfie").map: selfiePic =>
                 tr(
                   th("Selfie"),
                   td(selfiePic)

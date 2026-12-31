@@ -98,6 +98,13 @@ final class TitleVerify(env: Env, cmsC: => Cms, reportC: => report.Report, userC
         case None => api.image.delete(req, tag).inject(Ok)
   }
 
+  // showdrez-play: a foto sai do MongoDB, só para o dono do pedido e quem aprova títulos
+  def imageShow(id: TitleRequestId, tag: String) = Auth { _ ?=> me ?=>
+    Found(api.getForMe(id)): req =>
+      Found(api.image.get(req, tag)): img =>
+        Ok(img.bytes).as(img.contentType).withHeaders(CACHE_CONTROL -> "private, no-store")
+  }
+
   def queue = Secure(_.TitleRequest) { ctx ?=> me ?=>
     for
       reqs <- api.queue(30)

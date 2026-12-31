@@ -4,7 +4,6 @@ package ui
 import chess.PlayerTitle
 import play.api.data.Form
 
-import lila.core.id.ImageId
 import lila.ui.*
 import lila.ui.ScalatagsTemplate.{ *, given }
 
@@ -179,17 +178,17 @@ Today's date is [current date]""")
     val image = t.focusImage(tag).get
     div(cls := "title-image-edit", data("post-url") := routes.TitleVerify.image(t.id, tag))(
       h2(name),
-      thumbnail(image, 200)(
+      thumbnail(image.map(_ => thumbnail.url(t, tag)), 200)(
         cls := List("drop-target" -> true, "user-image" -> image.isDefined),
         attr("draggable") := "true"
       ),
       help
     )
 
+  // showdrez-play: a imagem vem da rota protegida do lila (MongoDB), não do picfit
   object thumbnail:
-    def apply(image: Option[ImageId], height: Int): Tag =
-      image.fold(fallback): id =>
-        img(cls := "title-image", src := url(id, height))
+    def apply(imageUrl: Option[String], height: Int): Tag =
+      imageUrl.fold(fallback): u =>
+        img(cls := "title-image", src := u, style := s"max-height: ${height}px")
     def fallback = iconTag(Icon.UploadCloud)(cls := "title-image--fallback")
-    def url(id: ImageId, height: Int) = picfitUrl.resize(id, Right(height))
-    def raw(id: ImageId) = picfitUrl.raw(id)
+    def url(req: TitleRequest, tag: String): String = routes.TitleVerify.imageShow(req.id, tag).url

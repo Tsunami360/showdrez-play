@@ -15,10 +15,15 @@ final class Env(
     userApi: lila.core.user.UserApi
 )(using
     ec: Executor,
-    scheduler: Scheduler
+    scheduler: Scheduler,
+    mat: org.apache.pekko.stream.Materializer
 ):
 
   private val requestColl = db(CollName("title_request"))
+
+  // showdrez-play: fotos do pedido no MongoDB (ver TitleImageStore)
+  private val imageStore = TitleImageStore(db(CollName("title_image")))
+  lila.common.Bus.sub[lila.core.user.UserDelete](del => imageStore.deleteByUser(del.id))
 
   val api = wire[TitleApi]
 
