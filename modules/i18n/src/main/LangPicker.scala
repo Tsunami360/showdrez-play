@@ -9,6 +9,7 @@ import lila.core.i18n.{
   defaultLanguage,
   fixJavaLanguage,
   playAcceptLanguages as acceptLanguages,
+  ptBrLang,
   toLanguage
 }
 import lila.core.net.CountryCode
@@ -21,7 +22,8 @@ object LangPicker extends lila.core.i18n.LangPicker:
       .flatMap(toLang)
       .flatMap(findCloser)
       .orElse(bestFromRequestHeaders(req))
-      .getOrElse(defaultLang)
+      // showdrez-play: quem não informa idioma (prévia de link do WhatsApp, robôs) recebe português
+      .getOrElse(if acceptLanguages(req).isEmpty then ptBrLang else defaultLang)
 
   def bestFromRequestHeaders(req: Req): Option[Lang] =
     acceptLanguages(req).collectFirstSome(findCloser)
