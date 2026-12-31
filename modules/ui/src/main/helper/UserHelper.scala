@@ -21,9 +21,10 @@ trait UserHelper:
   given Conversion[UserWithPerfs, User] = _.user
 
   def usernameOrId(userId: UserId): UserName = lightUserSync(userId).fold(userId.into(UserName))(_.name)
-  def titleNameOrId(userId: UserId): String = lightUserSync(userId).fold(userId.value)(_.titleName)
+  def titleNameOrId(userId: UserId): String = // showdrez-play: sigla brasileira
+    lightUserSync(userId).fold(userId.value)(lila.core.TituloBr.comNome)
   def titleNameOrAnon(userId: Option[UserId]): String =
-    userId.flatMap(lightUserSync).fold(UserName.anonymous.value)(_.titleName)
+    userId.flatMap(lightUserSync).fold(UserName.anonymous.value)(lila.core.TituloBr.comNome)
 
   def titleTag(title: Option[PlayerTitle]): Option[Frag] =
     title.map: t =>

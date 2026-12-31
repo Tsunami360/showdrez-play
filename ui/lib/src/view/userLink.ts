@@ -43,9 +43,30 @@ export const userLine = (u: Pick<AnyUser, 'line' | 'patronColor' | 'moderator'>)
       })
     : undefined;
 
+// showdrez-play: siglas brasileiras SÓ na tela (API, JSON e PGN seguem com o código internacional).
+// A mesma tabela existe no servidor em modules/core/src/main/TituloBr.scala.
+const titulosBr: Record<string, [string, string]> = {
+  GM: ['GM', 'Grande Mestre'],
+  IM: ['MI', 'Mestre Internacional'],
+  FM: ['MF', 'Mestre FIDE'],
+  CM: ['CM', 'Candidato a Mestre'],
+  NM: ['MN', 'Mestre Nacional'],
+  WGM: ['GMF', 'Grande Mestre Feminina'],
+  WIM: ['MIF', 'Mestre Internacional Feminina'],
+  WFM: ['MFF', 'Mestre FIDE Feminina'],
+  WCM: ['WCM', 'Candidata a Mestre'],
+  WNM: ['MNF', 'Mestre Nacional Feminina'],
+};
+export const displayTitle = (title: string): string => titulosBr[title]?.[0] ?? title;
+export const displayTitleName = (title: string): string | undefined => titulosBr[title]?.[1];
+
 export const userTitle = ({ title }: Pick<AnyUser, 'title'>): VNode | undefined =>
   title
-    ? h('span.utitle', title === 'BOT' ? { attrs: { 'data-bot': true } } : {}, [title, '\xa0'])
+    ? h(
+        'span.utitle',
+        title === 'BOT' ? { attrs: { 'data-bot': true } } : { attrs: { title: displayTitleName(title) ?? '' } },
+        [displayTitle(title), '\xa0'],
+      )
     : undefined;
 
 export const fullName = (u: AnyUser): MaybeVNodes => [userTitle(u), u.name, userFlair(u)];

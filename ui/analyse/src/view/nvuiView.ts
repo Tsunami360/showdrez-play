@@ -42,7 +42,7 @@ import { pubsub } from 'lib/pubsub';
 import { ops, path as treePath } from 'lib/tree/tree';
 import type { ClientEval, PvData } from 'lib/tree/types';
 import { type VNode, type LooseVNodes, hl, bind, noTrans, onInsert } from 'lib/view';
-import { profileUrl } from 'lib/view/userLink';
+import { profileUrl, displayTitle } from 'lib/view/userLink';
 import { text as xhrText } from 'lib/xhr';
 
 import type { AnalyseNvuiContext } from '../analyse.nvui';
@@ -622,7 +622,7 @@ function userHtml(ctrl: AnalyseCtrl, player: Player) {
         hl(
           'a',
           { attrs: { href: profileUrl(user.username) } },
-          user.title ? `${user.title} ${user.username}` : user.username,
+          user.title ? `${displayTitle(user.title)} ${user.username}` : user.username,
         ),
         rating ? ` ${rating}` : ``,
         ' ' + ratingDiff,

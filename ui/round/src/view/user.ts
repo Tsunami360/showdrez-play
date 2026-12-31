@@ -3,7 +3,7 @@ import type { Player, TopOrBottom } from 'lib/game';
 import { licon } from 'lib/licon';
 import { wsAverageLag } from 'lib/socket';
 import { dataIcon, hl, type VNode } from 'lib/view';
-import { ratingDiff, userLink } from 'lib/view/userLink';
+import { ratingDiff, userLink, displayTitle } from 'lib/view/userLink';
 
 import type RoundController from '../ctrl';
 
@@ -94,7 +94,7 @@ const myWsLagAsSignal = () => {
 
 export const userTxt = (player: Player): string =>
   player.user
-    ? (player.user.title ? player.user.title + ' ' : '') + player.user.username
+    ? (player.user.title ? displayTitle(player.user.title) + ' ' : '') + player.user.username
     : player.ai
       ? i18n.site.aiNameLevelAiLevel('Stockfish', player.ai)
       : i18n.site.anonymous;

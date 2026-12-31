@@ -19,6 +19,7 @@ import {
   type ExplorerGameRef,
 } from './interfaces';
 import { showTablebase } from './tablebaseView';
+import { displayTitle } from 'lib/view/userLink';
 
 function resultBar(move: OpeningMoveStats): VNode {
   const sum = move.white + move.draws + move.black;
@@ -82,7 +83,7 @@ const bigNumberFormatter =
   window.Intl && Intl.NumberFormat ? new Intl.NumberFormat(displayLocale, { notation: 'compact' }) : null;
 
 const playerText = (player: OpeningPlayer, showRatings: boolean) =>
-  (player.title ? player.title + ' ' : '') +
+  (player.title ? displayTitle(player.title) + ' ' : '') +
   player.name +
   (showRatings && player.rating ? ` (${player.rating})` : '');
 
@@ -154,7 +155,7 @@ function showGameTable(ctrl: AnalyseCtrl, fen: FEN, title: string, games: Openin
                   [game.white, game.black].map(p =>
                     hl('div', [
                       p.title
-                        ? hl('span.utitle', { attrs: { 'data-bot': p.title === 'BOT' } }, p.title + '\xa0')
+                        ? hl('span.utitle', { attrs: { 'data-bot': p.title === 'BOT' } }, displayTitle(p.title) + '\xa0')
                         : null,
                       p.name,
                     ]),

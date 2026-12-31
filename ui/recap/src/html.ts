@@ -1,4 +1,5 @@
 import { numberFormat } from 'lib/i18n';
+import { displayTitle } from 'lib/view/userLink';
 
 export const fmt = (n: number): string => numberFormat(Math.round(n));
 
@@ -91,7 +92,7 @@ export const pieceSrc = (color: 'w' | 'b', role: string): string => {
 export const reduceMotion = (): boolean => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export const userLabel = (u: LightUser): string =>
-  `${u.title ? `<span class="utitle">${esc(u.title)}</span> ` : ''}${esc(u.name)}`;
+  `${u.title ? `<span class="utitle">${esc(displayTitle(u.title))}</span> ` : ''}${esc(u.name)}`;
 
 const fallbackFlairs = new Map<string, Flair>();
 export const flairOf = (u: LightUser): Flair => {

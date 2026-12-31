@@ -7,6 +7,7 @@ import type TournamentController from '../ctrl';
 import type { Duel, DuelPlayer, FeaturedGame, TournamentOpts } from '../interfaces';
 import { teamName } from './battle';
 import { player as renderPlayer } from './util';
+import { displayTitle } from 'lib/view/userLink';
 
 function featuredPlayer(game: FeaturedGame, color: Color, opts: TournamentOpts) {
   const player = game[color];
@@ -41,7 +42,7 @@ function featured(game: FeaturedGame, opts: TournamentOpts): VNode {
 
 const duelPlayerMeta = (p: DuelPlayer, ctrl: TournamentController) => [
   hl('em.rank', '#' + p.k),
-  p.t && hl('em.utitle', p.t),
+  p.t && hl('em.utitle', displayTitle(p.t)),
   ctrl.opts.showRatings && hl('em.rating', p.r),
 ];
 

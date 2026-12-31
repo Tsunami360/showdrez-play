@@ -13,6 +13,7 @@ import RoundController from './ctrl';
 import type { RoundData, RoundOpts, SocketInEvents } from './interfaces';
 import { tourStandingCtrl, type TourStandingCtrl } from './tourStanding';
 import { main as view } from './view/main';
+import { displayTitle } from 'lib/view/userLink';
 
 export async function initModule(opts: RoundOpts): Promise<RoundController> {
   await site.asset.loadPieces;
@@ -61,7 +62,7 @@ async function boot(
         else
           $(`.tv-channels .${channel} .champion`).html(
             player
-              ? [player.title, player.name, data.pref.ratings ? player.rating : '']
+              ? [player.title && displayTitle(player.title), player.name, data.pref.ratings ? player.rating : '']
                   .filter(Boolean)
                   .join('&nbsp')
               : 'Anonymous',

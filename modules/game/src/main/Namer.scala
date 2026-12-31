@@ -23,8 +23,8 @@ object Namer extends lila.core.game.Namer:
         user.fold(player.name.fold("Anon.")(_.value)): u =>
           ratingString(player)
             .ifTrue(withRating)
-            .fold(u.titleName): rating =>
-              s"${u.titleName} ($rating)"
+            .fold(lila.core.TituloBr.comNome(u)): rating => // showdrez-play: sigla brasileira
+              s"${lila.core.TituloBr.comNome(u)} ($rating)"
 
   def gameVsTextBlocking(game: Game, withRatings: Boolean = false)(using
       lightUser: LightUser.GetterSync

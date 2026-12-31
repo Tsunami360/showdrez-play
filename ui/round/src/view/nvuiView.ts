@@ -12,7 +12,7 @@ import { scanDirectionsHandler } from 'lib/nvui/directionScan';
 import { buildBoardHelpString, buildInputHelpString } from 'lib/nvui/helpText';
 import { renderAdvancedSettings } from 'lib/nvui/renderAdvancedSettings';
 import { type LooseVNodes, type VNode, bind, hl, onInsert } from 'lib/view';
-import { profileUrl } from 'lib/view/userLink';
+import { profileUrl, displayTitle } from 'lib/view/userLink';
 
 import renderCorresClock from '../corresClock/corresClockView';
 import type RoundController from '../ctrl';
@@ -578,7 +578,7 @@ function playerHtml(ctrl: RoundController, player: Player) {
         hl(
           'a',
           { attrs: { href: profileUrl(user.username) } },
-          user.title ? `${user.title} ${user.username}` : user.username,
+          user.title ? `${displayTitle(user.title)} ${user.username}` : user.username,
         ),
         rating ? ` ${rating}` : ``,
         ' ' + ratingDiff,
@@ -591,7 +591,7 @@ function playerText(ctrl: RoundController) {
   if (player.ai) return i18n.site.aiNameLevelAiLevel('Stockfish', player.ai);
   const user = player.user;
   const rating = player?.rating ?? user?.perfs[ctrl.data.game.perf]?.rating ?? i18n.site.unknown;
-  return !user ? i18n.site.anonymous : `${user.title || ''} ${user.username}. ${i18n.site.rating} ${rating}`;
+  return !user ? i18n.site.anonymous : `${user.title ? displayTitle(user.title) : ''} ${user.username}. ${i18n.site.rating} ${rating}`;
 }
 
 function gameText(ctrl: RoundController) {

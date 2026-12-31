@@ -2,7 +2,7 @@ import { opposite } from '@lichess-org/chessground/util';
 import { h } from 'snabbdom';
 
 import { onInsert, renderClock } from 'lib/view';
-import { profileUrl, userFlair } from 'lib/view/userLink';
+import { profileUrl, userFlair, displayTitle } from 'lib/view/userLink';
 
 import type SimulCtrl from '@/ctrl';
 import type { Pairing } from '@/interfaces';
@@ -30,7 +30,7 @@ const miniPairing = (ctrl: SimulCtrl) => (pairing: Pairing) => {
         h('a.mini-game__user.ulpt', { attrs: { href: profileUrl(player.name) } }, [
           h(
             'span.name',
-            player.title ? [h('span.utitle', player.title), ' ', player.name, flair] : [player.name, flair],
+            player.title ? [h('span.utitle', displayTitle(player.title)), ' ', player.name, flair] : [player.name, flair],
           ),
           ...(ctrl.opts.showRatings ? [' ', h('span.rating', player.rating)] : []),
         ]),

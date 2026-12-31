@@ -3,7 +3,7 @@ import { h, type VNode } from 'snabbdom';
 import { timeago } from 'lib/i18n';
 import { licon, type LiconValue } from 'lib/licon';
 import { icon } from 'lib/view';
-import { profileUrl } from 'lib/view/userLink';
+import { profileUrl, displayTitle } from 'lib/view/userLink';
 
 import type { Notification, Renderer, Renderers } from './interfaces';
 
@@ -175,5 +175,5 @@ function drawTime(n: Notification) {
 
 function userFullName(u?: LightUser) {
   if (!u) return 'Anonymous';
-  return u.title ? u.title + ' ' + u.name : u.name;
+  return u.title ? displayTitle(u.title) + ' ' + u.name : u.name;
 }

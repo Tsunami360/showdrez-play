@@ -1,7 +1,7 @@
 import { frag } from 'lib';
 import { api } from 'lib/api';
 import { licon } from 'lib/licon';
-import { profileUrl } from 'lib/view/userLink';
+import { profileUrl, displayTitle } from 'lib/view/userLink';
 
 type TitleName = string;
 
@@ -92,7 +92,7 @@ export default class OnlineFriends {
     const patronCls = friend.patronColor ? ` patron paco${friend.patronColor}` : '';
     const icon = `<icon class="line${patronCls}"></icon>`;
     const titleTag = friend.title
-      ? `<span class="utitle"${friend.title === 'BOT' ? ' data-bot' : ''}>${friend.title}</span>&nbsp;`
+      ? `<span class="utitle"${friend.title === 'BOT' ? ' data-bot' : ''}>${displayTitle(friend.title)}</span>&nbsp;`
       : '';
     const url = profileUrl(friend.name);
     const tvButton = friend.playing

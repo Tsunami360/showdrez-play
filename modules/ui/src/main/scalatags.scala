@@ -74,8 +74,8 @@ trait ScalatagsSnippets:
   def userTitleTag(t: PlayerTitle) = span(
     cls := "utitle",
     (t == PlayerTitle.BOT).option(dataBotAttr),
-    title := PlayerTitle.titleName(t)
-  )(t)
+    title := lila.core.TituloBr.nome(t) // showdrez-play: sigla brasileira na tela
+  )(lila.core.TituloBr.sigla(t))
 
   val utcLink = a(
     href := "https://time.is/UTC",

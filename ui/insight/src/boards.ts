@@ -4,6 +4,7 @@ import { initMiniBoard, onInsert } from 'lib/view';
 
 import type Ctrl from './ctrl';
 import type { Game } from './interfaces';
+import { displayTitle } from 'lib/view/userLink';
 
 const miniGame = (game: Game) =>
   h('a', { attrs: { key: game.id, href: `/game/${game.id}/${game.color}` } }, [
@@ -18,7 +19,7 @@ const miniGame = (game: Game) =>
       h('span.vstext__pl', [
         h('strong', game.user1.name),
         h('br'),
-        game.user1.title ? game.user1.title + ' ' : '',
+        game.user1.title ? displayTitle(game.user1.title) + ' ' : '',
         h('rating', game.user1.rating),
       ]),
       h('span.vstext__op', [
