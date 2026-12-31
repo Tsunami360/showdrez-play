@@ -69,6 +69,8 @@ código para outro site deve trocar o nome e o logo pelos seus.
    CSV continuam com as siglas internacionais.
 12. **Traduções** — `showdrez/traducoes-showdrez.py` troca o nome em todos os idiomas. Ao juntar uma
    versão nova do lila, em conflito dentro de `translation/` fique com a deles e rode o script de novo.
+13. **Imagem de link dos torneios** — arena e suíço usam uma imagem por ritmo (`public/logo/torneio-*.png`),
+   geradas por `showdrez/marca/torneios.mjs`.
 
 Continuam citando o Lichess de propósito: o link do código-fonte, "Baseado no Lichess", as páginas
 Sobre e Termos, e a origem da base pública de problemas.

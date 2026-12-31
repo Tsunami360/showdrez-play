@@ -26,7 +26,7 @@ object OpenGraph:
 
   def render(graph: lila.ui.OpenGraph, imagemPadraoUrl: Url)(using lang: Lang): List[Frag] =
     import graph.*
-    val usaPadrao = image.forall(_ == imagemPadraoUrl)
+    val cartaoLargo = imagemLarga || image.forall(_ == imagemPadraoUrl)
     List(
       "title" -> title,
       "description" -> description,
@@ -36,12 +36,12 @@ object OpenGraph:
       "locale" -> (if title == tituloPadrao then "pt_BR" else lang.code.replace('-', '_'))
     ).map(ogTag) :::
       List(ogTag("image", (image | imagemPadraoUrl).value)) :::
-      usaPadrao.so:
+      cartaoLargo.so:
         List("image:type" -> "image/png", "image:width" -> "1200", "image:height" -> "630", "image:alt" -> "Showdrez")
           .map(ogTag)
       :::
       List(
-        "card" -> (if usaPadrao then "summary_large_image" else "summary"),
+        "card" -> (if cartaoLargo then "summary_large_image" else "summary"),
         "title" -> title,
         "description" -> description,
         "image" -> (image | imagemPadraoUrl).value

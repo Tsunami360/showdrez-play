@@ -21,6 +21,15 @@ object CartaoPt:
     case chess.Speed.Classical => "Clássica"
     case chess.Speed.Correspondence => "Por correspondência"
 
+  /** Imagem do cartão de arena e suíço, por ritmo (1200×630, feitas por showdrez/marca/torneios.mjs). */
+  def imagemTorneio(speed: chess.Speed): String =
+    val nome = speed match
+      case chess.Speed.UltraBullet | chess.Speed.Bullet => "bullet"
+      case chess.Speed.Blitz => "blitz"
+      case chess.Speed.Rapid => "rapida"
+      case chess.Speed.Classical | chess.Speed.Correspondence => "classico"
+    s"logo/torneio-$nome.png"
+
   def modalidade(rated: chess.Rated): String = if rated.yes then "valendo pontos" else "amistosa"
 
   def quantos(n: Int, um: String, varios: String): String = s"$n ${if n == 1 then um else varios}"

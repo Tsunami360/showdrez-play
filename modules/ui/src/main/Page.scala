@@ -13,6 +13,7 @@ case class OpenGraph(
     url: Url,
     `type`: String = "website",
     image: Option[Url] = None,
+    imagemLarga: Boolean = false, // showdrez-play: a imagem é um PNG de 1200×630
     siteName: String = "showdrez", // showdrez-play (og:site_name)
     extra: List[PairOf[String]] = Nil
 )

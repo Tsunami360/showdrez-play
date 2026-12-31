@@ -74,15 +74,18 @@ final class SwissShowUi(helpers: Helpers, ui: SwissBitsUi, gathering: GatheringU
     Page(fullName(s, team))
       .css("swiss.show")
       .i18n(_.swiss, _.team)
-      .graph(
-        title = s"${fullName(s, team)} • ${s.clock.show}${s.variant.exotic.so(s" ${s.variant.name}")}",
-        url = routeUrl(routes.Swiss.show(s.id)),
-        description =
-          s"Torneio suíço • ${team.name}, ${lila.ui.CartaoPt.dataHora(s.startsAt)}. " +
-            s"${lila.ui.CartaoPt.quantos(s.settings.nbRounds, "rodada", "rodadas")}. " +
-            s.winnerId.fold(s"${lila.ui.CartaoPt.quantos(s.nbPlayers, "jogador", "jogadores")}."): winnerId =>
-              s"Campeão: ${titleNameOrId(winnerId)}."
-      )
+      .graph:
+        OpenGraph(
+          title = s"${fullName(s, team)} • ${s.clock.show}${s.variant.exotic.so(s" ${s.variant.name}")}",
+          url = routeUrl(routes.Swiss.show(s.id)),
+          description =
+            s"Torneio suíço • ${team.name}, ${lila.ui.CartaoPt.dataHora(s.startsAt)}. " +
+              s"${lila.ui.CartaoPt.quantos(s.settings.nbRounds, "rodada", "rodadas")}. " +
+              s.winnerId.fold(s"${lila.ui.CartaoPt.quantos(s.nbPlayers, "jogador", "jogadores")}."): winnerId =>
+                s"Campeão: ${titleNameOrId(winnerId)}.",
+          image = assetFullUrl(lila.ui.CartaoPt.imagemTorneio(s.speed)).some,
+          imagemLarga = true
+        )
 
   def round(s: Swiss, r: SwissRoundNumber, team: LightTeam, pairings: Paginator[SwissPairing])(using
       Context
