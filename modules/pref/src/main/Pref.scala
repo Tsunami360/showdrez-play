@@ -144,7 +144,7 @@ case class Pref(
 
 object Pref:
 
-  val defaultBgImgUrl = "//lichess.org/assets/images/background/landscape.jpg"
+  val defaultBgImgUrl = "/assets/images/background/landscape.jpg" // showdrez-play: do próprio site
   val defaultBgOpacity = 50
 
   case class BoardPref(
