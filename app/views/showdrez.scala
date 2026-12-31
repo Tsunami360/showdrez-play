@@ -8,15 +8,28 @@ import lila.app.showdrez.CneSelo
 private val chessIdUrl = "https://chessid.com.br"
 
 // ---- página inicial ----
-// Começa escondida (classe none): o lobby só mostra se a pessoa não fechou antes (localStorage).
+// Cartão da CNE (formato do protótipo aprovado). Começa escondido (classe none): o lobby só mostra se a
+// pessoa não fechou antes (localStorage). A edição é o ano corrente em Brasília (vira sozinha em 1º/01).
+// Textos conferidos em chessid.com.br (31/12/2026): gratuita, digital com QR, pronta em 2 minutos.
 def cneBanner =
+  val edicao = lila.app.showdrez.ShowdrezCne.anoBrasilia
   div(cls := "lobby__cne none")(
-    img(cls := "lobby__cne__logo", src := staticAssetPath("images/showdrez/chessid.svg"), alt := ""),
-    div(cls := "lobby__cne__texto")(
-      strong("Carteira Nacional do Enxadrista"),
-      span(" — sua identidade no xadrez brasileiro")
+    div(cls := "lobby__cne__cartao", aria.hidden := "true")(
+      span(cls := "lobby__cne__cartao__ano")(edicao),
+      img(cls := "lobby__cne__cartao__logo", src := staticAssetPath("images/showdrez/chessid.svg"), alt := ""),
+      div(cls := "lobby__cne__cartao__base")(
+        strong("CNE"),
+        span("CARTEIRA NACIONAL DO ENXADRISTA")
+      )
     ),
-    a(cls := "lobby__cne__botao", href := chessIdUrl, targetBlank)("Tirar minha CNE"),
+    div(cls := "lobby__cne__texto")(
+      span(cls := "lobby__cne__edicao")(s"EDIÇÃO $edicao"),
+      h2(cls := "lobby__cne__titulo")("Tenha sua Carteira Nacional do Enxadrista"),
+      p(cls := "lobby__cne__frase")(
+        "Gratuita e digital, com QR code de verificação, sua categoria, seu clube e seus ratings online. Fica pronta em 2 minutos."
+      )
+    ),
+    a(cls := "lobby__cne__botao", href := chessIdUrl, targetBlank)("Fazer minha CNE"),
     button(cls := "lobby__cne__fechar", tpe := "button", title := "Fechar", aria.label := "Fechar")("×")
   )
 
