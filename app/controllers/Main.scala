@@ -78,9 +78,16 @@ final class Main(env: Env, assetsC: ExternalAssets) extends LilaController(env):
     Redirect:
       "https://docs.google.com/spreadsheets/d/1Si3PMUJGR9KrpE5lngSkHLJKJkb0ZuI4/preview"
 
+  // showdrez-play: /contact mostra a página "contact" do CMS (showdrez/paginas/contact.md) quando ela
+  // existe; sem ela, a página original do lila. (O roteador dá prioridade à rota fixa /contact, então
+  // pôr "contact" na rota $key do CMS não adiantava.)
   def contact = Open:
     pageHit
-    Ok.page(views.site.page.contact)
+    env.cms
+      .render(lila.core.id.CmsPageKey("contact"))
+      .flatMap:
+        case Some(page) => Ok.page(views.site.page.withMenu("contact", page))
+        case None => Ok.page(views.site.page.contact)
 
   def faq = Open:
     pageHit

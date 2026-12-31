@@ -1,7 +1,6 @@
 package lila.web
 package ui
 
-import lila.core.id.CmsPageKey
 import lila.ui.*
 import lila.ui.ScalatagsTemplate.{ *, given }
 
@@ -19,26 +18,18 @@ final class SitePages(helpers: Helpers):
     val sep = div(cls := "sep")
     val external = frag(" ", iconTag(Icon.ExternalArrow))
     def activeCls(c: String) = cls := active.activeO(c)
+    // showdrez-play: só as páginas do Showdrez. Saem atualizações, FAQ, contribuir, registro
+    // de alterações, obrigado, webmasters, banco de dados, API, "está com atraso?" e anúncios
+    // (textos do Lichess ou serviços que não temos). O código-fonte aponta para o nosso GitHub.
     lila.ui.bits.pageMenuSubnav(
-      a(activeCls("about"), href := "/about")(trans.site.aboutX("lichess.org")),
-      a(activeCls("news"), href := routes.Feed.index(1))(trans.site.lichessUpdates()),
-      a(activeCls("faq"), href := routes.Main.faq)(trans.faq.faqAbbreviation()),
-      a(activeCls("contact"), href := routes.Main.contact)(trans.contact.contact()),
+      a(activeCls("about"), href := "/about")("Sobre o Showdrez Play"),
+      a(activeCls("contact"), href := "/contact")(trans.contact.contact()),
       a(activeCls("tos"), href := routes.Cms.tos)(trans.site.termsOfService()),
       a(activeCls("privacy"), href := "/privacy")(trans.site.privacy()),
+      a(activeCls("fair-play"), href := "/page/fair-play")("Fair play"),
       a(activeCls("title"), href := routes.TitleVerify.index)(trans.site.titleVerification()),
       sep,
-      a(activeCls("source"), href := routes.Cms.source)(trans.site.sourceCode()),
-      a(activeCls("help"), href := routes.Cms.help)(trans.site.contribute()),
-      a(activeCls("changelog"), href := routes.Cms.menuPage(CmsPageKey("changelog")))(trans.site.changelog()),
-      a(activeCls("thanks"), href := "/thanks")(trans.site.thankYou()),
-      sep,
-      a(activeCls("webmasters"), href := routes.Main.webmasters)(trans.site.webmasters()),
-      a(activeCls("database"), href := "https://database.lichess.org")(trans.site.database(), external),
-      a(activeCls("api"), href := "/api")("API", external),
-      sep,
-      a(activeCls("lag"), href := routes.Main.lag)(trans.lag.isLichessLagging()),
-      a(activeCls("ads"), href := "/ads")(trans.site.blockAds())
+      a(href := "https://github.com/Tsunami360/showdrez-play")(trans.site.sourceCode(), external)
     )
 
   def webmasters(pieceNames: List[String])(using Context) =

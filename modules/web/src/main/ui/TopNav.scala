@@ -59,20 +59,18 @@ final class TopNav(helpers: Helpers):
             )
           ,
           a(href := langHref(routes.Study.allDefault()))(trans.site.studyMenu()),
-          ctx.kid.no.option(a(href := langHref(routes.Coach.all(1)))(trans.site.coaches())),
+          // showdrez-play: sem "Professores" (perfis de treinador não são liberados no piloto)
           seesClassMenu.option(a(href := routes.Clas.index)(trans.clas.lichessClasses()))
         )
       ),
       st.section:
-        val broadcastUrl = langHref(routes.RelayTour.index())
+        // showdrez-play: sem transmissões, streamers e biblioteca de vídeos (dependem de
+        // fontes externas do Lichess: PGN ao vivo, Twitch/YouTube, catálogo de vídeos)
         frag(
-          linkTitle(broadcastUrl, trans.site.watch()),
+          linkTitle(routes.Tv.games.url, trans.site.watch()),
           div(role := "group")(
-            a(href := routes.RelayTour.index())(trans.broadcast.broadcasts()),
             a(href := langHref(routes.Tv.index))("TV"), // showdrez-play
-            a(href := routes.Tv.games)(trans.site.currentGames()),
-            (ctx.kid.no && ctx.noBot).option(a(href := routes.Streamer.index())(trans.site.streamersMenu())),
-            ctx.noBot.option(a(href := langHref(routes.Video.index))(trans.site.videoLibrary()))
+            a(href := routes.Tv.games)(trans.site.currentGames())
           )
         )
       ,
