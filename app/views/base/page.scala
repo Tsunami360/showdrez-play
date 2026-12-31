@@ -74,14 +74,17 @@ object page:
             ctx.blind.option(cssTag("bits.blind")),
             p.cssKeys.map(cssTag),
             meta(
-              content := p.openGraph.fold(trans.site.siteDescription.txt())(o => o.description),
+              content := p.openGraph.fold(lila.web.ui.OpenGraph.descricaoPadrao)(_.description),
               name := "description"
             ),
             link(rel := "mask-icon", href := staticAssetPath("logo/lichess.svg"), attr("color") := "black"),
             favicons,
             (p.flags(PageFlags.noRobots) || !netConfig.crawlable).option(noRobots),
             noTranslate,
-            p.openGraph.map(lila.web.ui.OpenGraph.render),
+            lila.web.ui.OpenGraph.render(
+              p.openGraph | lila.web.ui.OpenGraph.padrao(Url(s"$netBaseUrl${ctx.req.path}")),
+              assetFullUrl(lila.web.ui.OpenGraph.imagemPadrao)
+            ),
             atomLinkTag.tupled(p.atomLink | dailyNewsAtom),
             pref.isTransparentBg
               .option(pref.bgImgUrl)

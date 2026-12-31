@@ -24,12 +24,7 @@ def home(homepage: Homepage)(using ctx: Context) =
       )
     )
     .graph(
-      OpenGraph(
-        image = assetFullUrl("logo/lichess-tile-wide.png").some,
-        title = "The best free, adless Chess server",
-        url = netBaseUrl.into(Url),
-        description = trans.site.siteDescription.txt()
-      )
+      lila.web.ui.OpenGraph.padrao(netBaseUrl.into(Url))
     ):
       given Option[UserWithPerfs] = homepage.me
       main(
