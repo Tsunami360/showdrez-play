@@ -28,9 +28,9 @@ final class BoardEditorUi(helpers: Helpers):
       .csp(_.withWebAssembly)
       .flag(_.zoom)
       .graph(
-        title = "Chess board editor",
+        title = "Editor de tabuleiro",
         url = routeUrl(routes.Editor.index),
-        description = "Load opening positions or create your own chess position on a chess board editor"
+        description = "Monte uma posição de xadrez e jogue ou analise a partir dela."
       ):
         main(id := "board-editor")(
           div(cls := "board-editor")(

@@ -68,7 +68,7 @@ final class CategUi(helpers: Helpers, bits: ForumBits):
       .csp(_.withInlineIconFont)
       .js(infiniteScrollEsmInit)
       .graph(
-        title = s"Forum: ${categ.name}",
+        title = s"Fórum: ${categ.name}",
         url = routeUrl(routes.ForumCateg.show(categ.id)),
         description = categ.desc
       ):

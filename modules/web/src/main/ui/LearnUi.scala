@@ -30,8 +30,8 @@ final class LearnUi(helpers: Helpers):
       .i18nOpt(ctx.speechSynthesis, _.nvui)
       .js(ctx.blind.option(Esm("learn.nvui")))
       .graph(
-        title = "Learn chess by playing",
-        description = "You don't know much about chess? Excellent! Let's have fun and learn to play chess!",
+        title = "Aprenda xadrez jogando",
+        description = "Não sabe muito de xadrez? Ótimo! Aprenda a jogar se divertindo.",
         url = routeUrl(routes.Learn.index)
       )
       .hrefLangs(lila.ui.LangPath(routes.Learn.index))

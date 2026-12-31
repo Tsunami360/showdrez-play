@@ -98,13 +98,13 @@ final class StreamerUi(helpers: Helpers, bits: StreamerBits, mode: Mode)(using n
         )
 
   def show(s: Streamer.WithUserAndStream, perfRatings: Frag, activities: Frag)(using ctx: Context) =
-    Page(s"${s.titleName} streams chess")
+    Page(s"${s.titleName} transmite xadrez ao vivo")
       .csp(csp)
       .css("bits.streamer.show")
       .js(esmInitBit("streamerBits"))
       .graph(
         OpenGraph(
-          title = s"${s.titleName} streams chess",
+          title = s"${s.titleName} transmite xadrez ao vivo",
           description =
             shorten(~(s.streamer.headline.map(_.value).orElse(s.streamer.description.map(_.value))), 152),
           url = routeUrl(routes.Streamer.show(s.user.username)),

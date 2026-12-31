@@ -74,13 +74,13 @@ final class SwissShowUi(helpers: Helpers, ui: SwissBitsUi, gathering: GatheringU
       .css("swiss.show")
       .i18n(_.swiss, _.team)
       .graph(
-        title = s"${fullName(s, team)}: ${s.variant.name} ${s.clock.show} #${s.id}",
+        title = s"${fullName(s, team)} • ${s.clock.show}${s.variant.exotic.so(s" ${s.variant.name}")}",
         url = routeUrl(routes.Swiss.show(s.id)),
         description =
-          s"${s.nbPlayers} players compete in the ${showEnglishDate(s.startsAt)} ${s.name} Swiss tournament " +
-            s"organized by ${team.name}. " +
-            s.winnerId.fold("Winner is not yet decided."): winnerId =>
-              s"${titleNameOrId(winnerId)} takes the prize home!"
+          s"Torneio suíço da equipe ${team.name}, ${lila.ui.CartaoPt.dataHora(s.startsAt)}. " +
+            s"${lila.ui.CartaoPt.quantos(s.settings.nbRounds, "rodada", "rodadas")}. " +
+            s.winnerId.fold(s"${lila.ui.CartaoPt.quantos(s.nbPlayers, "jogador", "jogadores")}."): winnerId =>
+              s"Campeão: ${titleNameOrId(winnerId)}."
       )
 
   def round(s: Swiss, r: SwissRoundNumber, team: LightTeam, pairings: Paginator[SwissPairing])(using

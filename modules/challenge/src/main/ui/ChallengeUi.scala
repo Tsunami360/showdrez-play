@@ -9,7 +9,6 @@ import lila.core.game.GameRule
 import lila.core.relation.Relation
 import lila.core.user.WithPerf
 import lila.ui.*
-import lila.ui.CartaoPt
 import lila.ui.ScalatagsTemplate.{ *, given }
 
 final class ChallengeUi(helpers: Helpers):
@@ -23,7 +22,7 @@ final class ChallengeUi(helpers: Helpers):
       .graph(
         title = title,
         url = routeUrl(routes.Round.watcher(c.gameId, Color.white)),
-        description = "Join the challenge or watch the game here."
+        description = "Clique para aceitar o desafio ou assistir à partida no Showdrez Play."
       )
       .js(Esm("bits.qrcode"))
       .js(
@@ -39,18 +38,18 @@ final class ChallengeUi(helpers: Helpers):
       .css("challenge.page")
 
   private def challengeTitle(c: Challenge)(using ctx: Context) =
-    val speed = c.clock.map(_.config).fold(chess.Speed.Correspondence.name) { clock =>
-      s"${chess.Speed(clock).name} (${clock.show})"
+    val speed = c.clock.map(_.config).fold(CartaoPt.ritmo(chess.Speed.Correspondence)) { clock =>
+      s"${CartaoPt.ritmo(chess.Speed(clock))} (${clock.show})"
     }
     val variant = c.variant.exotic.so(s" ${c.variant.name}")
     val challenger = c.challengerUser.fold(trans.site.anonymous.txt()): reg =>
       s"${titleNameOrId(reg.id)}${ctx.pref.showRatings.so(s" (${reg.rating.show})")}"
     val players =
-      if c.isOpen then "Open challenge"
+      if c.isOpen then "Desafio aberto"
       else
-        c.destUser.fold(s"Challenge from $challenger"): dest =>
-          s"$challenger challenges ${titleNameOrId(dest.id)}${ctx.pref.showRatings.so(s" (${dest.rating.show})")}"
-    s"$speed$variant ${c.rated.name} Chess • $players"
+        c.destUser.fold(s"Desafio de $challenger"): dest =>
+          s"$challenger desafia ${titleNameOrId(dest.id)}${ctx.pref.showRatings.so(s" (${dest.rating.show})")}"
+    s"$players • $speed$variant, ${CartaoPt.modalidade(c.rated)}"
 
   private def details(c: Challenge, requestedColor: Option[Color])(using ctx: Context) =
     div(cls := "details-wrapper")(
@@ -118,7 +117,7 @@ final class ChallengeUi(helpers: Helpers):
           case Status.Created | Status.Offline =>
             div(id := "ping-challenge")(
               h1(cls := "box__top")(
-                if c.isOpen then c.name | "Open challenge" else trans.challenge.challengeToPlay.txt()
+                if c.isOpen then c.name | "Desafio aberto" else trans.challenge.challengeToPlay.txt()
               ),
               details(c, color),
               c.destUserId
@@ -236,7 +235,7 @@ final class ChallengeUi(helpers: Helpers):
             frag(
               boxTop:
                 h1:
-                  if c.isOpen then c.name | "Open challenge"
+                  if c.isOpen then c.name | "Desafio aberto"
                   else
                     user.fold[Frag]("Anonymous"): u =>
                       frag(

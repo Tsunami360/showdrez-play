@@ -234,7 +234,7 @@ final class GameUi(helpers: Helpers):
         .css("bits.importer")
         .js(esmInitBit("importer"))
         .graph(
-          title = "Paste PGN chess game",
+          title = "Importar partida em PGN",
           url = routeUrl(routes.Importer.importGame),
           description = trans.site.importGameExplanation.txt()
         ):

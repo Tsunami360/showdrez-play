@@ -37,9 +37,9 @@ final class TvUi(helpers: lila.ui.Helpers)(
       .js(PageModule("round", Json.obj("data" -> data)))
       .css("bits.tv.single")
       .graph(
-        title = s"Watch the best ${channel.name.toLowerCase} games of showdrez.com",
+        title = s"Showdrez TV • ${channel.name}",
         description =
-          s"Sit back, relax, and watch the best ${channel.name.toLowerCase} Showdrez players compete on Showdrez TV",
+          "Assista ao vivo às partidas de xadrez do Showdrez Play.",
         url =
           routeUrl(if channel == Tv.Channel.Best then routes.Tv.index else routes.Tv.onChannel(channel.key))
       )

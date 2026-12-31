@@ -22,10 +22,10 @@ final class UserList(helpers: Helpers, bits: UserBits):
       .css("user.list")
       .flag(_.fullScreen)
       .graph(
-        title = "Chess players and leaderboards",
+        title = "Jogadores e classificações",
         url = routeUrl(routes.User.list),
         description =
-          "Best chess players in bullet, blitz, rapid, classical, Chess960 and more chess variants"
+          "Os melhores do Showdrez Play em bullet, blitz, rápida, clássica e variantes."
       ):
         main(cls := "page-menu")(
           bits.communityMenu("leaderboard"),
@@ -97,9 +97,9 @@ final class UserList(helpers: Helpers, bits: UserBits):
       .css("bits.slist")
       .js(infiniteScrollEsmInit)
       .graph(
-        title = s"Leaderboard of ${perf.trans}",
+        title = s"Classificação de ${perf.trans}",
         url = routeUrl(routes.User.top(perf.key)),
-        description = s"The top rated players in ${perf.trans}, sorted by rating"
+        description = s"Os maiores ratings de ${perf.trans} no Showdrez Play."
       ):
         main(cls := "page-small box")(
           boxTop(h1(a(href := routes.User.list, dataIcon := Icon.LessThan, cls := "text"), title)),

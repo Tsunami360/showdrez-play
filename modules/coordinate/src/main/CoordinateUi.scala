@@ -18,10 +18,10 @@ final class CoordinateUi(helpers: Helpers):
       .js(pageModule(scoreOption))
       .csp(_.withWebAssembly)
       .graph(
-        title = "Chess board coordinates trainer",
+        title = "Treino de coordenadas do tabuleiro",
         url = routeUrl(routes.Coordinate.home),
         description =
-          "Knowing the chessboard coordinates is a very important chess skill. A square name appears on the board and you must click on the correct square."
+          "Aprenda as casas do tabuleiro: o nome da casa aparece e você clica nela o mais rápido que puder."
       )
       .hrefLangs(LangPath(routes.Coordinate.home))
       .flag(_.zoom)

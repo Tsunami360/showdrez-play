@@ -79,13 +79,13 @@ final class TournamentShow(helpers: Helpers, gathering: GatheringUi)(
         if tour.isTeamBattle then "tournament.show.team-battle"
         else "tournament.show"
       .graph(
-        title = s"${tour.name()}: ${tour.variant.name} ${tour.clock.show} ${tour.rated.name} #${tour.id}",
+        title = s"${tour.name()} • ${tour.clock.show}${tour.variant.exotic.so(s" ${tour.variant.name}")}",
         url = routeUrl(routes.Tournament.show(tour.id)),
         description =
-          s"${tour.nbPlayers} players compete in the ${showEnglishDate(tour.startsAt)} ${tour.name()}. " +
-            s"${tour.clock.show} ${tour.rated.name} games are played during ${tour.minutes} minutes. " +
-            tour.winnerId.fold("Winner is not yet decided."): winnerId =>
-              s"${titleNameOrId(winnerId)} takes the prize home!"
+          s"Torneio em arena, ${lila.ui.CartaoPt.dataHora(tour.startsAt)}. " +
+            s"Partidas de ${tour.clock.show}, ${if tour.rated.yes then "valendo pontos" else "amistosas"}, por ${tour.minutes} minutos. " +
+            tour.winnerId.fold(s"${lila.ui.CartaoPt.quantos(tour.nbPlayers, "jogador", "jogadores")}. Entre e jogue!"): winnerId =>
+              s"Campeão: ${titleNameOrId(winnerId)}."
       )
 
   object side:
