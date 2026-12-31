@@ -150,8 +150,8 @@ final class TitleApi(
 
   private def sendFeedback(to: UserId, feedback: String): Unit =
     val pm = s"""
-Your title request has been reviewed by the Lichess team.
-Here is the feedback provided:
+Seu pedido de título foi analisado pela administração do Showdrez Play.
+Este é o retorno:
 
 $feedback
 
@@ -160,7 +160,7 @@ $baseUrl/verify-title
     lila.common.Bus.pub(SystemMsg.mustRead(to, pm))
 
   object image:
-    private val tags = Set("idDocument", "selfie")
+    private val tags = Set("idDocument", "diploma")
 
     def get(req: TitleRequest, tag: String): Fu[Option[TitleImageStore.Stored]] =
       if !tags.contains(tag) then fuccess(none)
@@ -183,8 +183,8 @@ $baseUrl/verify-title
     def deleteAll(req: TitleRequest): Fu[TitleRequest] = for
       _ <- imageStore.deleteByRequest(req.id)
       _ <- coll.unsetField(bid(req.id), "idDocument")
-      _ <- coll.unsetField(bid(req.id), "selfie")
-    yield req.copy(idDocument = none, selfie = none)
+      _ <- coll.unsetField(bid(req.id), "diploma")
+    yield req.copy(idDocument = none, diploma = none)
 
   /* showdrez-play: varredura de segurança. Apaga foto de pedido que não existe mais,
    * de pedido já aprovado, recusado ou arquivado, e qualquer foto com mais de 30 dias. */

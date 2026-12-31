@@ -97,13 +97,13 @@ final class TitleModUi(helpers: Helpers)(ui: TitleUi)(using NetDomain):
               ),
               pictureIfGranted("idDocument").map: idPic =>
                 tr(
-                  th("ID document"),
+                  th("Documento de identidade"),
                   td(idPic)
                 ),
-              pictureIfGranted("selfie").map: selfiePic =>
+              pictureIfGranted("diploma").map: diplomaPic =>
                 tr(
-                  th("Selfie"),
-                  td(selfiePic)
+                  th("Diploma"),
+                  td(diplomaPic)
                 ),
               tr(th("Comment"), td(req.data.comment.map(richText(_))))
             )

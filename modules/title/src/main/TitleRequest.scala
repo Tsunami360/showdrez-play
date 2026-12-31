@@ -14,7 +14,7 @@ case class TitleRequest(
     userId: UserId,
     data: TitleRequest.FormData,
     idDocument: Option[ImageId],
-    selfie: Option[ImageId],
+    diploma: Option[ImageId], // showdrez-play: foto do diploma no lugar da selfie
     history: NonEmptyList[TitleRequest.StatusAt], // newest first
     createdAt: Instant
 ):
@@ -41,15 +41,17 @@ case class TitleRequest(
 
   def update(data: FormData): TitleRequest =
     copy(data = data).pushStatus:
-      if !hasImages then Status.building
+      if !isComplete then Status.building
       else if status.is(_.building) || status.isFeedback then Status.pending(data.comment | "")
       else status
 
-  def hasImages = idDocument.isDefined && selfie.isDefined
+  // showdrez-play: documento obrigatório + (ID FIDE ou link da federação ou foto do diploma)
+  def isComplete = idDocument.isDefined &&
+    (diploma.isDefined || data.fideId.isDefined || data.federationUrl.isDefined)
 
   def focusImage(tag: String) =
     if tag == "idDocument" then this.focus(_.idDocument)
-    else if tag == "selfie" then this.focus(_.selfie)
+    else if tag == "diploma" then this.focus(_.diploma)
     else sys.error(s"Invalid image tag $tag")
 
 object TitleRequest:
@@ -64,7 +66,7 @@ object TitleRequest:
       comment: Option[String]
   )
   enum Status:
-    case building // until idDocument and selfie are uploaded
+    case building // showdrez-play: até ter o documento e uma comprovação do título
     case pending(val comment: String) // needs moderator review
     case approved
     case feedback(val text: String)
@@ -91,7 +93,7 @@ object TitleRequest:
       userId = userId,
       data = data,
       idDocument = none,
-      selfie = none,
+      diploma = none,
       history = NonEmptyList.one(Status.building.now),
       createdAt = nowInstant
     )

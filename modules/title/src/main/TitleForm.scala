@@ -18,12 +18,10 @@ object TitleForm:
       "coach" -> boolean,
       "comment" -> optional(cleanNonEmptyText(maxLength = 2000))
     )(TitleRequest.FormData.apply)(unapply)
+      // showdrez-play: o ID FIDE ou o link da federação podem ser trocados pela foto do diploma,
+      // conferida no pedido (TitleRequest.isComplete)
       .verifying(
-        "Missing FIDE ID or federation URL.",
-        d => d.fideId.isDefined || d.federationUrl.isDefined
-      )
-      .verifying(
-        "The coach profile requires a public title.",
+        "O perfil de treinador exige título público.",
         d => !d.coach || d.public
       )
 
