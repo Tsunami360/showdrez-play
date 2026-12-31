@@ -86,24 +86,26 @@ object mod:
         thead(
           tr(
             th(dataSortAsc)(
-              pluralize("linked user", userLogins.otherUsers.size),
+              // showdrez-play: rótulos desta tabela em português (aparece na análise do pedido de título)
+              if userLogins.otherUsers.size == 1 then "1 conta ligada"
+              else s"${userLogins.otherUsers.size} contas ligadas",
               ((max < 1000 || othersPartiallyLoaded) && !readOnly).option:
-                frag(nbsp, a(cls := "more-others")("Load more"))
+                frag(nbsp, a(cls := "more-others")("Carregar mais"))
             ),
             Granter.opt(_.Admin).option(th(dataSortAsc)("Email")),
-            thSortNumber(dataSortDefault)("Same"),
-            th("Games"),
-            thSortNumber(playban)(cls := "i", title := "Playban"),
-            thSortNumber(alt)(cls := "i", title := "Alt"),
-            thSortNumber(shadowban)(cls := "i", title := "Shadowban"),
-            thSortNumber(boosting)(cls := "i", title := "Boosting"),
-            thSortNumber(engine)(cls := "i", title := "Engine"),
-            thSortNumber(closed)(cls := "i", title := "Closed"),
-            thSortNumber(reportban)(cls := "i", title := "Reportban"),
-            thSortNumber(notesText)(cls := "i", title := "Notes"),
-            thSortNumber(iconTag(Icon.InkQuill))(cls := "i", title := "Appeals"),
-            thSortNumber("Created"),
-            thSortNumber("Active"),
+            thSortNumber(dataSortDefault)("Em comum"),
+            th("Partidas"),
+            thSortNumber(playban)(cls := "i", title := "Proibida de jogar"),
+            thSortNumber(alt)(cls := "i", title := "Conta alternativa"),
+            thSortNumber(shadowban)(cls := "i", title := "Silenciada"),
+            thSortNumber(boosting)(cls := "i", title := "Manipulação de rating"),
+            thSortNumber(engine)(cls := "i", title := "Uso de motor"),
+            thSortNumber(closed)(cls := "i", title := "Encerrada"),
+            thSortNumber(reportban)(cls := "i", title := "Proibida de denunciar"),
+            thSortNumber(notesText)(cls := "i", title := "Notas"),
+            thSortNumber(iconTag(Icon.InkQuill))(cls := "i", title := "Recursos"),
+            thSortNumber("Criada"),
+            thSortNumber("Ativa"),
             readOnly.not.option(ModUserTableUi.selectAltAll)
           )
         ),

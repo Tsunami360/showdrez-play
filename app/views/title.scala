@@ -14,7 +14,7 @@ object mod:
       scores: lila.report.Room.Scores,
       pending: lila.report.ui.PendingCounts
   )(using Context, Me) =
-    views.report.ui.list.layout("Titles", "title", scores, pending)(views.mod.ui.reportMenu):
+    views.report.ui.list.layout("Títulos", "title", scores, pending)(views.mod.ui.reportMenu):
       modUi.queue(reqs)
 
   def show(req: TitleRequest, similar: List[TitleRequest], data: ModData)(using Context) =
@@ -31,12 +31,12 @@ object mod:
         a(href := routes.Fide.show(player.id, player.slug))(
           strong(player.id),
           " ",
-          player.title.fold(strong("untitled"))(userTitleTag),
+          player.title.fold(strong("sem título"))(userTitleTag), // showdrez-play
           " ",
           player.name
         ),
         p(player.ratingsStr),
-        p("Year of birth: ", player.year.fold("unknown")(_.toString))
+        p("Ano de nascimento: ", player.year.fold("desconhecido")(_.toString))
       )
     modUi.show(req, data.user, fide, similar, modZone)
 

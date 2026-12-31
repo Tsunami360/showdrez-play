@@ -10,14 +10,14 @@ final class TitleModUi(helpers: Helpers)(ui: TitleUi)(using NetDomain):
 
   def queue(reqs: List[TitleRequest])(using ctx: Context): Frag =
     table(cls := "slist slist-pad see title-queue")(
-      thead(tr(th("By"), th("As"), th("Date"), th)),
+      thead(tr(th("Conta"), th("Título"), th("Data"), th)),
       tbody(
         reqs.map: r =>
           tr(
             td(userIdLink(r.userId.some, params = "?mod")),
             td(userTitleTag(r.data.title), " ", r.data.realName),
             td(momentFromNow(r.history.head.at)),
-            td(a(href := routes.TitleVerify.show(r.id), cls := "button button-empty")("View"))
+            td(a(href := routes.TitleVerify.show(r.id), cls := "button button-empty")("Ver"))
           )
       )
     )
@@ -35,12 +35,12 @@ final class TitleModUi(helpers: Helpers)(ui: TitleUi)(using NetDomain):
       .js(esmInitBit("titleRequest") ++ Granter.opt(_.AccountInfo).so(Esm("mod.user"))):
         main(cls := "box box-pad page title-mod")(
           div(cls := "box__top")(
-            h1("Title verification by ", userLink(user), " ", showStatus(req.status)),
+            h1("Verificação de título de ", userLink(user), " ", showStatus(req.status)),
             div(cls := "box__top__actions")(
               a(
                 cls := "button button-empty mod-zone-toggle",
                 href := routes.User.mod(user.id),
-                titleOrText("Mod zone (Hotkey: m)"),
+                titleOrText("Zona de moderação (atalho: m)"),
                 dataIcon := Icon.Agent
               )
             )
@@ -48,7 +48,7 @@ final class TitleModUi(helpers: Helpers)(ui: TitleUi)(using NetDomain):
           standardFlash,
           modZone,
           div(cls := "title-mod__history")(
-            h2("History"),
+            h2("Histórico"),
             table(cls := "slist")(
               req.history.toList.reverse.map: h =>
                 tr(
@@ -59,41 +59,41 @@ final class TitleModUi(helpers: Helpers)(ui: TitleUi)(using NetDomain):
             )
           ),
           div(cls := "title-mod__similar")(
-            h2("Similar requests"),
+            h2("Pedidos parecidos"),
             table(cls := "slist")(
               similar.map: r =>
                 tr(
                   td(userIdLink(r.userId.some, params = "?mod")),
                   td(userTitleTag(r.data.title), " ", r.data.realName),
                   td(showStatus(r.status), nbsp, momentFromNow(r.history.head.at)),
-                  td(a(href := routes.TitleVerify.show(r.id), cls := "button button-empty")("View request"))
+                  td(a(href := routes.TitleVerify.show(r.id), cls := "button button-empty")("Ver pedido"))
                 )
             )
           ),
           div(cls := "title-mod__data")(
-            h2("Application"),
+            h2("Pedido"),
             table(cls := "slist")(
-              tr(th("Status"), td(showStatus(req.status))),
-              tr(th("Requested title"), td(userTitleTag(req.data.title))),
-              tr(th("Public"), td(if req.data.public then goodTag("Yes") else badTag("No"))),
-              tr(th("Coach"), td(if req.data.coach then goodTag("Yes") else badTag("No"))),
-              tr(th("Real name"), td(req.data.realName)),
+              tr(th("Situação"), td(showStatus(req.status))),
+              tr(th("Título pedido"), td(userTitleTag(req.data.title))),
+              tr(th("Nome real público"), td(if req.data.public then goodTag("Sim") else badTag("Não"))),
+              // showdrez-play: sem a linha de treinador (opção escondida no formulário)
+              tr(th("Nome real"), td(req.data.realName)),
               tr(
-                th("FIDE profile"),
+                th("Perfil FIDE"),
                 td(
                   req.data.fideId match
                     case Some(id) =>
                       fide match
                         case Some(found) => found
-                        case None => badTag("Invalid FIDE ID: ", strong(id))
-                    case None => "None"
+                        case None => badTag("ID FIDE inválido: ", strong(id))
+                    case None => "Não informado"
                 )
               ),
               tr(
-                th("National federation"),
+                th("CBX ou outra federação"),
                 td(req.data.federationUrl match
                   case Some(url) => a(href := url.toString, targetBlank)(url.toString)
-                  case None => "None")
+                  case None => "Não informado")
               ),
               pictureIfGranted("idDocument").map: idPic =>
                 tr(
@@ -105,7 +105,7 @@ final class TitleModUi(helpers: Helpers)(ui: TitleUi)(using NetDomain):
                   th("Diploma"),
                   td(diplomaPic)
                 ),
-              tr(th("Comment"), td(req.data.comment.map(richText(_))))
+              tr(th("Comentário"), td(req.data.comment.map(richText(_))))
             )
           ),
           Granter
@@ -116,7 +116,7 @@ final class TitleModUi(helpers: Helpers)(ui: TitleUi)(using NetDomain):
                   form3
                     .group(
                       lila.title.TitleForm.process("text"),
-                      "Ask for modifications"
+                      "Pedir alterações"
                     )(form3.textarea(_)(rows := 2, required)),
                   form3.actions(
                     submitButton(
@@ -126,13 +126,13 @@ final class TitleModUi(helpers: Helpers)(ui: TitleUi)(using NetDomain):
                       if req.status.is(_.rejected)
                       then disabled := true
                       else attr("formnovalidate").empty
-                    )("Reject request"),
+                    )("Recusar pedido"),
                     submitButton(
                       cls := "button button-blue button-fat",
                       name := "action",
                       value := "feedback"
                     )(
-                      "Ask for modifications"
+                      "Pedir alterações"
                     ),
                     submitButton(
                       cls := "button button-green button-fat",
@@ -140,7 +140,7 @@ final class TitleModUi(helpers: Helpers)(ui: TitleUi)(using NetDomain):
                       value := "approve",
                       attr("formnovalidate").empty
                     )(
-                      "Approve request"
+                      "Aprovar pedido"
                     )
                   )
                 )
@@ -148,5 +148,14 @@ final class TitleModUi(helpers: Helpers)(ui: TitleUi)(using NetDomain):
             )
         )
 
+  // showdrez-play: situação em português
+  private val statusPt = Map(
+    "building" -> "em preenchimento",
+    "pending" -> "na fila",
+    "approved" -> "aprovado",
+    "rejected" -> "recusado",
+    "feedback" -> "alterações pedidas",
+    "imported" -> "arquivado"
+  )
   private def showStatus(status: TitleRequest.Status) =
-    span(cls := s"title__status title__status--${status.name}")(status.name)
+    span(cls := s"title__status title__status--${status.name}")(statusPt.getOrElse(status.name, status.name))

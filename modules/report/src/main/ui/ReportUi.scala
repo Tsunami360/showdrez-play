@@ -249,7 +249,7 @@ final class ReportUi(helpers: Helpers)(menu: Context ?=> Frag):
                       cls := List("new" -> true, "active" -> (filter == "title"))
                     )(
                       countTag(pending.titles),
-                      "Titles"
+                      "Títulos" // showdrez-play
                     )
                   ),
                   Granter(_.ModerateForum).option(
