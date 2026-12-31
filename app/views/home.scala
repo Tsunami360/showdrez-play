@@ -70,6 +70,7 @@ def home(homepage: Homepage)(using ctx: Context) =
             if ctx.blind then views.round.ui.blindLobby(blindGames) else lobby.app
         ,
         lobby.table,
+        views.showdrez.cneBanner, // showdrez-play: faixa da CNE (Chess ID)
         // showdrez-play: sem os links de doação, loja e retrospectiva do Lichess. O bloco fica,
         // vazio, porque o carrossel da página inicial (ui/lobby carousel.ts) procura por ele.
         div(cls := "lobby__support"),

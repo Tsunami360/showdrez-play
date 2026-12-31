@@ -24,7 +24,8 @@ final class SwissShowUi(helpers: Helpers, ui: SwissBitsUi, gathering: GatheringU
       verdicts: WithVerdicts,
       data: play.api.libs.json.JsObject,
       chatOption: Option[(JsObject, Frag)],
-      streamers: Frag
+      streamers: Frag,
+      topo: Frag = emptyFrag // showdrez-play: faixa do organizador
   )(using ctx: Context): Page =
     val isDirector = ctx.is(s.createdBy)
     val hasScheduleInput = isDirector && s.settings.manualRounds && s.isNotFinished
@@ -46,7 +47,7 @@ final class SwissShowUi(helpers: Helpers, ui: SwissBitsUi, gathering: GatheringU
       ):
         main(cls := "swiss")(
           st.aside(cls := "swiss__side")(
-            side(s, verdicts, streamers, chatOption._2F)
+            side(s, verdicts, streamers, chatOption._2F, topo)
           ),
           div(cls := "swiss__main")(div(cls := "box"))
         )
@@ -112,10 +113,11 @@ final class SwissShowUi(helpers: Helpers, ui: SwissBitsUi, gathering: GatheringU
 
   private val separator = " • "
 
-  def side(s: Swiss, verdicts: WithVerdicts, streamers: Frag, chat: Option[Frag])(using
+  def side(s: Swiss, verdicts: WithVerdicts, streamers: Frag, chat: Option[Frag], topo: Frag = emptyFrag)(using
       ctx: Context
   ) =
     frag(
+      topo,
       div(cls := "swiss__meta")(
         st.section(dataIcon := s.perfType.icon.toString)(
           div(

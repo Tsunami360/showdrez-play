@@ -24,7 +24,8 @@ final class TournamentShow(helpers: Helpers, gathering: GatheringUi)(
       shieldOwner: Option[UserId],
       data: JsObject,
       chat: Option[(Frag, JsObject)],
-      streamers: Frag
+      streamers: Frag,
+      topo: Frag = emptyFrag // showdrez-play: faixa do organizador
   )(using ctx: Context) =
     val extraCls = tour.scheduleData.so: (freq, speed) =>
       s" tour-sched tour-sched-${freq.name} tour-speed-${speed.name} tour-variant-${tour.variant.key} tour-id-${tour.id}"
@@ -42,7 +43,7 @@ final class TournamentShow(helpers: Helpers, gathering: GatheringUi)(
       .csp(_.withLilaHttp):
         main(cls := s"tour variant-${tour.variant.key}$extraCls")(
           st.aside(cls := "tour__side"):
-            side(tour, verdicts, shieldOwner, chat._1F, streamers)
+            side(tour, verdicts, shieldOwner, chat._1F, streamers, topo)
           ,
           div(cls := "tour__main")(div(cls := "box")),
           tour.isCreated.option(div(cls := "tour__faq"):
@@ -101,9 +102,11 @@ final class TournamentShow(helpers: Helpers, gathering: GatheringUi)(
         verdicts: lila.gathering.Condition.WithVerdicts,
         shieldOwner: Option[UserId],
         chat: Option[Frag],
-        streamers: Frag
+        streamers: Frag,
+        topo: Frag = emptyFrag
     )(using ctx: Context) =
       frag(
+        topo,
         div(cls := "tour__meta")(
           st.section(cls := "tour__meta__head", dataIcon := tour.perfType.icon.toString)(
             div(

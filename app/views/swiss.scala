@@ -28,6 +28,6 @@ def show(
       localMod = isLocalMod,
       writeable = !c.locked
     ) -> views.chat.frag
-  showUi(s, team, verdicts, data, chatData, streamersFrag)
+  showUi(s, team, verdicts, data, chatData, streamersFrag, views.showdrez.organizadorFaixa(s"suico:${s.id}", s.createdBy))
 
 export showUi.restricted

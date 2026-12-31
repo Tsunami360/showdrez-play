@@ -46,6 +46,14 @@ def show(
       localMod = ctx.userId.has(tour.createdBy),
       writeable = !c.locked
     )
-  showUi(tour, verdicts, shieldOwner, data, chat, views.streamer.bits.contextual(streamers))
+  showUi(
+    tour,
+    verdicts,
+    shieldOwner,
+    data,
+    chat,
+    views.streamer.bits.contextual(streamers),
+    views.showdrez.organizadorFaixa(s"torneio:${tour.id}", tour.createdBy)
+  )
 
 export showUi.restricted

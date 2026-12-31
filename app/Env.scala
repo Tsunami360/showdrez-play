@@ -109,6 +109,12 @@ final class Env(
   val cms: lila.cms.Env = wire[lila.cms.Env]
   val web: lila.web.Env = wire[lila.web.Env]
   val api: lila.api.Env = wire[lila.api.Env]
+  // showdrez-play: selo da CNE (Chess ID) e faixa do organizador
+  val showdrezCne = lila.app.showdrez.ShowdrezCneApi(
+    mongo.mainDb(CollName("showdrez_cne")),
+    mongo.mainDb(CollName("showdrez_organizador")),
+    config
+  )
 
   val preloader = wire[mashup.Preload]
   val socialInfo = wire[mashup.UserInfo.SocialApi]

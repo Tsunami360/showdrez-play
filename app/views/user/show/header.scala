@@ -73,6 +73,7 @@ object header:
             )(patronIconChar)
           )
         ),
+        views.showdrez.seloPerfil(u.id), // showdrez-play: selo "CNE verificada · AAAA"
         u.enabled.no.option(span(cls := "closed")("CLOSED"))
       ),
       div(cls := "user-show__social")(

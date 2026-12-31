@@ -83,6 +83,7 @@ final class AccountUi(helpers: Helpers):
           a(activeCls("username"), href := routes.Account.username)(
             trans.site.changeUsername()
           ),
+          a(activeCls("cne"), href := "/account/cne")("Verificar minha CNE"), // showdrez-play
           Granter
             .opt(_.Coach)
             .option(

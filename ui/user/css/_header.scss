@@ -23,3 +23,24 @@
     vertical-align: top;
   }
 }
+
+// showdrez-play: selo "CNE verificada · AAAA" (Chess ID)
+.showdrez-cne-selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.25em 0.8em;
+  background: #0f2747;
+  color: #e8b23a;
+  border: 1px solid #e8b23a;
+  border-radius: 99px;
+  font-size: 0.9em;
+  font-weight: bold;
+  white-space: nowrap;
+  &::before {
+    content: "✓";
+  }
+  &:hover {
+    color: #f2c45a;
+  }
+}

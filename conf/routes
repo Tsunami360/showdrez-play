@@ -934,6 +934,13 @@ GET   /image-url/:realm/:id            controllers.Main.imageUrl(realm: Markdown
 POST  /github/secret-scanning          controllers.Github.secretScanning
 POST  /player-count                    controllers.Main.playerCount
 
+# showdrez-play: selo da CNE (Chess ID) e faixa do organizador
+GET   /account/cne                     controllers.ShowdrezCne.form
+POST  /account/cne                     controllers.ShowdrezCne.verificar
+POST  /account/cne/remover             controllers.ShowdrezCne.remover
+GET   /showdrez/organizador/:tipo/:id  controllers.ShowdrezCne.organizador(tipo, id)
+POST  /showdrez/organizador/:tipo/:id  controllers.ShowdrezCne.organizadorGravar(tipo, id)
+
 GET   /verify-title                    controllers.TitleVerify.index
 GET   /verify-title/form               controllers.TitleVerify.form
 POST  /verify-title/form               controllers.TitleVerify.create

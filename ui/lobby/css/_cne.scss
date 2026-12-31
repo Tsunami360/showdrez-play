@@ -1,0 +1,78 @@
+// showdrez-play: faixa da Carteira Nacional do Enxadrista (Chess ID) na página inicial.
+.lobby__cne {
+  grid-area: cne;
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding: 0.7em 2.6em 0.7em 1em;
+  position: relative;
+  background: #0f2747;
+  color: #fff;
+  border-radius: $box-radius-size;
+  border: 1px solid #e8b23a55;
+
+  &.none {
+    display: none;
+  }
+
+  &__logo {
+    flex: 0 0 auto;
+    width: 2.6em;
+    height: 2.6em;
+    border-radius: 0.5em;
+  }
+
+  &__texto {
+    flex: 1 1 auto;
+    line-height: 1.35;
+
+    strong {
+      color: #e8b23a;
+    }
+  }
+
+  &__botao {
+    flex: 0 0 auto;
+    padding: 0.55em 1.1em;
+    background: #e8b23a;
+    color: #0f2747;
+    font-weight: bold;
+    border-radius: $box-radius-size;
+    white-space: nowrap;
+
+    &:hover {
+      background: #f2c45a;
+      color: #0f2747;
+    }
+  }
+
+  &__fechar {
+    position: absolute;
+    top: 0.2em;
+    inset-inline-end: 0.4em;
+    background: none;
+    border: none;
+    color: #ffffffaa;
+    font-size: 1.4em;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0.2em;
+
+    &:hover {
+      color: #fff;
+    }
+  }
+
+  @media (max-width: 649px) {
+    flex-wrap: wrap;
+
+    &__texto {
+      flex-basis: calc(100% - 4em);
+    }
+
+    &__botao {
+      width: 100%;
+      text-align: center;
+    }
+  }
+}
