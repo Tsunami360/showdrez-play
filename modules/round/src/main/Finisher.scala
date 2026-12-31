@@ -5,7 +5,7 @@ import chess.{ ByColor, Color, DecayingStats, Status }
 
 import lila.common.{ Bus, Uptime }
 import lila.core.game.{ AbortedBy, FinishGame }
-import lila.core.i18n.{ I18nKey as trans, Translator, defaultLang }
+import lila.core.i18n.{ I18nKey as trans, Translator, ptBrLang }
 import lila.core.perf.UserWithPerfs
 import lila.game.GameExt.finish
 import lila.playban.PlaybanApi
@@ -24,7 +24,7 @@ final private class Finisher(
     recentTvGames: RecentTvGames
 )(using Executor, Translator):
 
-  private given play.api.i18n.Lang = defaultLang
+  private given play.api.i18n.Lang = ptBrLang
 
   def abort(pov: Pov)(using GameProxy): Fu[Events] =
     for

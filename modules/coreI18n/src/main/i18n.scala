@@ -12,6 +12,8 @@ val defaultLanguage: Language = Language("en")
 val enLang: Lang = Lang("en", "GB")
 val enUsLang: Lang = Lang("en", "US")
 val defaultLang: Lang = enLang
+// showdrez-play: idioma das mensagens que o sistema manda sem um pedido web (chat, e-mail, avisos)
+val ptBrLang: Lang = Lang("pt", "BR")
 
 def toLanguage(lang: Lang): Language = Language(lang.language)
 def toCountry(lang: Lang): Country = Country(lang.country)

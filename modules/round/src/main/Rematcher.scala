@@ -7,7 +7,7 @@ import scalalib.cache.ExpireSetMemo
 
 import lila.common.Bus
 import lila.core.game.{ GameRepo, IdGenerator }
-import lila.core.i18n.{ I18nKey as trans, Translator, defaultLang }
+import lila.core.i18n.{ I18nKey as trans, Translator, ptBrLang }
 import lila.core.user.{ GameUsers, UserApi }
 import lila.game.{ AnonCookie, Event, Rematches, rematchAlternatesColor }
 
@@ -21,7 +21,7 @@ final private class Rematcher(
     rematches: Rematches
 )(using Executor, Translator, lila.core.config.RateLimit)(using idGenerator: IdGenerator):
 
-  private given play.api.i18n.Lang = defaultLang
+  private given play.api.i18n.Lang = ptBrLang
 
   private val declined = ExpireSetMemo[GameFullId](1.minute)
 

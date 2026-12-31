@@ -139,24 +139,24 @@ private object SandbagWatch:
   object msgPreset:
 
     lazy val sandbagAuto = MsgPreset(
-      name = "Warning: possible sandbagging",
-      text = """Our system noticed that you lost a couple of rated games very quickly. We understand this can happen for many reasons, from a poor connection, to an opponent's clever opening trap, or simply making a mistake and resigning early.
+      name = "Atenção: possível perda proposital de rating",
+      text = """Nosso sistema notou que você perdeu algumas partidas valendo rating muito rápido. Isso pode acontecer por vários motivos: conexão ruim, uma armadilha de abertura do adversário ou um erro seguido de abandono.
 
-  We're writing because this pattern can also be a sign of "sandbagging," losing games on purpose to lower one's rating. To ensure a fair and enjoyable experience for everyone, our policy requires that players try their best to win every rated game.
+  Escrevemos porque esse padrão também pode indicar partidas perdidas de propósito para baixar o rating. Para que o jogo seja justo para todos, cada jogador deve tentar vencer todas as partidas valendo rating.
 
-  If these quick losses were unintentional, please don't worry. This is just a friendly reminder about our Fair Play policy.
+  Se essas derrotas não foram de propósito, não se preocupe: este é só um lembrete sobre o jogo limpo.
 
-  Thank you for helping keep Lichess fun and fair.""",
+  Obrigado por ajudar a manter o Showdrez divertido e justo.""",
       mustRead = true
     )
     lazy val boostAuto = MsgPreset(
-      name = "Warning: possible boosting",
-      """Our system noticed that you won a couple of rated games very quickly. We understand this can happen for many reasons, perhaps your opponent has a poor connection, fell for a clever opening trap, or simply made a mistake and resigned early.
+      name = "Atenção: possível ganho artificial de rating",
+      """Nosso sistema notou que você venceu algumas partidas valendo rating muito rápido. Isso pode acontecer por vários motivos: o adversário tinha conexão ruim, caiu numa armadilha de abertura ou errou e abandonou cedo.
 
-  We're writing because this pattern can also be a sign of "boosting," where one player benefits from an opponent who is losing on purpose. To ensure a fair and enjoyable experience for everyone, our policy requires that both players try their best to win every rated game.
+  Escrevemos porque esse padrão também pode indicar um adversário perdendo de propósito. Para que o jogo seja justo para todos, os dois jogadores devem tentar vencer todas as partidas valendo rating.
 
-  If your quick wins were the result of fair play, please don't worry. This is just a friendly reminder about our Fair Play policy.
+  Se as suas vitórias foram em jogo limpo, não se preocupe: este é só um lembrete sobre o jogo limpo.
 
-  Thank you for helping keep Lichess fun and fair.""",
+  Obrigado por ajudar a manter o Showdrez divertido e justo.""",
       mustRead = true
     )

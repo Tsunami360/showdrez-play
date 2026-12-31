@@ -5,7 +5,7 @@ import monocle.syntax.all.*
 import play.api.i18n.Lang
 
 import lila.common.Bus
-import lila.core.i18n.{ I18nKey as trans, Translator, defaultLang }
+import lila.core.i18n.{ I18nKey as trans, Translator, ptBrLang }
 import lila.game.GameExt.*
 import lila.game.{ Event, Progress }
 import lila.pref.{ Pref, PrefApi }
@@ -17,7 +17,7 @@ final private[round] class Drawer(
     isBotSync: lila.core.LightUser.IsBotSync
 )(using Executor, Translator):
 
-  private given Lang = defaultLang
+  private given Lang = ptBrLang
 
   def autoThreefold(game: Game): Fu[Option[Pov]] = game.drawable.so:
     lila.game.Pov

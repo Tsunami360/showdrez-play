@@ -12,7 +12,7 @@ private final class ClasMsg(msgApi: MsgApi, routeUrl: RouteUrl)(using Executor, 
       msgApi.systemPost(SystemMsg.standard(userId, autoArchiveMsg(clas)))
 
   def welcomeMessage(teacherId: UserId, student: User, clas: Clas): Funit =
-    given Lang = student.realLang | lila.core.i18n.defaultLang
+    given Lang = student.realLang | lila.core.i18n.ptBrLang
     msgApi
       .post(
         orig = teacherId,
@@ -27,9 +27,9 @@ ${clas.desc}""",
       .void
 
   private def autoArchiveMsg(clas: Clas) =
-    s"""The class "${clas.name}" has been automatically archived due to inactivity.
+    s"""A turma "${clas.name}" foi arquivada automaticamente por falta de atividade.
 
-You can re-open it at ${routeUrl(routes.Clas.show(clas.id))}"""
+Você pode reabri-la em ${routeUrl(routes.Clas.show(clas.id))}"""
 
   def invitation(
       teacher: Me,
@@ -41,7 +41,7 @@ You can re-open it at ${routeUrl(routes.Clas.show(clas.id))}"""
     if student.kid.yes then fuccess(ClasInvite.Feedback.CantMsgKid(url))
     else
       import lila.core.i18n.I18nKey.clas.*
-      given play.api.i18n.Lang = student.realLang | lila.core.i18n.defaultLang
+      given play.api.i18n.Lang = student.realLang | lila.core.i18n.ptBrLang
       msgApi
         .post(
           orig = teacher.userId,

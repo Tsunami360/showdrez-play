@@ -9,6 +9,9 @@ import lila.pref.{ Pref, PrefApi }
 
 final class Moretimer(messenger: Messenger, prefApi: PrefApi):
 
+  // showdrez-play: mensagens do chat em português
+  private def nome(c: Color) = c.fold("Brancas", "Pretas")
+
   private val minTime = 5.seconds
   private val maxTime = 60.seconds
 
@@ -22,7 +25,7 @@ final class Moretimer(messenger: Messenger, prefApi: PrefApi):
         progress.some
       else if pov.game.correspondenceClock.exists(_.moretimeable(!pov.color))
       then
-        messenger.volatile(pov.game, s"${!pov.color} gets more time")
+        messenger.volatile(pov.game, s"${nome(!pov.color)} ganharam mais tempo")
         val p = Progress(pov.game, pov.game.copy(movedAt = nowInstant))
         p.game.correspondenceClock.map(Event.CorrespondenceClock.apply).foldLeft(p)(_ + _).some
       else none
@@ -47,7 +50,7 @@ final class Moretimer(messenger: Messenger, prefApi: PrefApi):
       val newClock = colors.foldLeft(clock): (c, color) =>
         c.giveTime(color, centis)
       colors.foreach: c =>
-        messenger.volatile(game, s"$c + ${duration.toSeconds} seconds", reboot = reboot)
+        messenger.volatile(game, s"${nome(c)}: + ${duration.toSeconds} segundos", reboot = reboot)
       (game.withClock(newClock)) ++ colors.map(Event.ClockInc(_, centis, newClock))
 
   private def tellTheBus(game: Game): Unit =

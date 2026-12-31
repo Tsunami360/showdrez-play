@@ -178,8 +178,8 @@ final class ChatApi(
         .add(c, mod, user, reason, scope)
         .flatMap: isNew =>
           val lineText = scope match
-            case ChatTimeout.Scope.Global => s"${user.username} was timed out 15 minutes for ${reason.name}."
-            case _ => s"${user.username} was timed out 15 minutes by a page mod (not a Lichess mod)"
+            case ChatTimeout.Scope.Global => s"${user.username} ficou 15 minutos sem poder escrever no chat. Motivo: ${reason.name}."
+            case _ => s"${user.username} ficou 15 minutos sem poder escrever no chat, por decisão de quem modera esta página (não é da equipe do Showdrez)."
           val line = (isNew && c.hasRecentLine(user)).option:
             UserLine(UserName.lichess, text = lineText, troll = false, deleted = false)
           val c2 = c.markDeleted(user)

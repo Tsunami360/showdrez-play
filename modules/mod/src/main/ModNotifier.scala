@@ -37,7 +37,7 @@ final private class ModNotifier(
                 yield ()
 
   def refund(user: User, pt: PerfType, points: Int): Funit =
-    given play.api.i18n.Lang = user.realLang | lila.core.i18n.defaultLang
+    given play.api.i18n.Lang = user.realLang | lila.core.i18n.ptBrLang
     notifyApi.notifyOne(user, NotificationContent.RatingRefund(perf = pt.trans, points))
 
   def notifyKidMode(mod: ModId, user: User): Funit =

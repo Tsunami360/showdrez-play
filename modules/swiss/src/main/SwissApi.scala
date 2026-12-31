@@ -7,7 +7,7 @@ import reactivemongo.pekkostream.cursorProducer
 
 import java.nio.charset.StandardCharsets.UTF_8
 import java.security.MessageDigest
-import java.time.format.{ DateTimeFormatter, FormatStyle }
+import java.time.format.DateTimeFormatter
 
 import lila.common.Bus
 import lila.core.LightUser
@@ -161,10 +161,10 @@ final class SwissApi(
         _ <- old.isCreated.so(mongo.swiss.updateField(bid(old.id), "startsAt", date).void)
         _ <- (!old.isFinished && old.nbOngoing == 0)
           .so(mongo.swiss.updateField(bid(old.id), "nextRoundAt", date).void)
-        formatter = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT)
-        showDate = formatter.print(date)
+        // showdrez-play: horário de Brasília no aviso do chat
+        showDate = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm").format(date.atZone(java.time.ZoneId.of("America/Sao_Paulo")))
       yield
-        systemChat(swiss.id, s"Round ${swiss.round.value + 1} scheduled at $showDate UTC")
+        systemChat(swiss.id, s"Rodada ${swiss.round.value + 1} marcada para $showDate (horário de Brasília).")
         cache.swissCache.clear(swiss.id)
         socket.reload(swiss.id)
 
@@ -475,7 +475,7 @@ final class SwissApi(
     if swiss.round.value == swiss.settings.nbRounds then doFinish(swiss)
     else if swiss.settings.manualRounds then
       fuccess:
-        systemChat(swiss.id, s"Round ${swiss.round.value + 1} needs to be scheduled.")
+        systemChat(swiss.id, s"A rodada ${swiss.round.value + 1} precisa ser marcada.")
     else
       for
         nextRoundAt <- swiss.settings.dailyInterval match
@@ -485,7 +485,7 @@ final class SwissApi(
               case None => lastRoundAt(swiss).map(_ | nowInstant)
           case None => fuccess(nowInstant.plusSeconds(swiss.settings.roundInterval.toSeconds.toInt))
         _ <- mongo.swiss.updateField(bid(swiss.id), "nextRoundAt", nextRoundAt)
-      yield systemChat(swiss.id, s"Round ${swiss.round.value + 1} will start soon.")
+      yield systemChat(swiss.id, s"A rodada ${swiss.round.value + 1} vai começar em breve.")
 
   private def lastRoundAt(swiss: Swiss): Fu[Option[Instant]] =
     mongo.swiss.primitiveOne[Instant](bid(swiss.id), "lastRoundAt")
@@ -522,7 +522,7 @@ final class SwissApi(
   yield
     if pairingDelete.n > 0
     then logger.warn(s"Swiss ${swiss.id} finished with ${pairingDelete.n} ongoing pairings")
-    systemChat(swiss.id, s"Tournament completed!")
+    systemChat(swiss.id, "Torneio encerrado!")
     cache.swissCache.clear(swiss.id)
     socket.reload(swiss.id)
     scheduler
@@ -543,7 +543,7 @@ final class SwissApi(
         for _ <- finish(swiss)
         yield
           logger.info(s"Tournament ${swiss.id} cancelled by its creator.")
-          systemChat(swiss.id, "Tournament cancelled by its creator.")
+          systemChat(swiss.id, "Torneio cancelado por quem o criou.")
       else if swiss.isCreated then destroy(swiss)
       else funit
   yield cache.featuredInTeam.invalidate(swiss.teamId)
@@ -613,20 +613,20 @@ final class SwissApi(
             else if swiss.nbPlayers >= 2 then
               countPresentPlayers(swiss).flatMap { nbPresent =>
                 if nbPresent < 2 then
-                  systemChat(swiss.id, "Not enough players left.")
+                  systemChat(swiss.id, "Não há mais jogadores suficientes.")
                   doFinish(swiss)
                 else
                   for
                     next <- director.startRound(swiss)
                     _ <- next match
                       case None =>
-                        systemChat(swiss.id, "All possible pairings were played.")
+                        systemChat(swiss.id, "Todos os emparceiramentos possíveis já foram jogados.")
                         doFinish(swiss)
                       case Some(s) if s.nextRoundAt.isEmpty =>
-                        systemChat(s.id, s"Round ${s.round.value} started.")
+                        systemChat(s.id, s"Rodada ${s.round.value} iniciada.")
                         funit
                       case Some(s) =>
-                        systemChat(s.id, s"Round ${s.round.value} failed.", volatile = true)
+                        systemChat(s.id, s"A rodada ${s.round.value} falhou. Nova tentativa em um minuto.", volatile = true)
                         mongo.swiss.update
                           .one(bid(s.id), bset("nextRoundAt" -> nowInstant.plusSeconds(61)))
                           .void
@@ -634,7 +634,7 @@ final class SwissApi(
               }
             else if swiss.startsAt.isBefore(nowInstant.minusMinutes(60)) then destroy(swiss)
             else
-              systemChat(swiss.id, "Not enough players for first round; delaying start.", volatile = true)
+              systemChat(swiss.id, "Jogadores insuficientes para a primeira rodada; o início foi adiado.", volatile = true)
               for _ <- mongo.swiss.update.one(
                   bid(swiss.id),
                   bset("nextRoundAt" -> nowInstant.plusSeconds(121))

@@ -5,7 +5,7 @@ import chess.{ ByColor, Color, Ply }
 import scalalib.data.Preload
 
 import lila.common.Bus
-import lila.core.i18n.{ I18nKey as trans, Translator, defaultLang }
+import lila.core.i18n.{ I18nKey as trans, Translator, ptBrLang }
 import lila.core.round.*
 import lila.game.{ Event, GameRepo, Progress, Rewind, UciMemo }
 import lila.pref.{ Pref, PrefApi }
@@ -27,7 +27,7 @@ final private class Takebacker(
     prefApi: PrefApi
 )(using Executor, Translator):
 
-  private given play.api.i18n.Lang = defaultLang
+  private given play.api.i18n.Lang = ptBrLang
 
   def apply(board: TakebackBoard)(pov: Pov, confirm: Boolean)(using
       proxy: GameProxy

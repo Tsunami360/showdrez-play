@@ -51,7 +51,7 @@ object TreeBuilder:
         ),
         comments = Node.Comments(
           drawOfferPlies(ply)
-            .option(makeLichessComment(Comment(s"${!ply.turn} offers draw")))
+            .option(makeLichessComment(Comment(s"${(!ply.turn).fold("Brancas propõem", "Pretas propõem")} empate")))
             .toList :::
             advice
               .map(_.makeComment(false))

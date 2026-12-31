@@ -33,7 +33,7 @@ enum BusChan:
 object BusChan:
   type Select = BusChan.type => BusChan
 
-val etiquetteUrl = Url("lichess.org/page/chat-etiquette")
+val etiquetteUrl = Url("showdrez.com/terms-of-service")
 
 enum PublicSource(val typeName: String, val someId: Any):
   case Tournament(id: TourId) extends PublicSource("tournament", id)
@@ -72,10 +72,10 @@ object ResourceId extends OpaqueString[ResourceId]
 
 enum TimeoutReason(val key: String, val name: String):
   lazy val shortName = name.split(';').headOption | name
-  case PublicShaming extends TimeoutReason("shaming", "public shaming; please use lichess.org/report")
-  case Insult extends TimeoutReason("insult", s"disrespecting other players; see $etiquetteUrl")
-  case Spam extends TimeoutReason("spam", s"spamming the chat; see $etiquetteUrl")
-  case Other extends TimeoutReason("other", s"inappropriate behavior; see $etiquetteUrl")
+  case PublicShaming extends TimeoutReason("shaming", "acusação em público; use showdrez.com/report")
+  case Insult extends TimeoutReason("insult", s"desrespeito a outros jogadores; veja $etiquetteUrl")
+  case Spam extends TimeoutReason("spam", s"spam no chat; veja $etiquetteUrl")
+  case Other extends TimeoutReason("other", s"comportamento inadequado; veja $etiquetteUrl")
 object TimeoutReason:
   val all = values.toList
   def apply(key: String) = all.find(_.key == key)

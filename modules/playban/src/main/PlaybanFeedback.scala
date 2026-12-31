@@ -5,21 +5,21 @@ final private class PlaybanFeedback(
     lightUser: lila.core.LightUser.Getter
 )(using Executor):
 
-  private val tempBan = "may lead to temporary playing restrictions."
+  private val tempBan = "pode levar a restrições temporárias para jogar."
 
-  def abort(pov: Pov): Unit = tell(pov, s"Warning, {user}. Aborting too many games $tempBan")
+  def abort(pov: Pov): Unit = tell(pov, s"Atenção, {user}. Cancelar partidas demais $tempBan")
 
-  def noStart(pov: Pov): Unit = tell(pov, s"Warning, {user}. Failing to start games $tempBan")
+  def noStart(pov: Pov): Unit = tell(pov, s"Atenção, {user}. Não começar as partidas $tempBan")
 
-  def rageQuit(pov: Pov): Unit = tell(pov, s"Warning, {user}. Leaving games without resigning $tempBan")
+  def rageQuit(pov: Pov): Unit = tell(pov, s"Atenção, {user}. Sair das partidas sem abandonar $tempBan")
 
   def sitting(pov: Pov): Unit =
     tell(
       pov,
-      s"Reminder, {user}. Repeatedly letting time run out or delaying resignation in lost positions $tempBan"
+      s"Lembrete, {user}. Deixar o tempo acabar várias vezes ou demorar para abandonar em posição perdida $tempBan"
     )
 
-  def quickResign(pov: Pov): Unit = tell(pov, s"Warning, {user}. Resigning games too quickly $tempBan")
+  def quickResign(pov: Pov): Unit = tell(pov, s"Atenção, {user}. Abandonar partidas rápido demais $tempBan")
 
   private def tell(pov: Pov, template: String): Unit =
     pov.player.userId.foreach { userId =>
@@ -32,9 +32,9 @@ final private class PlaybanFeedback(
 object PlaybanFeedback:
 
   val sittingAutoPreset = lila.core.msg.MsgPreset(
-    name = "Warning: leaving games / stalling on time",
+    name = "Atenção: sair das partidas ou deixar o tempo correr",
     text =
-      """In your game history, you have several games where you have left the game or just let the time run out instead of playing or resigning.
-  This can be very annoying for your opponents. If this behavior continues to happen, we may be forced to terminate your account.""",
+      """No seu histórico há várias partidas em que você saiu ou deixou o tempo acabar em vez de jogar ou abandonar.
+  Isso é muito desagradável para os adversários. Se continuar, podemos ter de encerrar a sua conta.""",
     mustRead = true
   )

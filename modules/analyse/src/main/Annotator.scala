@@ -70,7 +70,7 @@ final class Annotator(netDomain: lila.core.config.NetDomain) extends lila.tree.A
         pgn
           .updatePly(
             ply,
-            move => move.copy(comments = Comment(s"${!ply.turn} offers draw") :: move.comments)
+            move => move.copy(comments = Comment(s"${(!ply.turn).fold("Brancas propõem", "Pretas propõem")} empate") :: move.comments)
           )
           .getOrElse(pgn)
 
