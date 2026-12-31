@@ -12,7 +12,7 @@ Jogar contra o computador usa o **Stockfish**, motor de xadrez livre (GPL-3.0), 
 
 O Showdrez Play é independente: não é afiliado ao Lichess nem endossado por ele.
 
-Responsável: Daniel Aguiar de Souza. Contato: showdrez@gmail.com.
+Responsável: Daniel Aguiar de Sousa. Contato: showdrez@gmail.com.
 
 - [Termos de Uso](/terms-of-service)
 - [Política de Privacidade](/privacy)

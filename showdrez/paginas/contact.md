@@ -2,7 +2,7 @@
 chave: contact
 titulo: Contato
 ---
-O Showdrez Play é mantido por Daniel Aguiar de Souza. O contato é pelo e-mail **showdrez@gmail.com**.
+O Showdrez Play é mantido por Daniel Aguiar de Sousa. O contato é pelo e-mail **showdrez@gmail.com**.
 
 ## Denunciar um jogador
 

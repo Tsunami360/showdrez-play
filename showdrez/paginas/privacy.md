@@ -10,7 +10,7 @@ Ela vale só para o showdrez.com. Outros sites do Showdrez, como o showdrez.com.
 
 ## Quem somos
 
-O responsável pelos dados (controlador) é **Daniel Aguiar de Souza**, microempreendedor individual (MEI), CNPJ [CNPJ]. Contato para assuntos de privacidade: showdrez@gmail.com.
+O responsável pelos dados (controlador) é **Daniel Aguiar de Sousa**, microempreendedor individual (MEI), CNPJ [CNPJ]. Contato para assuntos de privacidade: showdrez@gmail.com.
 
 O Showdrez Play usa o **lila**, o software livre do Lichess, com alterações nossas. O código está em [github.com/Tsunami360/showdrez-play](https://github.com/Tsunami360/showdrez-play), então qualquer pessoa pode conferir o que o sistema faz. **O Showdrez Play é independente do Lichess, e seus dados não são enviados ao Lichess.**
 

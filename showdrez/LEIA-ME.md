@@ -20,7 +20,7 @@ do lila no commit de origem, mais os commits `showdrez: …` por cima dele.
 
 **A marca Showdrez não está sob a AGPL.** O nome "Showdrez" e o logo da coroa (os arquivos em
 `showdrez/marca/` e as imagens que `showdrez/marca/gerar.mjs` grava em `public/logo/`) são marca de
-Daniel Aguiar de Souza. A AGPL vale para o código; ela não dá licença de uso da marca. Quem quiser usar este
+Daniel Aguiar de Sousa. A AGPL vale para o código; ela não dá licença de uso da marca. Quem quiser usar este
 código para outro site deve trocar o nome e o logo pelos seus.
 
 ## Origem
