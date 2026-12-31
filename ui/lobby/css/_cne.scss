@@ -1,5 +1,5 @@
 // showdrez-play: cartão da Carteira Nacional do Enxadrista (Chess ID) na página inicial, no formato do
-// protótipo aprovado, com as cores do site ("escuro + dourado"): fundo dos botões do lobby, só o mini-cartão é azul. No computador (3 e 4 colunas) fica no topo; no celular, abaixo da área de jogar
+// protótipo aprovado, com as cores do site ("escuro + dourado"): fundo dos botões do lobby e a miniatura da carteirinha. No computador (3 e 4 colunas) fica no topo; no celular, abaixo da área de jogar
 // (ver _layout.scss, área "cne").
 .lobby__cne {
   grid-area: cne;
@@ -17,56 +17,14 @@
     display: none;
   }
 
-  &__cartao {
+  // miniatura da carteirinha (arte da edição do Chess ID), levemente girada
+  &__miniatura {
     flex: 0 0 auto;
-    width: 210px;
-    height: 128px;
-    position: relative;
-    box-sizing: border-box;
-    background: #1b4f8f;
-    border: 2px solid #e8b23a;
-    border-radius: 10px;
-    box-shadow: 0 6px 18px #0006;
-    overflow: hidden;
-
-    &__ano {
-      position: absolute;
-      top: 8px;
-      inset-inline-start: 12px;
-      color: #f5c451;
-      font-size: 30px;
-      font-weight: bold;
-      line-height: 1;
-    }
-
-    &__logo {
-      position: absolute;
-      top: 10px;
-      inset-inline-end: 12px;
-      width: 34px;
-      height: 34px;
-    }
-
-    &__base {
-      position: absolute;
-      bottom: 10px;
-      inset-inline-start: 12px;
-      display: flex;
-      flex-flow: column;
-      line-height: 1.15;
-
-      strong {
-        color: #f5c451;
-        font-size: 18px;
-        font-weight: bold;
-      }
-
-      span {
-        color: #d6e0ee;
-        font-size: 8px;
-        letter-spacing: 0.12em;
-      }
-    }
+    width: 240px;
+    height: auto;
+    margin: -6px 4px;
+    transform: rotate(-4deg);
+    filter: drop-shadow(0 6px 12px rgb(0 0 0 / 0.35));
   }
 
   &__texto {
@@ -141,27 +99,10 @@
     gap: 16px;
     padding: 22px 20px;
 
-    &__cartao {
+    &__miniatura {
       align-self: center;
-      width: 168px;
-      height: 102px;
-
-      &__ano {
-        font-size: 24px;
-      }
-
-      &__logo {
-        width: 28px;
-        height: 28px;
-      }
-
-      &__base strong {
-        font-size: 15px;
-      }
-
-      &__base span {
-        font-size: 7px;
-      }
+      width: 200px;
+      margin: 4px 0 6px;
     }
 
     &__titulo {

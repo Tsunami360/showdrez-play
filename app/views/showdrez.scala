@@ -9,21 +9,24 @@ private val chessIdUrl = "https://chessid.com.br"
 
 // ---- página inicial ----
 // Cartão da CNE (formato do protótipo aprovado). Começa escondido (classe none): o lobby só mostra se a
-// pessoa não fechou antes (localStorage). A edição é o ano corrente em Brasília (vira sozinha em 1º/01).
+// pessoa não fechou antes (localStorage). A miniatura é a arte da edição 2027 do Chess ID ("02 · Ametista",
+// 720x454 e 360x227); ao trocar de edição, troque a arte e o ano juntos.
 // Textos conferidos em chessid.com.br (31/12/2026): gratuita, digital com QR, pronta em 2 minutos.
+private val edicaoDaArte = 2027
 def cneBanner =
-  val edicao = lila.app.showdrez.ShowdrezCne.anoBrasilia
+  val img1x = staticAssetPath("images/showdrez/cne-2027-ametista-360.png")
+  val img2x = staticAssetPath("images/showdrez/cne-2027-ametista-720.png")
   div(cls := "lobby__cne none")(
-    div(cls := "lobby__cne__cartao", aria.hidden := "true")(
-      span(cls := "lobby__cne__cartao__ano")(edicao),
-      img(cls := "lobby__cne__cartao__logo", src := staticAssetPath("images/showdrez/chessid.svg"), alt := ""),
-      div(cls := "lobby__cne__cartao__base")(
-        strong("CNE"),
-        span("CARTEIRA NACIONAL DO ENXADRISTA")
-      )
+    img(
+      cls := "lobby__cne__miniatura",
+      src := img1x,
+      attr("srcset") := s"$img1x 1x, $img2x 2x",
+      widthA := "240",
+      heightA := "151",
+      alt := s"CNE $edicaoDaArte – Carteira Nacional do Enxadrista"
     ),
     div(cls := "lobby__cne__texto")(
-      span(cls := "lobby__cne__edicao")(s"EDIÇÃO $edicao"),
+      span(cls := "lobby__cne__edicao")(s"EDIÇÃO $edicaoDaArte"),
       h2(cls := "lobby__cne__titulo")("Tenha sua Carteira Nacional do Enxadrista"),
       p(cls := "lobby__cne__frase")(
         "Gratuita e digital, com QR code de verificação, sua categoria, seu clube e seus ratings online. Fica pronta em 2 minutos."
@@ -66,7 +69,7 @@ def cnePage(selo: Option[CneSelo], api: String, erro: Option[String])(using Cont
                 )
               else
                 frag(
-                  s"A edição ${s.edicao} da sua CNE venceu e o selo saiu do perfil. ",
+                  s"O Chess ID não confirma mais a edição ${s.edicao} da sua CNE (edição anterior), e o selo saiu do perfil. ",
                   "Verifique a carteirinha nova para ele voltar."
                 )
             ),
