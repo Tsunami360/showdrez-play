@@ -66,10 +66,10 @@
 	<string name="malwarePopups" comment="Label of something Lichess blocks or doesn't do">Flluska</string>
 	<string name="malwareNoSell">S’shitëm të dhëna tuajat personale</string>
 	<string name="malwareNoAbuse">S’e përdorim pajisjen tuaj kundër jush</string>
-	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s lojëra të luajtura në Lichess gjatë %2$s</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s lojëra të luajtura në Showdrez gjatë %2$s</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s prej tyre qenë tuajat.</string>
 	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">ju</string>
-	<string name="thanksTitle">Faleminderit që luani në Lichess!</string>
+	<string name="thanksTitle">Faleminderit që luani në Showdrez!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">Jemi të kënaqur që gjendeni këtu. Një %s të mbarë!</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">harxhuar duke luajtur</string>
 	<string name="shareableMostPlayedOpponent">kundërshtari me më shumë ndeshje</string>
@@ -94,6 +94,6 @@
 	<string name="donateAnchorCapeTown">një biletë kinemaje në Kejp Taun</string>
 	<string name="donateNoWorries">Mos u bëni merak! Tërë format e përkrahjes nga bashkësia janë jetike për ne dhe kjo përfshin edhe thjesht të qenët këtu.</string>
 	<string name="donateChangedMyMind">Ndërrova mendje</string>
-	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Përmbledhja Juaj Lichess</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Përmbledhja Juaj Showdrez</string>
 	<string name="recapReady" comment="%s is the year of the recap">Përmbledhja juaj për %s është gati!</string>
 </resources>

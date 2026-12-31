@@ -64,12 +64,12 @@
 	<string name="malwarePaywalls" comment="Label of something Lichess blocks or doesn't do">付费墙</string>
 	<string name="malwareNoSell">我们没有出售您的个人数据</string>
 	<string name="malwareNoAbuse">我们没有利用您的设备攻击您</string>
-	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s 场对局，拼出了 Lichess 的 %2$s 年</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s 场对局，拼出了 Showdrez 的 %2$s 年</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">其中有 %s 场属于您。</string>
 	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">您</string>
-	<string name="thanksTitle">感谢您在 Lichess 上对弈！</string>
+	<string name="thanksTitle">感谢您在 Showdrez 上对弈！</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">我们很高兴您在这里。祝您 %s 愉快！</string>
-	<string name="shareableTitleLichess" comment="%s is the current year">我的 %s Lichess 回顾</string>
+	<string name="shareableTitleLichess" comment="%s is the current year">我的 %s Showdrez 回顾</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">对局总时长</string>
 	<string name="shareableMostPlayedOpponent">最多对局的对手</string>
 	<string name="shareableFavouriteVariant">最喜爱的变体</string>
@@ -110,6 +110,6 @@
 	<string name="donateNoWorries">没关系！来自社区的每一种支持对我们都至关重要，哪怕只是在这里。</string>
 	<string name="donateReplay">重播我的回顾</string>
 	<string name="donateChangedMyMind">我改变主意啦</string>
-	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">您的 Lichess 回顾</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">您的 Showdrez 回顾</string>
 	<string name="recapReady" comment="%s is the year of the recap">您的 %s 年度回顾已就绪！</string>
 </resources>

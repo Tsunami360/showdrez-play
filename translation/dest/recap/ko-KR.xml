@@ -62,14 +62,14 @@
 	<string name="malwareDataBrokers" comment="Label of something Lichess blocks or doesn't do">데이터 브로커</string>
 	<string name="malwarePopups" comment="Label of something Lichess blocks or doesn't do">팝업</string>
 	<string name="malwarePaywalls" comment="Label of something Lichess blocks or doesn't do">페이월</string>
-	<string name="malwareNoSell">Lichess는 당신의 개인정보를 판매하지 않았습니다</string>
-	<string name="malwareNoAbuse">Lichess는 당신의 디바이스를 악용하지 않았습니다</string>
-	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s 번의 대국이 %2$s년 Lichess에서 진행되었습니다</string>
+	<string name="malwareNoSell">Showdrez는 당신의 개인정보를 판매하지 않았습니다</string>
+	<string name="malwareNoAbuse">Showdrez는 당신의 디바이스를 악용하지 않았습니다</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s 번의 대국이 %2$s년 Showdrez에서 진행되었습니다</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s가 당신의 대국이었습니다.</string>
 	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">당신</string>
-	<string name="thanksTitle">Lichess에서 플레이해주셔서 감사합니다!</string>
+	<string name="thanksTitle">Showdrez에서 플레이해주셔서 감사합니다!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">와주셔서 기쁩니다. 행복한 %s년 보내세요!</string>
-	<string name="shareableTitleLichess" comment="%s is the current year">나의 %s년 Lichess 요약</string>
+	<string name="shareableTitleLichess" comment="%s is the current year">나의 %s년 Showdrez 요약</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">플레이한 시간</string>
 	<string name="shareableMostPlayedOpponent">가장 자주 플레이한 상대</string>
 	<string name="shareableFavouriteVariant">좋아하는 변형 체스</string>
@@ -107,9 +107,9 @@
 	<string name="donateAnchorCapeTown">케이프타운에서 산 영화 티켓 한 장</string>
 	<string name="donateAnchorMelbourne">멜버른에서 산 플랫 화이트 한 잔과 페이스트리</string>
 	<string name="donateInThoseMinutes" comment="%s is a duration e.g. '5 minutes'. Followed by numbers of moves, games, players and games analysed by Stockfish">이 %s 동안, Lichess에서는</string>
-	<string name="donateNoWorries">걱정하지 마세요! 커뮤니티의 모든 형태의 지원은 저희에게 중요합니다. 단순히 Lichess를 이용해 주시는 것도 포함해서요.</string>
+	<string name="donateNoWorries">걱정하지 마세요! 커뮤니티의 모든 형태의 지원은 저희에게 중요합니다. 단순히 Showdrez를 이용해 주시는 것도 포함해서요.</string>
 	<string name="donateReplay">요약 다시 재생</string>
 	<string name="donateChangedMyMind">생각이 바뀌었습니다</string>
-	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">나의 Lichess 요약</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">나의 Showdrez 요약</string>
 	<string name="recapReady" comment="%s is the year of the recap">당신의 %s년 요약이 준비되었습니다!</string>
 </resources>

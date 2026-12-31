@@ -36,9 +36,9 @@
 	<string name="malwareNoneLoaded" comment="%s is 0">%s διαφημίσεις και ιχνηλάτες φορτώθηκαν</string>
 	<string name="malwareNoSell">Δεν πουλήσαμε τα προσωπικά σας δεδομένα</string>
 	<string name="malwareNoAbuse">Δε χρησιμοποιήσαμε τη συσκευή σας εναντίον σας</string>
-	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s παρτίδες παίχτηκαν στο Lichess το %2$s</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s παρτίδες παίχτηκαν στο Showdrez το %2$s</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s εξ αυτών ήταν δικές σας.</string>
-	<string name="thanksTitle">Σας ευχαριστούμε που παίζετε στο Lichess!</string>
+	<string name="thanksTitle">Σας ευχαριστούμε που παίζετε στο Showdrez!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">Χαιρόμαστε που βρίσκεστε εδώ. Ευτυχισμένο το %s!</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">συνολική διάρκεια παρτίδων</string>
 	<string name="shareableMostPlayedOpponent">πιο συχνός αντίπαλος</string>

@@ -255,9 +255,9 @@
   <string name="forgotPassword">Pasahitza ahaztu duzu?</string>
   <string name="error.weakPassword">Pasahitz hau oso arrunta eta asmatzeko erraza da.</string>
   <string name="error.namePassword">Ez erabili zure erabiltzaile-izena pasahitz gisa.</string>
-  <string name="blankedPassword">Pasahitz hau beste webgune baten erabili duzu eta publikoki ezaguna da hori. Lichess kontuaren segurtasuna bermatzeko beste pasahitz bat erabili behar duzu. Eskerrik asko.</string>
-  <string name="youAreLeavingLichess">Lichess uzten ari zara</string>
-  <string name="neverTypeYourPassword">Ez erabili zure Lichesseko pasahitza beste inon!</string>
+  <string name="blankedPassword">Pasahitz hau beste webgune baten erabili duzu eta publikoki ezaguna da hori. Showdrez kontuaren segurtasuna bermatzeko beste pasahitz bat erabili behar duzu. Eskerrik asko.</string>
+  <string name="youAreLeavingLichess">Showdrez uzten ari zara</string>
+  <string name="neverTypeYourPassword">Ez erabili zure Showdrezeko pasahitza beste inon!</string>
   <string name="proceedToX">Joan zaitez %s helbidera</string>
   <string name="passwordSuggestion">Ez erabili beste norbaitek esandako pasahitzak. Zure kontua lapurtzeko erabiliko dute.</string>
   <string name="emailSuggestion">Ez erabili beste norbaitek esandako emaila. Zure kontua lapurtzeko erabiliko dute.</string>
@@ -269,7 +269,7 @@
   <string name="emailSent">%s helbidera email bat bidali dugu.</string>
   <string name="emailCanTakeSomeTime">Itxaron pixka bat emaila jaso arte.</string>
   <string name="refreshInboxAfterFiveMinutes">Itxaron 5 minutu eta freskatu zure emailaren sarrera-ontzia.</string>
-  <string name="checkSpamOrJunkFolder" comment="checkSpamFolder&#10;It = The confirmation email">Emailik jasotzen ez baduzu, kontsultatu zure Spam edo Zabor karpeta. Esan lichess.org-eko mezuak seguruak direla eta \"spam ez\" direla, komunikazio garrantzitsuen berri izateko.</string>
+  <string name="checkSpamOrJunkFolder" comment="checkSpamFolder&#10;It = The confirmation email">Emailik jasotzen ez baduzu, kontsultatu zure Spam edo Zabor karpeta. Esan showdrez.com-eko mezuak seguruak direla eta \"spam ez\" direla, komunikazio garrantzitsuen berri izateko.</string>
   <string name="sendEmailForAccountVerification">Zure baieztapen emaila ezin baduzu aurkitu, idatzi %s helbidera eta kontua baieztatu egingo dugu.</string>
   <string name="accountConfirmed">%s erabiltzailea ondo baieztatu da.</string>
   <string name="accountCanLogin">Orain %s izena erabiliz sartu zaitezke.</string>
@@ -369,7 +369,7 @@
     <item quantity="one">Segundo %s eman</item>
     <item quantity="other">%s segundo eman</item>
   </plurals>
-  <string name="thisAccountViolatedTos">Kontu honek Lichessen Erabilera Baldintzak urratu egin ditu</string>
+  <string name="thisAccountViolatedTos">Kontu honek Showdrezen Erabilera Baldintzak urratu egin ditu</string>
   <string name="openingExplorerAndTablebase">Hasiera arakatzailea &amp; finalen datu-basea</string>
   <string name="takeback">Jokaldia atzera egin</string>
   <string name="proposeATakeback">Jokaldia atzera egiteko eskatu</string>
@@ -559,7 +559,7 @@ Jokatzen ari diren lagunak: %2$s</string>
   <string name="inlineNotation">Lerroarteko oharrak</string>
   <string name="makeAStudy">Ondo gorde eta partekatzeko sortu azterlan bat.</string>
   <string name="clearLocalData">Garbitu datu lokalak</string>
-  <string name="previouslyOnLichessTV">Aurreko Lichess TV saioak</string>
+  <string name="previouslyOnLichessTV">Aurreko Showdrez TV saioak</string>
   <string name="onlinePlayers">Konektatutako jokalariak</string>
   <string name="activePlayers">Jokalari aktiboak</string>
   <string name="bewareTheGameIsRatedButHasNoClock">Kontuz! Erlojurik eduki ez arren, partida hau puntuagarria da!</string>
@@ -572,7 +572,7 @@ Jokatzen ari diren lagunak: %2$s</string>
   <string name="autoSwitch">Hurrengo partidara</string>
   <string name="puzzles">Ariketak</string>
   <string name="onlineBots">Online dauden botak</string>
-  <string name="aboutBotsOnLichess">Lichessen botei buruz</string>
+  <string name="aboutBotsOnLichess">Showdrezen botei buruz</string>
   <string name="featuredBots">Nabarmendutako botak</string>
   <string name="tryPlayingTheseInnovativeChessEngines">Saiatu xake-motore berritzaile hauekin jokatzen! Gure gustukoenak dira.</string>
   <string name="communityBots">Komunitatearen botak</string>
@@ -711,8 +711,8 @@ Jokatzen ari diren lagunak: %2$s</string>
   <string name="aboutX">%s-i buruz</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s doako (%2$s), libre, iragarki-gabeko eta kode irekiko xake zerbitzaria da.</string>
   <string name="really">benetan</string>
-  <string name="lichessUpdates">Lichess jarioa</string>
-  <string name="contribute">Lichessi lagundu</string>
+  <string name="lichessUpdates">Showdrez jarioa</string>
+  <string name="contribute">Showdrezi lagundu</string>
   <string name="changelog">Aldaketen erregistroa</string>
   <string name="termsOfService">ToS</string>
   <string name="titleVerification">Titulua egiaztatzea</string>
@@ -741,7 +741,7 @@ Jokatzen ari diren lagunak: %2$s</string>
   <string name="extraClockTimeForHost" comment="Appears on: https://lichess.org/simul/new&#10;&#10;Allows a simul host to select extra time for the simul.&#10;&#10;Please note this string used to state &quot;Host extra clock time&quot;, without the word &quot;initial&quot;">Ostatatzailearentzat denbora gehigarria:</string>
   <string name="simulAddExtraTimePerPlayer">Aldibereko partidara sartzen den jokalari bakoitzagatik denbora gehitu zure erlojuan.</string>
   <string name="simulHostExtraTimePerPlayer">Jokalari bakoitzeko denbora gehigarria</string>
-  <string name="lichessTournaments">Lichess txapelketak</string>
+  <string name="lichessTournaments">Showdrez txapelketak</string>
   <string name="tournamentFAQ">Arena txapelketaren ohiko galderak</string>
   <string name="timeBeforeTournamentStarts">Txapelketa hasteko denbora</string>
   <string name="averageCentipawnLoss">Batez besteko peoi-ehuneko galera</string>
@@ -792,8 +792,8 @@ Jokatzen ari diren lagunak: %2$s</string>
   <string name="weHaveSentYouAnEmailTo">Email bat bidali dugu %s helbidera. Egizu klik mezuan zure pasahitza berrizteko.</string>
   <string name="byRegisteringYouAgreeToBeBoundByOur">Izena ematean, gure %s onartzen dituzu.</string>
   <string name="readAboutOur">Irakurri gure %s.</string>
-  <string name="networkLagBetweenYouAndLichess">Sarearen atzerapena Lichessen eta zure artean</string>
-  <string name="timeToProcessAMoveOnLichessServer">Lichess zerbitzariak jokaldi bat egiteko denbora</string>
+  <string name="networkLagBetweenYouAndLichess">Sarearen atzerapena Showdrezen eta zure artean</string>
+  <string name="timeToProcessAMoveOnLichessServer">Showdrez zerbitzariak jokaldi bat egiteko denbora</string>
   <string name="downloadAnnotated">Oharrekin deskargatu</string>
   <string name="downloadRaw">Oharrik gabe deskargatu</string>
   <string name="downloadImported">Inportatu zen moduan deskargatu</string>
@@ -814,7 +814,7 @@ Jokatzen ari diren lagunak: %2$s</string>
   <string name="kidMode">Haurren modua</string>
   <string name="kidModeIsEnabled">Haur-modua aktibatuta dago.</string>
   <string name="kidModeExplanation">Hau segurtasunari buruzkoa da. Haurren moduan, webguneko komunikazio guztiak desaktibatuta daude. Aktibatu zure haur eta ikasleei beste Internet erabiltzaileengandik babesteko.</string>
-  <string name="inKidModeTheLichessLogoGetsIconX">Haurren moduan, Lichess logoak %s ikonoa du, haurrak seguru daudela jakin dezazun.</string>
+  <string name="inKidModeTheLichessLogoGetsIconX">Haurren moduan, Showdrez logoak %s ikonoa du, haurrak seguru daudela jakin dezazun.</string>
   <string name="askYourChessTeacherAboutLiftingKidMode">Zure kontua beste norbaitek kudeatzen du. Eskatu zure irakasleari haur modua desaktibatzeko.</string>
   <string name="enableKidMode">Haurren modua aktibatu</string>
   <string name="disableKidMode">Haurren modua desaktibatu</string>
@@ -931,7 +931,7 @@ Jokatzen ari diren lagunak: %2$s</string>
     <item quantity="one">eta aurre-jokaldi linea %s gorde</item>
     <item quantity="other">eta %s aurre-jokaldi linea gorde</item>
   </plurals>
-  <string name="showUnreadLichessMessage">Lichessek bidalitako mezu pribatu bat jaso duzu.</string>
+  <string name="showUnreadLichessMessage">Showdrezek bidalitako mezu pribatu bat jaso duzu.</string>
   <string name="readTheMessage" comment="'It' refers to a private message. This text follows after a different string which advises players they have received a private message from Lichess. For users, this is appears as a regular private message from the Lichess account: https://lichess.org/@/Lichess">Irakurri mezua</string>
   <string name="sorry">Barkatu :(</string>
   <string name="weHadToTimeYouOutForAWhile">Denbora tarte baterako bota egin behar izan zaitugu.</string>
@@ -944,7 +944,7 @@ Jokatzen ari diren lagunak: %2$s</string>
   <string name="tryToWin">Jokatutako partida guztiak irabazten saiatu (edo gutxienez berdindu).</string>
   <string name="resignLostGames">Galdutako partidetan amore eman (ez utzi denbora agortzen).</string>
   <string name="temporaryInconvenience">Barkatu eragozpenak,</string>
-  <string name="wishYouGreatGames">segi lichess.org-en jokatzen.</string>
+  <string name="wishYouGreatGames">segi showdrez.com-en jokatzen.</string>
   <string name="thankYouForReading">Eskerrik asko irakurtzeagatik!</string>
   <string name="lifetimeScore">Jokalari honekin duzun emaitza</string>
   <string name="currentMatchScore">Uneko partidetako emaitza</string>
@@ -990,7 +990,7 @@ Jokatzen ari diren lagunak: %2$s</string>
   <string name="congratsYouWon">Zorionak, irabazi egin duzu!</string>
   <string name="gameVsX">%1$s jokalarien aurkako partida</string>
   <string name="resVsX">%1$s vs. %2$s</string>
-  <string name="lostAgainstTOSViolator">Lichessen Erabilpen Baldintzak urratu dituen baten aurka galdu duzu</string>
+  <string name="lostAgainstTOSViolator">Showdrezen Erabilpen Baldintzak urratu dituen baten aurka galdu duzu</string>
   <string name="refundXpointsTimeControlY">Itzulketa: %1$s %2$s puntu.</string>
   <string name="timeAlmostUp">Denbora ia agortu da!</string>
   <string name="clickToRevealEmailAddress">[Egin klik emaila erakusteko]</string>

@@ -307,9 +307,9 @@
   <string name="forgotPassword">هل نسيت كلمة المرور؟</string>
   <string name="error.weakPassword">كلمة المرور هذه ضعيفة للغاية, و يسهل تخمينها.</string>
   <string name="error.namePassword">الرجاء عدم استخدام اسم المستخدم الخاص بك ككلمة المرور الخاصة بك.</string>
-  <string name="blankedPassword">لقد استخدمت نفس كلمة المرور في موقع آخر، وقد تعرض ذلك الموقع للخطر. لضمان سلامة حساب Lichess الخاص بك، نحن بحاجة منك إلى تعيين كلمة مرور جديدة. شكرا لتفهمك.</string>
-  <string name="youAreLeavingLichess">أنت تغادر Lichess</string>
-  <string name="neverTypeYourPassword">لا تكتب كلمة مرور Lichess الخاصة بك على موقع آخر!</string>
+  <string name="blankedPassword">لقد استخدمت نفس كلمة المرور في موقع آخر، وقد تعرض ذلك الموقع للخطر. لضمان سلامة حساب Showdrez الخاص بك، نحن بحاجة منك إلى تعيين كلمة مرور جديدة. شكرا لتفهمك.</string>
+  <string name="youAreLeavingLichess">أنت تغادر Showdrez</string>
+  <string name="neverTypeYourPassword">لا تكتب كلمة مرور Showdrez الخاصة بك على موقع آخر!</string>
   <string name="proceedToX">انتقل إلى %s</string>
   <string name="passwordSuggestion">لا تستخدم كلمة مرور اقترحها شخص آخر، فقد يستخدمها لسرقة حسابك.</string>
   <string name="emailSuggestion">لا تقم بتعيين عنوان بريد إلكتروني اقترحه شخص آخر. سوف يستخدمه لسرقة حسابك.</string>
@@ -323,7 +323,7 @@
   <string name="refreshInboxAfterFiveMinutes">انتظر 5 دقائق وحدث بريدك الوارد.</string>
   <string name="checkSpamOrJunkFolder" comment="checkSpamFolder&#10;It = The confirmation email">إذا لم تصلك رسالة تأكيد، فتحقق من مجلد الرسائل غير المرغوب فيها أو مجلد البريد المهمل.
 
-تأكد من اعتبار الرسائل القادمة من lichess.org آمنة ووضع علامة \"ليست رسائل مزعجة\" حتى تتمكن من البقاء على اطلاع على الاتصالات المهمة.</string>
+تأكد من اعتبار الرسائل القادمة من showdrez.com آمنة ووضع علامة \"ليست رسائل مزعجة\" حتى تتمكن من البقاء على اطلاع على الاتصالات المهمة.</string>
   <string name="sendEmailForAccountVerification">إذا لم تتمكن من العثور على رسالة تأكيد البريد الإلكتروني الخاصة بك، قم بإرسال بريد إلكتروني إلى %s وسنؤكد حسابك لك.</string>
   <string name="accountConfirmed">المستخدم %s تم تأكيده بنجاح.</string>
   <string name="accountCanLogin">يمكنك الان الدخول باسم %s.</string>
@@ -463,7 +463,7 @@
     <item quantity="many">منح %s ثانية</item>
     <item quantity="other">منح %s ثانية</item>
   </plurals>
-  <string name="thisAccountViolatedTos">هذا الحساب انتهك شروط خدمة lichess</string>
+  <string name="thisAccountViolatedTos">هذا الحساب انتهك شروط خدمة Showdrez</string>
   <string name="openingExplorerAndTablebase">مستكشف الافتتاحيات&amp; جدول النهايات</string>
   <string name="takeback">تراجع</string>
   <string name="proposeATakeback">اقتراح تراجع عن النقلة الآخيرة</string>
@@ -713,7 +713,7 @@
   <string name="autoSwitch">تبديل تلقائي</string>
   <string name="puzzles">الألغاز</string>
   <string name="onlineBots">الروبوتات المتصلة</string>
-  <string name="aboutBotsOnLichess">حول الروبوتات على Lichess</string>
+  <string name="aboutBotsOnLichess">حول الروبوتات على Showdrez</string>
   <string name="featuredBots">الروبوتات المميزة</string>
   <string name="tryPlayingTheseInnovativeChessEngines">جرّب اللعب ضد محركات الشطرنج المبتكرة هذه! إنها المفضلة لدينا.</string>
   <string name="communityBots">روبوتات المجتمع</string>
@@ -867,7 +867,7 @@ https://lichess. org/report.</string>
   <string name="aboutX">عن %s</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s موقع شطرنج مجاني (%2$s)، حرّ ومفتوح المصدر، بلا إعلانات.</string>
   <string name="really">حقاً</string>
-  <string name="lichessUpdates">Lichess تحديثات</string>
+  <string name="lichessUpdates">Showdrez تحديثات</string>
   <string name="contribute">ساهم</string>
   <string name="changelog">سجل التغييرات</string>
   <string name="termsOfService">شروط الخدمة</string>
@@ -1116,7 +1116,7 @@ https://lichess. org/report.</string>
   <string name="tryToWin">حاول فوز (او تعادل على الأقل) كل دور تلعبه.</string>
   <string name="resignLostGames">انسحب اذا كنت على وشك الهزيمة (لا تدع الوقت ينتهي).</string>
   <string name="temporaryInconvenience">نعتذر عن الازعاج المؤقت</string>
-  <string name="wishYouGreatGames">ونتمنى لك ادوار جيدة على Lichess.org.</string>
+  <string name="wishYouGreatGames">ونتمنى لك ادوار جيدة على showdrez.com.</string>
   <string name="thankYouForReading">نشكرك على القراءة!</string>
   <string name="lifetimeScore">النتيجة النهائية</string>
   <string name="currentMatchScore">نتيجة المباراة الحالية</string>
@@ -1162,7 +1162,7 @@ https://lichess. org/report.</string>
   <string name="congratsYouWon">تهانينا، لقد فزت!</string>
   <string name="gameVsX">مباراة ضد %1$s</string>
   <string name="resVsX">%1$s ضد %2$s</string>
-  <string name="lostAgainstTOSViolator">خسرت نقاطًا من تصنيفك أمام لاعب خالف شروط استخدام Lichess</string>
+  <string name="lostAgainstTOSViolator">خسرت نقاطًا من تصنيفك أمام لاعب خالف شروط استخدام Showdrez</string>
   <string name="refundXpointsTimeControlY">استرداد: %1$s نقطة تصنيف،%2$s.</string>
   <string name="timeAlmostUp">أوشك الوقت على الإنتهاء!</string>
   <string name="clickToRevealEmailAddress">[انقر للكشف عن عنوان البريد الإلكتروني]</string>

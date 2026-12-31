@@ -39,9 +39,9 @@
 	<string name="malwareNoneLoaded" comment="%s is 0">%s reklám és adatgyűjtő betöltve</string>
 	<string name="malwareNoSell">Nem adtuk ki a személyes adataidat</string>
 	<string name="malwareNoAbuse">Nem használtuk az eszközöd ellened</string>
-	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s játszma Lichessen %2$s-ben</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s játszma Showdrezen %2$s-ben</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s a tiéd volt.</string>
-	<string name="thanksTitle">Köszönjük, hogy Lichessen játszol!</string>
+	<string name="thanksTitle">Köszönjük, hogy Showdrezen játszol!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">Örülünk, hogy itt vagy. Legyen jó %s-os éved!</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">játékkal töltött idő</string>
 	<string name="shareableMostPlayedOpponent">leggyakoribb ellenfél</string>

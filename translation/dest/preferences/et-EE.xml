@@ -53,8 +53,8 @@
   <string name="notifyGameEvent">Kirimale mängu uuendused</string>
   <string name="notifyChallenge">Väljakutsed</string>
   <string name="notifyTimeAlarm">Kirimale aeg hakkab lõppema</string>
-  <string name="notifyBell">Lichessi teavitus kellukesega</string>
-  <string name="notifyPush">Mobiiliteavitus, kui oled Lichessist eemal</string>
+  <string name="notifyBell">Showdrezi teavitus kellukesega</string>
+  <string name="notifyPush">Mobiiliteavitus, kui oled Showdrezist eemal</string>
   <string name="notifyWeb">Brauser</string>
   <string name="notifyDevice">Seade</string>
   <string name="bellNotificationSound">Teavituste heli</string>

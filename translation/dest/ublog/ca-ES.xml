@@ -6,7 +6,7 @@
   <string name="all">Tots</string>
   <string name="byMonth">Per més</string>
   <string name="byTopic">Per tema</string>
-  <string name="byLichess">De lichess</string>
+  <string name="byLichess">De Showdrez</string>
   <string name="myFriends">Els meus amics</string>
   <string name="myLikes">Els que m\'agraden</string>
   <string name="myBlog">El meu blog</string>
@@ -17,7 +17,7 @@
     <item quantity="other"> %s entrades del blog</item>
   </plurals>
   <string name="continueReadingPost">Continua llegint aquesta entrada</string>
-  <string name="lichessBlogPostsFromXYear">Entrades del blog de lichess de %s</string>
+  <string name="lichessBlogPostsFromXYear">Entrades del blog de Showdrez de %s</string>
   <string name="previousBlogPosts">Entrades del blog anteriors</string>
   <string name="xBlog">Blog de %s</string>
   <string name="newPost">Nova publicació</string>
@@ -79,7 +79,7 @@
   <string name="inappropriateContentAccountClosed">Qualsevol contingut inapropiat podria implicar el tancament del teu compte.</string>
   <string name="blogTips">Els nostres senzills consells per escriure bones entrades al blog</string>
   <string name="discussThisBlogPostInTheForum">Discuteix aquesta publicació del blog en el fòrum</string>
-  <string name="opinionsExpressedByContributorsAreTheirOwn">Les opinions expressades pels contribuïdors de Lichess són les seves pròpies.</string>
+  <string name="opinionsExpressedByContributorsAreTheirOwn">Les opinions expressades pels contribuïdors de Showdrez són les seves pròpies.</string>
   <string name="youMayAlsoLike">També et pot agradar</string>
   <string name="youBlockedByBlogAuthor">Estàs bloquejat per l\'autor del blog.</string>
 </resources>

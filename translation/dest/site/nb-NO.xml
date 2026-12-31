@@ -254,8 +254,8 @@
   <string name="error.weakPassword">Passordet er svært vanlig og for lett å gjette.</string>
   <string name="error.namePassword">Ikke bruk navnet ditt som passord.</string>
   <string name="blankedPassword">Du har brukt likt passord på en kompromittert nettside. Du må lage nytt passord.</string>
-  <string name="youAreLeavingLichess">Du forlater Lichess</string>
-  <string name="neverTypeYourPassword">Ikke bruk Lichess-passordet ditt andre steder!</string>
+  <string name="youAreLeavingLichess">Du forlater Showdrez</string>
+  <string name="neverTypeYourPassword">Ikke bruk Showdrez-passordet ditt andre steder!</string>
   <string name="proceedToX">Fortsett til %s</string>
   <string name="passwordSuggestion">Ikke bruk passord foreslått av andre. Kontoen din vil bli stjålet.</string>
   <string name="emailSuggestion">Ikke bruk e-postadresse foreslått av andre. Kontoen din vil bli stjålet.</string>
@@ -267,7 +267,7 @@
   <string name="emailSent">Vi har sendt en melding til %s.</string>
   <string name="emailCanTakeSomeTime">Det kan ta litt tid.</string>
   <string name="refreshInboxAfterFiveMinutes">Vent fem minutter før du oppdaterer innboksen.</string>
-  <string name="checkSpamOrJunkFolder" comment="checkSpamFolder&#10;It = The confirmation email">Hvis du ikke mottar en bekreftelses-e-post, bør du sjekke søppelpostmappen. Merk meldinger fra lichess.org som trygge og «ikke søppelpost», slik at du får med deg viktig informasjon.</string>
+  <string name="checkSpamOrJunkFolder" comment="checkSpamFolder&#10;It = The confirmation email">Hvis du ikke mottar en bekreftelses-e-post, bør du sjekke søppelpostmappen. Merk meldinger fra showdrez.com som trygge og «ikke søppelpost», slik at du får med deg viktig informasjon.</string>
   <string name="sendEmailForAccountVerification">Finner du ikke bekreftelsen som ble sendt som e-post? Send e-post til %s, så bekrefter vi kontoen din.</string>
   <string name="accountConfirmed">Brukeren %s er bekreftet.</string>
   <string name="accountCanLogin">Du kan nå logge inn som %s.</string>
@@ -362,7 +362,7 @@
     <item quantity="one">Gi %s sekund</item>
     <item quantity="other">Gi %s sekunder</item>
   </plurals>
-  <string name="thisAccountViolatedTos">Denne kontoen brøt vilkårene for å bruke Lichess</string>
+  <string name="thisAccountViolatedTos">Denne kontoen brøt vilkårene for å bruke Showdrez</string>
   <string name="openingExplorerAndTablebase">Åpningsutforsker og tabellbase</string>
   <string name="takeback">Angre</string>
   <string name="proposeATakeback">Foreslå å angre</string>
@@ -552,7 +552,7 @@ Venner som spiller: %2$s</string>
   <string name="inlineNotation">Innebygd notasjon</string>
   <string name="makeAStudy">Du kan lage en studie for å bevare og dele trekkene.</string>
   <string name="clearLocalData">Slett lokale data</string>
-  <string name="previouslyOnLichessTV">Tidligere på Lichess TV</string>
+  <string name="previouslyOnLichessTV">Tidligere på Showdrez TV</string>
   <string name="onlinePlayers">Påloggede spillere</string>
   <string name="activePlayers">Aktive spillere</string>
   <string name="bewareTheGameIsRatedButHasNoClock">Legg merke til at partiet er ratet, men ikke tidsbegrenset!</string>
@@ -565,7 +565,7 @@ Venner som spiller: %2$s</string>
   <string name="autoSwitch">Autosyklus</string>
   <string name="puzzles">Sjakknøtter</string>
   <string name="onlineBots">Påloggede boter</string>
-  <string name="aboutBotsOnLichess">Om boter på Lichess</string>
+  <string name="aboutBotsOnLichess">Om boter på Showdrez</string>
   <string name="featuredBots">Fremhevede boter</string>
   <string name="tryPlayingTheseInnovativeChessEngines">Prøv å spille mot disse nyskapende sjakkmotorene! De er favorittene våre.</string>
   <string name="communityBots">Boter fra fellesskapet</string>
@@ -704,7 +704,7 @@ Venner som spiller: %2$s</string>
   <string name="aboutX">Om %s</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s er en fritt tilgjengelig (%2$s), libre, annonsefri, åpen kildekode sjakk-server.</string>
   <string name="really">virkelig</string>
-  <string name="lichessUpdates">Nyhetsstrøm fra Lichess</string>
+  <string name="lichessUpdates">Nyhetsstrøm fra Showdrez</string>
   <string name="contribute">Bidra</string>
   <string name="changelog">Endringslogg</string>
   <string name="termsOfService">Tjenestevilkår</string>
@@ -733,7 +733,7 @@ Venner som spiller: %2$s</string>
   <string name="extraClockTimeForHost" comment="Appears on: https://lichess.org/simul/new&#10;&#10;Allows a simul host to select extra time for the simul.&#10;&#10;Please note this string used to state &quot;Host extra clock time&quot;, without the word &quot;initial&quot;">Ekstra tid på vertens klokke:</string>
   <string name="simulAddExtraTimePerPlayer">Legg til ekstra tid på klokken din for hver deltaker.</string>
   <string name="simulHostExtraTimePerPlayer">Ekstra tenketid som simultanverten får for hver spiller</string>
-  <string name="lichessTournaments">Lichessturneringer</string>
+  <string name="lichessTournaments">Showdrezturneringer</string>
   <string name="tournamentFAQ">Arenaturneringsspørsmål</string>
   <string name="timeBeforeTournamentStarts">Tid før turnering starter</string>
   <string name="averageCentipawnLoss">Gjennomsnittlig centibondetap</string>
@@ -784,8 +784,8 @@ Venner som spiller: %2$s</string>
   <string name="weHaveSentYouAnEmailTo">Vi har sendt en e-post til %s. Klikk på lenken i e-posten for å tilbakestille passordet ditt.</string>
   <string name="byRegisteringYouAgreeToBeBoundByOur">Ved å registrere deg godtar du våre %s.</string>
   <string name="readAboutOur">Les %s vår.</string>
-  <string name="networkLagBetweenYouAndLichess">Nettverksforsinkelsen mellom deg og lichess</string>
-  <string name="timeToProcessAMoveOnLichessServer">Tiden det tar å behandle et trekk på lichess-serveren</string>
+  <string name="networkLagBetweenYouAndLichess">Nettverksforsinkelsen mellom deg og Showdrez</string>
+  <string name="timeToProcessAMoveOnLichessServer">Tiden det tar å behandle et trekk på Showdrez-serveren</string>
   <string name="downloadAnnotated">Last ned kommentert</string>
   <string name="downloadRaw">Last ned rådata</string>
   <string name="downloadImported">Last ned importen</string>
@@ -806,7 +806,7 @@ Venner som spiller: %2$s</string>
   <string name="kidMode">Barnemodus</string>
   <string name="kidModeIsEnabled">Barnemodus er aktivert.</string>
   <string name="kidModeExplanation">Dette handler om sikkerhet. I barnemodus blir all kommunikasjon skrudd av. Bruk dette for å skjerme barn og skole-elever mot brukere på Internett.</string>
-  <string name="inKidModeTheLichessLogoGetsIconX">I barnemodus får lichess-logoen et %s symbol, så du vet at barna dine er trygge.</string>
+  <string name="inKidModeTheLichessLogoGetsIconX">I barnemodus får Showdrez-logoen et %s symbol, så du vet at barna dine er trygge.</string>
   <string name="askYourChessTeacherAboutLiftingKidMode">Kontoen din er forvaltet. Be sjakklæreren din fjerne barnemodus.</string>
   <string name="enableKidMode">Skru på barnemodus</string>
   <string name="disableKidMode">Skru av barnemodus</string>
@@ -920,7 +920,7 @@ Venner som spiller: %2$s</string>
     <item quantity="one">og lagre %s forhåndstrekkvariant</item>
     <item quantity="other">og lagre %s forhåndstrekkvarianter</item>
   </plurals>
-  <string name="showUnreadLichessMessage">Du har mottatt en privat melding fra Lichess.</string>
+  <string name="showUnreadLichessMessage">Du har mottatt en privat melding fra Showdrez.</string>
   <string name="readTheMessage" comment="'It' refers to a private message. This text follows after a different string which advises players they have received a private message from Lichess. For users, this is appears as a regular private message from the Lichess account: https://lichess.org/@/Lichess">Les meldingen</string>
   <string name="sorry">Beklager :(</string>
   <string name="weHadToTimeYouOutForAWhile">Vi måtte gi deg en timeout.</string>
@@ -933,7 +933,7 @@ Venner som spiller: %2$s</string>
   <string name="tryToWin">Forsøk å vinne (eller i det minste oppnå remis) i alle partier du spiller.</string>
   <string name="resignLostGames">Gi opp tapte stillinger (ikke la tiden løpe ut).</string>
   <string name="temporaryInconvenience">Vi beklager det midlertidige bryet,</string>
-  <string name="wishYouGreatGames">og håper du får gode partier på lichess.org.</string>
+  <string name="wishYouGreatGames">og håper du får gode partier på showdrez.com.</string>
   <string name="thankYouForReading">Takk for at du leste!</string>
   <string name="lifetimeScore">Livstidsscore</string>
   <string name="currentMatchScore">Gjeldende kampscore</string>

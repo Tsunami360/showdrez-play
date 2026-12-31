@@ -41,9 +41,9 @@
 	<string name="malwareNoneLoaded" comment="%s is 0">Učitano je %s oglasa i programa za praćenje</string>
 	<string name="malwareNoSell">Nismo prodali vaše lične podatke</string>
 	<string name="malwareNoAbuse">Nismo koristili vaš uređaj protiv vas</string>
-	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s odigranih utakmica na Lichessu u %2$s</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s odigranih utakmica na Showdrezu u %2$s</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s od njih su bili vaši.</string>
-	<string name="thanksTitle">Hvala vam što igrate na Lichess-u!</string>
+	<string name="thanksTitle">Hvala vam što igrate na Showdrez-u!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">Drago nam je što ste ovdje. Želimo vam odličan %s!</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">proveo igrajući</string>
 	<string name="shareableMostPlayedOpponent">najigraniji protivnik</string>

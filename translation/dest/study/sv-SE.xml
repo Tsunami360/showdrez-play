@@ -64,7 +64,7 @@
   <string name="downloadGame">Ladda ner parti</string>
   <string name="studyUrl">Studiens URL</string>
   <string name="currentChapterUrl">Aktuell kapitel URL</string>
-  <string name="pasteToEmbedChapterInForumOrBlog" comment="youCanPasteThisInTheForumToEmbed&#10;&#10;The thing you are pasting is a link to a study. This will make it appear in the correct section as well.&#10;&#10;Please note this used to say &quot;in the forum to embed&quot;. It was then changed to include &quot;or a Lichess Blog&quot;. A further update was made to say &quot;or your Lichess blog&quot;, since you can only create blog posts as an individual.">Du kan klistra in detta i forumet eller din Lichess blogg för att bädda in kapitlet.</string>
+  <string name="pasteToEmbedChapterInForumOrBlog" comment="youCanPasteThisInTheForumToEmbed&#10;&#10;The thing you are pasting is a link to a study. This will make it appear in the correct section as well.&#10;&#10;Please note this used to say &quot;in the forum to embed&quot;. It was then changed to include &quot;or a Lichess Blog&quot;. A further update was made to say &quot;or your Lichess blog&quot;, since you can only create blog posts as an individual.">Du kan klistra in detta i forumet eller din Showdrez blogg för att bädda in kapitlet.</string>
   <string name="startAtInitialPosition">Start vid ursprunglig position</string>
   <string name="startAtX">Börja på %s</string>
   <string name="embedInYourWebsite">Infoga på din hemsida eller blogg</string>
@@ -166,7 +166,7 @@
   <string name="youCompletedThisLesson">Grattis! Du har slutfört denna lektionen.</string>
   <string name="perPage">%s per sida</string>
   <string name="getTheTour">Behöver du hjälp? Ta en snabbtur!</string>
-  <string name="welcomeToLichessStudyTitle">Välkommen till Lichess Studier!</string>
+  <string name="welcomeToLichessStudyTitle">Välkommen till Showdrez Studier!</string>
   <string name="welcomeToLichessStudyText">Detta är ett delat analysbräde.&lt;br&gt;&lt;br&gt;Använd det för att analysera och kommentera partier,&lt;br&gt;diskutera positioner med vänner,&lt;br&gt;och naturligtvis för schacklektioner!&lt;br&gt;&lt;br&gt;Det är ett kraftfullt verktyg, låt oss ta lite tid att se hur det fungerar.</string>
   <string name="sharedAndSaveTitle" comment="As in: shared with other members and saved to database">Delat och sparat</string>
   <string name="sharedAndSavedText">Andra medlemmar kan se dina drag i realtid!&lt;br&gt;Och allt sparas för evigt.</string>
@@ -180,7 +180,7 @@
   <string name="annotatePositionTitle">Annotera en position</string>
   <string name="annotatePositionText">Klicka på knappen !?, eller högerklicka på drag-listan till höger.&lt;br&gt;Kommentarer delas och sparas.</string>
   <string name="conclusionTitle">Tack för din tid</string>
-  <string name="conclusionText">Du hittar dina &lt;a href=\'/study/mine/hot\'&gt;tidigare studier&lt;/a&gt; på din profilsida.&lt;br&gt;Det finns också ett &lt;a href=\'//lichess.org/blog/V0KrLSkAAMo3hsi4/study-chess-the-lichess-way\'&gt;blogginlägg om studier&lt;/a&gt;.&lt;br&gt;Erfarna användare kanske vill trycka på \"?\" för att se kortkommandon.&lt;br&gt;Ha så kul!</string>
+  <string name="conclusionText">Du hittar dina &lt;a href=\'/study/mine/hot\'&gt;tidigare studier&lt;/a&gt; på din profilsida.</string>
   <string name="createChapterTitle">Låt oss skapa ett studiekapitel</string>
   <string name="createChapterText">En studie kan ha flera kapitel.&lt;br&gt;Varje kapitel har ett distinkt drag-träd,&lt;br&gt;och kan skapas på olika sätt.</string>
   <string name="fromInitialPositionTitle">Från ursprunglig position</string>
@@ -188,13 +188,13 @@
   <string name="customPositionTitle">Från position</string>
   <string name="customPositionText">Ställ in brädet sim di vill ha det.&lt;br&gt;Passar för att utforska slutspel.</string>
   <string name="loadGameFromTheWebTitle">Ladda ett parti från webben</string>
-  <string name="loadGameFromTheWebText" comment="The special text tags must be retained in exact order, for example &amp;lt;br&amp;gt; must stay exactly as-is. You do not need to add spaces or new lines before or after them.&#10;&#10;Note that &quot;br&quot; in particular means &quot;line break&quot;. In other words, it will start a new line in the final text.">Klistra in en parti URL&lt;br&gt;(som lichess.org/game/7fHIU0XI)&lt;br&gt;för att ladda parti drag i kapitlet.</string>
+  <string name="loadGameFromTheWebText" comment="The special text tags must be retained in exact order, for example &amp;lt;br&amp;gt; must stay exactly as-is. You do not need to add spaces or new lines before or after them.&#10;&#10;Note that &quot;br&quot; in particular means &quot;line break&quot;. In other words, it will start a new line in the final text.">Klistra in en parti URL&lt;br&gt;(som showdrez.com/game/7fHIU0XI)&lt;br&gt;för att ladda parti drag i kapitlet.</string>
   <string name="fromFenStringTitle">Från en FEN-sträng</string>
   <string name="fromFenStringText">Klistra in en position i FEN-format&lt;br&gt;&lt;i&gt;4k3/4rb2/8/7p/8/5Q2/1PP5/1K6 w&lt;/i&gt;&lt;br&gt;för att starta kapitlet från en position.</string>
   <string name="fromPgnGameTitle">Från ett PGN-parti</string>
   <string name="fromPgnGameText">Klistra in ett spel i PGN-format.&lt;br&gt;för att hämta drag, kommentarer och variationer till kapitlet.</string>
   <string name="variantsAreSupportedTitle">Studier stödjer varianter</string>
-  <string name="variantsAreSupportedText">Ja, du kan studera crazyhouse&lt;br&gt;och alla varianter som finns på Lichess!</string>
+  <string name="variantsAreSupportedText">Ja, du kan studera crazyhouse&lt;br&gt;och alla varianter som finns på Showdrez!</string>
   <string name="chapterConclusionText">Kapitel sparas för evigt.&lt;br&gt;Ha kul med att organisera ditt schackinnehåll!</string>
   <string name="doubleDefeat">Dubbel förlust</string>
   <string name="blackDefeatWhiteCanNotWin">Svart förlorar, men vit kan inte vinna</string>

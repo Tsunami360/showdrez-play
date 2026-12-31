@@ -172,7 +172,7 @@
   <string name="annotatePositionTitle">Fazer anotações</string>
   <string name="annotatePositionText">Clique com o botão direito na lista de jogadas, ou no botão !?.&lt;br&gt;As anotações são compartilhadas e salvas.</string>
   <string name="conclusionTitle">Agradecemos seu tempo</string>
-  <string name="conclusionText">Você pode ver seus &lt;a href=\'/study/mine/hot\'&gt;estudos antigos&lt;/a&gt; no seu perfil.&lt;br&gt;Há também um &lt;a href=\'//lichess.org/blog/V0KrLSkAAMo3hsi4/study-chess-the-lichess-way\'&gt;post sobre os estudos&lt;/a&gt;.&lt;br&gt;Usuários avançados podem apertar \"?\" para ver atalhos de teclado.&lt;br&gt;Divirta-se!</string>
+  <string name="conclusionText">Você pode ver seus &lt;a href=\'/study/mine/hot\'&gt;estudos antigos&lt;/a&gt; no seu perfil.</string>
   <string name="createChapterTitle">Vamos criar um capítulo</string>
   <string name="createChapterText">Um estudo pode ter vários capítulos.&lt;br&gt;Cada um tem uma árvore de jogadas&lt;br&gt;e pode ser criado de muitas formas.</string>
   <string name="fromInitialPositionTitle">A partir da posição inicial</string>
@@ -197,4 +197,5 @@
   <string name="analyzeOnYourDevice">Analise no seu dispositivo</string>
   <string name="searchChapters">Buscar capítulos</string>
   <string name="searchGames">Buscar partidas</string>
+  <string name="loadGameFromTheWebText">Cole o endereço de uma partida&lt;br&gt;para carregar os lances no capítulo.</string>
 </resources>

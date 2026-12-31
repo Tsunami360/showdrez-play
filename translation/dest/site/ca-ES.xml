@@ -255,9 +255,9 @@
   <string name="forgotPassword">Has oblidat la contrasenya?</string>
   <string name="error.weakPassword">La contrasenya és extremadament comú i massa fàcil d\'endevinar.</string>
   <string name="error.namePassword">Si us plau, no facis servir el teu nom d\'usuari com a contrasenya.</string>
-  <string name="blankedPassword">Has fet servir la mateixa contrasenya en altres llocs web i aquest lloc ha estat compromès. Per assegurar la seguretat del vostre compte de Lichess heu d\'establir una nova contrasenya. Gràcies per la teva comprensió.</string>
-  <string name="youAreLeavingLichess">Estàs sortint de Lichess</string>
-  <string name="neverTypeYourPassword">Mai teclegis la contrasenya de Lichess en un altre lloc web!</string>
+  <string name="blankedPassword">Has fet servir la mateixa contrasenya en altres llocs web i aquest lloc ha estat compromès. Per assegurar la seguretat del vostre compte de Showdrez heu d\'establir una nova contrasenya. Gràcies per la teva comprensió.</string>
+  <string name="youAreLeavingLichess">Estàs sortint de Showdrez</string>
+  <string name="neverTypeYourPassword">Mai teclegis la contrasenya de Showdrez en un altre lloc web!</string>
   <string name="proceedToX">Continuar a %s</string>
   <string name="passwordSuggestion">No facis servir una contrasenya suggerida per algú altre. La farà servir per robar el vostre compte.</string>
   <string name="emailSuggestion">No facis server un correu electrònic suggerit per algú altre. La farà servir per robar el vostre compte.</string>
@@ -269,7 +269,7 @@
   <string name="emailSent">Hem enviat un correu electrònic a %s.</string>
   <string name="emailCanTakeSomeTime">Pot trigar una estona a arribar.</string>
   <string name="refreshInboxAfterFiveMinutes">Espera 5 minuts i refresca la bústia d\'entrada del teu correu.</string>
-  <string name="checkSpamOrJunkFolder" comment="checkSpamFolder&#10;It = The confirmation email">Si no heu rebut el vostre email de confirmació, reviseu la vostra carpeta de correu brossa. Assegureu-vos d\'indicar que els missatges de lichess són segurs i no són correu brossa així podreu estar informats de les comunicacions importants.</string>
+  <string name="checkSpamOrJunkFolder" comment="checkSpamFolder&#10;It = The confirmation email">Si no heu rebut el vostre email de confirmació, reviseu la vostra carpeta de correu brossa. Assegureu-vos d\'indicar que els missatges de Showdrez són segurs i no són correu brossa així podreu estar informats de les comunicacions importants.</string>
   <string name="sendEmailForAccountVerification">Si no pots trobar el teu correu electrònic de confirmació, envia\'ns un correu a %s i confirmarem el compte per tu.</string>
   <string name="accountConfirmed">L\'usuari %s està confirmat correctament.</string>
   <string name="accountCanLogin">Pots entrar ara com a %s.</string>
@@ -365,7 +365,7 @@
     <item quantity="one">Dona %s segon</item>
     <item quantity="other">Dona %s segons</item>
   </plurals>
-  <string name="thisAccountViolatedTos">Aquest compte ha violat els Termes de Servei de Lichess</string>
+  <string name="thisAccountViolatedTos">Aquest compte ha violat els Termes de Servei de Showdrez</string>
   <string name="openingExplorerAndTablebase">Explorador d\'obertures &amp; taula de finals</string>
   <string name="takeback">Desfés la jugada</string>
   <string name="proposeATakeback">Proposa desfer la jugada</string>
@@ -555,7 +555,7 @@ Amics jugant: %2$s</string>
   <string name="inlineNotation">Notació lineal</string>
   <string name="makeAStudy">Per salvaguardar i compartir, considera fer un estudi.</string>
   <string name="clearLocalData">Eliminar les dades locals</string>
-  <string name="previouslyOnLichessTV">Prèviament a Lichess TV</string>
+  <string name="previouslyOnLichessTV">Prèviament a Showdrez TV</string>
   <string name="onlinePlayers">Jugadors connectats</string>
   <string name="activePlayers">Jugadors actius</string>
   <string name="bewareTheGameIsRatedButHasNoClock">Compte, la partida és puntuada però no hi ha límit de temps!</string>
@@ -568,7 +568,7 @@ Amics jugant: %2$s</string>
   <string name="autoSwitch">Canvi automàtic</string>
   <string name="puzzles">Problemes</string>
   <string name="onlineBots">Bots en línia</string>
-  <string name="aboutBotsOnLichess">Sobre els bots a Lichess</string>
+  <string name="aboutBotsOnLichess">Sobre els bots a Showdrez</string>
   <string name="featuredBots">Bots destacats</string>
   <string name="tryPlayingTheseInnovativeChessEngines">Proveu de jugar contra aquests motors d\'escacs innovadors! Aquests són els nostres favorits.</string>
   <string name="communityBots">Bots de la comunitat</string>
@@ -707,7 +707,7 @@ Amics jugant: %2$s</string>
   <string name="aboutX">En quant a %s</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s es un servidor d\'escacs totalment gratuit creat amb codi obert, lliure (%2$s), sense publicitat.</string>
   <string name="really">realment</string>
-  <string name="lichessUpdates">Flux de Lichess</string>
+  <string name="lichessUpdates">Flux de Showdrez</string>
   <string name="contribute">Contribuïu-hi</string>
   <string name="changelog">Registre de canvis</string>
   <string name="termsOfService">Condicions del servei</string>
@@ -737,7 +737,7 @@ Amics jugant: %2$s</string>
   <string name="extraClockTimeForHost" comment="Appears on: https://lichess.org/simul/new&#10;&#10;Allows a simul host to select extra time for the simul.&#10;&#10;Please note this string used to state &quot;Host extra clock time&quot;, without the word &quot;initial&quot;">Temps extra per l\'amfitrió:</string>
   <string name="simulAddExtraTimePerPlayer">Afegir temps inicial al vostre rellotge per cada jugador que entri a la simultània.</string>
   <string name="simulHostExtraTimePerPlayer">Temps extra de l\'amfitrió per jugador</string>
-  <string name="lichessTournaments">Tornejos de Lichess</string>
+  <string name="lichessTournaments">Tornejos de Showdrez</string>
   <string name="tournamentFAQ">Torneig Arena: Preguntes Més Freqüents</string>
   <string name="timeBeforeTournamentStarts">Temps per a què comenci el torneig</string>
   <string name="averageCentipawnLoss">Pèrdua mitjana en centipeons</string>
@@ -788,8 +788,8 @@ Amics jugant: %2$s</string>
   <string name="weHaveSentYouAnEmailTo">Hem enviat un correu electrònic a %s. Clica a l\'enllaç per renovar la teva contrasenya.</string>
   <string name="byRegisteringYouAgreeToBeBoundByOur">En registrar-te,dones la teva conformitat a estar legalment obligats per el nostre %s.</string>
   <string name="readAboutOur">Llegeix sobre la nostre %s.</string>
-  <string name="networkLagBetweenYouAndLichess">Retard de la xarxa entre tu i lichess</string>
-  <string name="timeToProcessAMoveOnLichessServer">Temps per processar un moviment al servidor lichess</string>
+  <string name="networkLagBetweenYouAndLichess">Retard de la xarxa entre tu i Showdrez</string>
+  <string name="timeToProcessAMoveOnLichessServer">Temps per processar un moviment al servidor Showdrez</string>
   <string name="downloadAnnotated">Descàrrega anotada</string>
   <string name="downloadRaw">Descàrrega prima</string>
   <string name="downloadImported">Descàrrega importada</string>
@@ -810,7 +810,7 @@ Amics jugant: %2$s</string>
   <string name="kidMode">Mode infantil</string>
   <string name="kidModeIsEnabled">Mode nens activat.</string>
   <string name="kidModeExplanation">Es tracta de seguretat. En el mode nen, totes les comunicacions de la pàgina estan inhabilitades. Activa això als seus nens o alumnes, per protegir-los d\'altres usuaris d\'internet.</string>
-  <string name="inKidModeTheLichessLogoGetsIconX">En el mode nen, el logo de lichess té una icona de %s, per què sàpigues que els teus nens estan segurs.</string>
+  <string name="inKidModeTheLichessLogoGetsIconX">En el mode nen, el logo de Showdrez té una icona de %s, per què sàpigues que els teus nens estan segurs.</string>
   <string name="askYourChessTeacherAboutLiftingKidMode">El vostre compte és gestionat. Demaneu al vostre professor deixar el mode per a nens.</string>
   <string name="enableKidMode">Activar el mode de nen</string>
   <string name="disableKidMode">Desactivar el mode de nen</string>
@@ -927,7 +927,7 @@ Amics jugant: %2$s</string>
     <item quantity="one">i guardar %s línia anticipada</item>
     <item quantity="other">i guardar %s línies anticipades</item>
   </plurals>
-  <string name="showUnreadLichessMessage">Has rebut un missatge privat de Lichess.</string>
+  <string name="showUnreadLichessMessage">Has rebut un missatge privat de Showdrez.</string>
   <string name="readTheMessage" comment="'It' refers to a private message. This text follows after a different string which advises players they have received a private message from Lichess. For users, this is appears as a regular private message from the Lichess account: https://lichess.org/@/Lichess">Llegeix el missatge</string>
   <string name="sorry">Ho sentim :(</string>
   <string name="weHadToTimeYouOutForAWhile">Hem hagut de penalitzar-te una estona.</string>
@@ -940,7 +940,7 @@ Amics jugant: %2$s</string>
   <string name="tryToWin">Prova de guanyar (o al menys fer taules) cada partida.</string>
   <string name="resignLostGames">Resigna els jocs perduts (no deixis córrer el temps).</string>
   <string name="temporaryInconvenience">Disculpes per aquest inconvenient temporal</string>
-  <string name="wishYouGreatGames">i et desitgem unes grans partides a lichess.org.</string>
+  <string name="wishYouGreatGames">i et desitgem unes grans partides a showdrez.com.</string>
   <string name="thankYouForReading">Gràcies per la teva lectura!</string>
   <string name="lifetimeScore">Valoració total de sempre</string>
   <string name="currentMatchScore">Valoració actual de partides</string>
@@ -986,7 +986,7 @@ Amics jugant: %2$s</string>
   <string name="congratsYouWon">Felicitats, has guanyat!</string>
   <string name="gameVsX">Partida vs %1$s</string>
   <string name="resVsX">%1$s vs %2$s</string>
-  <string name="lostAgainstTOSViolator">Has perdut contra algú que ha violat les CDS de Lichess</string>
+  <string name="lostAgainstTOSViolator">Has perdut contra algú que ha violat les CDS de Showdrez</string>
   <string name="refundXpointsTimeControlY">Reemborsament: %1$s %2$s punts.</string>
   <string name="timeAlmostUp">El temps quasi s\'ha exhaurit!</string>
   <string name="clickToRevealEmailAddress">[Clica per a mostrar l\'adreça de correu electrònic]</string>

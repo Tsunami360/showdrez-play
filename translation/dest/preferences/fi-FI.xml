@@ -64,8 +64,8 @@
   <string name="notifyTournamentStartReminders" comment="notifyTournamentSoon&#10;&#10;A notification setting - notifies players if a tournament is starting soon.">Muistutukset turnausten alkamisesta</string>
   <string name="notifyBroadcasts">Lähetykset</string>
   <string name="notifyTimeAlarm">Kirjeshakkipelin aika loppumassa</string>
-  <string name="notifyBell">Kilahtava ilmoitus Lichessissä</string>
-  <string name="notifyPush">Laitteen ilmoitus, kun et ole Lichessissä</string>
+  <string name="notifyBell">Kilahtava ilmoitus Showdrezissä</string>
+  <string name="notifyPush">Laitteen ilmoitus, kun et ole Showdrezissä</string>
   <string name="notifyWeb">Selain</string>
   <string name="notifyDevice">Laite</string>
   <string name="bellNotificationSound">Ilmoitusten kilahdusääni</string>

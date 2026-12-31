@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="contact">Контакт</string>
-  <string name="contactLichess">Контактирајте Lichess</string>
+  <string name="contactLichess">Контактирајте Showdrez</string>
   <string name="whatCanWeHelpYouWith">Како Вам можемо помоћи?</string>
   <string name="visitThisPage">Посетите ову страницу да решите проблем</string>
   <string name="iCantLogIn">Не могу се пријавити</string>
@@ -12,8 +12,8 @@
   <string name="lost2FA">Изгубио/ла сам приступ мојим кодовима за двофакторску аутентикацију</string>
   <string name="doPasswordReset">Промени своју лозинку да уклониш своју другофакторску</string>
   <string name="accountSupport">Потребна ми је подршка за налог</string>
-  <string name="wantTitle">Желим моје звање приказано на Lichess-у</string>
-  <string name="visitTitleConfirmation">Како би приказао/ла своје звање на твом Lichess профилу и учестовавао/ла у Титулованим Аренама, посети страницу за потврђивање звања</string>
+  <string name="wantTitle">Желим моје звање приказано на Showdrez-у</string>
+  <string name="visitTitleConfirmation">Како би приказао/ла своје звање на твом Showdrez профилу и учестовавао/ла у Титулованим Аренама, посети страницу за потврђивање звања</string>
   <string name="wantCloseAccount">Желим да затворим мој налог</string>
   <string name="closeYourAccount">Можеш затворити свој налог на овој страници</string>
   <string name="doNotAskByEmail">Немој нас питати преко имејла да затворимо налог, нећемо то урадити.</string>
@@ -33,10 +33,10 @@
   <string name="doNotMessageModerators">Молимо да не шаљеш директне поруке модераторима.</string>
   <string name="onlyReports">Једино је пријављивање играча кроз образац за пријаву ефикасно.</string>
   <string name="wantReportBug">Желим да пријавим грешку</string>
-  <string name="reportBugInForum">У Lichess Повратне информације делу форума</string>
-  <string name="reportWebsiteIssue">Као проблем Lichess сајта на GitHub-у</string>
-  <string name="reportMobileIssue">Као проблем Lichess мобилне апликације на GitHub-у</string>
-  <string name="reportBugInDiscord">У Lichess Дискорд серверу</string>
+  <string name="reportBugInForum">У Showdrez Повратне информације делу форума</string>
+  <string name="reportWebsiteIssue">Као проблем Showdrez сајта на GitHub-у</string>
+  <string name="reportMobileIssue">Као проблем Showdrez мобилне апликације на GitHub-у</string>
+  <string name="reportBugInDiscord">У Showdrez Дискорд серверу</string>
   <string name="howToReportBug">Молимо да опишеш како грешка изгледа, шта си уместо грешке очекивао/ла да се деси и кораке да се грешка репродукује.</string>
   <string name="illegalPawnCapture">Неправилно узимање пешака</string>
   <string name="calledEnPassant">Зове се \"ан пасан\" и једно је од правила шаха.</string>
@@ -63,11 +63,11 @@
   <string name="collaboration">Сарадња, легално, комерцијално</string>
   <string name="monetizing">Монетизовање Lichess-а</string>
   <string name="buyingLichess">Куповина Lichess-а</string>
-  <string name="authorizationToUse">Дозвола за коришћење Lichess-а</string>
-  <string name="welcomeToUse">Дозвољено ти је да користиш Lichess за твоју активност, чак и комерцијалну.</string>
-  <string name="videosAndBooks">Можеш га приказивати у својим снимцима, или штампати слике екрана Lichess-а у својим књигама.</string>
+  <string name="authorizationToUse">Дозвола за коришћење Showdrez-а</string>
+  <string name="welcomeToUse">Дозвољено ти је да користиш Showdrez за твоју активност, чак и комерцијалну.</string>
+  <string name="videosAndBooks">Можеш га приказивати у својим снимцима, или штампати слике екрана Showdrez-а у својим књигама.</string>
   <string name="creditAppreciated">Признање је добродошло али није обавезно.</string>
   <string name="noneOfTheAbove">Ништа од наведеног</string>
   <string name="sendEmailAt">Пошаљи нам имејл на %s.</string>
-  <string name="explainYourRequest">Молимо да објасниш свој захтев јасно и темељно. Наведи своје Lichess корисничко име и било какву информацију која би нам помогла да ти помогнемо.</string>
+  <string name="explainYourRequest">Молимо да објасниш свој захтев јасно и темељно. Наведи своје Showdrez корисничко име и било какву информацију која би нам помогла да ти помогнемо.</string>
 </resources>

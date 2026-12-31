@@ -255,9 +255,9 @@
   <string name="forgotPassword">Unohditko salasanasi?</string>
   <string name="error.weakPassword">Tämä salasana on erittäin yleinen ja liian helppo arvata.</string>
   <string name="error.namePassword">Älä laita salasanaksesi käyttäjänimeäsi.</string>
-  <string name="blankedPassword">Olet käyttänyt samaa salasanaa toisella sivustolla, ja kyseinen sivusto on vaarantunut. Sinun on asetettava uusi salasana Lichess-tunnuksesi turvallisuuden varmistamiseksi. Kiitokset ymmärtäväisyydestäsi.</string>
-  <string name="youAreLeavingLichess">Olet poistumassa Lichessistä</string>
-  <string name="neverTypeYourPassword">Älä koskaan kirjoita Lichess-salasanaasi toiselle sivustolle!</string>
+  <string name="blankedPassword">Olet käyttänyt samaa salasanaa toisella sivustolla, ja kyseinen sivusto on vaarantunut. Sinun on asetettava uusi salasana Showdrez-tunnuksesi turvallisuuden varmistamiseksi. Kiitokset ymmärtäväisyydestäsi.</string>
+  <string name="youAreLeavingLichess">Olet poistumassa Showdrezistä</string>
+  <string name="neverTypeYourPassword">Älä koskaan kirjoita Showdrez-salasanaasi toiselle sivustolle!</string>
   <string name="proceedToX">Siirry %s</string>
   <string name="passwordSuggestion">Älä ota käyttöön jonkun toisen ehdottamaa salasanaa. Hän voi varastaa sen avulla käyttäjätunnuksesi.</string>
   <string name="emailSuggestion">Älä ota käyttöön jonkun toisen ehdottamaa sähköpostiosoitetta. Hän voi varastaa sen avulla käyttäjätunnuksesi.</string>
@@ -269,7 +269,7 @@
   <string name="emailSent">Olemme lähettäneet sähköpostin osoitteeseen %s.</string>
   <string name="emailCanTakeSomeTime">Sähköpostin saapuminen voi kestää jonkin aikaa.</string>
   <string name="refreshInboxAfterFiveMinutes">Odota 5 minuuttia ja päivitä sähköpostin saapuneet-kansio.</string>
-  <string name="checkSpamOrJunkFolder" comment="checkSpamFolder&#10;It = The confirmation email">Jos et saa vahvistussähköpostia, tarkista roskapostikansiosi. Muista luokitella lichess.org-osoitteesta tulevat viestit turvallisiksi ja \"ei roskapostiksi\", jotta voit pysyä ajan tasalla tärkeistä viesteistä.</string>
+  <string name="checkSpamOrJunkFolder" comment="checkSpamFolder&#10;It = The confirmation email">Jos et saa vahvistussähköpostia, tarkista roskapostikansiosi. Muista luokitella showdrez.com-osoitteesta tulevat viestit turvallisiksi ja \"ei roskapostiksi\", jotta voit pysyä ajan tasalla tärkeistä viesteistä.</string>
   <string name="sendEmailForAccountVerification">Jos et löydä vahvistussähköpostia, lähetä meille sähköposti osoitteeseen %s, niin me vahvistamme käyttäjätunnuksesi.</string>
   <string name="accountConfirmed">Käyttäjän %s vahvistaminen onnistui.</string>
   <string name="accountCanLogin">Voit nyt kirjautua sisään tunnuksella %s.</string>
@@ -369,7 +369,7 @@
     <item quantity="one">Anna %s sekuntia</item>
     <item quantity="other">Anna %s sekuntia</item>
   </plurals>
-  <string name="thisAccountViolatedTos">Tämä käyttäjätunnus rikkoi Lichessin käyttöehtoja</string>
+  <string name="thisAccountViolatedTos">Tämä käyttäjätunnus rikkoi Showdrezin käyttöehtoja</string>
   <string name="openingExplorerAndTablebase">Avausselain ja loppupelitietokanta</string>
   <string name="takeback">Peruuta siirto</string>
   <string name="proposeATakeback">Pyydä siirron peruutusta</string>
@@ -558,7 +558,7 @@ Kavereita pelaamassa: %2$s</string>
   <string name="inlineNotation">Rivinsisäinen kommentointi</string>
   <string name="makeAStudy">Tallenna analyysisi tutkielmaksi, jos haluat säilyttää sen tai jakaa sen muiden kanssa.</string>
   <string name="clearLocalData">Tyhjennä paikalliset tiedot</string>
-  <string name="previouslyOnLichessTV">Viimeksi Lichess TV:ssä</string>
+  <string name="previouslyOnLichessTV">Viimeksi Showdrez TV:ssä</string>
   <string name="onlinePlayers">Paikalla olevat pelaajat</string>
   <string name="activePlayers">Aktiiviset pelaajat</string>
   <string name="bewareTheGameIsRatedButHasNoClock">Huomaa, että peli on pisteytetty, vaikka siinä ei olekaan aikarajoitetta!</string>
@@ -571,7 +571,7 @@ Kavereita pelaamassa: %2$s</string>
   <string name="autoSwitch">Automaattinen siirtyminen</string>
   <string name="puzzles">Tehtävät</string>
   <string name="onlineBots">Online-botit</string>
-  <string name="aboutBotsOnLichess">Tietoa boteista Lichessissä</string>
+  <string name="aboutBotsOnLichess">Tietoa boteista Showdrezissä</string>
   <string name="featuredBots">Botit näytteillä</string>
   <string name="tryPlayingTheseInnovativeChessEngines">Kokeilepa pelata näitä innovatiivisia shakkitietokoneita vastaan! Ne ovat suosikkejamme.</string>
   <string name="communityBots">Yhteisön botit</string>
@@ -710,7 +710,7 @@ Kavereita pelaamassa: %2$s</string>
   <string name="aboutX">Tietoa %sistä</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s on ilmainen (%2$s), vapaa ja mainokseton avoimen lähdekoodin shakkipalvelin.</string>
   <string name="really">oikeasti</string>
-  <string name="lichessUpdates">Lichess-syöte</string>
+  <string name="lichessUpdates">Showdrez-syöte</string>
   <string name="contribute">Osallistu</string>
   <string name="changelog">Muutosloki</string>
   <string name="termsOfService">Käyttöehdot</string>
@@ -740,7 +740,7 @@ Kavereita pelaamassa: %2$s</string>
   <string name="extraClockTimeForHost" comment="Appears on: https://lichess.org/simul/new&#10;&#10;Allows a simul host to select extra time for the simul.&#10;&#10;Please note this string used to state &quot;Host extra clock time&quot;, without the word &quot;initial&quot;">Lisäaika isännän kellossa:</string>
   <string name="simulAddExtraTimePerPlayer">Lisää alussa kelloosi aikaa jokaista simultaaniin liittyvää pelaajaa kohden.</string>
   <string name="simulHostExtraTimePerPlayer">Lisää jokaista pelaajaa kohden isännän kelloon lisää aikaa</string>
-  <string name="lichessTournaments">Lichessin turnaukset</string>
+  <string name="lichessTournaments">Showdrezin turnaukset</string>
   <string name="tournamentFAQ">Areenaturnausten FAQ</string>
   <string name="timeBeforeTournamentStarts">Aika ennen turnauksen alkua</string>
   <string name="averageCentipawnLoss">Keskimääräinen sadasosasotilaan menetys</string>
@@ -789,9 +789,9 @@ Kavereita pelaamassa: %2$s</string>
   <string name="checkAllEmailFolders">Tarkista kaikki roskaposti-, spam- ja muut kansiot</string>
   <string name="verifyYourAddress">Tarkista, että %s on sinun sähköpostiosoitteesi</string>
   <string name="weHaveSentYouAnEmailTo">Olemme lähettäneet sähköpostiviestin osoitteeseen %s. Klikkaa viestissä olevaa linkkiä nollataksesi salasanasi.</string>
-  <string name="byRegisteringYouAgreeToBeBoundByOur">Rekisteröitymällä hyväksyt Lichessin %s ja sitoudut noudattamaan niitä.</string>
+  <string name="byRegisteringYouAgreeToBeBoundByOur">Rekisteröitymällä hyväksyt Showdrezin %s ja sitoudut noudattamaan niitä.</string>
   <string name="readAboutOur">Lue lisää %s.</string>
-  <string name="networkLagBetweenYouAndLichess">Verkkoviive sinun ja lichessin välillä</string>
+  <string name="networkLagBetweenYouAndLichess">Verkkoviive sinun ja Showdrezin välillä</string>
   <string name="timeToProcessAMoveOnLichessServer">Palvelimen siirtojen käsittelyyn vaatima aika</string>
   <string name="downloadAnnotated">Lataa kommenttien kanssa</string>
   <string name="downloadRaw">Lataa ilman kommentteja</string>
@@ -813,7 +813,7 @@ Kavereita pelaamassa: %2$s</string>
   <string name="kidMode">Lapsitila</string>
   <string name="kidModeIsEnabled">Lapsitila on käytössä.</string>
   <string name="kidModeExplanation">Turvallisuusasia. Lapsitilassa kaikki kommunikointi sivustolla on pois käytöstä. Käytä tätä suojaamaan lasta tai koululaista muilta internetin käyttäjiltä.</string>
-  <string name="inKidModeTheLichessLogoGetsIconX">Lapsitilassa Lichessin logoon liitetään %s-kuvake, josta tiedät lastesi olevan turvassa.</string>
+  <string name="inKidModeTheLichessLogoGetsIconX">Lapsitilassa Showdrezin logoon liitetään %s-kuvake, josta tiedät lastesi olevan turvassa.</string>
   <string name="askYourChessTeacherAboutLiftingKidMode">Käyttäjätunnuksesi on hallinnassa. Lapsitilan poistoa voit pyytää shakkiopettajaltasi.</string>
   <string name="enableKidMode">Lapsitila käyttöön</string>
   <string name="disableKidMode">Lapsitila käytöstä</string>
@@ -930,7 +930,7 @@ Kavereita pelaamassa: %2$s</string>
     <item quantity="one">ja tallenna %s esisiirtolinja</item>
     <item quantity="other">ja tallenna %s esisiirtolinjaa</item>
   </plurals>
-  <string name="showUnreadLichessMessage">Olet saanut henkilökohtaisen viestin Lichessiltä.</string>
+  <string name="showUnreadLichessMessage">Olet saanut henkilökohtaisen viestin Showdreziltä.</string>
   <string name="readTheMessage" comment="'It' refers to a private message. This text follows after a different string which advises players they have received a private message from Lichess. For users, this is appears as a regular private message from the Lichess account: https://lichess.org/@/Lichess">Lue viesti</string>
   <string name="sorry">Pahoittelumme :(</string>
   <string name="weHadToTimeYouOutForAWhile">Meidän täytyi komentaa sinut jäähylle hetkeksi.</string>
@@ -943,7 +943,7 @@ Kavereita pelaamassa: %2$s</string>
   <string name="tryToWin">Yritä voittaa (tai edes pelata tasan) jokainen pelisi.</string>
   <string name="resignLostGames">Luovuta hävityt pelit (äläkä anna ajan kulua loppuun).</string>
   <string name="temporaryInconvenience">Pahoittelemme tilapäistä harmia,</string>
-  <string name="wishYouGreatGames">ja toivotamme hyviä pelejä lichess.org -sivustolla.</string>
+  <string name="wishYouGreatGames">ja toivotamme hyviä pelejä showdrez.com -sivustolla.</string>
   <string name="thankYouForReading">Kiitos, että luit tämän!</string>
   <string name="lifetimeScore">Kaikkien aikojen yhteistilanne</string>
   <string name="currentMatchScore">Nykyisen ottelun tilanne</string>
@@ -989,7 +989,7 @@ Kavereita pelaamassa: %2$s</string>
   <string name="congratsYouWon">Onnittelut, sinä voitit!</string>
   <string name="gameVsX">Peli käyttäjää %1$s vastaan</string>
   <string name="resVsX">%1$s vastaan %2$s</string>
-  <string name="lostAgainstTOSViolator">Olet hävinnyt Lichessin käyttöehtoja rikkoneelle henkilölle</string>
+  <string name="lostAgainstTOSViolator">Olet hävinnyt Showdrezin käyttöehtoja rikkoneelle henkilölle</string>
   <string name="refundXpointsTimeControlY">Hyvitys: %1$s %2$s vahvuuslukupistettä.</string>
   <string name="timeAlmostUp">Aika on melkein lopussa!</string>
   <string name="clickToRevealEmailAddress">[Paljasta sähköpostiosoite napsauttamalla tästä]</string>

@@ -78,9 +78,9 @@
 	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s partidas xogadas en Liches no %2$s</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s delas son as túas.</string>
 	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">ti</string>
-	<string name="thanksTitle">Grazas por xogar no Lichess!</string>
+	<string name="thanksTitle">Grazas por xogar no Showdrez!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">Aledámonos de que esteas aquí. Que teñas un bo %s!</string>
-	<string name="shareableTitleLichess" comment="%s is the current year">O meu Resumo do ano %s en Lichess</string>
+	<string name="shareableTitleLichess" comment="%s is the current year">O meu Resumo do ano %s en Showdrez</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">tempo xogando</string>
 	<string name="shareableMostPlayedOpponent">con quen máis xogaches</string>
 	<string name="shareableFavouriteVariant">variante favorita</string>
@@ -125,6 +125,6 @@
 	<string name="donateNoWorries">Non te preocupes! Calquera forma de apoio dende a comunidade é vital pra nós, e iso inclúe o simple feito de estares aquí.</string>
 	<string name="donateReplay">Volver reproducir o meu resumo</string>
 	<string name="donateChangedMyMind">Cambiei de idea</string>
-	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">O teu Resumo Anual de Lichess</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">O teu Resumo Anual de Showdrez</string>
 	<string name="recapReady" comment="%s is the year of the recap">O teu resumo do %s está listo!</string>
 </resources>

@@ -75,10 +75,10 @@
 	<string name="malwarePaywalls" comment="Label of something Lichess blocks or doesn't do">Pullik obuna</string>
 	<string name="malwareNoSell">Biz sizni şaxsiy maʼlumotlaringizni sotmadik</string>
 	<string name="malwareNoAbuse">Biz sizni qurilmangizni sizga qarşi işlatmadik</string>
-	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">Lichessʼda %2$s‑yilda %1$s ta öyin öynaldi</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">Showdrezʼda %2$s‑yilda %1$s ta öyin öynaldi</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">Ulardan %s sizniki edi.</string>
 	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">siz</string>
-	<string name="thanksTitle">Lichessʼda öynaganingiz uçun rahmat!</string>
+	<string name="thanksTitle">Showdrezʼda öynaganingiz uçun rahmat!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">Bu yerda ekanligingiz bilan mamnunmiz. %s‑yilingiz maroqli ötsin!</string>
 	<string name="shareableTitleLichess" comment="%s is the current year">Mening %s-yil yakunlarim</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">vaqt öynadingiz</string>
@@ -96,10 +96,10 @@
 		<item quantity="one">Bu yil Lichessʼda taxminan %s minut öynadingiz!</item>
 		<item quantity="other">Bu yil Lichessʼda taxminan %s minut öynadingiz!</item>
 	</plurals>
-	<string name="donateConsiderMonthly" comment="%s is a duration e.g. '5 minutes'">Agar ular sizga manzur bölgan bölsa, har oy Lichessʼning %s uzluksiz işlaşini taʼminlaş uçun donat qiliş haqida öylab köring:</string>
-	<string name="donateConsiderOnce" comment="%s is a duration e.g. '60 minutes'">Agar ular sizga manzur bölgan bölsa, Lichessʼning %s uzluksiz işlaşini taʼminlaş uçun donat qiliş haqida öylab köring:</string>
-	<string name="donateConsiderMonthlyNoGames" comment="For players who did not play this year. %s is a duration e.g. '5 minutes'">Har oy Lichessʼning %s uzluksiz işlaşini taʼminlaş uçun donat qiliş haqida öylab köring:</string>
-	<string name="donateConsiderOnceNoGames" comment="For players who did not play this year. %s is a duration e.g. '60 minutes'">Lichessʼning %s uzluksiz işlaşini taʼminlaş uçun donat qiliş haqida öylab köring:</string>
+	<string name="donateConsiderMonthly" comment="%s is a duration e.g. '5 minutes'">Agar ular sizga manzur bölgan bölsa, har oy Showdrezʼning %s uzluksiz işlaşini taʼminlaş uçun donat qiliş haqida öylab köring:</string>
+	<string name="donateConsiderOnce" comment="%s is a duration e.g. '60 minutes'">Agar ular sizga manzur bölgan bölsa, Showdrezʼning %s uzluksiz işlaşini taʼminlaş uçun donat qiliş haqida öylab köring:</string>
+	<string name="donateConsiderMonthlyNoGames" comment="For players who did not play this year. %s is a duration e.g. '5 minutes'">Har oy Showdrezʼning %s uzluksiz işlaşini taʼminlaş uçun donat qiliş haqida öylab köring:</string>
+	<string name="donateConsiderOnceNoGames" comment="For players who did not play this year. %s is a duration e.g. '60 minutes'">Showdrezʼning %s uzluksiz işlaşini taʼminlaş uçun donat qiliş haqida öylab köring:</string>
 	<plurals name="donateMinutesOfUptimePerMonth" comment="%s is a number of minutes, possibly with decimals e.g. 2.5">
 		<item quantity="one">Oyiga %s minut uzluksiz işlaş vaqti</item>
 		<item quantity="other">Oyiga %s minut uzluksiz işlaş vaqti</item>

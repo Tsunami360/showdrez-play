@@ -97,12 +97,12 @@
 	<string name="malwarePaywalls" comment="Label of something Lichess blocks or doesn't do">Платный доступ</string>
 	<string name="malwareNoSell">Мы не продавали ваши персональные данные</string>
 	<string name="malwareNoAbuse">Мы не использовали ваше устройство против вас</string>
-	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s партий сыграно на Lichess в %2$s году</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s партий сыграно на Showdrez в %2$s году</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s из них были вашими.</string>
 	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">вы</string>
-	<string name="thanksTitle">Спасибо вам за время, проведённое на Lichess!</string>
+	<string name="thanksTitle">Спасибо вам за время, проведённое на Showdrez!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">Мы рады, что вы здесь. Желаем вам отличного %s года!</string>
-	<string name="shareableTitleLichess" comment="%s is the current year">Мой %s обзор Lichess</string>
+	<string name="shareableTitleLichess" comment="%s is the current year">Мой %s обзор Showdrez</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">проведённого времени</string>
 	<string name="shareableMostPlayedOpponent">соперник по большинству партий</string>
 	<string name="shareableFavouriteVariant">любимый вариант</string>
@@ -155,6 +155,6 @@
 	<string name="donateNoWorries">Не беспокойтесь! Для нас жизненно важна любая поддержка со стороны сообщества, в том числе просто присутствие здесь.</string>
 	<string name="donateReplay">Переиграть мой сборник</string>
 	<string name="donateChangedMyMind">Передумал</string>
-	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Ваш сборник Lichess</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Ваш сборник Showdrez</string>
 	<string name="recapReady" comment="%s is the year of the recap">Ваши итоги %s года готовы!</string>
 </resources>

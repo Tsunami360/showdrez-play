@@ -2,8 +2,8 @@
 <resources>
   <string name="logInAsUsername">Komenci seancon kiel %s</string>
   <string name="welcome">Bonvenon!</string>
-  <string name="welcomeToLichess">Bonvenon al lichess.org!</string>
-  <string name="welcomeToLichessX">Bonvenon al Lichess, %s!</string>
+  <string name="welcomeToLichess">Bonvenon al showdrez.com!</string>
+  <string name="welcomeToLichessX">Bonvenon al Showdrez, %s!</string>
   <string name="verifyYourAccount">Konfirmu vian konton</string>
   <string name="thisIsYourProfilePage">Ĉi tiu estas via profilpaĝon.</string>
   <string name="enabledKidModeSuggestion">Ĉu infano uzos ĉi tiun konton? Vi eble volas ebligi %s.</string>
@@ -12,9 +12,9 @@
   <string name="improveWithChessTacticsPuzzles">Pliboniĝu per ŝakaj taktikaj puzloj.</string>
   <string name="playTheArtificialIntelligence">Ludu kontraŭ la artefaritan intelekton.</string>
   <string name="playOpponentsFromAroundTheWorld">Ludu kontraŭ kontraŭulojn de la tuta mondo.</string>
-  <string name="followYourFriendsOnLichess">Sekvu viajn geamikojn sur Lichess.</string>
+  <string name="followYourFriendsOnLichess">Sekvu viajn geamikojn sur Showdrez.</string>
   <string name="playInTournaments">Ludu en turniroj.</string>
   <string name="learnFromXAndY">Lernu de %1$s kaj %2$s.</string>
-  <string name="configureLichess">Agordu Lichess laŭ via plaĉo.</string>
+  <string name="configureLichess">Agordu Showdrez laŭ via plaĉo.</string>
   <string name="exploreTheSiteAndHaveFun">Esploru la retpaĝon kaj amuziĝu :)</string>
 </resources>

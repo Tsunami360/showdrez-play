@@ -71,12 +71,12 @@
 	<string name="malwarePaywalls" comment="Label of something Lichess blocks or doesn't do">Betalingsmurar</string>
 	<string name="malwareNoSell">Vi har ikkje selt personopplysningane dine</string>
 	<string name="malwareNoAbuse">Vi har ikkje brukt eininga di mot deg</string>
-	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s parti er spelt på Lichess i %2$s</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s parti er spelt på Showdrez i %2$s</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s av partia var dine.</string>
 	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">du</string>
-	<string name="thanksTitle">Takk for at du spela på Lichess!</string>
+	<string name="thanksTitle">Takk for at du spela på Showdrez!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">Vi er glade for at du er her. Ha eit flott %s!</string>
-	<string name="shareableTitleLichess" comment="%s is the current year">Mitt Lichess-år %s</string>
+	<string name="shareableTitleLichess" comment="%s is the current year">Mitt Showdrez-år %s</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">total speletid</string>
 	<string name="shareableMostPlayedOpponent">mest spelte motspelar</string>
 	<string name="shareableFavouriteVariant">favorittvariant</string>
@@ -87,7 +87,7 @@
 		<item quantity="other">%s sjakknøtter løyst</item>
 	</plurals>
 	<string name="donateOneMoreThing">Ein sak til…</string>
-	<string name="donateAlreadyPatron">Du er allereie Lichess-patron. Takk! Ein sak til …</string>
+	<string name="donateAlreadyPatron">Du er allereie Showdrez-patron. Takk! Ein sak til …</string>
 	<plurals name="donateYouPlayedMinutes" comment="%s is the number of minutes the user played this year">
 		<item quantity="one">I år spelte du rundt %s minutt på Lichess!</item>
 		<item quantity="other">I år spelte du rundt %s minutt på Lichess!</item>

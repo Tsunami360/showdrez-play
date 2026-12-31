@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="lichessCoaches">Тренеры Lichess</string>
-  <string name="lichessCoach">Тренер Lichess</string>
+  <string name="lichessCoaches">Тренеры Showdrez</string>
+  <string name="lichessCoach">Тренер Showdrez</string>
   <string name="areYouCoach">Вы файный тренер и вы маєте %s?</string>
   <string name="nmOrFideTitle" comment="nmOrFideTitle&#10;&#10;Part of sentence &quot;Are you a great chess coach with a NM or FIDE title?&quot;&#10;&#10;The text links to our title verification page: https://lichess.org/help/master">націоналноє вадь FIDE званя</string>
   <string name="confirmTitle">Потвердіт своє званя и мы перепозираєме вашу заяву.</string>
@@ -13,10 +13,10 @@
   <string name="accepting">Принимаву ученику</string>
   <string name="notAccepting">Раз не принимаву ученику</string>
   <string name="xCoachesStudents">%s учит бавити шахматы</string>
-  <string name="viewXProfile">Побзирати профіл %s в Lichess</string>
+  <string name="viewXProfile">Побзирати профіл %s в Showdrez</string>
   <string name="sendPM">Написати пріватно</string>
   <string name="aboutMe">За мене</string>
   <string name="youtubeVideos">Відео на YouTube</string>
   <string name="lastLogin">Послідньый вход</string>
-  <string name="lichessRating">Рейтінґ Lichess</string>
+  <string name="lichessRating">Рейтінґ Showdrez</string>
 </resources>

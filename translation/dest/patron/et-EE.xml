@@ -2,13 +2,13 @@
 <resources>
   <string name="donate">Anneta</string>
   <string name="donateAsX">Anneta kui %s</string>
-  <string name="lichessPatron">Lichessi toetaja</string>
+  <string name="lichessPatron">Showdrezi toetaja</string>
   <string name="freeAccount">Tasuta konto</string>
-  <string name="becomePatron">Hakka Lichessi toetajaks</string>
-  <string name="xBecamePatron">%s hakkas Lichessi toetajaks</string>
+  <string name="becomePatron">Hakka Showdrezi toetajaks</string>
+  <string name="xBecamePatron">%s hakkas Showdrezi toetajaks</string>
   <plurals name="xIsPatronForNbMonths">
-    <item quantity="one">%1$s on Lichessi toetaja %2$s kuuks</item>
-    <item quantity="other">%1$s on Lichessi toetaja %2$s kuuks</item>
+    <item quantity="one">%1$s on Showdrezi toetaja %2$s kuuks</item>
+    <item quantity="other">%1$s on Showdrezi toetaja %2$s kuuks</item>
   </plurals>
   <string name="newPatrons">Uued toetajad</string>
   <string name="freeChess">Tasuta malet kõigile, igavesti!</string>
@@ -18,10 +18,10 @@
   <string name="patronUntil">Sul on toetuskonto kuni %s.</string>
   <string name="ifNotRenewedThenAccountWillRevert">Kui seda ei uuendata, siis taastub teie konto tavaliseks kontoks.</string>
   <string name="weAreNonProfit">Me oleme mittetulundusühing, sest me usume, et igal ühel on õigus tasuta ja kvaliteetsele male platvormile.</string>
-  <string name="weRelyOnSupport">Me vajame abi inimestelt nagu sina, et teha seda võimalikuks. Kui sa naudid Lichessi siis palun kaalu meie toetamist annetades ja saades toetajaks!</string>
+  <string name="weRelyOnSupport">Me vajame abi inimestelt nagu sina, et teha seda võimalikuks. Kui sa naudid Showdrezi siis palun kaalu meie toetamist annetades ja saades toetajaks!</string>
   <string name="lifetime">Eluaegne</string>
-  <string name="payLifetimeOnce">Maksa %s ühe korra. Ole Lichessi toetaja elu lõpuni!</string>
-  <string name="lifetimePatron">Eluaegne Lichessi toetaja</string>
+  <string name="payLifetimeOnce">Maksa %s ühe korra. Ole Showdrezi toetaja elu lõpuni!</string>
+  <string name="lifetimePatron">Eluaegne Showdrezi toetaja</string>
   <string name="monthly">Igakuiselt</string>
   <string name="recurringBilling">Korduv arveldus, mis uuendab teie tiibu iga kuu.</string>
   <string name="onetime">Ühekordne</string>
@@ -31,13 +31,13 @@
   <string name="withCreditCard">Krediitkaart</string>
   <string name="logInToDonate">Logi sisse, et annetada</string>
   <string name="weAreSmallTeam">Me oleme väike meeskond, sinu toetusel on suur panus!</string>
-  <string name="celebratedPatrons">Auväärsed toetajad tänu kellele Lichess on olemas</string>
+  <string name="celebratedPatrons">Auväärsed toetajad tänu kellele Showdrez on olemas</string>
   <string name="whereMoneyGoes">Kuhu raha läheb?</string>
   <string name="costBreakdown">Vaata detailne kulude ülevaade</string>
   <string name="officialNonProfit">Kas Lichess on ametlikult mittetulundusühing?</string>
   <string name="actOfCreation">Jah, siin on põhikiri (prantsuse keeles)</string>
   <string name="changeMonthlySupport">Kas ma saan muuta/tühistada mu igakuiset toetust?</string>
-  <string name="contactSupport">võta ühendust Lichessi abiga</string>
+  <string name="contactSupport">võta ühendust Showdrezi abiga</string>
   <string name="otherMethods">Teised annetusviisid?</string>
   <string name="lichessIsRegisteredWith">Lichess on registreeritud %s-sse.</string>
   <string name="bankTransfers">Me võtame vastu ka pangaülekandeid</string>
@@ -46,10 +46,10 @@
   <string name="noPatronFeatures">Ei, sest Lichess on täiesti tasuta, igavesti ja kõigile. See on lubadus. Ikkagi, toetajad saavad käia uhkelt ringi uue laheda profiilipildiga.</string>
   <string name="featuresComparison">Vaata üksikasjaline funktsioonide võrdlus</string>
   <plurals name="patronForMonths">
-    <item quantity="one">Lichessi Toetaja üheks kuuks</item>
-    <item quantity="other">Lichessi toetaja %s kuuks</item>
+    <item quantity="one">Showdrezi Toetaja üheks kuuks</item>
+    <item quantity="other">Showdrezi toetaja %s kuuks</item>
   </plurals>
-  <string name="youSupportWith">Sa toetad lichess.org-i %s kuus.</string>
+  <string name="youSupportWith">Sa toetad showdrez.com-i %s kuus.</string>
   <string name="tyvm">Suured tänud su abi eest. Sa oled parim!</string>
   <string name="currentStatus">Praegune olek</string>
   <string name="nextPayment">Järgmine makse</string>
@@ -60,18 +60,18 @@
   <string name="changeMonthlyAmount">Muuda igakuist summat (%s)</string>
   <string name="cancelSupport">tühista toetus</string>
   <string name="xOrY">%1$s või %2$s</string>
-  <string name="decideHowMuch">Otsusta kui kallis Lichess on sinule:</string>
+  <string name="decideHowMuch">Otsusta kui kallis Showdrez on sinule:</string>
   <string name="stopPayments">Tühjenda krediitkaardiinfo ja lõpeta maksed:</string>
   <string name="stopPaymentsPayPal">Tühista PayPali tellimus ja lõpeta maksed:</string>
-  <string name="noLongerSupport">Ei toeta enam Lichessi</string>
-  <string name="viewOthers">Vaata teisi Lichessi Toetajaid</string>
+  <string name="noLongerSupport">Ei toeta enam Showdrezi</string>
+  <string name="viewOthers">Vaata teisi Showdrezi Toetajaid</string>
   <string name="date">Kuupäev</string>
   <string name="amount">Summa</string>
   <string name="transactionCompleted">Teie tehing on lõpule viidud ning annetuse kviitung on saadetud teie e-postkasti.</string>
   <string name="permanentPatron">Teil on nüüdsest igavene Toetaja konto.</string>
   <string name="checkOutProfile">Minge uurige oma profiili!</string>
-  <string name="nowLifetime">Olete nüüdsest eluaegne Lichessi Toetaja!</string>
-  <string name="nowOneMonth">Olete nüüdsest Lichessi Toetaja üheks kuuks!</string>
-  <string name="downgradeNextMonth">Ühe kuu möödumisel teilt EI võeta uuesti tasu ning teie Lichessi konto taastub tavaliseks kontoks.</string>
+  <string name="nowLifetime">Olete nüüdsest eluaegne Showdrezi Toetaja!</string>
+  <string name="nowOneMonth">Olete nüüdsest Showdrezi Toetaja üheks kuuks!</string>
+  <string name="downgradeNextMonth">Ühe kuu möödumisel teilt EI võeta uuesti tasu ning teie Showdrezi konto taastub tavaliseks kontoks.</string>
   <string name="changeCurrency">Muuda valuutat</string>
 </resources>

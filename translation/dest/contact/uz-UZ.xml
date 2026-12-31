@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="contact">Aloqa</string>
-  <string name="contactLichess">Lichess bilan boğlaniş</string>
+  <string name="contactLichess">Showdrez bilan boğlaniş</string>
   <string name="whatCanWeHelpYouWith">Sizga qanday yordam bera olamiz?</string>
   <string name="visitThisPage">Muammoni hal qiliş uçun uşbu sahifaga öting</string>
   <string name="iCantLogIn">Akkauntimga kira olmayapman</string>
@@ -12,8 +12,8 @@
   <string name="lost2FA">Ikki bosqiçli autentifikatsiya (2FA) kodlarimni yöqotib qöydim</string>
   <string name="doPasswordReset">Ikki bosqiçli autentifikatsiyani öçiriş uçun parolingizni tiklang</string>
   <string name="accountSupport">Akkaunt böyiça yordam kerak</string>
-  <string name="wantTitle">Lichessʼda unvonim körinişini xohlayman</string>
-  <string name="visitTitleConfirmation">Lichess profilingizda unvoningizni körsatiş va unvonli öyinçilar arenalarida (Titled Arenas) qatnaşiş uçun unvonni tasdiqlaş sahifasiga öting</string>
+  <string name="wantTitle">Showdrezʼda unvonim körinişini xohlayman</string>
+  <string name="visitTitleConfirmation">Showdrez profilingizda unvoningizni körsatiş va unvonli öyinçilar arenalarida (Titled Arenas) qatnaşiş uçun unvonni tasdiqlaş sahifasiga öting</string>
   <string name="wantCloseAccount">Akkauntimni yopmoqçiman</string>
   <string name="closeYourAccount">Akkauntingizni uşbu sahifada yopişingiz mumkin</string>
   <string name="doNotAskByEmail">Akkauntingizni yopişni e‑poçta orqali söramang, biz buni bajara olmaymiz.</string>
@@ -34,10 +34,10 @@
   <string name="doNotMessageModerators">Moderatorlarga töğridan‑töğri şaxsiy xabarlarlar yubormang.</string>
   <string name="onlyReports">Faqatgina maxsus forma orqali yuborilgan şikoyatlar körib çiqiladi va natija beradi.</string>
   <string name="wantReportBug">Men xato haqida xabar bermoqçiman</string>
-  <string name="reportBugInForum">Forumning “Lichess Feedback” (Lichess fikr‑mulohaza) bölimida</string>
-  <string name="reportWebsiteIssue">GitHubʼdagi \"Lichess website issue\" (sayt muammolari) sahifasiga</string>
-  <string name="reportMobileIssue">GitHubʼdagi \"Lichess mobile app issue\" (mobil ilova muammolari) sahifasiga</string>
-  <string name="reportBugInDiscord">Lichessʼning Discord serveriga</string>
+  <string name="reportBugInForum">Forumning “Showdrez Feedback” (Showdrez fikr‑mulohaza) bölimida</string>
+  <string name="reportWebsiteIssue">GitHubʼdagi \"Showdrez website issue\" (sayt muammolari) sahifasiga</string>
+  <string name="reportMobileIssue">GitHubʼdagi \"Showdrez mobile app issue\" (mobil ilova muammolari) sahifasiga</string>
+  <string name="reportBugInDiscord">Showdrezʼning Discord serveriga</string>
   <string name="howToReportBug">Iltimos, xatolik aynan nimada köringani, aslida qanday bölişi kerakligi va uni qanday harakatlar orqali qayta keltirib çiqariş mumkinligini batafsil yozib bering.</string>
   <string name="illegalPawnCapture">Piyodaning ğalati urib olinişi (noqonuniy yurişdek tuyulsa)</string>
   <string name="calledEnPassant">Bu şaxmat qoidalaridan biri bölib, u “en passant” (kesib ötiş) deb ataladi.</string>
@@ -57,7 +57,7 @@
   <string name="reportTheBug">Bu haqida şikoyat bildirişingiz mumkin:</string>
   <string name="securityVulnerability">Xavfsizlik muammosi</string>
   <string name="otherBug">Boşqa xatolik</string>
-  <string name="learnHowToMakeBroadcasts">Lichessʼda şaxsiy translyatsiyalaringizni taşkil qilişni örganing</string>
+  <string name="learnHowToMakeBroadcasts">Showdrezʼda şaxsiy translyatsiyalaringizni taşkil qilişni örganing</string>
   <string name="banAppeal">Bloklaniş yoki IP çeklovi böyiça ariza beriş</string>
   <string name="engineAppeal">Kompyuter yordami yoki “Çeat” belgisi</string>
   <string name="sendAppealTo">Apellyatsiya arizasini bu yerga yuborişingiz mumkin: %s.</string>
@@ -69,20 +69,20 @@
   <string name="collaboration">Hamkorlik, huquqiy va tijoriy masalalar</string>
   <string name="monetizing">Lichessʼdan daromad oliş (monetizatsiya)</string>
   <string name="buyingLichess">Lichessʼni sotib oliş</string>
-  <string name="authorizationToUse">Lichessʼdan foydalaniş ruxsati</string>
-  <string name="welcomeToUse">Lichessʼdan öz faoliyatingizda, jumladan, tijoriy maqsadlarda ham bemalol foydalanişingiz mumkin.</string>
-  <string name="videosAndBooks">Platformamizni videolaringizda körsatişingiz yoki Lichessʼdan olingan skrinşotlarni kitoblaringizda çop etişingiz mumkin.</string>
-  <string name="creditAppreciated">Manba sifatida Lichessʼni körsatib ötsangiz minnatdor bölamiz, lekin bu majburiy emas.</string>
+  <string name="authorizationToUse">Showdrezʼdan foydalaniş ruxsati</string>
+  <string name="welcomeToUse">Showdrezʼdan öz faoliyatingizda, jumladan, tijoriy maqsadlarda ham bemalol foydalanişingiz mumkin.</string>
+  <string name="videosAndBooks">Platformamizni videolaringizda körsatişingiz yoki Showdrezʼdan olingan skrinşotlarni kitoblaringizda çop etişingiz mumkin.</string>
+  <string name="creditAppreciated">Manba sifatida Showdrezʼni körsatib ötsangiz minnatdor bölamiz, lekin bu majburiy emas.</string>
   <string name="noneOfTheAbove">Yuqoridagilardan heç biri</string>
   <string name="sendEmailAt">Bizga %s manziliga elektron xat yuboring.</string>
-  <string name="explainYourRequest">Iltimos, sörovingizni aniq va batafsil tuşuntirib bering. Lichessʼdagi foydalanuvçi nomingizni hamda sizga yordam berişimizni osonlaştiradigan barça maʼlumotlarni körsatib öting.</string>
+  <string name="explainYourRequest">Iltimos, sörovingizni aniq va batafsil tuşuntirib bering. Showdrezʼdagi foydalanuvçi nomingizni hamda sizga yordam berişimizni osonlaştiradigan barça maʼlumotlarni körsatib öting.</string>
   <string name="monetiseNotInterested">Biz Lichessʼni har qanday usulda monetizatsiya qilişdan manfaatdor emasmiz.</string>
   <string name="monetiseNoAdsTrackingOrTraffic">Biz heç qaçon reklama körsatmaymiz, öyinçilarimizni kuzatmaymiz va trafik yoki foydalanuvçilarni sotmaymiz va sotib olmaymiz.</string>
   <string name="monetiseNoMarketingEmail">Iltimos, marketing, kuzatuv yoki reklama masalalarida bizga xat yubormang.</string>
   <string name="monetiseEncourageEveryoneTo" comment="string is value of key monetiseBlockAllAdsAndTrackers">Biz barçani %s çorlaymiz.</string>
   <string name="monetiseBlockAllAdsAndTrackers">barça reklamalar va trekerlarni bloklaşga</string>
-  <string name="broadcastTournamentOnLichess">Lichessʼda translyatsiya qiliş</string>
-  <string name="ifYouWantToBroadcastClause1">Agar Lichessʼda turnirni rasmiy translyatsiya qilmoqçi bölsangiz yoki translyatsiyalarimiz böyiça savollaringiz bölsa:</string>
+  <string name="broadcastTournamentOnLichess">Showdrezʼda translyatsiya qiliş</string>
+  <string name="ifYouWantToBroadcastClause1">Agar Showdrezʼda turnirni rasmiy translyatsiya qilmoqçi bölsangiz yoki translyatsiyalarimiz böyiça savollaringiz bölsa:</string>
   <string name="ifYouWantToBroadcastClause2" comment="string1 is Lichess email, string2 is value of key ourDiscordServer">Translyatsiya jamoamiz bilan %1$s e‑poçta manzili böyiça yoki %2$sda boğlaning.</string>
   <string name="ourDiscordServer">bizning Discord serverimizda</string>
 </resources>

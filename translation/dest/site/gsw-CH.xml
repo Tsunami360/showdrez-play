@@ -256,9 +256,9 @@ Au vum Erschtelle vu mehrere Konte wird dringend abgrate - übermässigs Multiko
   <string name="forgotPassword">Passwort vergässe?</string>
   <string name="error.weakPassword">Das Passwort isch extrem gwöhnlich und easy z\'knacke.</string>
   <string name="error.namePassword">Nimm bitte nöd din Benutzername als Passwort!</string>
-  <string name="blankedPassword">Du häsch das Passwort scho irgendwo benutzt und ebe det isch\'s missbrucht worde! Zum d\'Sicherheit vu dim Lichess-Konto z\'gwähre, muesch es neus Passwort mache. Mir danked dir für\'s Verschtändnis.</string>
-  <string name="youAreLeavingLichess">Du verlahsch jetzt Lichess</string>
-  <string name="neverTypeYourPassword">Benutz dis Lichess Passwort nie uf andere Website!</string>
+  <string name="blankedPassword">Du häsch das Passwort scho irgendwo benutzt und ebe det isch\'s missbrucht worde! Zum d\'Sicherheit vu dim Showdrez-Konto z\'gwähre, muesch es neus Passwort mache. Mir danked dir für\'s Verschtändnis.</string>
+  <string name="youAreLeavingLichess">Du verlahsch jetzt Showdrez</string>
+  <string name="neverTypeYourPassword">Benutz dis Showdrez Passwort nie uf andere Website!</string>
   <string name="proceedToX">Witer zu %s</string>
   <string name="passwordSuggestion">Mach keis Passwort, wo dir Öpper vorgschlage hät! Dis Konto cha suscht klaut werde!</string>
   <string name="emailSuggestion">Mach kei E-Mail-Adrässe, wo dir e anderi Person vorgschlage hät! Dis Konto chan klaut werde!</string>
@@ -270,7 +270,7 @@ Au vum Erschtelle vu mehrere Konte wird dringend abgrate - übermässigs Multiko
   <string name="emailSent">Mir händ es Mail a %s g\'schickt.</string>
   <string name="emailCanTakeSomeTime">Es brucht ochli Zit, bis es achunnt.</string>
   <string name="refreshInboxAfterFiveMinutes">Wart 5 Minute und check dini E-Mail-Inbox.</string>
-  <string name="checkSpamOrJunkFolder" comment="checkSpamFolder&#10;It = The confirmation email">Wänn du kei Mail zur Beschtätigung übercho häsch, lueg bitte au im \"Spam\" oder im \"Junk Ordner\". Mach das Nachrichte vu lichess.org - i dim Mailprogramm - als \"sicher\" gälted und nöd als \"Spam\", sodass du informiert bisch und wichtigi Mäldige überchunsch.</string>
+  <string name="checkSpamOrJunkFolder" comment="checkSpamFolder&#10;It = The confirmation email">Wänn du kei Mail zur Beschtätigung übercho häsch, lueg bitte au im \"Spam\" oder im \"Junk Ordner\". Mach das Nachrichte vu showdrez.com - i dim Mailprogramm - als \"sicher\" gälted und nöd als \"Spam\", sodass du informiert bisch und wichtigi Mäldige überchunsch.</string>
   <string name="sendEmailForAccountVerification">Wänn du kei Mail zur Beschtätigung findsch, schick bitte es Mail a %s, dänn beschtätiged mir dir dis Konto.</string>
   <string name="accountConfirmed">De Benutzer %s isch erfolgrich beschtätigt.</string>
   <string name="accountCanLogin">Du chasch jetzt als %s ilogge.</string>
@@ -370,7 +370,7 @@ Au vum Erschtelle vu mehrere Konte wird dringend abgrate - übermässigs Multiko
     <item quantity="one">Gib %s Sekunde</item>
     <item quantity="other">Gib %s Sekunde</item>
   </plurals>
-  <string name="thisAccountViolatedTos">Das Konto hät gäge d\'Lichess Nutzigsbedingige verschtosse!</string>
+  <string name="thisAccountViolatedTos">Das Konto hät gäge d\'Showdrez Nutzigsbedingige verschtosse!</string>
   <string name="openingExplorerAndTablebase">Eröffnigs Explorer &amp; Ändschpil Datäbank</string>
   <string name="takeback">Zugsrücknahm</string>
   <string name="proposeATakeback">Zugsrücknahm vorschlah</string>
@@ -561,7 +561,7 @@ Fründe am Schpille: %2$s</string>
   <string name="inlineNotation">Inline Notazion</string>
   <string name="makeAStudy">Zum Variante sicher ufbewahre und witergeh, söttsch e Schtudie erschtelle.</string>
   <string name="clearLocalData">Lokali Date lösche</string>
-  <string name="previouslyOnLichessTV">Z\'letscht uf Lichess TV</string>
+  <string name="previouslyOnLichessTV">Z\'letscht uf Showdrez TV</string>
   <string name="onlinePlayers">Online Schpiler*ine</string>
   <string name="activePlayers">Aktivi Schpiler*ine</string>
   <string name="bewareTheGameIsRatedButHasNoClock">Achtung, das Schpil isch g\'wertet, aber ohni Zitlimit!</string>
@@ -574,7 +574,7 @@ Fründe am Schpille: %2$s</string>
   <string name="autoSwitch">Automatische Wächsel</string>
   <string name="puzzles">Ufgabe</string>
   <string name="onlineBots">Online Bots</string>
-  <string name="aboutBotsOnLichess">Über Bots uf Lichess</string>
+  <string name="aboutBotsOnLichess">Über Bots uf Showdrez</string>
   <string name="featuredBots">Empfohleni Bots</string>
   <string name="tryPlayingTheseInnovativeChessEngines">Probier die innovative Schach Engines z\'schpille! Sie sind eusi Favorite.</string>
   <string name="communityBots">G\'meinschafts Bots</string>
@@ -703,7 +703,7 @@ Fründe am Schpille: %2$s</string>
   </plurals>
   <string name="tpTimeSpentPlaying">G\'samti Schpillzit: %s</string>
   <string name="watchGames">Schpil beobachte</string>
-  <string name="tpTimeSpentOnTV">G\'samtzit uf Lichess TV: %s</string>
+  <string name="tpTimeSpentOnTV">G\'samtzit uf Showdrez TV: %s</string>
   <string name="watch">Zueluege</string>
   <string name="videoLibrary">Video Bibliothek</string>
   <string name="streamersMenu">Streamer</string>
@@ -713,7 +713,7 @@ Fründe am Schpille: %2$s</string>
   <string name="aboutX">Über %s</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s isch en freie, quälle-offene Schachserver. Gratis (%2$s) und ohni Werbig.</string>
   <string name="really">würkli</string>
-  <string name="lichessUpdates">Lichess Feed</string>
+  <string name="lichessUpdates">Showdrez Feed</string>
   <string name="contribute">Mitmache</string>
   <string name="changelog">Log wächsle</string>
   <string name="termsOfService">Nutzigs Bedingige</string>
@@ -749,7 +749,7 @@ gits nöd und es isch nie g\'wertet.</string>
   <string name="extraClockTimeForHost" comment="Appears on: https://lichess.org/simul/new&#10;&#10;Allows a simul host to select extra time for the simul.&#10;&#10;Please note this string used to state &quot;Host extra clock time&quot;, without the word &quot;initial&quot;">Extra Schpilzit für de/d\'Simultanschpiler*i:</string>
   <string name="simulAddExtraTimePerPlayer">Gib für jede/i Schpiler*i, wo am Simultan teilnimmt, uf dinere Uhr Zit dezue</string>
   <string name="simulHostExtraTimePerPlayer">Für jede/i Schpiler*i zuesätzlichi Zit addiere</string>
-  <string name="lichessTournaments">Lichess Turnier</string>
+  <string name="lichessTournaments">Showdrez Turnier</string>
   <string name="tournamentFAQ">Arena Turnier - hüfigi Frage (FAQ)</string>
   <string name="timeBeforeTournamentStarts">Zit bis s\'Turnier afangt</string>
   <string name="averageCentipawnLoss">Durchschnittlichi Verluscht vo Hundertschtelpure</string>
@@ -800,8 +800,8 @@ gits nöd und es isch nie g\'wertet.</string>
   <string name="weHaveSentYouAnEmailTo">Mir händ dir es Mail a %s gschickt. Klick im Mail uf de Link und setz dis Passwort z\'rugg.</string>
   <string name="byRegisteringYouAgreeToBeBoundByOur">Mit dinere Regischtrierig schtimsch du de %s zue.</string>
   <string name="readAboutOur">Lies euseri %s.</string>
-  <string name="networkLagBetweenYouAndLichess">Netzwerk Verzögerig, zwüschet dir und Lichess (lag)</string>
-  <string name="timeToProcessAMoveOnLichessServer">Zit zum en Zug uf em Lichess Server z\'verarbeite</string>
+  <string name="networkLagBetweenYouAndLichess">Netzwerk Verzögerig, zwüschet dir und Showdrez (lag)</string>
+  <string name="timeToProcessAMoveOnLichessServer">Zit zum en Zug uf em Showdrez Server z\'verarbeite</string>
   <string name="downloadAnnotated">Download mit Kommentär</string>
   <string name="downloadRaw">Download ohni Kommentär</string>
   <string name="downloadImported">Importierte Download</string>
@@ -822,7 +822,7 @@ gits nöd und es isch nie g\'wertet.</string>
   <string name="kidMode">Chinder Modus</string>
   <string name="kidModeIsEnabled">De Chinder Modus isch aktiviert.</string>
   <string name="kidModeExplanation">Sicherheitsischtellig: Im Chinder Modus isch die ganzi Komunikation deaktiviert. Aktivier de Modus und schütz dini Chind vor andere Internetbenutzer.</string>
-  <string name="inKidModeTheLichessLogoGetsIconX">Im Chinder Modus erschint s\'Lichess-Logo mit %s-Icon, was dir zeigt, dass dini Chind gschützt sind.</string>
+  <string name="inKidModeTheLichessLogoGetsIconX">Im Chinder Modus erschint s\'Showdrez-Logo mit %s-Icon, was dir zeigt, dass dini Chind gschützt sind.</string>
   <string name="askYourChessTeacherAboutLiftingKidMode">Dis Konto wird verwaltet, frög din Schachlehrer für d\'Ufhebig vum Chinder Modus.</string>
   <string name="enableKidMode">Chinder Modus aktiviere</string>
   <string name="disableKidMode">Chinder Modus deaktiviere</string>
@@ -939,7 +939,7 @@ gits nöd und es isch nie g\'wertet.</string>
     <item quantity="one">und speicher %s Voruszug Zile</item>
     <item quantity="other">und speicher %s Voruszug Zile</item>
   </plurals>
-  <string name="showUnreadLichessMessage">Lichess hät dir e privati Nachricht g\'schickt.</string>
+  <string name="showUnreadLichessMessage">Showdrez hät dir e privati Nachricht g\'schickt.</string>
   <string name="readTheMessage" comment="'It' refers to a private message. This text follows after a different string which advises players they have received a private message from Lichess. For users, this is appears as a regular private message from the Lichess account: https://lichess.org/@/Lichess">Nachricht läse</string>
   <string name="sorry">Äxgüsi :(</string>
   <string name="weHadToTimeYouOutForAWhile">Mir händ dich für es Zitli müesse schperre.</string>
@@ -952,7 +952,7 @@ gits nöd und es isch nie g\'wertet.</string>
   <string name="tryToWin">Probier jedes Schpil z\'günne (oder mindeschtens es Remis z\'erreiche).</string>
   <string name="resignLostGames">Gib es verlores Schpil uf (lass nöd eifach d\'Uhr ablaufe).</string>
   <string name="temporaryInconvenience">Mir entschuldiged eus für die vorübergehende Unannehmlichkeite,</string>
-  <string name="wishYouGreatGames">und wünsched dir tolli Schpil uf lichess.org.</string>
+  <string name="wishYouGreatGames">und wünsched dir tolli Schpil uf showdrez.com.</string>
   <string name="thankYouForReading">Danke für’s Läse!</string>
   <string name="lifetimeScore">Läbeszit Rekord</string>
   <string name="currentMatchScore">Aktuelle Schpilschtand</string>

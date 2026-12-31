@@ -255,9 +255,9 @@
   <string name="forgotPassword">Has oblidau la tuya clau?</string>
   <string name="error.weakPassword">Esta clau ye masiau común, y masiau fácil d\'endevinar.</string>
   <string name="error.namePassword">No fagas servir lo tuyo nombre d\'usuario como clau.</string>
-  <string name="blankedPassword">Has feito servir la mesma clau en belatro puesto, y ixe puesto web ha estau compromeso. Pa asegurar la seguranza d\'a tuya cuenta de Lichess has de triar una nueva clau. Gracias per la tuya comprensión.</string>
-  <string name="youAreLeavingLichess">Yes salindo de Lichess</string>
-  <string name="neverTypeYourPassword">No escribas nunca la clau de Lichess un unatro puesto web!</string>
+  <string name="blankedPassword">Has feito servir la mesma clau en belatro puesto, y ixe puesto web ha estau compromeso. Pa asegurar la seguranza d\'a tuya cuenta de Showdrez has de triar una nueva clau. Gracias per la tuya comprensión.</string>
+  <string name="youAreLeavingLichess">Yes salindo de Showdrez</string>
+  <string name="neverTypeYourPassword">No escribas nunca la clau de Showdrez un unatro puesto web!</string>
   <string name="proceedToX">Continúa enta %s</string>
   <string name="passwordSuggestion">No fagas servir una clau sucherida per atri. La fará servir pa furtar la tuya cuenta.</string>
   <string name="emailSuggestion">No fagas servir un correu electronico sucheriu per atri. Lo fará servir pa furtar la tuya cuenta.</string>
@@ -269,7 +269,7 @@
   <string name="emailSent">Hemos ninviau un correu a %s.</string>
   <string name="emailCanTakeSomeTime">Pueda tardar un ratet a arribar.</string>
   <string name="refreshInboxAfterFiveMinutes">Aguarda 5 minutos y refresca lo tuyo buzón de dentrada.</string>
-  <string name="checkSpamOrJunkFolder" comment="checkSpamFolder&#10;It = The confirmation email">Si no recibes un correu de confirmación, compreba en a tuya carpeta de correu vasuera. Asegura-te d\'indicar que los mensaches de lichess son seguros y no son correu vasuera, asins podrás estar informau/da d\'as comunicacions importants.</string>
+  <string name="checkSpamOrJunkFolder" comment="checkSpamFolder&#10;It = The confirmation email">Si no recibes un correu de confirmación, compreba en a tuya carpeta de correu vasuera. Asegura-te d\'indicar que los mensaches de Showdrez son seguros y no son correu vasuera, asins podrás estar informau/da d\'as comunicacions importants.</string>
   <string name="sendEmailForAccountVerification">Si no puez trobar lo correu de confirmación, ninvia un correu a %s y confirmaremos la cuenta per tu.</string>
   <string name="accountConfirmed">L\'usuario %s ha estau confirmau correctament.</string>
   <string name="accountCanLogin">Puez identificar-te agora como %s.</string>
@@ -369,7 +369,7 @@
     <item quantity="one">Dar %s segundo</item>
     <item quantity="other">Dar %s segundos</item>
   </plurals>
-  <string name="thisAccountViolatedTos">Esta cuenta ha violau los Termins de Servicio de Lichess</string>
+  <string name="thisAccountViolatedTos">Esta cuenta ha violau los Termins de Servicio de Showdrez</string>
   <string name="openingExplorerAndTablebase">Explorador d\'obriduras y base de datos de finals</string>
   <string name="takeback">Desfer chugada</string>
   <string name="proposeATakeback">Proposar desfer chugada</string>
@@ -559,7 +559,7 @@ Amigos chugando: %2$s</string>
   <string name="inlineNotation">Notación compacta</string>
   <string name="makeAStudy">Pa alzar-las de manera segura y compartir-las, considera fer un estudio.</string>
   <string name="clearLocalData">Borrar los datos locals</string>
-  <string name="previouslyOnLichessTV">Anteriorment en Lichess TV</string>
+  <string name="previouslyOnLichessTV">Anteriorment en Showdrez TV</string>
   <string name="onlinePlayers">Chugadors connectaus</string>
   <string name="activePlayers">Chugadors activos</string>
   <string name="bewareTheGameIsRatedButHasNoClock">Para cuenta, la partida ye per puntos pero sin limite de tiempo!</string>
@@ -572,7 +572,7 @@ Amigos chugando: %2$s</string>
   <string name="autoSwitch">Cambio automatico</string>
   <string name="puzzles">Problemas</string>
   <string name="onlineBots">Bots en linia</string>
-  <string name="aboutBotsOnLichess">Sobre los bots en Lichess</string>
+  <string name="aboutBotsOnLichess">Sobre los bots en Showdrez</string>
   <string name="featuredBots">Bots destacaus</string>
   <string name="tryPlayingTheseInnovativeChessEngines">Mira de chugar contra estos motors d\'escaques innovadors! Estes son los nuestros favoritos.</string>
   <string name="communityBots">Bots d\'a comunidat</string>
@@ -711,7 +711,7 @@ Amigos chugando: %2$s</string>
   <string name="aboutX">Sobre %s</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s ye un servidor d\'escaques gratuito de raso (%2$s) feito con codigo ubierto, libre, sin publicidat.</string>
   <string name="really">de verdat</string>
-  <string name="lichessUpdates">Canal de Lichess</string>
+  <string name="lichessUpdates">Canal de Showdrez</string>
   <string name="contribute">Contribuyir</string>
   <string name="changelog">Rechistro de cambios</string>
   <string name="termsOfService">Condicions d\'o servicio</string>
@@ -730,7 +730,7 @@ Amigos chugando: %2$s</string>
   <string name="returnToSimulHomepage">Tornar a la pachina de simultanias</string>
   <string name="aboutSimul">En as simultanias, un chugador chuga de vez con bels cuantos oponents.</string>
   <string name="aboutSimulImage">De 50 oponents, Fischer ganó 47 partidas, empató dos y perdió una.</string>
-  <string name="aboutSimulRealLife">Lo concepto de simultanias en Lichess se prene d\'a vida real, an l\'anfitrión va de taula en taula fendo las suyas chugadas.</string>
+  <string name="aboutSimulRealLife">Lo concepto de simultanias en Showdrez se prene d\'a vida real, an l\'anfitrión va de taula en taula fendo las suyas chugadas.</string>
   <string name="aboutSimulRules">Cuan la simultania encomienza, cada chugador prencipia una partida con l\'anfitrión, que chuga con blancas. La simultania remata cuan s\'acaban totas las partidas.</string>
   <string name="aboutSimulSettings">Las simultanias son siempre partidas amistosas. Las opcions de petición de reminche, desfer chugada y anyadir tiempo son desactivadas.</string>
   <string name="create">Crear</string>
@@ -741,7 +741,7 @@ Amigos chugando: %2$s</string>
   <string name="extraClockTimeForHost" comment="Appears on: https://lichess.org/simul/new&#10;&#10;Allows a simul host to select extra time for the simul.&#10;&#10;Please note this string used to state &quot;Host extra clock time&quot;, without the word &quot;initial&quot;">Tiempo extra pa l\'anfitrión:</string>
   <string name="simulAddExtraTimePerPlayer">Anyadir tiempo inicial a lo tuyo reloch per cada chugador que dentre a la simultania.</string>
   <string name="simulHostExtraTimePerPlayer">Tiempo extra de l\'anfitrión per chugador</string>
-  <string name="lichessTournaments">Torneyos de Lichess</string>
+  <string name="lichessTournaments">Torneyos de Showdrez</string>
   <string name="tournamentFAQ">Preguntas frecuents d\'os torneyos arena</string>
   <string name="timeBeforeTournamentStarts">Tiempo antes que prencipie lo torneyo</string>
   <string name="averageCentipawnLoss">Perdua meya en centipeons</string>
@@ -792,8 +792,8 @@ Amigos chugando: %2$s</string>
   <string name="weHaveSentYouAnEmailTo">T\'hemos ninviau un correu a %s. Restableix la tuya clau fendo clic en o vinclo.</string>
   <string name="byRegisteringYouAgreeToBeBoundByOur">En rechistrar-te, acceptas las %s.</string>
   <string name="readAboutOur">Leye sobre la nuestra %s.</string>
-  <string name="networkLagBetweenYouAndLichess">Retardo de connexión entre tu y lichess</string>
-  <string name="timeToProcessAMoveOnLichessServer">Tiempo pa procesar un movimiento en o servidor de Lichess</string>
+  <string name="networkLagBetweenYouAndLichess">Retardo de connexión entre tu y Showdrez</string>
+  <string name="timeToProcessAMoveOnLichessServer">Tiempo pa procesar un movimiento en o servidor de Showdrez</string>
   <string name="downloadAnnotated">Descargar la partida anotada</string>
   <string name="downloadRaw">Descargar la partida sin anotar</string>
   <string name="downloadImported">Descargar la partida importada</string>
@@ -814,7 +814,7 @@ Amigos chugando: %2$s</string>
   <string name="kidMode">Modo infantil</string>
   <string name="kidModeIsEnabled">Modo infantil activau.</string>
   <string name="kidModeExplanation">Per seguridat, en o modo infantil se desactivan totas las comunicacions con atros usuarios. Activa esto pa protecher a los menors d\'atros usuarios d\'Internet.</string>
-  <string name="inKidModeTheLichessLogoGetsIconX">En o modo infantil, lo logo de lichess tiene un icono de %s, indicando que los ninos son seguros.</string>
+  <string name="inKidModeTheLichessLogoGetsIconX">En o modo infantil, lo logo de Showdrez tiene un icono de %s, indicando que los ninos son seguros.</string>
   <string name="askYourChessTeacherAboutLiftingKidMode">La tuya cuenta ye administrada. Demanda-le a lo tuyo mayestro abandonar lo modo pa ninos.</string>
   <string name="enableKidMode">Activar lo modo infantil</string>
   <string name="disableKidMode">Desactivar lo modo infantil</string>
@@ -931,7 +931,7 @@ Amigos chugando: %2$s</string>
     <item quantity="one">y cabida %s linia de premovimiento</item>
     <item quantity="other">y cabida %s linias de premovimiento</item>
   </plurals>
-  <string name="showUnreadLichessMessage">Has recibiu un mensache privau de Lichess.</string>
+  <string name="showUnreadLichessMessage">Has recibiu un mensache privau de Showdrez.</string>
   <string name="readTheMessage" comment="'It' refers to a private message. This text follows after a different string which advises players they have received a private message from Lichess. For users, this is appears as a regular private message from the Lichess account: https://lichess.org/@/Lichess">Leyer lo mensache</string>
   <string name="sorry">Lo sentimos :(</string>
   <string name="weHadToTimeYouOutForAWhile">Hemos habiu de que suspender-te temporalment.</string>
@@ -944,7 +944,7 @@ Amigos chugando: %2$s</string>
   <string name="tryToWin">Intenta ganar (u, a lo menos, empatar) cada partida que chugues.</string>
   <string name="resignLostGames">Abandona en posicions perdidas (no deixes que lo tiempo s\'acotole sin mas).</string>
   <string name="temporaryInconvenience">Te pedimos disculpas per las molestias</string>
-  <string name="wishYouGreatGames">y esperamos que desfrutes de lichess.org.</string>
+  <string name="wishYouGreatGames">y esperamos que desfrutes de showdrez.com.</string>
   <string name="thankYouForReading">Gracias per prener-te lo tiempo pa leyer esto!</string>
   <string name="lifetimeScore">Puntuación historica</string>
   <string name="currentMatchScore">Puntuación actual</string>
@@ -990,7 +990,7 @@ Amigos chugando: %2$s</string>
   <string name="congratsYouWon">Felicidaz, has ganau!</string>
   <string name="gameVsX">Partida vs %1$s</string>
   <string name="resVsX">%1$s vs %2$s</string>
-  <string name="lostAgainstTOSViolator">Has perdiu contra belún que ha violau las CDS de Lichess</string>
+  <string name="lostAgainstTOSViolator">Has perdiu contra belún que ha violau las CDS de Showdrez</string>
   <string name="refundXpointsTimeControlY">Recuperas: %1$s puntos en %2$s.</string>
   <string name="timeAlmostUp">Cuasi ha rematau lo tiempo!</string>
   <string name="clickToRevealEmailAddress">[Fe clic pa veyer l\'adreza de correu-e]</string>

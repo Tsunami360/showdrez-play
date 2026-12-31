@@ -53,7 +53,7 @@ PlayerC PlayerD
 Убы дати автопобіду (1 очко) бавлячу місто даваня пары, добавте шорик ги
  PlayerE 1
 Пролишені бавлячі рахувут ся гибы їх ниє и уни дустанут по 0 очку.
-Лишіт се поле пустым, обы Lichess учинив пары автоматічно.</string>
+Лишіт се поле пустым, обы Showdrez учинив пары автоматічно.</string>
   <string name="mustHavePlayedTheirLastSwissGame">Мав забавити послідню бавку подля швайцарської сістемы</string>
   <string name="newSwiss">Новый турнір подля швайцарської сістемы</string>
   <string name="pointsCalculationQ">Як ся давут очкы?</string>

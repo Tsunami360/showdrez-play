@@ -2,15 +2,15 @@
 <resources>
   <string name="donate">Пуддержати</string>
   <string name="donateAsX">Пуддержати ги %s</string>
-  <string name="lichessPatron">Lichess-пуддержовач</string>
+  <string name="lichessPatron">Showdrez-пуддержовач</string>
   <string name="patronSince" comment="string is a date">Спонсор з %s</string>
   <string name="freeAccount">Задарьный акаунт</string>
-  <string name="becomePatron">Станьте споснором Lichess</string>
-  <string name="xBecamePatron">%s став спонсором Lichess</string>
+  <string name="becomePatron">Станьте споснором Showdrez</string>
+  <string name="xBecamePatron">%s став спонсором Showdrez</string>
   <plurals name="xIsPatronForNbMonths">
-    <item quantity="one">%1$s продовжив спонсорство Lichess на %2$s місяць</item>
-    <item quantity="few">%1$s продовжив спонсорство Lichess на %2$s місяця</item>
-    <item quantity="other">%1$s продовжив спонсорство Lichess на %2$s місяцю</item>
+    <item quantity="one">%1$s продовжив спонсорство Showdrez на %2$s місяць</item>
+    <item quantity="few">%1$s продовжив спонсорство Showdrez на %2$s місяця</item>
+    <item quantity="other">%1$s продовжив спонсорство Showdrez на %2$s місяцю</item>
   </plurals>
   <string name="newPatrons">Нові спонсоры</string>
   <string name="freeChess">Задарьні шахматы про всьых, фурт!</string>

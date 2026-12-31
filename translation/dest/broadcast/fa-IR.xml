@@ -15,7 +15,7 @@
   <string name="newBroadcast">فَراخ‌پخشِ زنده جدید</string>
   <string name="subscribedBroadcasts">فَراخ‌پخش‌های دنبالیده</string>
   <string name="aboutBroadcasts">درباره فَراخ‌پخش</string>
-  <string name="howToUseLichessBroadcasts">نحوه استفاده از فَراخ‌پخشِ Lichess.</string>
+  <string name="howToUseLichessBroadcasts">نحوه استفاده از فَراخ‌پخشِ Showdrez.</string>
   <string name="theNewRoundHelp">دور جدید، همان عضوها و مشارکت‌گران دور پیشین را خواهد داشت.</string>
   <string name="addRound">اضافه کردن یک دور</string>
   <string name="ongoing">ادامه‌دار</string>
@@ -26,8 +26,8 @@
   <string name="fullDescription">شرحِ کامل مسابقات</string>
   <string name="fullDescriptionHelp">شرحِ بلند و اختیاری رویداد. %1$s قابل‌استفاده است. طول متن باید کمتر از %2$s نویسه باشد.</string>
   <string name="sourceSingleUrl">وب‌نشانیِ PGN</string>
-  <string name="sourceUrlHelp">وب‌نشانی‌ای که Lichess برای دریافت به‌روزرسانی‌های PGN می‌بررسد. آن باید از راه اینترنت در دسترس همگان باشد.</string>
-  <string name="sourceGameIds">تا ۶۴ شناسهٔ بازی Lichess، جداشده با فاصله.</string>
+  <string name="sourceUrlHelp">وب‌نشانی‌ای که Showdrez برای دریافت به‌روزرسانی‌های PGN می‌بررسد. آن باید از راه اینترنت در دسترس همگان باشد.</string>
+  <string name="sourceGameIds">تا ۶۴ شناسهٔ بازی Showdrez، جداشده با فاصله.</string>
   <string name="startDateTimeZone">تاریخ آغاز در زمان-یانه محلی مسابقات: %s</string>
   <string name="startDateHelp">اختیاری است، اگر می‌دانید چه زمانی رویداد شروع می‌شود</string>
   <string name="currentGameUrl">نشانی بازی کنونی</string>
@@ -52,7 +52,7 @@
   <string name="age">سن</string>
   <string name="unrated">بی‌درجه‌بندی</string>
   <string name="recentTournaments">مسابقاتِ اخیر</string>
-  <string name="openLichess">آزاد در Lichess</string>
+  <string name="openLichess">آزاد در Showdrez</string>
   <string name="teams">تیم‌ها</string>
   <string name="boards">میز‌ها</string>
   <string name="overview">نمای کلی</string>

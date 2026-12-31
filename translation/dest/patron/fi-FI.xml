@@ -2,14 +2,14 @@
 <resources>
   <string name="donate">Lahjoita</string>
   <string name="donateAsX">Lahjoita käyttäjänä %s</string>
-  <string name="lichessPatron">Lichessin tukija</string>
+  <string name="lichessPatron">Showdrezin tukija</string>
   <string name="patronSince" comment="string is a date">Tukija %s lähtien</string>
   <string name="freeAccount">Ilmainen tunnus</string>
-  <string name="becomePatron">Ryhdy Lichessin tukijaksi</string>
-  <string name="xBecamePatron">%s ryhtyi Lichessin tukijaksi</string>
+  <string name="becomePatron">Ryhdy Showdrezin tukijaksi</string>
+  <string name="xBecamePatron">%s ryhtyi Showdrezin tukijaksi</string>
   <plurals name="xIsPatronForNbMonths">
-    <item quantity="one">%1$s on ollut Lichessin tukija %2$s kuukauden ajan</item>
-    <item quantity="other">%1$s on ollut Lichessin tukija %2$s kuukauden ajan</item>
+    <item quantity="one">%1$s on ollut Showdrezin tukija %2$s kuukauden ajan</item>
+    <item quantity="other">%1$s on ollut Showdrezin tukija %2$s kuukauden ajan</item>
   </plurals>
   <string name="newPatrons">Uusia tukijoita</string>
   <string name="freeChess">Ilmaista shakkia kaikille, ikuisesti!</string>
@@ -19,10 +19,10 @@
   <string name="patronUntil">Sinulla on tukijatunnus %s asti.</string>
   <string name="ifNotRenewedThenAccountWillRevert">Jos et uusi sitä, tunnuksesi muuttuu tavalliseksi käyttäjätunnukseksi.</string>
   <string name="weAreNonProfit">Olemme yleishyödyllinen yhteisö, koska uskomme, että kaikkien pitäisi päästä pelaamaan ilmaisella maailmanluokan shakkisivustolla.</string>
-  <string name="weRelyOnSupport">Sen mahdollistamiseksi turvaudumme sinun kaltaistesi ihmisten tukeen. Jos nautit Lichessin käytöstä, harkitse meidän tukemista lahjoituksella ja ryhtymällä tukijaksi!</string>
+  <string name="weRelyOnSupport">Sen mahdollistamiseksi turvaudumme sinun kaltaistesi ihmisten tukeen. Jos nautit Showdrezin käytöstä, harkitse meidän tukemista lahjoituksella ja ryhtymällä tukijaksi!</string>
   <string name="lifetime">Elinikäinen</string>
-  <string name="payLifetimeOnce">Maksa %s kerran. Ole Lichessin tukija ikuisesti!</string>
-  <string name="lifetimePatron">Elinikäinen Lichessin tukija</string>
+  <string name="payLifetimeOnce">Maksa %s kerran. Ole Showdrezin tukija ikuisesti!</string>
+  <string name="lifetimePatron">Elinikäinen Showdrezin tukija</string>
   <string name="monthly">Kuukausittain</string>
   <string name="recurringBilling">Toistuva veloitus, uusii tukijasiipesi joka kuukausi.</string>
   <string name="onetime">Kertaluonteinen</string>
@@ -32,7 +32,7 @@
   <string name="withCreditCard">Luottokortti</string>
   <string name="logInToDonate">Kirjaudu sisään lahjoittaaksesi</string>
   <string name="weAreSmallTeam">Olemme pieni ryhmä, joten tuellasi on suuri vaikutus!</string>
-  <string name="celebratedPatrons">Maineikkaat tukijat, joiden ansiosta Lichess on olemassa</string>
+  <string name="celebratedPatrons">Maineikkaat tukijat, joiden ansiosta Showdrez on olemassa</string>
   <string name="whereMoneyGoes">Mihin raha käytetään?</string>
   <string name="serversAndDeveloper">Ensinnäkin tehokkaisiin palvelimiin.
 Lisäksi maksamme täysipäiväiselle kehittäjälle: %s:lle, Lichessin perustajalle.</string>
@@ -42,7 +42,7 @@ Lisäksi maksamme täysipäiväiselle kehittäjälle: %s:lle, Lichessin perustaj
   <string name="changeMonthlySupport">Voinko muuttaa/perua kuukausittaisen tukeni?</string>
   <string name="changeSupport">Jos maksusi suoritetaan PayPalilla, voit peruuttaa tai vaihtaa tukesi oman Paypal-tilisi kautta, tai voit %1$s, niin voimme tehdä sen puolestasi. Jos et ole käyttänyt PayPalia, maksusi suoritetaan Stripella, ja voit peruuttaa lahjoituksesi tai vaihtaa sen summan %2$s.</string>
   <string name="patronPage">tukijasivulla</string>
-  <string name="contactSupport">ottaa yhteyttä Lichessin tukipalveluun</string>
+  <string name="contactSupport">ottaa yhteyttä Showdrezin tukipalveluun</string>
   <string name="otherMethods">Muita lahjoitustapoja?</string>
   <string name="lichessIsRegisteredWith">Lichess on rekisteröity %syn.</string>
   <string name="bankTransfers">Hyväksymme myös pankkisiirtoja</string>
@@ -51,10 +51,10 @@ Lisäksi maksamme täysipäiväiselle kehittäjälle: %s:lle, Lichessin perustaj
   <string name="noPatronFeatures">Ei, koska Lichess on täysin ilmainen, aina ja kaikille. Sen lupaamme. Tukijat pääsevät kuitenkin ylpeilemään uudella hienolla profiilikuvakkeellaan.</string>
   <string name="featuresComparison">Katso toimintojen yksityiskohtainen vertailu</string>
   <plurals name="patronForMonths">
-    <item quantity="one">Lichessin tukijana yhden kuukauden ajan</item>
-    <item quantity="other">Lichessin Patron %s kuukauden ajan</item>
+    <item quantity="one">Showdrezin tukijana yhden kuukauden ajan</item>
+    <item quantity="other">Showdrezin Patron %s kuukauden ajan</item>
   </plurals>
-  <string name="youSupportWith">Tuet lichess.orgia summalla %s joka kuukausi.</string>
+  <string name="youSupportWith">Tuet showdrez.comia summalla %s joka kuukausi.</string>
   <string name="tyvm">Kiitos paljon avustasi. Olet huippu!</string>
   <string name="currentStatus">Nykyinen tila</string>
   <string name="nextPayment">Seuraava maksu</string>
@@ -66,19 +66,19 @@ Lisäksi maksamme täysipäiväiselle kehittäjälle: %s:lle, Lichessin perustaj
   <string name="changeMonthlyAmount">Muuta kuukausittaista summaa (%s)</string>
   <string name="cancelSupport">peru tukesi</string>
   <string name="xOrY">%1$s tai %2$s</string>
-  <string name="decideHowMuch">Päätä, minkä arvoinen Lichess on sinulle:</string>
+  <string name="decideHowMuch">Päätä, minkä arvoinen Showdrez on sinulle:</string>
   <string name="stopPayments">Vedä takaisin luottokorttitietosi ja pysäytä veloitukset:</string>
   <string name="stopPaymentsPayPal">Peruuta PayPal-tilaus ja pysäytä maksut:</string>
-  <string name="noLongerSupport">Ei enempää tukea Lichessille</string>
-  <string name="viewOthers">Katso muita Lichessin tukijoita</string>
+  <string name="noLongerSupport">Ei enempää tukea Showdrezille</string>
+  <string name="viewOthers">Katso muita Showdrezin tukijoita</string>
   <string name="date">Pvm</string>
   <string name="amount">Summa</string>
   <string name="transactionCompleted">Siirto onnistui ja kuitti lahjoituksestasi lähetettiin sähköpostiisi.</string>
   <string name="permanentPatron">Sinulla on nyt pysyvä tukijatunnus.</string>
   <string name="checkOutProfile">Katsohan profiilisivuasi!</string>
-  <string name="nowLifetime">Olet nyt elinikäinen Lichessin tukija!</string>
-  <string name="nowOneMonth">Olet nyt Lichessin tukija kuukauden ajan!</string>
-  <string name="downgradeNextMonth">Kuukauden päästä sinua EI veloiteta uudelleen, ja Lichess-tunnuksesi palautuu ilmaistunnukseksi.</string>
+  <string name="nowLifetime">Olet nyt elinikäinen Showdrezin tukija!</string>
+  <string name="nowOneMonth">Olet nyt Showdrezin tukija kuukauden ajan!</string>
+  <string name="downgradeNextMonth">Kuukauden päästä sinua EI veloiteta uudelleen, ja Showdrez-tunnuksesi palautuu ilmaistunnukseksi.</string>
   <string name="changeCurrency">Vaihda valuutta</string>
   <string name="paymentDetails">Maksun tiedot</string>
   <string name="updatePaymentMethod">Päivitä maksutapa</string>

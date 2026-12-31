@@ -163,7 +163,7 @@
   <string name="forgotPassword">Paroldi umıttıńız ba?</string>
   <string name="error.weakPassword">Bul parol júdá keń tarqalǵan hám tabıw dim ańsat.</string>
   <string name="error.namePassword">Ótinish, paydalanıwshı atın parol retinde qollanbań.</string>
-  <string name="youAreLeavingLichess">Siz Lichessten shıǵıp atırsız</string>
+  <string name="youAreLeavingLichess">Siz Showdrezten shıǵıp atırsız</string>
   <string name="rank">Dáreje</string>
   <string name="rankX">Dáreje: %s</string>
   <plurals name="rankIsUpdatedEveryNbMinutes">

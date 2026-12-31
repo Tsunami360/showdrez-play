@@ -97,12 +97,12 @@
 	<string name="malwarePaywalls" comment="Label of something Lichess blocks or doesn't do">Plačljivi dostopi</string>
 	<string name="malwareNoSell">Vaših osebnih podatkov nismo prodali</string>
 	<string name="malwareNoAbuse">Vaše naprave nismo uporabili proti vam</string>
-	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s odigranih iger na Lichessu v %2$s</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s odigranih iger na Showdrezu v %2$s</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s jih je bilo tvojih.</string>
 	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">Vi</string>
-	<string name="thanksTitle">Hvala, ker igraš na Lichessu!</string>
+	<string name="thanksTitle">Hvala, ker igraš na Showdrezu!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">Veseli smo, da ste tukaj. Imejte se lepo %s!</string>
-	<string name="shareableTitleLichess" comment="%s is the current year">Moj povzetek na Lichessu za %s</string>
+	<string name="shareableTitleLichess" comment="%s is the current year">Moj povzetek na Showdrezu za %s</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">je bilo igranja</string>
 	<string name="shareableMostPlayedOpponent">najbolj igrani nasprotnik</string>
 	<string name="shareableFavouriteVariant">najljubša varianta</string>
@@ -116,6 +116,6 @@
 	</plurals>
 	<string name="donateOneMoreThing">Še ena stvar …</string>
 	<string name="donateAlreadyPatron">Že ste podpornik, hvala! Še ena stvar…</string>
-	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Vaš pregled na Lichessu</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Vaš pregled na Showdrezu</string>
 	<string name="recapReady" comment="%s is the year of the recap">Vaš %s povzetek je pripravljen!</string>
 </resources>

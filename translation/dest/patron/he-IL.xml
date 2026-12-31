@@ -53,7 +53,7 @@
     <item quantity="two">תומך ליצ\'ס ל%s חודשים</item>
     <item quantity="other">תומך ליצ\'ס ל%s חודשים</item>
   </plurals>
-  <string name="youSupportWith">את/ה תומכ/ת ב־lichess.org עם תרומה של %s בחודש.</string>
+  <string name="youSupportWith">את/ה תומכ/ת ב־showdrez.com עם תרומה של %s בחודש.</string>
   <string name="tyvm">תודה רבה מאוד על העזרה שלך. את/ה תותח/ית!</string>
   <string name="currentStatus">סטטוס נוכחי</string>
   <string name="nextPayment">התשלום הבא</string>
@@ -77,7 +77,7 @@
   <string name="checkOutProfile">הסתכלו על עמוד הפרופיל שלכם!</string>
   <string name="nowLifetime">את/ה עכשיו תומך/ת לכל החיים!</string>
   <string name="nowOneMonth">את/ה עכשיו תומך/ת לחודש אחד!</string>
-  <string name="downgradeNextMonth">בעוד חודש לא תחויב/י שוב, וחשבון Lichess שלך יחזור להיות חשבון רגיל.</string>
+  <string name="downgradeNextMonth">בעוד חודש לא תחויב/י שוב, וחשבון Showdrez שלך יחזור להיות חשבון רגיל.</string>
   <string name="changeCurrency">שינוי מטבע</string>
   <string name="paymentDetails">פרטי התשלום</string>
   <string name="updatePaymentMethod">עדכון אופן התשלום</string>

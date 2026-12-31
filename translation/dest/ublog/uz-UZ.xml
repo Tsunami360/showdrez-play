@@ -6,7 +6,7 @@
   <string name="all">Barçasi</string>
   <string name="byMonth">Oyma‑oy</string>
   <string name="byTopic">Mavzu böyiça</string>
-  <string name="byLichess">Lichess tomonidan</string>
+  <string name="byLichess">Showdrez tomonidan</string>
   <string name="myFriends">Döstlarim</string>
   <string name="myLikes">Menga yoqqanlar</string>
   <string name="myBlog">Mening blogim</string>
@@ -17,7 +17,7 @@
     <item quantity="other">%s blog post</item>
   </plurals>
   <string name="continueReadingPost">Davomini öqiş</string>
-  <string name="lichessBlogPostsFromXYear">%s‑yildagi Lichess blog postlari</string>
+  <string name="lichessBlogPostsFromXYear">%s‑yildagi Showdrez blog postlari</string>
   <string name="previousBlogPosts">Oldingi blog postlar</string>
   <string name="xBlog">%s\'ning blogi</string>
   <string name="newPost">Yangi post</string>
@@ -79,7 +79,7 @@
   <string name="inappropriateContentAccountClosed">Har qanday nomunosib kontent profilingiz yopilişiga sabab bölişi mumkin.</string>
   <string name="blogTips">Sifatli post yoziş böyiça foydali tavsiyalar</string>
   <string name="discussThisBlogPostInTheForum">Uşbu postni forumda muhokama qiliş</string>
-  <string name="opinionsExpressedByContributorsAreTheirOwn">Lichess iştirokçilarining fikrlari ularning şaxsiy qaraşlaridir.</string>
+  <string name="opinionsExpressedByContributorsAreTheirOwn">Showdrez iştirokçilarining fikrlari ularning şaxsiy qaraşlaridir.</string>
   <string name="youMayAlsoLike">Sizga yoqişi mumkin</string>
   <string name="youBlockedByBlogAuthor">Blog muallifi sizni bloklagan.</string>
 </resources>

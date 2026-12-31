@@ -122,9 +122,9 @@
 	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s مباراة لُعبت على ليشيس في %2$s</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s منهم كانوا لك.</string>
 	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">أنت</string>
-	<string name="thanksTitle">شكرا لك على اللعب على Lichess!</string>
+	<string name="thanksTitle">شكرا لك على اللعب على Showdrez!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">نحن سعداء بأنك هنا. و %s رائع لكم!</string>
-	<string name="shareableTitleLichess" comment="%s is the current year">ملخّصي السنوي على Lichess لعام %s</string>
+	<string name="shareableTitleLichess" comment="%s is the current year">ملخّصي السنوي على Showdrez لعام %s</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">الوقت المقضي في اللعب</string>
 	<string name="shareableMostPlayedOpponent">الخَصْم الأكثر لعبا</string>
 	<string name="shareableFavouriteVariant">نوع الشطرنج المفضّل</string>
@@ -185,6 +185,6 @@
 	<string name="donateNoWorries">لا داعي للقلق! فكل أشكال دعم المجتمع مهمة جدًا بالنسبة إلينا، ويشمل ذلك مجرد وجودك معنا.</string>
 	<string name="donateReplay">إعادة عرض ملخّصي</string>
 	<string name="donateChangedMyMind">غيّرت رأيي</string>
-	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">ملخّصك السنوي على Lichess</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">ملخّصك السنوي على Showdrez</string>
 	<string name="recapReady" comment="%s is the year of the recap">ملخّصك السنوي لعام %s جاهز!</string>
 </resources>

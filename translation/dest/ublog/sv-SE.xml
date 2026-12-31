@@ -6,7 +6,7 @@
   <string name="all">Alla</string>
   <string name="byMonth">Efter månad</string>
   <string name="byTopic">Efter ämne</string>
-  <string name="byLichess">Av Lichess</string>
+  <string name="byLichess">Av Showdrez</string>
   <string name="myFriends">Mina vänner</string>
   <string name="myLikes">Mina gillade</string>
   <string name="myBlog">Min blogg</string>
@@ -17,7 +17,7 @@
     <item quantity="other">%s blogginlägg</item>
   </plurals>
   <string name="continueReadingPost">Fortsätt läsa detta inlägg</string>
-  <string name="lichessBlogPostsFromXYear">Lichess blogginlägg under %s</string>
+  <string name="lichessBlogPostsFromXYear">Showdrez blogginlägg under %s</string>
   <string name="previousBlogPosts">Föregående blogginlägg</string>
   <string name="xBlog">%ss blogg</string>
   <string name="newPost">Nytt inlägg</string>
@@ -79,7 +79,7 @@
   <string name="inappropriateContentAccountClosed">Olämpligt innehåll kan göra att ditt konto stängs.</string>
   <string name="blogTips">Våra enkla tips för att skriva bra blogginlägg</string>
   <string name="discussThisBlogPostInTheForum">Diskutera detta blogginlägg i forumet</string>
-  <string name="opinionsExpressedByContributorsAreTheirOwn">Åsikter som uttrycks av Lichess bidragsgivare är deras egna.</string>
+  <string name="opinionsExpressedByContributorsAreTheirOwn">Åsikter som uttrycks av Showdrez bidragsgivare är deras egna.</string>
   <string name="youMayAlsoLike">Du kanske också gillar</string>
   <string name="youBlockedByBlogAuthor">Du är blockerad av bloggägaren.</string>
 </resources>

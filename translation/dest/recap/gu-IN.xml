@@ -36,9 +36,9 @@
 	<string name="malwareNoneLoaded" comment="%s is 0">%s જાહેરાતો અને ટ્રેકર્સ લોડ થયા</string>
 	<string name="malwareNoSell">અમે તમારો વ્યક્તિગત ડેટા વેચ્યો નથી</string>
 	<string name="malwareNoAbuse">અમે તમારા ઉપકરણનો ઉપયોગ તમારી વિરુદ્ધ કર્યો નથી</string>
-	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%2$s માં Lichess પર %1$s રમતો રમાઈ</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%2$s માં Showdrez પર %1$s રમતો રમાઈ</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">તેમાંથી %s તમારી હતી.</string>
-	<string name="thanksTitle">Lichess પર રમવા બદલ આભાર!</string>
+	<string name="thanksTitle">Showdrez પર રમવા બદલ આભાર!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">તમે અહીં છો તે જાણીને અમને આનંદ છે. તમારું %s મહાન રહે!</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">રમવામાં વીતાવ્યો</string>
 	<string name="shareableMostPlayedOpponent">સૌથી વધુ રમાયેલ પ્રતિસ્પર્ધી</string>

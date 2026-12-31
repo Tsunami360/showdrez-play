@@ -1,34 +1,53 @@
 #!/usr/bin/env python3
-# showdrez-play: troca "Lichess" por "Showdrez" (e lichess.org por showdrez.com) nos textos
-# em português (translation/dest/*/pt-BR.xml). Só o conteúdo das strings, nunca os comentários.
-# Pula as áreas escondidas do menu e os textos que descrevem fatos do próprio Lichess.
-# Idempotente. Uso: python3 showdrez/traducoes-showdrez.py [--conferir]
+# showdrez-play: troca "Lichess" por "Showdrez" (e lichess.org por showdrez.com) nas traduções:
+# a fonte em inglês (translation/source) e todos os idiomas (translation/dest). Só o conteúdo das
+# strings, nunca os comentários. Também acrescenta as strings em pt-BR que faltavam e que caíam no
+# inglês com o nome do Lichess. Idempotente: depois de juntar uma versão nova do Lichess, em caso de
+# conflito em translation/, fique com a versão deles e rode este script de novo.
+# Uso: python3 showdrez/traducoes-showdrez.py [--conferir]
 import re, sys, pathlib
-PULA_AREAS = {"faq", "contact", "patron", "lag", "app", "streamer", "broadcast"}
-PULA_CHAVES = {"lichessPatronInfo", "lichessDbExplanation", "moreChessEnginesCreatedByTheLichessCommunity"}
+# páginas que não existem aqui (redirecionam para o Sobre): os textos descrevem o próprio Lichess
+PULA_AREAS = {"faq", "lag"}
+# fatos sobre o Lichess; nenhuma tela do Showdrez mostra estes textos
+PULA_CHAVES = {"lichessPatronInfo", "lichessDbExplanation", "moreChessEnginesCreatedByTheLichessCommunity",
+               "officialNonProfit", "lichessIsRegisteredWith", "serversAndDeveloper", "noPatronFeatures",
+               "donateCharity", "donateYouPlayedMinutes", "donateUptimeCosts", "donateInThoseMinutes",
+               "monetiseNotInterested", "buyingLichess", "monetizing", "asFreeAsLichess"}
+FALTAVAM = {
+    "onboarding": {"welcomeToLichessX": "Este é o Showdrez, %s!"},
+    "study": {"loadGameFromTheWebText": "Cole o endereço de uma partida&lt;br&gt;para carregar os lances no capítulo."},
+    "recap": {"shareableTitleLichess": "Meu %s no Showdrez"},
+    "ublog": {"opinionsExpressedByContributorsAreTheirOwn": "As opiniões são de quem escreve, não do Showdrez."},
+}
 conferir = "--conferir" in sys.argv
-raiz = pathlib.Path(__file__).resolve().parent.parent / "translation" / "dest"
+raiz = pathlib.Path(__file__).resolve().parent.parent / "translation"
 def troca(txt):
+    # re.ASCII: em muitos idiomas o sufixo vem colado (lichess.orgia, lichess.org에)
     # endereços do site (menos o blog do Lichess, que não existe aqui)
-    txt = re.sub(r"https://lichess\.org(?!/blog)", "https://showdrez.com", txt)
-    txt = re.sub(r"(?<![/@\w.-])lichess\.org(?![\w/-])", "showdrez.com", txt)
-    # a palavra (também no fim de frase), sem tocar em lichess.org, //lichess..., lichess-...
-    txt = re.sub(r"(?<![/@\w.-])[Ll]ichess(?![\w/-]|\.\w)", "Showdrez", txt)
-    return txt
+    txt = re.sub(r"https?://(www\.)?lichess\.org(?!/blog)", "https://showdrez.com", txt, flags=re.I | re.A)
+    txt = re.sub(r"(?<![/@\w.])lichess\.org(?!/blog)", "showdrez.com", txt, flags=re.I | re.A)
+    # a palavra, também com sufixo (finlandês, turco...), sem tocar em endereços
+    return re.sub(r"(?<![/@\w.])lichess(?!\.[a-z]|[/_])", "Showdrez", txt, flags=re.I | re.A)
 total = 0
-for arq in sorted(raiz.glob("*/pt-BR.xml")):
-    if arq.parent.name in PULA_AREAS: continue
+arqs = [(a.stem, a) for a in sorted((raiz / "source").glob("*.xml"))]
+arqs += [(a.parent.name, a) for a in sorted((raiz / "dest").glob("*/*.xml"))]
+for area, arq in arqs:
+    if area in PULA_AREAS: continue
     s = arq.read_text(encoding="utf-8")
     def elem(m):
         global total
-        abre, corpo, fecha = m.group(1), m.group(3), m.group(4)
-        nome = re.search(r'name="([^"]+)"', abre)
-        if nome and nome.group(1) in PULA_CHAVES: return m.group(0)
+        abre, corpo, fecha = m.group(1), m.group(4), m.group(5)
+        if m.group(3) in PULA_CHAVES: return m.group(0)
         novo = troca(corpo)
+        if m.group(3) == "conclusionText": # o convite para um artigo do blog do Lichess
+            novo = re.sub(r"&lt;br&gt;(?:(?!&lt;br&gt;).)*lichess\.org/blog.*", "", novo, flags=re.S)
         if novo != corpo: total += 1
         return abre + novo + fecha
-    # <string ...>corpo</string> e <item ...>corpo</item> (plurais)
-    novo_s = re.sub(r'(<(string|item)\b[^>]*>)(.*?)(</\2>)', elem, s, flags=re.S)
+    novo_s = re.sub(r'(<(string|plurals)\b[^>]*?\bname="([^"]+)"[^>]*>)(.*?)(</\2>)', elem, s, flags=re.S)
+    if arq.name == "pt-BR.xml":
+        for nome, texto in FALTAVAM.get(area, {}).items():
+            if f'name="{nome}"' not in novo_s:
+                novo_s = novo_s.replace("</resources>", f'  <string name="{nome}">{texto}</string>\n</resources>'); total += 1
     if novo_s != s and not conferir:
         arq.write_text(novo_s, encoding="utf-8")
 print(("mudariam" if conferir else "mudadas") + f": {total} strings")

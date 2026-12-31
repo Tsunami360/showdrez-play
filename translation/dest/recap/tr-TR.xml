@@ -75,12 +75,12 @@
 	<string name="malwarePaywalls" comment="Label of something Lichess blocks or doesn't do">Ödeme duvarları</string>
 	<string name="malwareNoSell">Kişisel verilerinizi satmadık</string>
 	<string name="malwareNoAbuse">Cihazınızı size karşı kullanmadık</string>
-	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">Lichess\'te %2$s\'de %1$s oyun oynandı</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">Showdrez\'te %2$s\'de %1$s oyun oynandı</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s kadarı ise sizin.</string>
 	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">siz</string>
-	<string name="thanksTitle">Lichess\'te oynadığınız için teşekkür ederiz!</string>
+	<string name="thanksTitle">Showdrez\'te oynadığınız için teşekkür ederiz!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">Burada olmanızdan memnunuz. Mutlu %s!</string>
-	<string name="shareableTitleLichess" comment="%s is the current year">%s Lichess Özetim</string>
+	<string name="shareableTitleLichess" comment="%s is the current year">%s Showdrez Özetim</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">oynayarak geçirildi</string>
 	<string name="shareableMostPlayedOpponent">en çok oynanan rakip</string>
 	<string name="shareableFavouriteVariant">favori varyant</string>
@@ -125,6 +125,6 @@
 	<string name="donateNoWorries">Hiç sorun değil! Topluluktan gelen her türlü destek bizim için hayati önem taşıyor, burada bulunmanız da buna dahil.</string>
 	<string name="donateReplay">Özetimi tekrar oynat</string>
 	<string name="donateChangedMyMind">Fikrimi değiştirdim</string>
-	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Lichess Özetin</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Showdrez Özetin</string>
 	<string name="recapReady" comment="%s is the year of the recap">%s özetiniz hazır!</string>
 </resources>

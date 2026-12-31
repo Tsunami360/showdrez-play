@@ -2,7 +2,7 @@
 <resources>
   <string name="donate">দান করুন</string>
   <string name="donateAsX">%s হিসাবে দান করুন</string>
-  <string name="lichessPatron">Lichess অভিভাবক</string>
+  <string name="lichessPatron">Showdrez অভিভাবক</string>
   <string name="freeAccount">বিনামূল্যের একাউন্ট</string>
   <string name="becomePatron">লিচেসে অভিভাবক হন</string>
   <plurals name="xIsPatronForNbMonths">
@@ -27,7 +27,7 @@
     <item quantity="one">1 মাসের জন্য একজন লিচেস অভিভাবক৷</item>
     <item quantity="other">%s মাসের জন্য একজন লিচেস অভিভাবক৷</item>
   </plurals>
-  <string name="youSupportWith">আপনি lichess.org কে প্রতিমাসে %s দিয়ে সহায়তা করছেন।</string>
+  <string name="youSupportWith">আপনি showdrez.com কে প্রতিমাসে %s দিয়ে সহায়তা করছেন।</string>
   <string name="tyvm">আপনার সাহায্যের জন্য আপনাকে অনেক ধন্যবাদ। আপনি অসাধারণ!</string>
   <string name="nextPayment">পরবর্তী পেমেন্ট</string>
   <string name="date">তারিখ</string>

@@ -16,4 +16,5 @@
   <string name="learnFromXAndY">Aprender com %1$s e %2$s.</string>
   <string name="configureLichess">Configure o Showdrez do seu modo.</string>
   <string name="exploreTheSiteAndHaveFun">Explore o site e divirta-se :)</string>
+  <string name="welcomeToLichessX">Este é o Showdrez, %s!</string>
 </resources>

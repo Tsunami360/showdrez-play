@@ -64,7 +64,7 @@
   <string name="downloadGame">Das Schpil abelade</string>
   <string name="studyUrl">Schtudie URL</string>
   <string name="currentChapterUrl">URL aktuells Kapitel</string>
-  <string name="pasteToEmbedChapterInForumOrBlog" comment="youCanPasteThisInTheForumToEmbed&#10;&#10;The thing you are pasting is a link to a study. This will make it appear in the correct section as well.&#10;&#10;Please note this used to say &quot;in the forum to embed&quot;. It was then changed to include &quot;or a Lichess Blog&quot;. A further update was made to say &quot;or your Lichess blog&quot;, since you can only create blog posts as an individual.">Um das Kapitel i z\'binde chasch du de Code im Forum oder i dim Lichess Blog ifüege.</string>
+  <string name="pasteToEmbedChapterInForumOrBlog" comment="youCanPasteThisInTheForumToEmbed&#10;&#10;The thing you are pasting is a link to a study. This will make it appear in the correct section as well.&#10;&#10;Please note this used to say &quot;in the forum to embed&quot;. It was then changed to include &quot;or a Lichess Blog&quot;. A further update was made to say &quot;or your Lichess blog&quot;, since you can only create blog posts as an individual.">Um das Kapitel i z\'binde chasch du de Code im Forum oder i dim Showdrez Blog ifüege.</string>
   <string name="startAtInitialPosition">Ab Usgangsschtellig schtarte</string>
   <string name="startAtX">Fang mit %s a</string>
   <string name="embedInYourWebsite">I dini Website ibinde</string>
@@ -166,7 +166,7 @@
   <string name="youCompletedThisLesson">Gratulation! Du häsch die Üebig abgschlosse.</string>
   <string name="perPage">%s pro Site</string>
   <string name="getTheTour">Bruchsch Hilf? Mach d\'Tour!</string>
-  <string name="welcomeToLichessStudyTitle">Willkomme bi de Lichess Schtudie!</string>
+  <string name="welcomeToLichessStudyTitle">Willkomme bi de Showdrez Schtudie!</string>
   <string name="welcomeToLichessStudyText">Das isch es g\'meinsams Analysebrätt.&lt;br&gt;&lt;br&gt;Benutz es zum Schpil analysiere und zum komentiere,&lt;br&gt;zum Schtellige mit Fründe z\'diskutiere,&lt;br&gt;und natürli für Schach Unterricht!&lt;br&gt;&lt;br&gt;Es isch es schtarchs Werchzüg, lass der Zit, zum luege, wie\'s funkzioniert.</string>
   <string name="sharedAndSaveTitle" comment="As in: shared with other members and saved to database">Teilt und g\'schpeicheret</string>
   <string name="sharedAndSavedText">Anderi Mitglieder chönd dini Züg live g\'seh!&lt;br&gt;Und alles isch g\'schpeicheret, für immer.</string>
@@ -180,7 +180,7 @@
   <string name="annotatePositionTitle">Bemerkig zur Schtellig</string>
   <string name="annotatePositionText">Klick ufs !? Schaltfäld, oder mach en Rächtsklick uf d\'Zugs Lischte uf de rächte Site&lt;br&gt;Bemerkigs Symbol sind frei geh und g\'sicheret.</string>
   <string name="conclusionTitle">Danke für dini Zit</string>
-  <string name="conclusionText">Du findsch dini &lt;a href=\'/study/mine/hot\'&gt;vorherige Schtudie&lt;/a&gt; uf dinere Profil Site.&lt;br&gt;Da isch au en &lt;a href=\'//lichess.org/blog/V0KrLSkAAMo3hsi4/study-chess-the-lichess-way\'&gt;Blog Post über Schtudie&lt;/a&gt;.&lt;br&gt;Poweruser*ine chönd \"?\" trucke, um d\'Taschtaturchürzel z\'gseh.&lt;br&gt;Viel Schpass!</string>
+  <string name="conclusionText">Du findsch dini &lt;a href=\'/study/mine/hot\'&gt;vorherige Schtudie&lt;/a&gt; uf dinere Profil Site.</string>
   <string name="createChapterTitle">Es Schtudie Kapitel kreiere</string>
   <string name="createChapterText">Schtudie chönd mehreri Kapitel ha.&lt;br&gt;Jedes Kapitel hät en klare Zugsbaum,&lt;br&gt;und cha uf verschideni Arte kreiert werde.</string>
   <string name="fromInitialPositionTitle">Ab de Usgangsschtellig</string>
@@ -188,7 +188,7 @@
   <string name="customPositionTitle">Benutzerdefinierti Schtellig</string>
   <string name="customPositionText">Mach dir sälber e Schtellig.&lt;br&gt;Nützlich zum Ändschpil erkunde.</string>
   <string name="loadGameFromTheWebTitle">Lad es Schpil vum Internet</string>
-  <string name="loadGameFromTheWebText" comment="The special text tags must be retained in exact order, for example &amp;lt;br&amp;gt; must stay exactly as-is. You do not need to add spaces or new lines before or after them.&#10;&#10;Note that &quot;br&quot; in particular means &quot;line break&quot;. In other words, it will start a new line in the final text.">Benutz e Schpil URL&lt;br&gt;(wie z.B. lichess.org/7fHIU0XI)&lt;br&gt;zum d\'Schpilzüg is Kapitel lade.</string>
+  <string name="loadGameFromTheWebText" comment="The special text tags must be retained in exact order, for example &amp;lt;br&amp;gt; must stay exactly as-is. You do not need to add spaces or new lines before or after them.&#10;&#10;Note that &quot;br&quot; in particular means &quot;line break&quot;. In other words, it will start a new line in the final text.">Benutz e Schpil URL&lt;br&gt;(wie z.B. showdrez.com/7fHIU0XI)&lt;br&gt;zum d\'Schpilzüg is Kapitel lade.</string>
   <string name="fromFenStringTitle">Vume FEN Schpil</string>
   <string name="fromFenStringText">E Schtellig in FEN ifüege&lt;br&gt;&lt;i&gt;4k3/4rb2/8/7p/8/5Q2/1PP5/1K6 w&lt;/i&gt;&lt;br&gt;zum s\'Kapitel ab dere Schtellig z\'schtarte.</string>
   <string name="fromPgnGameTitle">Vume PGN Schpil</string>

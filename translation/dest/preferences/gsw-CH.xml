@@ -64,8 +64,8 @@
   <string name="notifyTournamentStartReminders" comment="notifyTournamentSoon&#10;&#10;A notification setting - notifies players if a tournament is starting soon.">Turnier Schtart Erinnerige</string>
   <string name="notifyBroadcasts">Überträgige</string>
   <string name="notifyTimeAlarm">Zit vum Fernschach Schpil lauft ab</string>
-  <string name="notifyBell">Akustischi Mäldig, bi Lichess</string>
-  <string name="notifyPush">Mäldig vum Grät, wänn du nöd uf Lichess bisch</string>
+  <string name="notifyBell">Akustischi Mäldig, bi Showdrez</string>
+  <string name="notifyPush">Mäldig vum Grät, wänn du nöd uf Showdrez bisch</string>
   <string name="notifyWeb">Browser</string>
   <string name="notifyDevice">Grät</string>
   <string name="bellNotificationSound">Benachrichtigungston</string>

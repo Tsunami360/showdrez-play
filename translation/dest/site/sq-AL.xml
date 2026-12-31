@@ -253,9 +253,9 @@
   <string name="forgotPassword">Harruat fjalëkalimin?</string>
   <string name="error.weakPassword">Ky fjalëkalim është tejet i rëndomtë dhe shumë i kollajtë të merret me mend.</string>
   <string name="error.namePassword">Ju lutemi, mos përdorni si fjalëkalim tuajin emrin tuaj të përdoruesit.</string>
-  <string name="blankedPassword">Keni përdorur të njëjtin fjalëkalim si në një sajt tjetër dhe ai sajt është komprometuar. Për të garantuar sigurinë e llogarisë tuaj Lichess, na duhet t’ju caktojmë një fjalëkalim të ri. Faleminderit për mirëkuptimin.</string>
-  <string name="youAreLeavingLichess">Po ikni nga Lichess</string>
-  <string name="neverTypeYourPassword">Mos shtypni kurrë fjalëkalimin tuaj për në Lichess te një sajt tjetër!</string>
+  <string name="blankedPassword">Keni përdorur të njëjtin fjalëkalim si në një sajt tjetër dhe ai sajt është komprometuar. Për të garantuar sigurinë e llogarisë tuaj Showdrez, na duhet t’ju caktojmë një fjalëkalim të ri. Faleminderit për mirëkuptimin.</string>
+  <string name="youAreLeavingLichess">Po ikni nga Showdrez</string>
+  <string name="neverTypeYourPassword">Mos shtypni kurrë fjalëkalimin tuaj për në Showdrez te një sajt tjetër!</string>
   <string name="proceedToX">Vazhdo te %s</string>
   <string name="passwordSuggestion">Mos caktoni si fjalëkalim diçka të sugjeruar nga dikush tjetër. Do ta përdorin për t’ju grabitur llogarinë tuaj.</string>
   <string name="emailSuggestion">Mos caktoni si adresë email diçka të sugjeruar nga dikush tjetër. Do ta përdorin për t’ju grabitur llogarinë tuaj.</string>
@@ -267,7 +267,7 @@
   <string name="emailSent">Kemi dërguar një email te %s.</string>
   <string name="emailCanTakeSomeTime">Mund të duhet pak kohë që të mbërrijë.</string>
   <string name="refreshInboxAfterFiveMinutes">Pritni 5 minuta dhe rifreksoni “Të marrët” tuaj</string>
-  <string name="checkSpamOrJunkFolder" comment="checkSpamFolder&#10;It = The confirmation email">Nëse s’merrni një email ripohimi, shihni te dosjet tuaja “Të padëshiruar”, ose “Të pavlerë”. Sigurohuni që mesazhet nga lichess.org t’i tregoni si të parrezik dhe “jo të padëshiruar”, që të mund të mbeteni të informuar me komunikime të rëndësishme.</string>
+  <string name="checkSpamOrJunkFolder" comment="checkSpamFolder&#10;It = The confirmation email">Nëse s’merrni një email ripohimi, shihni te dosjet tuaja “Të padëshiruar”, ose “Të pavlerë”. Sigurohuni që mesazhet nga showdrez.com t’i tregoni si të parrezik dhe “jo të padëshiruar”, që të mund të mbeteni të informuar me komunikime të rëndësishme.</string>
   <string name="sendEmailForAccountVerification">Nëse s’gjeni dot email-in e ripohimit, dërgoni një email te %s dhe do të miratojmë llogarinë tuaj për ju.</string>
   <string name="accountConfirmed">Përdoruesi %s u ripohua me sukses.</string>
   <string name="accountCanLogin">Mund të bëni hyrjen mu tani si %s.</string>
@@ -363,7 +363,7 @@
     <item quantity="one">Jep %s sekondë</item>
     <item quantity="other">Dhuro %s sekonda</item>
   </plurals>
-  <string name="thisAccountViolatedTos">Kjo llogari ka shkelur Kushtet e Shërbimit të Lichess</string>
+  <string name="thisAccountViolatedTos">Kjo llogari ka shkelur Kushtet e Shërbimit të Showdrez</string>
   <string name="openingExplorerAndTablebase">Eksploruesi i hapjeve &amp; tabela e fundlojës</string>
   <string name="takeback">Kthim lëvizjeje mbrapsht</string>
   <string name="proposeATakeback">Propozoni një kthim lëvizjeje mbrapsht</string>
@@ -553,7 +553,7 @@ Shokë që po luajnë: %2$s</string>
   <string name="inlineNotation">Shënim brendazi</string>
   <string name="makeAStudy">Për ruajtje të sigurt dhe për ndarje me të tjerët, shihni mundësinë e krijimit të një studimi.</string>
   <string name="clearLocalData">Spastro të dhëna vendore</string>
-  <string name="previouslyOnLichessTV">Herën e fundit në Lichess TV</string>
+  <string name="previouslyOnLichessTV">Herën e fundit në Showdrez TV</string>
   <string name="onlinePlayers">Lojtarë në linjë</string>
   <string name="activePlayers">Lojëtarë aktivë</string>
   <string name="bewareTheGameIsRatedButHasNoClock">Kujdes, loja është e vlerësuar, por s’ka sahat!</string>
@@ -566,7 +566,7 @@ Shokë që po luajnë: %2$s</string>
   <string name="autoSwitch">Kalim automatik</string>
   <string name="puzzles">Ushtrime</string>
   <string name="onlineBots">Robotë internetorë</string>
-  <string name="aboutBotsOnLichess">Mbi robotë në Lichess</string>
+  <string name="aboutBotsOnLichess">Mbi robotë në Showdrez</string>
   <string name="featuredBots">Robotë të zgjedhur</string>
   <string name="tryPlayingTheseInnovativeChessEngines">Provoni të luani me këta mekanizma risorë shahu! Janë të parapëlqyerit tanë.</string>
   <string name="communityBots">Robotë bashkësie</string>
@@ -705,7 +705,7 @@ Shokë që po luajnë: %2$s</string>
   <string name="aboutX">Mbi %s</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s është një shërbyes shahu i lirë (%2$s), “libre”, pa reklama, me burim të hapët.</string>
   <string name="really">për vërtetë</string>
-  <string name="lichessUpdates">Prurje Lichess</string>
+  <string name="lichessUpdates">Prurje Showdrez</string>
   <string name="contribute">Jepni ndihmesë</string>
   <string name="changelog">Regjistër ndryshimesh</string>
   <string name="termsOfService">Kushte Shërbimi</string>
@@ -733,7 +733,7 @@ Shokë që po luajnë: %2$s</string>
   <string name="simulAddExtraTime">Ju mund të shtoni kohë shtesë për t\'i bërë ballë simultanes.</string>
   <string name="simulAddExtraTimePerPlayer">Shtoni kohë fillestare te sahati juaj për çdo lojtar që hyn në simultane.</string>
   <string name="simulHostExtraTimePerPlayer">Kohë ekstra sahati organizatori për lojtar</string>
-  <string name="lichessTournaments">Turne Lichess</string>
+  <string name="lichessTournaments">Turne Showdrez</string>
   <string name="tournamentFAQ">PBR për turne Arenë</string>
   <string name="timeBeforeTournamentStarts">Koha deri sa të fillojë turneu</string>
   <string name="averageCentipawnLoss">Humbja mesatare në centiushtar</string>
@@ -778,8 +778,8 @@ Shokë që po luajnë: %2$s</string>
   <string name="weHaveSentYouAnEmailTo">Kemi dërguar një email te %s. Që të ricaktoni fjalëkalimin tuaj, klikoni mbi lidhjen te email-i.</string>
   <string name="byRegisteringYouAgreeToBeBoundByOur">Duke u regjistruar, pajtoheni me %s.</string>
   <string name="readAboutOur">Lexoni rreth %s tona.</string>
-  <string name="networkLagBetweenYouAndLichess">Vonesë rrjeti mes jush dhe Lichess</string>
-  <string name="timeToProcessAMoveOnLichessServer">Kohë për përpunimin e një lëvizje në shërbyesin e Lichess-it</string>
+  <string name="networkLagBetweenYouAndLichess">Vonesë rrjeti mes jush dhe Showdrez</string>
+  <string name="timeToProcessAMoveOnLichessServer">Kohë për përpunimin e një lëvizje në shërbyesin e Showdrez-it</string>
   <string name="downloadAnnotated">Shkarkoje me shënimet</string>
   <string name="downloadRaw">Shkarkoje shqeto</string>
   <string name="downloadImported">Shkarko të importuarën</string>
@@ -800,7 +800,7 @@ Shokë që po luajnë: %2$s</string>
   <string name="kidMode">Mënyra për fëmijë</string>
   <string name="kidModeIsEnabled">Mënyra për fëmijë është e aktivizuar.</string>
   <string name="kidModeExplanation">Kjo është për sigurinë. Nën mënyrën për fëmijë, krejt komunikimet në sajt janë të çaktivizuara. Aktivizojeni këtë për fëmijët dhe nxënësit tuaj të shkollave, për t’i mbrojtur ata nga të tjerë përdorues të internetit.</string>
-  <string name="inKidModeTheLichessLogoGetsIconX">Nën mënyrën për fëmijë, stemës së Lichess-it i vihet një ikonë %s, që ta dini se fëmijët tuaj janë të parrezik.</string>
+  <string name="inKidModeTheLichessLogoGetsIconX">Nën mënyrën për fëmijë, stemës së Showdrez-it i vihet një ikonë %s, që ta dini se fëmijët tuaj janë të parrezik.</string>
   <string name="askYourChessTeacherAboutLiftingKidMode">Llogaria juaj administrohet. Rreth heqjes së mënyrës “fëmijë” pyetni mëuesin tuaj të shahut.</string>
   <string name="enableKidMode">Aktivizo mënyrën për Fëmijë</string>
   <string name="disableKidMode">Çaktivizo mënyrën për Fëmijë</string>
@@ -915,7 +915,7 @@ Shokë që po luajnë: %2$s</string>
     <item quantity="one">edhe ruaj %s linja premove</item>
     <item quantity="other">edhe ruaj %s linja premove</item>
   </plurals>
-  <string name="showUnreadLichessMessage">Morët një mesazh privat nga Lichess.</string>
+  <string name="showUnreadLichessMessage">Morët një mesazh privat nga Showdrez.</string>
   <string name="readTheMessage" comment="'It' refers to a private message. This text follows after a different string which advises players they have received a private message from Lichess. For users, this is appears as a regular private message from the Lichess account: https://lichess.org/@/Lichess">Lexojeni mesazhin</string>
   <string name="sorry">Na ndjeni :(</string>
   <string name="weHadToTimeYouOutForAWhile">Na u desh t’ju ndalnim për ca kohë.</string>
@@ -928,7 +928,7 @@ Shokë që po luajnë: %2$s</string>
   <string name="tryToWin">Përpiquni të fitoni (ose të paktën të barazoni) çdo lojë që luani.</string>
   <string name="resignLostGames">Në lojëra të humbura, dorëzohuni (mos lini të përfundojë koha).</string>
   <string name="temporaryInconvenience">Kërkojmë ndjesë për bezdisjen e përkohshme,</string>
-  <string name="wishYouGreatGames">edhe ju urojmë lojëra të shkëlqyera në lichess.org.</string>
+  <string name="wishYouGreatGames">edhe ju urojmë lojëra të shkëlqyera në showdrez.com.</string>
   <string name="thankYouForReading">Faleminderit për leximin!</string>
   <string name="lifetimeScore">Rezultati i jetës</string>
   <string name="currentMatchScore">Rezultati i ndeshjes së tanishme</string>
@@ -971,7 +971,7 @@ Shokë që po luajnë: %2$s</string>
   <string name="congratsYouWon">Urime, fituat!</string>
   <string name="gameVsX">Lojë kundër %1$s</string>
   <string name="resVsX">%1$s kundër %2$s</string>
-  <string name="lostAgainstTOSViolator">Humbët ndaj dikujt që shkeli Kushtet e Shërbimit të Lichess-it</string>
+  <string name="lostAgainstTOSViolator">Humbët ndaj dikujt që shkeli Kushtet e Shërbimit të Showdrez-it</string>
   <string name="refundXpointsTimeControlY">Kompensim: %1$s pikë %2$s.</string>
   <string name="timeAlmostUp">Koha gati mbaroi!</string>
   <string name="clickToRevealEmailAddress">[Klikoni që të zbulohet adresa email]</string>

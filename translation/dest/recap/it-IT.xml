@@ -60,12 +60,12 @@
 	<string name="malwarePopups" comment="Label of something Lichess blocks or doesn't do">Pop-up</string>
 	<string name="malwareNoSell">Non abbiamo venduto i tuoi dati personali</string>
 	<string name="malwareNoAbuse">Non abbiamo usato il tuo dispositivo contro di te</string>
-	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s partite giocate su Lichess nel %2$s</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s partite giocate su Showdrez nel %2$s</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">Il %s di partite erano tue.</string>
 	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">tu</string>
-	<string name="thanksTitle">Grazie per aver giocato su Lichess!</string>
+	<string name="thanksTitle">Grazie per aver giocato su Showdrez!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">Siamo contenti che tu sia qui. Ti auguriamo un buon %s!</string>
-	<string name="shareableTitleLichess" comment="%s is the current year">Il mio Lichess Recap del %s</string>
+	<string name="shareableTitleLichess" comment="%s is the current year">Il mio Showdrez Recap del %s</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">passate a giocare</string>
 	<string name="shareableMostPlayedOpponent">avversario sfidato più volte</string>
 	<string name="shareableFavouriteVariant">variante preferita</string>

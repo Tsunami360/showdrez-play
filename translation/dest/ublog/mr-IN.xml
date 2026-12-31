@@ -6,7 +6,7 @@
   <string name="all">सर्व</string>
   <string name="byMonth">महिन्यानुसार</string>
   <string name="byTopic">विषयानुसार</string>
-  <string name="byLichess">Lichess द्वारे</string>
+  <string name="byLichess">Showdrez द्वारे</string>
   <string name="myFriends">माझे मित्र</string>
   <string name="myLikes">माझ्या आवडी</string>
   <string name="myBlog">माझी अनुदिनी</string>
@@ -17,7 +17,7 @@
     <item quantity="other">%s अनुदिन्या</item>
   </plurals>
   <string name="continueReadingPost">ह्या अनुदिनीला वाचणे सुरू ठेवा</string>
-  <string name="lichessBlogPostsFromXYear">Lichess चे अनुदिन्या %s मध्ये</string>
+  <string name="lichessBlogPostsFromXYear">Showdrez चे अनुदिन्या %s मध्ये</string>
   <string name="previousBlogPosts">पूर्वीच्या अनुदिन्या</string>
   <string name="xBlog">%s चि अनुदिनी</string>
   <string name="newPost">नवीन नेमणी</string>
@@ -79,7 +79,7 @@
   <string name="inappropriateContentAccountClosed">कोणत्याही अनुचित गोष्टीमुळे तुमचे खाते बंद होऊ शकते.</string>
   <string name="blogTips">उत्तम अनुदिनीचे नेमणी लिहिण्यासाठी आमचे सोपे सल्ले</string>
   <string name="discussThisBlogPostInTheForum">या नेमणीवर लोकमंचामध्ये चर्चा करा</string>
-  <string name="opinionsExpressedByContributorsAreTheirOwn">Lichess वर योगदान देणाऱ्या व्यक्तींची मते त्यांची स्वतःची आहेत.</string>
+  <string name="opinionsExpressedByContributorsAreTheirOwn">Showdrez वर योगदान देणाऱ्या व्यक्तींची मते त्यांची स्वतःची आहेत.</string>
   <string name="youMayAlsoLike">तुम्हाला हे देखील आवडेल</string>
   <string name="youBlockedByBlogAuthor">तुम्हाला अनुदिनीच्या लेखकाने प्रतिबंध केले आहे.</string>
 </resources>

@@ -12,8 +12,8 @@
   <string name="lost2FA">Ma kaotasin ligipääsu oma kaheastmelise autentimise koodidele</string>
   <string name="doPasswordReset">Lähtesta oma salasõna, et eemaldada teine tuvastamisviis</string>
   <string name="accountSupport">Vajan abi kasutajaga seoses</string>
-  <string name="wantTitle">Tahan näidata oma tiitlit Lichessis</string>
-  <string name="visitTitleConfirmation">Tiitli näitamiseks Lichess-profiilil ning osalemiseks aunimetusareenidel, külasta aunime kinnitamise lehekülge</string>
+  <string name="wantTitle">Tahan näidata oma tiitlit Showdrezis</string>
+  <string name="visitTitleConfirmation">Tiitli näitamiseks Showdrez-profiilil ning osalemiseks aunimetusareenidel, külasta aunime kinnitamise lehekülge</string>
   <string name="wantCloseAccount">Ma tahan oma konto sulgeda</string>
   <string name="closeYourAccount">Sa saad oma konto sulgeda sellel lehel</string>
   <string name="doNotAskByEmail">Ära küsi konto kustutamist meili teel, me ei tee seda.</string>
@@ -34,10 +34,10 @@
   <string name="doNotMessageModerators">Palun ärge saatke privaatsõnumeid moderaatoritele.</string>
   <string name="onlyReports">Ainult vormi kaudu saadetud teadetel on mõju.</string>
   <string name="wantReportBug">Tahan teatada veast</string>
-  <string name="reportBugInForum">Foorumi Lichess Feedback -sektsioonis</string>
-  <string name="reportWebsiteIssue">Lichessi veebilehe probleemiks GitHubis</string>
-  <string name="reportMobileIssue">Lichessi mobiiliäpi probleemiks GitHubis</string>
-  <string name="reportBugInDiscord">Lichessi Discord-serveril</string>
+  <string name="reportBugInForum">Foorumi Showdrez Feedback -sektsioonis</string>
+  <string name="reportWebsiteIssue">Showdrezi veebilehe probleemiks GitHubis</string>
+  <string name="reportMobileIssue">Showdrezi mobiiliäpi probleemiks GitHubis</string>
+  <string name="reportBugInDiscord">Showdrezi Discord-serveril</string>
   <string name="howToReportBug">Palun kirjelda kuidas viga näeb välja, mis ootasid et juhtub ja sammud kuidas viga uuesti luua.</string>
   <string name="illegalPawnCapture">Ebaseaduslik etturi löömine</string>
   <string name="calledEnPassant">Selle nimi on \"en passant\" ja see on üks osa malereeglitest.</string>
@@ -57,7 +57,7 @@
   <string name="reportTheBug">Sa võid sellest teatada:</string>
   <string name="securityVulnerability">Turvanõrkus</string>
   <string name="otherBug">Muu viga</string>
-  <string name="learnHowToMakeBroadcasts">Õpi kuidas Lichess\'is ise ülekannet teha</string>
+  <string name="learnHowToMakeBroadcasts">Õpi kuidas Showdrez\'is ise ülekannet teha</string>
   <string name="banAppeal">Kaeba bännist või IP-piirangust</string>
   <string name="engineAppeal">Arvuti või pettuse märk</string>
   <string name="sendAppealTo">Võid saata kaebuse aadressile %s.</string>
@@ -68,20 +68,20 @@
   <string name="collaboration">Koostöö, kohtuasjad, kaubandus</string>
   <string name="monetizing">Lichessi turustamine</string>
   <string name="buyingLichess">Lichessi ostmine</string>
-  <string name="authorizationToUse">Lichessi kasutusload</string>
-  <string name="welcomeToUse">Saad vabalt kasutada Lichessi enda jaoks, ka kaubanduslike eesmärkidel.</string>
-  <string name="videosAndBooks">Sa saad näidata seda videotes ja printida ekraanitõmmiseid Lichessist raamatutesse.</string>
+  <string name="authorizationToUse">Showdrezi kasutusload</string>
+  <string name="welcomeToUse">Saad vabalt kasutada Showdrezi enda jaoks, ka kaubanduslike eesmärkidel.</string>
+  <string name="videosAndBooks">Sa saad näidata seda videotes ja printida ekraanitõmmiseid Showdrezist raamatutesse.</string>
   <string name="creditAppreciated">Viitamine on tänuväärt aga me ei nõua seda.</string>
   <string name="noneOfTheAbove">Mitte ükski nendest</string>
   <string name="sendEmailAt">Saada meile e-mail %s.</string>
-  <string name="explainYourRequest">Palun kirjelda oma soov puhtalt ja selgelt. Maini oma Lichessi kasutajanimi ja muu informatsioon, mis aitaksid meid aitama sind.</string>
+  <string name="explainYourRequest">Palun kirjelda oma soov puhtalt ja selgelt. Maini oma Showdrezi kasutajanimi ja muu informatsioon, mis aitaksid meid aitama sind.</string>
   <string name="monetiseNotInterested">Me ei ole huvitatud Lichessi monetiseerimisest mis tahes viisil.</string>
   <string name="monetiseNoAdsTrackingOrTraffic">Me ei näita kunagi mis tahes liiki reklaame, me ei jälgi oma mängijaid ega müü ega osta veebiliiklust ega kasutajaid.</string>
   <string name="monetiseNoMarketingEmail">Palun ära saada meile e-kirju turunduse, jälgimise või reklaami teemadel.</string>
   <string name="monetiseEncourageEveryoneTo" comment="string is value of key monetiseBlockAllAdsAndTrackers">Me julgustame kõiki %s.</string>
   <string name="monetiseBlockAllAdsAndTrackers">blokeeri kõik reklaamid ja jälgijad</string>
-  <string name="broadcastTournamentOnLichess">Turniiri ülekandmine Lichessis</string>
-  <string name="ifYouWantToBroadcastClause1">Kui soovid Lichessis turniiri ametlikult üle kanda või sul on meie ülekannetega seotud küsimusi:</string>
+  <string name="broadcastTournamentOnLichess">Turniiri ülekandmine Showdrezis</string>
+  <string name="ifYouWantToBroadcastClause1">Kui soovid Showdrezis turniiri ametlikult üle kanda või sul on meie ülekannetega seotud küsimusi:</string>
   <string name="ifYouWantToBroadcastClause2" comment="string1 is Lichess email, string2 is value of key ourDiscordServer">Palun võta ühendust meie ülekannete grupiga aadressil %1$s või %2$s.</string>
   <string name="ourDiscordServer">meie Discord server</string>
 </resources>

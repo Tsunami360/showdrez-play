@@ -97,12 +97,12 @@
 	<string name="malwarePaywalls" comment="Label of something Lichess blocks or doesn't do">Platební zdi</string>
 	<string name="malwareNoSell">Neprodávali jsme vaše osobní údaje</string>
 	<string name="malwareNoAbuse">Nepoužili jsme vaše zařízení proti vám</string>
-	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s her zahraných na Lichess v roce %2$s</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s her zahraných na Showdrez v roce %2$s</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s z nich bylo vašich.</string>
 	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">vy</string>
-	<string name="thanksTitle">Děkujeme, že jste hráli na Lichess!</string>
+	<string name="thanksTitle">Děkujeme, že jste hráli na Showdrez!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">Jsme moc rádi, že jste tady. Přejeme všechno nejlepší do roku %s!</string>
-	<string name="shareableTitleLichess" comment="%s is the current year">Moje %s shrnutí Lichess</string>
+	<string name="shareableTitleLichess" comment="%s is the current year">Moje %s shrnutí Showdrez</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">tráveno hraním</string>
 	<string name="shareableMostPlayedOpponent">nejhranější soupeř</string>
 	<string name="shareableFavouriteVariant">oblíbená varianta</string>
@@ -155,6 +155,6 @@
 	<string name="donateNoWorries">Bez obav! Veškerá komunitní podpora je pro nás nesmírně důležitá, včetně toho, že tu vůbec jste.</string>
 	<string name="donateReplay">Zobrazit shrnutí znovu</string>
 	<string name="donateChangedMyMind">Změnil/a jsem názor</string>
-	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Vaše shrnutí Lichess</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Vaše shrnutí Showdrez</string>
 	<string name="recapReady" comment="%s is the year of the recap">Váš recap %s je připraven!</string>
 </resources>

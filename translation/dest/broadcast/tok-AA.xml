@@ -23,8 +23,8 @@
   <string name="editRoundStudy">o ante e alasa sona</string>
   <string name="deleteTournament">o weka e utala ni</string>
   <string name="age">tenpo lon</string>
-  <string name="unrated">utala pi kulupu Lichess ala</string>
+  <string name="unrated">utala pi kulupu Showdrez ala</string>
   <string name="recentTournaments">utala pi tenpo poka</string>
-  <string name="openLichess">o lukin lon ma Lichess</string>
+  <string name="openLichess">o lukin lon ma Showdrez</string>
   <string name="teams">kulupu</string>
 </resources>

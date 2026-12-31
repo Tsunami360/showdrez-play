@@ -3,8 +3,8 @@
   <string name="activity">Faollik</string>
   <string name="hostedALiveStream">Jonli efir ötkazdi</string>
   <plurals name="supportedNbMonths">
-    <item quantity="one">%2$s sifatida lichess.orgʼni %1$s oy davomida qöllab‑quvvatladi</item>
-    <item quantity="other">%2$s sifatida lichess.orgʼni %1$s oy davomida qöllab‑quvvatladi</item>
+    <item quantity="one">%2$s sifatida showdrez.comʼni %1$s oy davomida qöllab‑quvvatladi</item>
+    <item quantity="other">%2$s sifatida showdrez.comʼni %1$s oy davomida qöllab‑quvvatladi</item>
   </plurals>
   <plurals name="practicedNbPositions">
     <item quantity="one">%2$s bölimida %1$s ta pozitsiyani maşq qildi</item>
@@ -71,7 +71,7 @@
     <item quantity="other">%s ta şveysarça turnirda qatnaşdi</item>
   </plurals>
   <string name="rankedInSwissTournament">%2$s turnirida %1$s‑örin egalladi</string>
-  <string name="signedUp">Lichess.orgʼda röyxatdan ötdi</string>
+  <string name="signedUp">showdrez.comʼda röyxatdan ötdi</string>
   <plurals name="joinedNbTeams">
     <item quantity="one">%s ta jamoaga qöşildi</item>
     <item quantity="other">%s ta jamoaga qöşildi</item>

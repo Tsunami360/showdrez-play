@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="contact">Kontakt</string>
-  <string name="contactLichess">Lichess kontaktiere</string>
+  <string name="contactLichess">Showdrez kontaktiere</string>
   <string name="whatCanWeHelpYouWith">Mit was chömmer hälfe?</string>
   <string name="visitThisPage">B\'suech die Site zum s\'Problem löse</string>
   <string name="iCantLogIn">Ich chan nöd ilogge</string>
@@ -12,7 +12,7 @@
   <string name="lost2FA">Ich han de Zuegriff zu mim Zwei Faktor Code verlore</string>
   <string name="doPasswordReset">Setz dis Passwort z\'rugg zum de 2. Faktor z\'entferne</string>
   <string name="accountSupport">Ich bruch Konto Underschtützig</string>
-  <string name="wantTitle">Ich wett, dass min Titel uf Lichess azeigt wird</string>
+  <string name="wantTitle">Ich wett, dass min Titel uf Showdrez azeigt wird</string>
   <string name="visitTitleConfirmation">Das din Titel im azeigt wird und du dörfsch bi Turnier für Schpiler*ine mit Titel aträte, muesch zerscht uf d\'Site für d\'Titelbeschtätigung</string>
   <string name="wantCloseAccount">Ich wett mis Konto schlüsse</string>
   <string name="closeYourAccount">Du chasch dis Konto uf dere Site schlüsse</string>
@@ -34,10 +34,10 @@
   <string name="doNotMessageModerators">Bitte schick de Moderatore kei diräkti Nachrichte.</string>
   <string name="onlyReports">Effektiv sind Mäldige vu Schpiller nur via Mäldigsformular.</string>
   <string name="wantReportBug">Ich wett en Fähler mälde</string>
-  <string name="reportBugInForum">Under Lichess Feedback, im Lichess Forum</string>
-  <string name="reportWebsiteIssue">Als es Lichess Website Problem uf GitHub</string>
-  <string name="reportMobileIssue">Als es Lichess Mobile App Problem uf GitHub</string>
-  <string name="reportBugInDiscord">Im Lichess Discord Server</string>
+  <string name="reportBugInForum">Under Showdrez Feedback, im Showdrez Forum</string>
+  <string name="reportWebsiteIssue">Als es Showdrez Website Problem uf GitHub</string>
+  <string name="reportMobileIssue">Als es Showdrez Mobile App Problem uf GitHub</string>
+  <string name="reportBugInDiscord">Im Showdrez Discord Server</string>
   <string name="howToReportBug">Bitte beschrib wie de Fähler usg\'seht, was du anders erwartet häsch und wie me de Fähler chan reproduziere.</string>
   <string name="illegalPawnCapture">Unerlaubts Schlah vu Pure</string>
   <string name="calledEnPassant">Das nännt sich \"en passant\" und isch e Schachregle.</string>
@@ -57,7 +57,7 @@
   <string name="reportTheBug">Du chöntsch das mälde:</string>
   <string name="securityVulnerability">Sicherheits Lugge</string>
   <string name="otherBug">Andere Fähler</string>
-  <string name="learnHowToMakeBroadcasts">Lern wie du - uf Lichess - dini eigene Überträgige machsch</string>
+  <string name="learnHowToMakeBroadcasts">Lern wie du - uf Showdrez - dini eigene Überträgige machsch</string>
   <string name="banAppeal">Ischpruch gäge en Usschluss oder e IP Beschränkig</string>
   <string name="engineAppeal">Markierig vu Computer Underschtützig oder Bschiss</string>
   <string name="sendAppealTo">Du chasch en Ischpruch a %s sände.</string>
@@ -70,9 +70,9 @@ Gib zue was du g\'macht häsch, zeig das du verschtasch das es en Fähler gsi is
   <string name="collaboration">Zämmearbet, Rächtlichs, Kommerziells</string>
   <string name="monetizing">Lichess finanzielli Bewertig</string>
   <string name="buyingLichess">Lichess chaufe</string>
-  <string name="authorizationToUse">Genehmigung Lichess z\'benutze</string>
-  <string name="welcomeToUse">Du chasch Lichess für Aktivitäte verwände, au für Kommerzielli.</string>
-  <string name="videosAndBooks">Du chasch Lichess i dine Videos zeige und au Screenshots usdrucke und verwände.</string>
+  <string name="authorizationToUse">Genehmigung Showdrez z\'benutze</string>
+  <string name="welcomeToUse">Du chasch Showdrez für Aktivitäte verwände, au für Kommerzielli.</string>
+  <string name="videosAndBooks">Du chasch Showdrez i dine Videos zeige und au Screenshots usdrucke und verwände.</string>
   <string name="creditAppreciated">Erwähnig isch g\'wünscht, aber nöd notwändig.</string>
   <string name="noneOfTheAbove">Nüt vum obe erwähnte</string>
   <string name="sendEmailAt">Schick eus e E-Mail a %s.</string>
@@ -82,8 +82,8 @@ Gib zue was du g\'macht häsch, zeig das du verschtasch das es en Fähler gsi is
   <string name="monetiseNoMarketingEmail">Bitte schickedt eus kei Mails über Marketing, Tracking oder Werbig.</string>
   <string name="monetiseEncourageEveryoneTo" comment="string is value of key monetiseBlockAllAdsAndTrackers">Mir motiviered all, %s.</string>
   <string name="monetiseBlockAllAdsAndTrackers">blockier all Ads und Tracker</string>
-  <string name="broadcastTournamentOnLichess">Überträg es Turnier uf Lichess</string>
-  <string name="ifYouWantToBroadcastClause1">Wänn du offiziell es Turnier wettsch uf Lichess überträge oder irgenwelchi Frage, zu euse Überträgige häsch:</string>
+  <string name="broadcastTournamentOnLichess">Überträg es Turnier uf Showdrez</string>
+  <string name="ifYouWantToBroadcastClause1">Wänn du offiziell es Turnier wettsch uf Showdrez überträge oder irgenwelchi Frage, zu euse Überträgige häsch:</string>
   <string name="ifYouWantToBroadcastClause2" comment="string1 is Lichess email, string2 is value of key ourDiscordServer">Bitte kontaktier euses Broadcast Team uf %1$s oder uf %2$s.</string>
   <string name="ourDiscordServer">euse Discord Server</string>
 </resources>

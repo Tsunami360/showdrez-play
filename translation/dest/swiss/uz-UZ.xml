@@ -46,7 +46,7 @@
 Raqib tanlaş örniga öyinçiga \"bye\" (1 oçko) beriş uçun quyidagiça qator qöşing:
 ÖyinçiE 1
 Röyxatda bölmagan öyinçilar qatnaşmayotgan deb hisoblanadi va ularga nol oçko beriladi.
-Lichess juftliklarni avtomatik tarzda yaratişi uçun bu maydonni böş qoldiring.</string>
+Showdrez juftliklarni avtomatik tarzda yaratişi uçun bu maydonni böş qoldiring.</string>
   <string name="mustHavePlayedTheirLastSwissGame">Oxirgi şveysarça turnirda öynagan bölişi kerak</string>
   <string name="mustHavePlayedTheirLastSwissGameHelp">Faqat oxirgi şveysarça öyinda qatnaşgan öyinçilarga qöşilişga ruxsat beriş. Agar öyinçi yaqindagi şveytsarça turnirlardan birida qatnaşmagan bölsa, u sizning turniringizga kira olmaydi. Bu turnirga çin dildan qatnaşadigan öyinçilar uçun sifatliroq turnir muhitini yaratadi.</string>
   <string name="newSwiss">Yangi şveysarça turnir</string>
@@ -79,19 +79,19 @@ Bundan taşqari, öyinçi turnirga keç qöşilsa, unga bir martalik yarim oçko
 Öyinçi istalgan vaqtda turnirga qaytadan qöşilişi mumkin.</string>
   <string name="protectionAgainstNoShowQ">Turnirda qatnaşmaydiganlar böyiça qanday çoralar köriladi?</string>
   <string name="protectionAgainstNoShowA">Şveysarça turnirlarga röyxatdan ötib, öyinlarda qatnaşmaydigan öyinçilar muammo tuğdirişi mumkin.
-Uşbu muammoning oldini oliş uçun, Lichess öyinda qatnaşmagan öyinçilarni maʻlum vaqt davomida yangi şveysarça turnirlarga kirişini çeklaydi.
+Uşbu muammoning oldini oliş uçun, Showdrez öyinda qatnaşmagan öyinçilarni maʻlum vaqt davomida yangi şveysarça turnirlarga kirişini çeklaydi.
 Şunga qaramay, turnir taşkilotçisi bunday öyinçilarga öz musobaqasiga kirişga ruxsat beriş-bermaslikni özi hal qilişi ham mumkin.</string>
   <string name="lateJoinQ">Öyinçilar turnirga keçikib qöşila oladilarmi?</string>
   <string name="lateJoinA">Ha, turlarning yarimi yakunlanmagan bölsa qöşiliş mumkin. Masalan, 11 turdan iborat şveysarça turnirda öyinçilar 6‑tur boşlangunça, 12 turdan iborat turnirda esa 7‑tur boşlangunça qöşila oladilar.
 Keçikib qöşilganlarga, hatto bir neçta turni ötkazib yuborgan bölsalar ham, faqat bir marta “bye” (öyinsiz oçko) beriladi.</string>
   <string name="willSwissReplaceArenasQ">Arena turnirlari şveysarça turnirlar bilan almaştiriladimi?</string>
   <string name="willSwissReplaceArenasA">Yöq. Ular bir‑birini töldiruvçi funksiyalardir.</string>
-  <string name="canPlayRoundRobinTournaments" comment="roundRobinQ&#10;&#10;Round-robin is a simple tournament format with some similarities to Swiss. It is not supported by Lichess.">Lichessʻda round-robin turidagi turnirlarda iştirok etsam böladimi?</string>
+  <string name="canPlayRoundRobinTournaments" comment="roundRobinQ&#10;&#10;Round-robin is a simple tournament format with some similarities to Swiss. It is not supported by Lichess.">Showdrezʻda round-robin turidagi turnirlarda iştirok etsam böladimi?</string>
   <string name="roundRobinA">Biz bu tizimni qöşişni istagan edik, biroq, afsuski, round‑robin tizimi onlayn formatda işlamaydi.
 Buning sababi — turnirni barvaqt tark etadigan öyinçilar masalasini adolatli hal qilişning imkoni yöqligidadir. Onlayn musobaqalarda barça öyinçilar oxirigaça öynaşini kutib bölmaydi. Bu deyarli imkonsiz, natijada köpgina round‑robin turnirlari nuqsonli va adolatsiz bölib qoladi. Bu esa bunday turnirlarning ötkazilişidan közlangan asosiy maqsadga ziddir.
 Onlayn formatda round‑robin tizimiga eng yaqin narsa — turlar soni juda köp bölgan şveysarça turnir ötkazişdir. Bunda turnir yakunlangunga qadar barça mumkin bölgan juftliklar özaro öynab bölişadi.</string>
   <string name="otherSystemsQ">Boşqa turnir tizimlari‑çi?</string>
-  <string name="otherSystemsA">Biz hozirça Lichessga boşqa turnir tizimlarini qöşişni rejalaştirmayapmiz.</string>
+  <string name="otherSystemsA">Biz hozirça Showdrezga boşqa turnir tizimlarini qöşişni rejalaştirmayapmiz.</string>
   <string name="swissDescription">Şveysarça turnirda %1$s har bir iştirokçi barça qatnaşçilar bilan öynaşi şart emas. Iştirokçilar har bir turda yakkama‑yakka tartibda öynaşadi. Bunda qoidalar şunday tuzilganki, öyinçilar öziga öxşaş oçko töplab borayotgan raqiblar bilan röbarö kelişadi, lekin bitta raqib bilan ikki marta öynamaydilar. Barça turlar yakuniga köra eng köp umumiy oçko töplagan iştirokçi ğolib deb topiladi. Agar öyinçilar soni juft son bölsa barça iştirokçilar har bir turda qatnaşadilar.</string>
   <string name="teamOnly">Şveysarça turnirlar faqat jamoa yetakçilari tomonidan yaratilişi mumkin va ularda faqat jamoa aʼzolari öynaşi mumkin.
 Şveysarça turnirlarda qatnaşiş uçun %1$s.</string>

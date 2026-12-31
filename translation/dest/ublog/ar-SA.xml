@@ -6,7 +6,7 @@
   <string name="all">الكل</string>
   <string name="byMonth">حسب الشهر</string>
   <string name="byTopic">حسب الموضوع</string>
-  <string name="byLichess">Lichess بواسطة</string>
+  <string name="byLichess">Showdrez بواسطة</string>
   <string name="myFriends">أصدقائي</string>
   <string name="myLikes">ما أعجبني</string>
   <string name="myBlog">مدونتي</string>
@@ -95,7 +95,7 @@
   <string name="inappropriateContentAccountClosed">أي شيء غير لائق من الممكن أن يتسبب بإغلاق حسابك.</string>
   <string name="blogTips">نصائحنا البسيطة لكتابة مقالة رائعة</string>
   <string name="discussThisBlogPostInTheForum">ناقش منشور المدونة هذا في المنتدى</string>
-  <string name="opinionsExpressedByContributorsAreTheirOwn">الآراء التي يعبّر عنها المساهمون في Lichess تعبّر عن وجهات نظرهم الشخصية.</string>
+  <string name="opinionsExpressedByContributorsAreTheirOwn">الآراء التي يعبّر عنها المساهمون في Showdrez تعبّر عن وجهات نظرهم الشخصية.</string>
   <string name="youMayAlsoLike">قد يعجبك أيضًا</string>
   <string name="youBlockedByBlogAuthor">تم حظرك من قبل مؤلف المدونة.</string>
 </resources>

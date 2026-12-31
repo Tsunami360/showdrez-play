@@ -15,7 +15,7 @@
   <string name="newBroadcast">Yangi jonli translyatsiya</string>
   <string name="subscribedBroadcasts">Obuna bölgan translyatsiyalar</string>
   <string name="aboutBroadcasts">Translyatsiyalar haqida</string>
-  <string name="howToUseLichessBroadcasts">Lichess translyatsiyalaridan qanday foydalaniladi.</string>
+  <string name="howToUseLichessBroadcasts">Showdrez translyatsiyalaridan qanday foydalaniladi.</string>
   <string name="theNewRoundHelp">Yangi turda oldingi turdagi aʼzolar va redaktorlar qatnaşadi.</string>
   <string name="addRound">Tur qöşiş</string>
   <string name="ongoing">Davom etmoqda</string>
@@ -26,8 +26,8 @@
   <string name="fullDescription">Turnirning töliq tavsifi</string>
   <string name="fullDescriptionHelp">Turnir haqida ixtiyoriy uzun tavsif. %1$sʼdan foydalaniş mumkin. Belgilar soni %2$s tadan oşmasligi kerak.</string>
   <string name="sourceSingleUrl">PGN manba URL manzili</string>
-  <string name="sourceUrlHelp">Lichess PGN yangilanişlarini olişi uçun tekşiradigan URL manzili. U Internet orqali hamma uçun oçiq bölişi şart.</string>
-  <string name="sourceGameIds">Böşliqlar bilan ajratilgan 64 tagaça Lichess öyin identifikatorlari.</string>
+  <string name="sourceUrlHelp">Showdrez PGN yangilanişlarini olişi uçun tekşiradigan URL manzili. U Internet orqali hamma uçun oçiq bölişi şart.</string>
+  <string name="sourceGameIds">Böşliqlar bilan ajratilgan 64 tagaça Showdrez öyin identifikatorlari.</string>
   <string name="startDateTimeZone">Turnirning mahalliy vaqt böyiça boşlaniş sanasi: %s</string>
   <string name="startDateHelp">Majburiy emas, agar tadbir qaçon boşlanişini bilsangiz</string>
   <string name="currentGameUrl">Joriy öyin havolasi</string>
@@ -52,7 +52,7 @@
   <string name="age">Yoşi</string>
   <string name="unrated">Reytingsiz</string>
   <string name="recentTournaments">Sönggi turnirlar</string>
-  <string name="openLichess">Lichessʼda oçing</string>
+  <string name="openLichess">Showdrezʼda oçing</string>
   <string name="teams">Jamoalar</string>
   <string name="boards">Taxtalar</string>
   <string name="overview">Obzor</string>

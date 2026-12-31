@@ -75,12 +75,12 @@
 	<string name="malwarePaywalls" comment="Label of something Lichess blocks or doesn't do">Betalingsvægge</string>
 	<string name="malwareNoSell">Vi har ikke solgt dine personlige data</string>
 	<string name="malwareNoAbuse">Vi har ikke brugt din enhed mod dig</string>
-	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s partier spillet på Lichess i %2$s</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s partier spillet på Showdrez i %2$s</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s af dem var dine.</string>
 	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">dig</string>
-	<string name="thanksTitle">Tak fordi du spiller på Lichess!</string>
+	<string name="thanksTitle">Tak fordi du spiller på Showdrez!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">Vi er glade for at du er her. Hav et fantastisk %s!</string>
-	<string name="shareableTitleLichess" comment="%s is the current year">Mit Lichess-tilbageblik for %s</string>
+	<string name="shareableTitleLichess" comment="%s is the current year">Mit Showdrez-tilbageblik for %s</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">brugt på at spille</string>
 	<string name="shareableMostPlayedOpponent">mest spillede modstander</string>
 	<string name="shareableFavouriteVariant">favoritvariant</string>
@@ -125,6 +125,6 @@
 	<string name="donateNoWorries">Det er helt i orden! Al form for støtte fra fællesskabet er afgørende for os, og det gælder også bare det at være her.</string>
 	<string name="donateReplay">Se min opsummering igen</string>
 	<string name="donateChangedMyMind">Jeg har fortrudt</string>
-	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Dit Lichess-tilbageblik</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Dit Showdrez-tilbageblik</string>
 	<string name="recapReady" comment="%s is the year of the recap">Dit %s resumé er klar!</string>
 </resources>

@@ -75,12 +75,12 @@
 	<string name="malwarePaywalls" comment="Label of something Lichess blocks or doesn't do">Ordainketa-hormak</string>
 	<string name="malwareNoSell">Ez dugu zure datu-pertsonalik saldu</string>
 	<string name="malwareNoAbuse">Ez dugu zure gailua zure aurka erabili</string>
-	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s partida jokatu dira Lichessen %2$s urtean</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s partida jokatu dira Showdrezen %2$s urtean</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">Zureak %s izan dira.</string>
 	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">zu</string>
-	<string name="thanksTitle">Eskerrik asko Lichessen jokatzeagatik!</string>
+	<string name="thanksTitle">Eskerrik asko Showdrezen jokatzeagatik!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">Asko pozten gara zu gurekin izateaz. %s urte berri on!</string>
-	<string name="shareableTitleLichess" comment="%s is the current year">Nire %s urteko Lichess laburpena</string>
+	<string name="shareableTitleLichess" comment="%s is the current year">Nire %s urteko Showdrez laburpena</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">eman dituzu jokatzen</string>
 	<string name="shareableMostPlayedOpponent">da gehienetan jokatu duzun aurkaria</string>
 	<string name="shareableFavouriteVariant">aldaera gustukoena</string>
@@ -96,10 +96,10 @@
 		<item quantity="one">Aurten, minutu %s inguru jokatu duzu Lichessen!</item>
 		<item quantity="other">Aurten %s minutu inguru jokatu dituzu Lichessen!</item>
 	</plurals>
-	<string name="donateConsiderMonthly" comment="%s is a duration e.g. '5 minutes'">Gustatu bazaizkizu, anima zaitez hilero %s ematera Lichess mundu osoan martxan mantentzeko:</string>
-	<string name="donateConsiderOnce" comment="%s is a duration e.g. '60 minutes'">Gustatu bazaizkizu, anima zaitez %s ematera Lichess mundu osoan martxan mantentzeko:</string>
-	<string name="donateConsiderMonthlyNoGames" comment="For players who did not play this year. %s is a duration e.g. '5 minutes'">Mesedez, anima zaitez hilero %s ematera Lichess mundu osoan martxan mantentzeko:</string>
-	<string name="donateConsiderOnceNoGames" comment="For players who did not play this year. %s is a duration e.g. '60 minutes'">Mesedez, anima zaitez %s ematera Lichess mundu osoan martxan mantentzeko:</string>
+	<string name="donateConsiderMonthly" comment="%s is a duration e.g. '5 minutes'">Gustatu bazaizkizu, anima zaitez hilero %s ematera Showdrez mundu osoan martxan mantentzeko:</string>
+	<string name="donateConsiderOnce" comment="%s is a duration e.g. '60 minutes'">Gustatu bazaizkizu, anima zaitez %s ematera Showdrez mundu osoan martxan mantentzeko:</string>
+	<string name="donateConsiderMonthlyNoGames" comment="For players who did not play this year. %s is a duration e.g. '5 minutes'">Mesedez, anima zaitez hilero %s ematera Showdrez mundu osoan martxan mantentzeko:</string>
+	<string name="donateConsiderOnceNoGames" comment="For players who did not play this year. %s is a duration e.g. '60 minutes'">Mesedez, anima zaitez %s ematera Showdrez mundu osoan martxan mantentzeko:</string>
 	<plurals name="donateMinutesOfUptimePerMonth" comment="%s is a number of minutes, possibly with decimals e.g. 2.5">
 		<item quantity="one">Hilabeteko minutu %seko lan-denbora</item>
 		<item quantity="other">Hilebeteko %s minutuko lan-denbora</item>
@@ -125,6 +125,6 @@
 	<string name="donateNoWorries">Lasai! Komunitatearen laguntza mota guztiak beharrezkoak dira guretzat, eta horren parte da hemen egotea soilik.</string>
 	<string name="donateReplay">Nire laburpena berriz ikusi</string>
 	<string name="donateChangedMyMind">Iritzia aldatu dut</string>
-	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Zure Lichess laburpena</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Zure Showdrez laburpena</string>
 	<string name="recapReady" comment="%s is the year of the recap">Zure %s urteko laburpena prest dago!</string>
 </resources>

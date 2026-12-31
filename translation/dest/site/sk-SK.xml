@@ -281,9 +281,9 @@
   <string name="forgotPassword">Zabudli ste heslo?</string>
   <string name="error.weakPassword">Toto heslo je veľmi bežné, a ľahké na uhádnutie.</string>
   <string name="error.namePassword">Prosím, nepoužívajte Vaše prihlasovacie meno ako Vaše heslo!</string>
-  <string name="blankedPassword">Na inej stránke ste použili rovnaké heslo a táto stránka bola napadnutá. Aby sme zaistili bezpečnosť Vášho účtu Lichess, je potrebné aby ste si nastavili nové heslo. Ďakujeme Vám za pochopenie.</string>
-  <string name="youAreLeavingLichess">Odchádzate z Lichessu</string>
-  <string name="neverTypeYourPassword">Nikdy nepoužívajte vaše Lichess heslo na inom webe!</string>
+  <string name="blankedPassword">Na inej stránke ste použili rovnaké heslo a táto stránka bola napadnutá. Aby sme zaistili bezpečnosť Vášho účtu Showdrez, je potrebné aby ste si nastavili nové heslo. Ďakujeme Vám za pochopenie.</string>
+  <string name="youAreLeavingLichess">Odchádzate z Showdrezu</string>
+  <string name="neverTypeYourPassword">Nikdy nepoužívajte vaše Showdrez heslo na inom webe!</string>
   <string name="proceedToX">Pokračovať na %s</string>
   <string name="passwordSuggestion">Nepoužívajte heslo ktoré, vám dal niekto iný. Mohol by vám ukradnúť účet.</string>
   <string name="emailSuggestion">Nepoužívajte e-mail, ktorý, vám dal niekto iný. Mohol by vám ukradnúť účet.</string>
@@ -295,7 +295,7 @@
   <string name="emailSent">Na adresu %s sme poslali email.</string>
   <string name="emailCanTakeSomeTime">Môže chvíľu trvať kým príde.</string>
   <string name="refreshInboxAfterFiveMinutes">Počkajte 5 minút a obnovte si emailovú schránku!</string>
-  <string name="checkSpamOrJunkFolder" comment="checkSpamFolder&#10;It = The confirmation email">Ak vám neprišiel potvrdzovací e-mail, skontrolujte priečinok so spamom alebo nevyžiadanou poštou. Nezabudnite označiť správy z lichess.org ako bezpečné a „nie je to spam“, aby ste boli informovaní o dôležitých oznámeniach.</string>
+  <string name="checkSpamOrJunkFolder" comment="checkSpamFolder&#10;It = The confirmation email">Ak vám neprišiel potvrdzovací e-mail, skontrolujte priečinok so spamom alebo nevyžiadanou poštou. Nezabudnite označiť správy z showdrez.com ako bezpečné a „nie je to spam“, aby ste boli informovaní o dôležitých oznámeniach.</string>
   <string name="sendEmailForAccountVerification">Ak nemôžete nájsť potvrdzovací e-mail, pošlite e-mail na adresu %s a my vám účet potvrdíme.</string>
   <string name="accountConfirmed">Používateľ %s je úspešne potvrdený.</string>
   <string name="accountCanLogin">Teraz sa môžete prihlásiť ako %s.</string>
@@ -415,7 +415,7 @@
     <item quantity="many">Pridať %s sekúnd</item>
     <item quantity="other">Pridať %s sekúnd</item>
   </plurals>
-  <string name="thisAccountViolatedTos">Tento účet porušil Podmienky poskytovania služby Lichess</string>
+  <string name="thisAccountViolatedTos">Tento účet porušil Podmienky poskytovania služby Showdrez</string>
   <string name="openingExplorerAndTablebase">Knižnica otvorení &amp; koncoviek</string>
   <string name="takeback">Vrátiť ťah</string>
   <string name="proposeATakeback">Ponúknuť vrátenie ťahu</string>
@@ -627,7 +627,7 @@ Priatelia hrajúci: %2$s</string>
   <string name="inlineNotation">Notácia v riadkoch</string>
   <string name="makeAStudy">Pre bezpečné uchovanie a zdieľanie pouvažujte nad vytvorením štúdie.</string>
   <string name="clearLocalData">Vyčistiť lokálne dáta</string>
-  <string name="previouslyOnLichessTV">Bolo na Lichess TV</string>
+  <string name="previouslyOnLichessTV">Bolo na Showdrez TV</string>
   <string name="onlinePlayers">Pripojení hráči</string>
   <string name="activePlayers">Najaktívnejší hráči</string>
   <string name="bewareTheGameIsRatedButHasNoClock">Pozor, partia je hodnotená, ale bez časového limitu!</string>
@@ -642,7 +642,7 @@ Priatelia hrajúci: %2$s</string>
   <string name="autoSwitch">Prepnite automaticky</string>
   <string name="puzzles">Šachové úlohy</string>
   <string name="onlineBots">Online boti</string>
-  <string name="aboutBotsOnLichess">O botoch na Lichess</string>
+  <string name="aboutBotsOnLichess">O botoch na Showdrez</string>
   <string name="featuredBots">Vybraní boti</string>
   <string name="tryPlayingTheseInnovativeChessEngines">Vyskúšajte si tieto inovatívne šachové enginy! Sú to naše obľúbené.</string>
   <string name="communityBots">Komunitní boti</string>
@@ -787,7 +787,7 @@ Priatelia hrajúci: %2$s</string>
   <string name="aboutX">O %s</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s je bezplatný (%2$s), slobodný open source šachový server bez reklám.</string>
   <string name="really">naozaj</string>
-  <string name="lichessUpdates">Lichess novinky</string>
+  <string name="lichessUpdates">Showdrez novinky</string>
   <string name="contribute">Prispieť</string>
   <string name="changelog">Zoznam zmien</string>
   <string name="termsOfService">Podmienky služby</string>
@@ -817,7 +817,7 @@ Priatelia hrajúci: %2$s</string>
   <string name="extraClockTimeForHost" comment="Appears on: https://lichess.org/simul/new&#10;&#10;Allows a simul host to select extra time for the simul.&#10;&#10;Please note this string used to state &quot;Host extra clock time&quot;, without the word &quot;initial&quot;">Extra čas pre hostiteľa:</string>
   <string name="simulAddExtraTimePerPlayer">Za každého hráča, ktorý sa pripojí k simultánke, navýšiť čas na Vašich hodinách o počiatočný čas partie.</string>
   <string name="simulHostExtraTimePerPlayer">Navýšiť čas na hodinách za každého hráča</string>
-  <string name="lichessTournaments">Lichess turnaje</string>
+  <string name="lichessTournaments">Showdrez turnaje</string>
   <string name="tournamentFAQ">Často kladené otázky pre turnajovú arénu</string>
   <string name="timeBeforeTournamentStarts">Čas do štartu turnaja</string>
   <string name="averageCentipawnLoss">Priemerná strata (v stotinách pešiaka)</string>
@@ -870,8 +870,8 @@ Priatelia hrajúci: %2$s</string>
   <string name="weHaveSentYouAnEmailTo">Poslali sme email na %s. Kliknite na link v emaili na obnovenie hesla.</string>
   <string name="byRegisteringYouAgreeToBeBoundByOur">Registráciou súhlasíte aby ste boli viazaný s našimi %s.</string>
   <string name="readAboutOur">Prečítajte si o našej %s.</string>
-  <string name="networkLagBetweenYouAndLichess">Internetové oneskorenie medzi Vami a lichessom</string>
-  <string name="timeToProcessAMoveOnLichessServer">Čas na spracovanie ťahu na lichess serveri</string>
+  <string name="networkLagBetweenYouAndLichess">Internetové oneskorenie medzi Vami a Showdrezom</string>
+  <string name="timeToProcessAMoveOnLichessServer">Čas na spracovanie ťahu na Showdrez serveri</string>
   <string name="downloadAnnotated">Stiahnuť s poznámkami</string>
   <string name="downloadRaw">Stiahnuť čisté PGN</string>
   <string name="downloadImported">Stiahnuť importované</string>
@@ -892,7 +892,7 @@ Priatelia hrajúci: %2$s</string>
   <string name="kidMode">Detský režim</string>
   <string name="kidModeIsEnabled">Detský režim je povolený.</string>
   <string name="kidModeExplanation">V detskom režime je pre ochranu detí a mládeže pred ostatnými užívateľmi akákoľvek komunikácia zablokovaná.</string>
-  <string name="inKidModeTheLichessLogoGetsIconX">Keď je zapnutý detský režim, tak sa pri logu Lichess objaví ikona %s. Podľa toho viete, že je Vaše dieťa v bezpečí.</string>
+  <string name="inKidModeTheLichessLogoGetsIconX">Keď je zapnutý detský režim, tak sa pri logu Showdrez objaví ikona %s. Podľa toho viete, že je Vaše dieťa v bezpečí.</string>
   <string name="askYourChessTeacherAboutLiftingKidMode">Váš účet je spravovaný niekým iným. Opýtajte sa svojho učiteľa šachu na zrušenie detského režimu.</string>
   <string name="enableKidMode">Povoliť detský režim</string>
   <string name="disableKidMode">Vypnúť detský režim</string>
@@ -1015,7 +1015,7 @@ Priatelia hrajúci: %2$s</string>
     <item quantity="many">a uložiť %s variantov predťahu</item>
     <item quantity="other">a uložiť %s variantov predťahu</item>
   </plurals>
-  <string name="showUnreadLichessMessage">Obdržali ste súkromnú správu od Lichess.</string>
+  <string name="showUnreadLichessMessage">Obdržali ste súkromnú správu od Showdrez.</string>
   <string name="readTheMessage" comment="'It' refers to a private message. This text follows after a different string which advises players they have received a private message from Lichess. For users, this is appears as a regular private message from the Lichess account: https://lichess.org/@/Lichess">Prečítajte si správu</string>
   <string name="sorry">Prepáčte :(</string>
   <string name="weHadToTimeYouOutForAWhile">Na chvíľu sme Vás museli odstaviť.</string>
@@ -1028,7 +1028,7 @@ Priatelia hrajúci: %2$s</string>
   <string name="tryToWin">Snažte sa vyhrať (alebo aspoň zremizovať) každú partiu, ktorú hráte!</string>
   <string name="resignLostGames">Prehraté partie vzdajte (nenechávajte vypršať čas na hodinách)!</string>
   <string name="temporaryInconvenience">Ospravedlňujeme sa za spôsobenú nepríjemnosť,</string>
-  <string name="wishYouGreatGames">a prajeme Vám veľa skvelých partií na lichess.org.</string>
+  <string name="wishYouGreatGames">a prajeme Vám veľa skvelých partií na showdrez.com.</string>
   <string name="thankYouForReading">Ďakujeme za dočítanie.</string>
   <string name="lifetimeScore">Celkové skóre</string>
   <string name="currentMatchScore">Skóre aktuálneho zápasu</string>
@@ -1074,7 +1074,7 @@ Priatelia hrajúci: %2$s</string>
   <string name="congratsYouWon">Gratulujeme, vyhrali ste!</string>
   <string name="gameVsX">v partii proti %1$s</string>
   <string name="resVsX">%1$s proti %2$s</string>
-  <string name="lostAgainstTOSViolator">Prehrali ste s niekým kto porušil pravidlá stránky Lichess</string>
+  <string name="lostAgainstTOSViolator">Prehrali ste s niekým kto porušil pravidlá stránky Showdrez</string>
   <string name="refundXpointsTimeControlY">Náhrada: %1$s %2$s ratingových bodov.</string>
   <string name="timeAlmostUp">Čas čoskoro vyprší!</string>
   <string name="clickToRevealEmailAddress">[Kliknite pre zobrazenie e-mailovej adresy]</string>

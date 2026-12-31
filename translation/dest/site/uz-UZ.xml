@@ -255,9 +255,9 @@
   <string name="forgotPassword">Parolni unutdingizmi?</string>
   <string name="error.weakPassword">Uşbu parol juda oddiy va uni taxmin qiliş oson.</string>
   <string name="error.namePassword">Foydalanuvçi nomini parol sifatida işlatmang.</string>
-  <string name="blankedPassword">Siz boşqa saytda ham aynan şu paroldan foydalangansiz va öşa sayt xavfsizligiga putur yetgan. Lichess akkauntingiz xavfsizligini taʼminlaş uçun yangi parol örnatişingizni söraymiz. Töğri tuşunasiz degan umiddamiz.</string>
-  <string name="youAreLeavingLichess">Lichessʼni tark etmoqdasiz</string>
-  <string name="neverTypeYourPassword">Lichess parolingizni boşqa saytlarda heç qaçon kiritmang!</string>
+  <string name="blankedPassword">Siz boşqa saytda ham aynan şu paroldan foydalangansiz va öşa sayt xavfsizligiga putur yetgan. Showdrez akkauntingiz xavfsizligini taʼminlaş uçun yangi parol örnatişingizni söraymiz. Töğri tuşunasiz degan umiddamiz.</string>
+  <string name="youAreLeavingLichess">Showdrezʼni tark etmoqdasiz</string>
+  <string name="neverTypeYourPassword">Showdrez parolingizni boşqa saytlarda heç qaçon kiritmang!</string>
   <string name="proceedToX">%sʼga ötiş</string>
   <string name="passwordSuggestion">Boşqa birov aytgan parolni örnatmang. Ular öşa parolni akkauntingizni öğirlaş uçun işlatişlari mumkin.</string>
   <string name="emailSuggestion">Boşqa birov aytgan e‑poçta manzilini örnatmang. Ular öşa e‑poçta manzilini akkauntingizni öğirlaş uçun işlatişlari mumkin.</string>
@@ -269,7 +269,7 @@
   <string name="emailSent">%s manziliga e‑poçta yubordik.</string>
   <string name="emailCanTakeSomeTime">Xat yetib kelişi uçun biroz vaqt ketişi mumkin.</string>
   <string name="refreshInboxAfterFiveMinutes">5 minut kutib e‑poçta qutingizni yangilang.</string>
-  <string name="checkSpamOrJunkFolder" comment="checkSpamFolder&#10;It = The confirmation email">Agar tasdiqlaş xatini olmagan bölsangiz, spam yoki keraksiz xatlar jildini tekşiring. Muhim xabarlardan xabardor bölib turiş uçun lichess.org saytidan keladigan xatlarni xavfsiz va \"spam emas\" deb belgilang.</string>
+  <string name="checkSpamOrJunkFolder" comment="checkSpamFolder&#10;It = The confirmation email">Agar tasdiqlaş xatini olmagan bölsangiz, spam yoki keraksiz xatlar jildini tekşiring. Muhim xabarlardan xabardor bölib turiş uçun showdrez.com saytidan keladigan xatlarni xavfsiz va \"spam emas\" deb belgilang.</string>
   <string name="sendEmailForAccountVerification">Agar tasdiqlaş xatini topa olmasangiz, %s manziliga xat yuboring va biz hisobingizni tasdiqlab beramiz.</string>
   <string name="accountConfirmed">Foydalanuvçi %s muvaffaqiyatli tasdiqlandi.</string>
   <string name="accountCanLogin">Hozirning özidayoq %s sifatida tizimga kirişingiz mumkin.</string>
@@ -369,7 +369,7 @@
     <item quantity="one">%s sekund beriş</item>
     <item quantity="other">%s sekund beriş</item>
   </plurals>
-  <string name="thisAccountViolatedTos">Uşbu öyinçi Lichess foydalaniş şartlarini buzgan</string>
+  <string name="thisAccountViolatedTos">Uşbu öyinçi Showdrez foydalaniş şartlarini buzgan</string>
   <string name="openingExplorerAndTablebase">Debyutlar va endşpillar bazasi</string>
   <string name="takeback">Yurişni qaytariş</string>
   <string name="proposeATakeback">Yurişni qaytarişni söraş</string>
@@ -559,7 +559,7 @@ Reytingli öyinlar öynasangiz reyting barqarorligi oşadi.</string>
   <string name="inlineNotation">Qator içi notatsiyasi</string>
   <string name="makeAStudy">Saqlab qöyiş va ulaşiş uçun saboq yaratişni tavsiya qilamiz.</string>
   <string name="clearLocalData">Lokal maʼlumotlarni öçiriş</string>
-  <string name="previouslyOnLichessTV">Lichess TVdagi avvalgi körsatuvlar</string>
+  <string name="previouslyOnLichessTV">Showdrez TVdagi avvalgi körsatuvlar</string>
   <string name="onlinePlayers">Onlayn öyinçilar</string>
   <string name="activePlayers">Faol öyinçilar</string>
   <string name="bewareTheGameIsRatedButHasNoClock">Diqqat qiling: öyin reytingli, biroq vaqt nazorati örnatilmagan!</string>
@@ -572,7 +572,7 @@ Reytingli öyinlar öynasangiz reyting barqarorligi oşadi.</string>
   <string name="autoSwitch">Avtomatik ötiş</string>
   <string name="puzzles">Masalalar</string>
   <string name="onlineBots">Onlayn botlar</string>
-  <string name="aboutBotsOnLichess">Lichessʼdagi botlar haqida</string>
+  <string name="aboutBotsOnLichess">Showdrezʼdagi botlar haqida</string>
   <string name="featuredBots">Tavsiya etilgan botlar</string>
   <string name="tryPlayingTheseInnovativeChessEngines">Uşbu innovatsion şaxmat dvigatellari bilan öynab köring! Bular bizning eng sara botlarimizdir.</string>
   <string name="communityBots">Hamjamiyat botlari</string>
@@ -711,7 +711,7 @@ Reytingli öyinlar öynasangiz reyting barqarorligi oşadi.</string>
   <string name="aboutX">%s haqida</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s — bu %2$s bepul, reklamasiz, oçiq kodli şaxmat serveri.</string>
   <string name="really">mutlaqo</string>
-  <string name="lichessUpdates">Lichess yangiliklari</string>
+  <string name="lichessUpdates">Showdrez yangiliklari</string>
   <string name="contribute">Hissa qöşiş</string>
   <string name="changelog">Özgarişlar röyxati</string>
   <string name="termsOfService">Foydalaniş şartlari</string>
@@ -741,7 +741,7 @@ Reytingli öyinlar öynasangiz reyting barqarorligi oşadi.</string>
   <string name="extraClockTimeForHost" comment="Appears on: https://lichess.org/simul/new&#10;&#10;Allows a simul host to select extra time for the simul.&#10;&#10;Please note this string used to state &quot;Host extra clock time&quot;, without the word &quot;initial&quot;">Mezbon uçun qöşimça vaqt:</string>
   <string name="simulAddExtraTimePerPlayer">Seansga qöşilgan har bir öyinçi uçun soatingizga boşlanğiç vaqt qöşing.</string>
   <string name="simulHostExtraTimePerPlayer">Har bir öyinçi uçun qöşimça vaqt (seans ötkazuvçi uçun)</string>
-  <string name="lichessTournaments">Lichess turnirlar</string>
+  <string name="lichessTournaments">Showdrez turnirlar</string>
   <string name="tournamentFAQ">Arena turnirlari haqida FAQ</string>
   <string name="timeBeforeTournamentStarts">Turnir boşlanguniça</string>
   <string name="averageCentipawnLoss">Örtaça santipiyoda yöqotilişi</string>
@@ -792,8 +792,8 @@ Reytingli öyinlar öynasangiz reyting barqarorligi oşadi.</string>
   <string name="weHaveSentYouAnEmailTo">Biz %s manziliga xat yubordik. Parolni tiklaş uçun xatdagi havolani bosing.</string>
   <string name="byRegisteringYouAgreeToBeBoundByOur">Röyxatdan ötiş orqali siz %sga rozilik bildirasiz.</string>
   <string name="readAboutOur">%smiz bilan tanişib çiqing.</string>
-  <string name="networkLagBetweenYouAndLichess">Siz va Lichess örtasidagi tarmoq keçikişi (lag)</string>
-  <string name="timeToProcessAMoveOnLichessServer">Lichess serverida yurişga ketadigan vaqt</string>
+  <string name="networkLagBetweenYouAndLichess">Siz va Showdrez örtasidagi tarmoq keçikişi (lag)</string>
+  <string name="timeToProcessAMoveOnLichessServer">Showdrez serverida yurişga ketadigan vaqt</string>
   <string name="downloadAnnotated">Annotatsiyalar bilan yuklab oliş</string>
   <string name="downloadRaw">Asl holatda yuklab oliş</string>
   <string name="downloadImported">Import qilinganini yuklab oliş</string>
@@ -814,7 +814,7 @@ Reytingli öyinlar öynasangiz reyting barqarorligi oşadi.</string>
   <string name="kidMode">Bola rejimi</string>
   <string name="kidModeIsEnabled">Bola rejimi yoqilgan.</string>
   <string name="kidModeExplanation">Bu xavfsizlik uçun. Bola rejimida saytdagi barça muloqot imkoniyatlari öçirib qöyiladi. Farzandlaringizni va öquvçilaringizni boşqa internet foydalanuvçilaridan himoya qilişni istasangiz uşbu rejimni yoqing.</string>
-  <string name="inKidModeTheLichessLogoGetsIconX">Farzandlaringiz xavfsizligini bildiriş uçun bola rejimida Lichess logotipi %s belgisi bilan körsatiladi.</string>
+  <string name="inKidModeTheLichessLogoGetsIconX">Farzandlaringiz xavfsizligini bildiriş uçun bola rejimida Showdrez logotipi %s belgisi bilan körsatiladi.</string>
   <string name="askYourChessTeacherAboutLiftingKidMode">Akkauntingiz nazorat ostida. Bola rejimini öçiriş uçun şaxmat murabbiyingizga murojaat qiling.</string>
   <string name="enableKidMode">Bola rejimini yoqiş</string>
   <string name="disableKidMode">Bola rejimini öçiriş</string>
@@ -931,7 +931,7 @@ Reytingli öyinlar öynasangiz reyting barqarorligi oşadi.</string>
     <item quantity="one">va %s ta oldindan yuriş variantini saqlaş</item>
     <item quantity="other">va %s ta oldindan yuriş variantini saqlaş</item>
   </plurals>
-  <string name="showUnreadLichessMessage">Sizga Lichessdan şaxsiy xabar keldi.</string>
+  <string name="showUnreadLichessMessage">Sizga Showdrezdan şaxsiy xabar keldi.</string>
   <string name="readTheMessage" comment="'It' refers to a private message. This text follows after a different string which advises players they have received a private message from Lichess. For users, this is appears as a regular private message from the Lichess account: https://lichess.org/@/Lichess">Xabarni öqiş</string>
   <string name="sorry">Keçirasiz :(</string>
   <string name="weHadToTimeYouOutForAWhile">Biz sizni öyinlardan vaqtinçalik çetlaştirişga majbur böldik.</string>
@@ -944,7 +944,7 @@ Reytingli öyinlar öynasangiz reyting barqarorligi oşadi.</string>
   <string name="tryToWin">Har bir öyinda yutişga uçun harakat qiling (yoki heç bölmaganda duranga).</string>
   <string name="resignLostGames">Yutqazilgan öyinlarda taslim böling (vaqtni ataylab tugatmang).</string>
   <string name="temporaryInconvenience">Vaqtinçalik noqulayliklar uçun uzr söraymiz</string>
-  <string name="wishYouGreatGames">va lichess.org saytida maroqli öyinlar tilaymiz.</string>
+  <string name="wishYouGreatGames">va showdrez.com saytida maroqli öyinlar tilaymiz.</string>
   <string name="thankYouForReading">Eʻtiboringiz uçun rahmat!</string>
   <string name="lifetimeScore">Umumiy hisob</string>
   <string name="currentMatchScore">Joriy matç hisobi</string>
@@ -990,7 +990,7 @@ Reytingli öyinlar öynasangiz reyting barqarorligi oşadi.</string>
   <string name="congratsYouWon">Tabriklaymiz siz yutdingiz!</string>
   <string name="gameVsX">%1$sga qarşi öyin</string>
   <string name="resVsX">%1$s vs %2$s</string>
-  <string name="lostAgainstTOSViolator">Siz Lichess foydalaniş şartlarini buzgan öyinçiga reyting oçkolarini yutqazdingiz</string>
+  <string name="lostAgainstTOSViolator">Siz Showdrez foydalaniş şartlarini buzgan öyinçiga reyting oçkolarini yutqazdingiz</string>
   <string name="refundXpointsTimeControlY">%1$s %2$s reyting oçko qaytarildi.</string>
   <string name="timeAlmostUp">Vaqt tugaşiga oz qoldi!</string>
   <string name="clickToRevealEmailAddress">[E‑poçta manzilini köriş uçun bosing]</string>

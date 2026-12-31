@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="dgtBoard">DGT Schachbrätt</string>
-  <string name="lichessAndDgt">Lichess &amp; DGT</string>
+  <string name="lichessAndDgt">Showdrez &amp; DGT</string>
   <string name="dgtBoardRequirements">DGT Schachbrätt Aforderige</string>
   <string name="dgtBoardLimitations">DGT Schachbrätt Beschränkige</string>
-  <string name="thisPageAllowsConnectingDgtBoard">Die Site erlaubt, es DGT Brätt mit Lichess z\'verbinde zum Schpil z\'schpille.</string>
+  <string name="thisPageAllowsConnectingDgtBoard">Die Site erlaubt, es DGT Brätt mit Showdrez z\'verbinde zum Schpil z\'schpille.</string>
   <string name="toConnectTheDgtBoard">Zum verbinde, vume elektronische DGT Schachbrätt, muesch du %s inschtalliere.</string>
   <string name="downloadHere">Du chasch die notwändig Software under %s abelade.</string>
   <string name="ifLiveChessRunningOnThisComputer">Falls %1$s uf dem Computer lauft, chasch du d\'Verbindig mit %2$s überprüefe.</string>
   <string name="openingThisLink">dem Link</string>
   <string name="ifLiveChessRunningElsewhere">Falls %1$s uf eme andere System oder Port lauft, muesch du d\'IP-Adrässe und de Port bim %2$s igeh.</string>
   <string name="configurationSection">Konfiguriere</string>
-  <string name="keepPlayPageOpen">Die Site mit em Schpil muess im Browser offe blibe. Sie muess nöd sichtbar si, du chasch sie minimiere oder näbe d\'Lichess Schpilsite setze.
+  <string name="keepPlayPageOpen">Die Site mit em Schpil muess im Browser offe blibe. Sie muess nöd sichtbar si, du chasch sie minimiere oder näbe d\'Showdrez Schpilsite setze.
 Aber nöd zuemache, will suscht s\'Brätt nümme funktioniert!</string>
   <string name="boardWillAutoConnect">s\'Brätt verbindet sich automatisch zu jedem Schpil, wo grad lauft oder zu jedem Noie, sobald s\'Schpil ag\'fange wird. 
 Es Uszwähle, welem Schpil me biträtte will, chunnt bald...</string>
@@ -20,10 +20,10 @@ Es Uszwähle, welem Schpil me biträtte will, chunnt bald...</string>
   <string name="whenReadySetupBoard">Wänn du bereit bisch, schtellsch dis Brätt uf und klicksch uf %s.</string>
   <string name="ifMoveNotDetected">Falls en Zug nöd regischtriert worde isch...</string>
   <string name="checkYouHaveMadeOpponentsMove">Überprüef zerscht, ob du de Zug vum/vu de Gägner*i uf em DGT Schachbrätt scho usg\'füehrt häsch. Nimm din Zug z\'rugg. Zieh nomal.</string>
-  <string name="asALastResort">Als letschti Möglichkeit: Schtell dis Brätt genau so uf wie das vu Lichess und dänn %s</string>
+  <string name="asALastResort">Als letschti Möglichkeit: Schtell dis Brätt genau so uf wie das vu Showdrez und dänn %s</string>
   <string name="reloadThisPage">ladsch die Site neu</string>
   <string name="configureYourDgtBoard">DGT Brätt konfiguriere</string>
-  <string name="lichessConnectivity">Lichess Verbindig</string>
+  <string name="lichessConnectivity">Showdrez Verbindig</string>
   <string name="validDgtOauthToken">Du häsch en OAuth Schlüssel, wo für DGT Schpil funktioniert.</string>
   <string name="dgtPlayMenuEntryAdded">En %s Itrag isch dim SCHPIL Menu, ganz obe, bigfüegt worde.</string>
   <string name="noSuitableOauthToken">Es isch kein passende 0Auth Schlüssel erschtellt worde.</string>
@@ -38,7 +38,7 @@ Es Uszwähle, welem Schpil me biträtte will, chunnt bald...</string>
   <string name="announceAllMoves">All Züg vorläse</string>
   <string name="selectAnnouncePreference">Wähl JA dänn werded all Züg vu dir und dim/dinere Gägner*i vorg\'läse. Mit NEI nur d\'Züg vum/vu de Gägner*i.</string>
   <string name="announceMoveFormat">Zugs Format vorläse</string>
-  <string name="moveFormatDescription">SAN (z.B. \"Nf6\") isch\'s Standardformat vu Lichess. UCI (z.B. \"g8f6\") wird g\'wöhnlich vu Engines benutzt.</string>
+  <string name="moveFormatDescription">SAN (z.B. \"Nf6\") isch\'s Standardformat vu Showdrez. UCI (z.B. \"g8f6\") wird g\'wöhnlich vu Engines benutzt.</string>
   <string name="keywords">Schlüssel Wörter</string>
   <string name="keywordFormatDescription">Schlüssel Wörter sind im Format JSON. Sie werded verwändet, zum Züg und Ergäbnis i dini Schprach z\'übersetze. Schtandard isch Englisch, das chasch aber ändere.</string>
   <string name="debug">Fehlersuechi</string>

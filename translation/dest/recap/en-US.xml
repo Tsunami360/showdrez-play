@@ -75,12 +75,12 @@
 	<string name="malwarePaywalls" comment="Label of something Lichess blocks or doesn't do">Paywalls</string>
 	<string name="malwareNoSell">We didn\'t sell your personal data</string>
 	<string name="malwareNoAbuse">We didn\'t use your device against you</string>
-	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s games played on Lichess in %2$s</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s games played on Showdrez in %2$s</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s of them were yours.</string>
 	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">you</string>
-	<string name="thanksTitle">Thank you for playing on Lichess!</string>
+	<string name="thanksTitle">Thank you for playing on Showdrez!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">We\'re glad you\'re here. Have a great %s!</string>
-	<string name="shareableTitleLichess" comment="%s is the current year">My %s Lichess Recap</string>
+	<string name="shareableTitleLichess" comment="%s is the current year">My %s Showdrez Recap</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">spent playing</string>
 	<string name="shareableMostPlayedOpponent">most played opponent</string>
 	<string name="shareableFavouriteVariant">favorite variant</string>
@@ -99,7 +99,7 @@
 	<string name="donateConsiderMonthly" comment="%s is a duration e.g. '5 minutes'">If you\'ve enjoyed them, please consider donating %s of global uptime each month:</string>
 	<string name="donateConsiderOnce" comment="%s is a duration e.g. '60 minutes'">If you\'ve enjoyed them, please consider donating %s of global uptime:</string>
 	<string name="donateConsiderMonthlyNoGames" comment="For players who did not play this year. %s is a duration e.g. '5 minutes'">Please consider donating %s of global uptime each month:</string>
-	<string name="donateConsiderOnceNoGames" comment="For players who did not play this year. %s is a duration e.g. '60 minutes'">Please consider donating %s of Lichess\'s global uptime:</string>
+	<string name="donateConsiderOnceNoGames" comment="For players who did not play this year. %s is a duration e.g. '60 minutes'">Please consider donating %s of Showdrez\'s global uptime:</string>
 	<plurals name="donateMinutesOfUptimePerMonth" comment="%s is a number of minutes, possibly with decimals e.g. 2.5">
 		<item quantity="one">%s minute of uptime per month</item>
 		<item quantity="other">%s minutes of uptime per month</item>
@@ -123,6 +123,6 @@
 	<string name="donateNoWorries">No worries! All forms of community support are vital to us, including simply being here.</string>
 	<string name="donateReplay">Replay my recap</string>
 	<string name="donateChangedMyMind">Changed my mind</string>
-	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Your Lichess Recap</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Your Showdrez Recap</string>
 	<string name="recapReady" comment="%s is the year of the recap">Your %s recap is ready!</string>
 </resources>

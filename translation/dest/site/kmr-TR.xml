@@ -245,9 +245,9 @@
   <string name="forgotPassword">Te pêborînê ji bîr kir?</string>
   <string name="error.weakPassword">Ev şîfre pir berbelav e û texmînkirina wê rehet e.</string>
   <string name="error.namePassword">Ji kerema xwe navê xwe yê bikarhênerîyê wek şîfre neemilîne.</string>
-  <string name="blankedPassword">Te eynî şîfreyê li sîteyeke din emilandîye, û ew sîte hatîye hekkirin. Ji bo ewlehîya hesabê xwe yê Lichessê, divê tu şîfreyeke din saz bikî. Malî ava ji bo fehma te.</string>
-  <string name="youAreLeavingLichess">Tu ji Lichessê derdikevî</string>
-  <string name="neverTypeYourPassword">Qetîyyen şîfreya xwe ya Lichessê li ser sîteyeke din nenivîse!</string>
+  <string name="blankedPassword">Te eynî şîfreyê li sîteyeke din emilandîye, û ew sîte hatîye hekkirin. Ji bo ewlehîya hesabê xwe yê Showdrezê, divê tu şîfreyeke din saz bikî. Malî ava ji bo fehma te.</string>
+  <string name="youAreLeavingLichess">Tu ji Showdrezê derdikevî</string>
+  <string name="neverTypeYourPassword">Qetîyyen şîfreya xwe ya Showdrezê li ser sîteyeke din nenivîse!</string>
   <string name="proceedToX">Dewam bike %s</string>
   <string name="passwordSuggestion">Şîfreyeke ji alîyê yekî din ve teklîfkirî daneyîne. Ew ê ji bo dizîna hesabê te wê biemilînin.</string>
   <string name="emailSuggestion">Emaîleke ku ji alîyê yekî din ve hatîye teklîfkirin neemilîne. Ew ê ji bo dizîna hesabê te wê biemilînin.</string>
@@ -351,7 +351,7 @@
     <item quantity="one">%s çirke bide</item>
     <item quantity="other">%s çirke bide</item>
   </plurals>
-  <string name="thisAccountViolatedTos">Ev hesab Mercên Xizmetê ya Lichessê îxlal kir</string>
+  <string name="thisAccountViolatedTos">Ev hesab Mercên Xizmetê ya Showdrezê îxlal kir</string>
   <string name="openingExplorerAndTablebase">Kaşifê destpêkirinê &amp; danegeha dawiyê</string>
   <string name="takeback">Vegerîne</string>
   <string name="proposeATakeback">Vegerandinê teklîf bike</string>
@@ -532,7 +532,7 @@
   <string name="oneUrlPerLine">Serê rêzikê yek URL.</string>
   <string name="inlineNotation">Notasyona navrêzî</string>
   <string name="makeAStudy">Ji bo parastin û parvekirinê, çêkirina xebatekê li be çav bigire.</string>
-  <string name="previouslyOnLichessTV">Berê ser Lichess TVyê</string>
+  <string name="previouslyOnLichessTV">Berê ser Showdrez TVyê</string>
   <string name="onlinePlayers">Lîzerên serhêl</string>
   <string name="activePlayers">Lîzerên aktîv</string>
   <string name="bewareTheGameIsRatedButHasNoClock">Baldar be, lîstik bi reytîng e lê sînorek wextê tine!</string>
@@ -696,7 +696,7 @@
   <string name="simulAddExtraTime">Belkî bixwazî zêdetir wext tevlî demjimêra xwe bikî, qene ku karibî pêşangeha hevdemî temam bikî.</string>
   <string name="simulAddExtraTimePerPlayer">Ji bo her lîstikvanekê ku tevlî sîmûleyê dibe, dema destpêkê bixe ser demjimêra xwe.</string>
   <string name="simulHostExtraTimePerPlayer">Ji bo her lîstikvanê demê zêde bike</string>
-  <string name="lichessTournaments">Pêşbirkên lichess-ê</string>
+  <string name="lichessTournaments">Pêşbirkên Showdrez-ê</string>
   <string name="tournamentFAQ">PPPya pêşbirka Arenayê</string>
   <string name="timeBeforeTournamentStarts">Wextê berî destpêkirina pêşbirkê</string>
   <string name="averageCentipawnLoss">Windabûna sentîpeyayê (centipawn loss) ya averaj</string>
@@ -745,8 +745,8 @@
   <string name="weHaveSentYouAnEmailTo">Em epeyamekê şandin %s. Bitikîne lînka di epeyamê de ji bo nûkirina pêborîna xwe.</string>
   <string name="byRegisteringYouAgreeToBeBoundByOur">Bi qeydbûnê, tu qebûl dikî ku girêdayî %s ya me bibî.</string>
   <string name="readAboutOur">Di derbarê %s bixwîne.</string>
-  <string name="networkLagBetweenYouAndLichess">Derengmayîna torê yê di navbera te û lichessê de</string>
-  <string name="timeToProcessAMoveOnLichessServer">Dema te ya bicihanîna hemleyekê, li ser rajekarê lichessê</string>
+  <string name="networkLagBetweenYouAndLichess">Derengmayîna torê yê di navbera te û Showdrezê de</string>
+  <string name="timeToProcessAMoveOnLichessServer">Dema te ya bicihanîna hemleyekê, li ser rajekarê Showdrezê</string>
   <string name="downloadAnnotated">Awayê notgirtî daxîne</string>
   <string name="downloadRaw">Awayê sade daxîne</string>
   <string name="downloadImported">Yê têxistî daxîne</string>
@@ -765,7 +765,7 @@
   <string name="kidMode">Moda zarokan</string>
   <string name="kidModeIsEnabled">Moda zarokan çalak e.</string>
   <string name="kidModeExplanation">Ev derbarê ewlehiyê de ye. Di moda zarokan de, hemû komunîkasyonên malperê neçalak in. Ji bo ku zarokên xwe û xwendekarên dibistanan ji bikarhênerên din ên înternetê biparêzî, vê çalak bike.</string>
-  <string name="inKidModeTheLichessLogoGetsIconX">Di moda zarokan de, logoya lichessê îkona %s digire, bi vî awayî haya te jê çêdibe ku zarok ewle ne.</string>
+  <string name="inKidModeTheLichessLogoGetsIconX">Di moda zarokan de, logoya Showdrezê îkona %s digire, bi vî awayî haya te jê çêdibe ku zarok ewle ne.</string>
   <string name="askYourChessTeacherAboutLiftingKidMode">Hesaba te tê birêvebirin. Ji bo rakirina moda zarokan, ji mamosteyê xwe yê şetrencê bipirse.</string>
   <string name="enableKidMode">Moda zarokan aktîv bike</string>
   <string name="disableKidMode">Moda zarokan neçalak bike</string>
@@ -871,7 +871,7 @@
     <item quantity="one">û %s rêza pêşhemleyê muhafeze bike</item>
     <item quantity="other">û %s rêzên pêşhemleyê muhafeze bike</item>
   </plurals>
-  <string name="showUnreadLichessMessage">Peyameke taybet ji Lichess ê ji te re hat.</string>
+  <string name="showUnreadLichessMessage">Peyameke taybet ji Showdrez ê ji te re hat.</string>
   <string name="sorry">Bibore :(</string>
   <string name="weHadToTimeYouOutForAWhile">Em ji bo demekê te bi dûr xistin.</string>
   <string name="why">Çima?</string>
@@ -883,7 +883,7 @@
   <string name="tryToWin">Biceribîne ku bi ser bikevî (an jî qenebe wekheviyê bi dest bixe) di her lîstikê ku tu lîstî de.</string>
   <string name="resignLostGames">Ji lîstikên ku tu mexlûb bûyî vekişe (nehêle ku dema te tijî bibe).</string>
   <string name="temporaryInconvenience">Em lêborîna xwe dixwazin ji ber aciziya demkî,</string>
-  <string name="wishYouGreatGames">û em lîstikêm xweş hêvî dikin ji bo te li ser lichess.org-ê.</string>
+  <string name="wishYouGreatGames">û em lîstikêm xweş hêvî dikin ji bo te li ser showdrez.com-ê.</string>
   <string name="thankYouForReading">Spas ji bo xwendinê!</string>
   <string name="lifetimeScore">Yekûna skorê</string>
   <string name="currentMatchScore">Skora lîstika berdest</string>
@@ -929,7 +929,7 @@
   <string name="congratsYouWon">Pîroz be, tu bi ser ketî!</string>
   <string name="gameVsX">Lîstika hemberî %1$s</string>
   <string name="resVsX">%1$s hmb %2$s</string>
-  <string name="lostAgainstTOSViolator">Te ji yekî ku Şertûmercên Bikaranîna Lichessê îxlal dike re mexlûb bû</string>
+  <string name="lostAgainstTOSViolator">Te ji yekî ku Şertûmercên Bikaranîna Showdrezê îxlal dike re mexlûb bû</string>
   <string name="refundXpointsTimeControlY">Pûana te ya %1$s %2$s hate îadekirin.</string>
   <string name="timeAlmostUp">Dem heme hema qedîya!</string>
   <string name="clickToRevealEmailAddress">[Ji bo nîşandana adresa epeyamê bitikîne]</string>

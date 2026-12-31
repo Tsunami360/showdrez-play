@@ -6,7 +6,7 @@
   <string name="all">Guztiak</string>
   <string name="byMonth">Hilabeteka</string>
   <string name="byTopic">Gaika</string>
-  <string name="byLichess">Lichessenak</string>
+  <string name="byLichess">Showdrezenak</string>
   <string name="myFriends">Nire lagunak</string>
   <string name="myLikes">Nire gustukoak</string>
   <string name="myBlog">Nire bloga</string>
@@ -17,7 +17,7 @@
     <item quantity="other">%s blog sarrera</item>
   </plurals>
   <string name="continueReadingPost">Jarraitu sarrera hau irakurtzen</string>
-  <string name="lichessBlogPostsFromXYear">%s urteko Lichessen blogeko sarrerak</string>
+  <string name="lichessBlogPostsFromXYear">%s urteko Showdrezen blogeko sarrerak</string>
   <string name="previousBlogPosts">Aurreko sarrerak</string>
   <string name="xBlog">%s erabiltzailearen Bloga</string>
   <string name="newPost">Sarrera berria</string>
@@ -79,7 +79,7 @@
   <string name="inappropriateContentAccountClosed">Errespetua galduz gero, zure kontua itxiko dugu.</string>
   <string name="blogTips">Blogeko sarrerak idazteko gure aholkuak</string>
   <string name="discussThisBlogPostInTheForum">Eztabaidatu artikulu honi buruz foroan</string>
-  <string name="opinionsExpressedByContributorsAreTheirOwn">Lichess-en kolaboratzaileek adierazitako iritziak beraienak soilik dira.</string>
+  <string name="opinionsExpressedByContributorsAreTheirOwn">Showdrez-en kolaboratzaileek adierazitako iritziak beraienak soilik dira.</string>
   <string name="youMayAlsoLike">Hauek ere gustatuko zaizkizu</string>
   <string name="youBlockedByBlogAuthor">Blogaren egileak blokeatu egin zaitu.</string>
 </resources>

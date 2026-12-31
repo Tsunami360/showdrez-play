@@ -75,12 +75,12 @@
 	<string name="malwarePaywalls" comment="Label of something Lichess blocks or doesn't do">Betalväggar</string>
 	<string name="malwareNoSell">Vi säljer inte din personliga data</string>
 	<string name="malwareNoAbuse">Vi använder inte din enhet mot dig</string>
-	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s partier spelade på Lichess under %2$s</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s partier spelade på Showdrez under %2$s</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s av dem var dina.</string>
 	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">du</string>
-	<string name="thanksTitle">Tack för att du spelar på Lichess!</string>
+	<string name="thanksTitle">Tack för att du spelar på Showdrez!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">Vi är glada att du är här. Ha en bra %s!</string>
-	<string name="shareableTitleLichess" comment="%s is the current year">Min %s Lichess Recap</string>
+	<string name="shareableTitleLichess" comment="%s is the current year">Min %s Showdrez Recap</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">Total speltid</string>
 	<string name="shareableMostPlayedOpponent">mest spelade motståndare</string>
 	<string name="shareableFavouriteVariant">favorit variant</string>
@@ -125,6 +125,6 @@
 	<string name="donateNoWorries">Inga bekymmer! Alla former av stöd från gemenskapen är viktiga för oss, och det inkluderas att bara vara här.</string>
 	<string name="donateReplay">Återspela min sammanfattning</string>
 	<string name="donateChangedMyMind">Jag har ändrat mig</string>
-	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Din Lichess Recap</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Din Showdrez Recap</string>
 	<string name="recapReady" comment="%s is the year of the recap">Din %s recap är redo!</string>
 </resources>

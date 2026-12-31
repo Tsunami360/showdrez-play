@@ -58,12 +58,12 @@
 	<string name="malwarePaywalls" comment="Label of something Lichess blocks or doesn't do">Rào cản trả phí</string>
 	<string name="malwareNoSell">Chúng tôi không bán dữ liệu cá nhân của bạn</string>
 	<string name="malwareNoAbuse">Chúng tôi không sử dụng thiết bị của bạn để chống lại bạn</string>
-	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s ván cờ được chơi trên Lichess trong năm %2$s</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s ván cờ được chơi trên Showdrez trong năm %2$s</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s trong số đó là của bạn.</string>
 	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">bạn</string>
-	<string name="thanksTitle">Cảm ơn bạn đã chơi trên Lichess!</string>
+	<string name="thanksTitle">Cảm ơn bạn đã chơi trên Showdrez!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">Rất vui vì bạn đã đến đây. Chúc bạn một năm %s tuyệt vời!</string>
-	<string name="shareableTitleLichess" comment="%s is the current year">Nhìn lại Lichess trong năm %s của tôi</string>
+	<string name="shareableTitleLichess" comment="%s is the current year">Nhìn lại Showdrez trong năm %s của tôi</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">được bạn dành ra để chơi</string>
 	<string name="shareableMostPlayedOpponent">đối thủ \"hữu duyên\" nhất</string>
 	<string name="shareableFavouriteVariant">biến thể yêu thích nhất</string>
@@ -104,6 +104,6 @@
 	<string name="donateNoWorries">Đừng lo lắng! Mọi hình thức hỗ trợ từ cộng đồng đều vô cùng quan trọng đối với chúng tôi, và điều đó bao gồm cả việc chỉ cần có mặt ở đây là tuyệt rồi.</string>
 	<string name="donateReplay">Xem lại phần tóm tắt của tôi</string>
 	<string name="donateChangedMyMind">Tôi đã thay đổi ý định</string>
-	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Tổng kết Lichess của bạn</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Tổng kết Showdrez của bạn</string>
 	<string name="recapReady" comment="%s is the year of the recap">Bản tóm tắt năm %s của bạn đã sẵn sàng rồi đây!</string>
 </resources>

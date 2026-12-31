@@ -8,5 +8,5 @@
   <string name="leadersChat">ခေါင်းဆောင်တို့ စကားပြောရန်</string>
   <string name="entryCode">အသင်းသို့ ဝင်ရန် စကားဝှက်။</string>
   <string name="incorrectEntryCode">စကားဝှက် မမှန်ပါ။</string>
-  <string name="joinLichessVariantTeam">သတင်းနှင့် ပွဲများ အတွက် lichess ရဲ့ တရားဝင် %s အသင်းကို ဝင်ပါ</string>
+  <string name="joinLichessVariantTeam">သတင်းနှင့် ပွဲများ အတွက် Showdrez ရဲ့ တရားဝင် %s အသင်းကို ဝင်ပါ</string>
 </resources>

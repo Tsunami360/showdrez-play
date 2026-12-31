@@ -31,9 +31,9 @@
 	<string name="malwareNoneLoaded" comment="%s is 0">%s คือจำนวนโฆษณาและตัวติดตามที่ถูกโหลด</string>
 	<string name="malwareNoSell">เราไม่ขายข้อมูลส่วนตัวคุณ</string>
 	<string name="malwareNoAbuse">เราไม่ได้ใช้อุปกรณ์ของคุณทำร้ายคุณ</string>
-	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s คือจำนวนเกมที่เล่นบน Lichess ในปี %2$s</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s คือจำนวนเกมที่เล่นบน Showdrez ในปี %2$s</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s ของทั้งหมดคือเกมคุณ</string>
-	<string name="thanksTitle">ขอบคุณที่เล่นบน Lichess!</string>
+	<string name="thanksTitle">ขอบคุณที่เล่นบน Showdrez!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">เราดีใจที่คุณอยู่ ขอให้มีความสุขมากๆ ในปี %s น้า!</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">คือเวลาที่ใช้เล่น</string>
 	<string name="shareableMostPlayedOpponent">คือคู่แข่งที่เล่นด้วยมากสุด</string>

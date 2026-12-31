@@ -97,12 +97,12 @@
 	<string name="malwarePaywalls" comment="Label of something Lichess blocks or doesn't do">Paywalle</string>
 	<string name="malwareNoSell">Nie sprzedajemy Twoich danych osobowych</string>
 	<string name="malwareNoAbuse">Chroniliśmy Twoje konto przed potencjalnie podejrzanymi aktywnościami</string>
-	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s partii rozegranych na Lichess w %2$s roku</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s partii rozegranych na Showdrez w %2$s roku</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s z nich należało do Ciebie.</string>
 	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">Ty</string>
-	<string name="thanksTitle">Dziękujemy za to, że grasz na Lichess!</string>
+	<string name="thanksTitle">Dziękujemy za to, że grasz na Showdrez!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">Cieszymy się, że jesteś z nami. Życzymy Ci udanego roku %s!</string>
-	<string name="shareableTitleLichess" comment="%s is the current year">Moje podsumowanie %s roku na Lichess</string>
+	<string name="shareableTitleLichess" comment="%s is the current year">Moje podsumowanie %s roku na Showdrez</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">czas spędzony na grze</string>
 	<string name="shareableMostPlayedOpponent">najczęstszy przeciwnik</string>
 	<string name="shareableFavouriteVariant">ulubiony wariant</string>
@@ -155,6 +155,6 @@
 	<string name="donateNoWorries">Nie martw się! Każda forma wsparcia ze strony społeczności jest dla nas niezwykle ważna, a samo bycie tutaj również jest formą wsparcia.</string>
 	<string name="donateReplay">Odtwórz ponownie moje podsumowanie</string>
 	<string name="donateChangedMyMind">Zmieniłem zdanie</string>
-	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Twoje podsumowanie roku na Lichess</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Twoje podsumowanie roku na Showdrez</string>
 	<string name="recapReady" comment="%s is the year of the recap">Twoje podsumowanie roku %s jest gotowe!</string>
 </resources>

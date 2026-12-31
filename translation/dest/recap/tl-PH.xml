@@ -40,12 +40,12 @@
 	<string name="malwarePaywalls" comment="Label of something Lichess blocks or doesn't do">Mga paywall</string>
 	<string name="malwareNoSell">Hindi namin ipinagbili ang iyong personal na data</string>
 	<string name="malwareNoAbuse">Hindi namin ginamit ang iyong device laban sa iyo</string>
-	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s laro ang nilaro sa Lichess noong %2$s</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s laro ang nilaro sa Showdrez noong %2$s</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s sa mga ito ay sa iyo.</string>
 	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">ikaw</string>
-	<string name="thanksTitle">Salamat sa paglalaro sa Lichess!</string>
+	<string name="thanksTitle">Salamat sa paglalaro sa Showdrez!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">Masaya kaming nandito ka. Magandang %s sa iyo!</string>
-	<string name="shareableTitleLichess" comment="%s is the current year">Aking %s Lichess Recap</string>
+	<string name="shareableTitleLichess" comment="%s is the current year">Aking %s Showdrez Recap</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">ginugol sa paglalaro</string>
 	<string name="shareableFavouriteVariant">paboritong variant</string>
 	<string name="shareableFavouriteTimeControl">paboritong time control</string>
@@ -89,6 +89,6 @@
 	<string name="donateNoWorries">Walang problema! Mahalaga sa amin ang lahat ng uri ng suporta mula sa komunidad, kabilang na ang simpleng pananatili ninyo rito.</string>
 	<string name="donateReplay">Ulitin ang aking recap</string>
 	<string name="donateChangedMyMind">Nagbago ang isip ko</string>
-	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Ang iyong Lichess Recap</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Ang iyong Showdrez Recap</string>
 	<string name="recapReady" comment="%s is the year of the recap">Handa na ang iyong %s recap!</string>
 </resources>

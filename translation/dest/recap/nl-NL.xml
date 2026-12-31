@@ -67,12 +67,12 @@
 	<string name="malwarePaywalls" comment="Label of something Lichess blocks or doesn't do">Betaalmuren</string>
 	<string name="malwareNoSell">We hebben uw persoonlijke gegevens niet verkocht</string>
 	<string name="malwareNoAbuse">We hebben uw apparaat niet tegen u gebruikt</string>
-	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s partijen gespeeld op Lichess in %2$s</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s partijen gespeeld op Showdrez in %2$s</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s daarvan waren jouw partijen.</string>
 	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">jij</string>
-	<string name="thanksTitle">Bedankt voor het spelen op Lichess!</string>
+	<string name="thanksTitle">Bedankt voor het spelen op Showdrez!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">We zijn blij dat je hier bent. Fijn %s!</string>
-	<string name="shareableTitleLichess" comment="%s is the current year">Mijn Lichess-samenvatting van %s</string>
+	<string name="shareableTitleLichess" comment="%s is the current year">Mijn Showdrez-samenvatting van %s</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">geschaakt</string>
 	<string name="shareableMostPlayedOpponent">meest frequente tegenstander</string>
 	<string name="shareableFavouriteVariant">favoriete variant</string>
@@ -103,6 +103,6 @@
 	<string name="donateInThoseMinutes" comment="%s is a duration e.g. '5 minutes'. Followed by numbers of moves, games, players and games analysed by Stockfish">In die %s ziet Lichess</string>
 	<string name="donateReplay">Herhaal mijn samenvatting</string>
 	<string name="donateChangedMyMind">Van gedachten veranderd</string>
-	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Je Lichess-samenvatting</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Je Showdrez-samenvatting</string>
 	<string name="recapReady" comment="%s is the year of the recap">Je samenvatting van %s is klaar!</string>
 </resources>

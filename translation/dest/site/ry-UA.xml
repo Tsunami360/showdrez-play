@@ -268,9 +268,9 @@
   <string name="forgotPassword">Забыли сьте паролу?</string>
   <string name="error.weakPassword">Сеся парола дуже легка, єї дуже просто угадати.</string>
   <string name="error.namePassword">Не хоснуйте своє имня таги паролу.</string>
-  <string name="blankedPassword">Вы хосновали таку паролу на другому сайтови, из того сайту ся стало протіканя інформації. Обы обеспечити безопасность свого Lichess акаунту, захоснуйте другу паролу. Дякуєме за розуміня.</string>
-  <string name="youAreLeavingLichess">Вы лишаєте Lichess</string>
-  <string name="neverTypeYourPassword">Ниґда не уводьте свою паролу Lichess дись инде!</string>
+  <string name="blankedPassword">Вы хосновали таку паролу на другому сайтови, из того сайту ся стало протіканя інформації. Обы обеспечити безопасность свого Showdrez акаунту, захоснуйте другу паролу. Дякуєме за розуміня.</string>
+  <string name="youAreLeavingLichess">Вы лишаєте Showdrez</string>
+  <string name="neverTypeYourPassword">Ниґда не уводьте свою паролу Showdrez дись инде!</string>
   <string name="proceedToX">Перейти до %s</string>
   <string name="passwordSuggestion">Не кладіт паролу, котру вам посочили другі люди, они можут украсти ваш акаунт.</string>
   <string name="emailSuggestion">Не кладіт почту, котру вам посочили другі люди, они можут украсти ваш акаунт.</string>
@@ -282,7 +282,7 @@
   <string name="emailSent">Мы загнали уповістку на %s.</string>
   <string name="emailCanTakeSomeTime">Письмо прийде через даякый час.</string>
   <string name="refreshInboxAfterFiveMinutes">Почекайте 5 минут тай обновіт свою почту.</string>
-  <string name="checkSpamOrJunkFolder" comment="checkSpamFolder&#10;It = The confirmation email">Кідь исьте не дустали потверджіня по електроннуй почті, провірьте вкладкы «Спам» вадь «Смітя». Пересвідчіт ся, ож позначили сьте уповісткы уд lichess.org ги безпечні тай «не спам», убы сьте знали за важні обвіщіня.</string>
+  <string name="checkSpamOrJunkFolder" comment="checkSpamFolder&#10;It = The confirmation email">Кідь исьте не дустали потверджіня по електроннуй почті, провірьте вкладкы «Спам» вадь «Смітя». Пересвідчіт ся, ож позначили сьте уповісткы уд showdrez.com ги безпечні тай «не спам», убы сьте знали за важні обвіщіня.</string>
   <string name="sendEmailForAccountVerification">Кідь исьте не годні найти уповістку за потверджіня, заженіт письмо на адрес %s и мы потведиме вам акаунт.</string>
   <string name="accountConfirmed">Хосновач %s успішно потвердженый.</string>
   <string name="accountCanLogin">Можете зайти такой типирь, ги %s.</string>
@@ -392,7 +392,7 @@
     <item quantity="few">Дати %s секунды</item>
     <item quantity="other">Дати %s секунд</item>
   </plurals>
-  <string name="thisAccountViolatedTos">Сись бавляч нарушив правила хоснованя Lichess</string>
+  <string name="thisAccountViolatedTos">Сись бавляч нарушив правила хоснованя Showdrez</string>
   <string name="openingExplorerAndTablebase">Збирька дебюту &amp; ай ендшпілю</string>
   <string name="takeback">Вернути ход</string>
   <string name="proposeATakeback">Попросити вернути ход</string>
@@ -592,7 +592,7 @@
   <string name="inlineNotation">Нотація в текстови</string>
   <string name="makeAStudy">Убы вскотити и поділити ся, попробуйте вутворити штудію.</string>
   <string name="clearLocalData">Стерти локалні дані</string>
-  <string name="previouslyOnLichessTV">Адде на Lichess TV</string>
+  <string name="previouslyOnLichessTV">Адде на Showdrez TV</string>
   <string name="onlinePlayers">Бавлячі онлайн</string>
   <string name="activePlayers">Актівні бавлячі</string>
   <string name="bewareTheGameIsRatedButHasNoClock">Позур, се рейтінґова бавка, хоть и без ограничіня часу!</string>
@@ -606,7 +606,7 @@
   <string name="autoSwitch">Автопереміна</string>
   <string name="puzzles">Задачі</string>
   <string name="onlineBots">Онлайн боты</string>
-  <string name="aboutBotsOnLichess">О ботах на Lichess</string>
+  <string name="aboutBotsOnLichess">О ботах на Showdrez</string>
   <string name="featuredBots">Рекомендовані боты</string>
   <string name="tryPlayingTheseInnovativeChessEngines">Попробуйте забавити з сьыма іноваційныма шахматныма пущачами! Уни наші фавориты.</string>
   <string name="communityBots">Боты сполоченства</string>
@@ -748,7 +748,7 @@
   <string name="aboutX">За %s</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s то задарный (%2$s), слободный, без рекламы, из удкрытым зачаточным кодом шахматный сервер.</string>
   <string name="really">ипен так</string>
-  <string name="lichessUpdates">Новины Lichess</string>
+  <string name="lichessUpdates">Новины Showdrez</string>
   <string name="contribute">Помочи</string>
   <string name="changelog">Испис змін</string>
   <string name="termsOfService">Условія хоснованя</string>
@@ -778,7 +778,7 @@
   <string name="extraClockTimeForHost" comment="Appears on: https://lichess.org/simul/new&#10;&#10;Allows a simul host to select extra time for the simul.&#10;&#10;Please note this string used to state &quot;Host extra clock time&quot;, without the word &quot;initial&quot;">Доповнителный час орґанізатора:</string>
   <string name="simulAddExtraTimePerPlayer">Добавте зачатковый час на вашуй годинці про вшиткых бавлячу сеанса.</string>
   <string name="simulHostExtraTimePerPlayer">Доповнителный час про орґанізатора за бавляча</string>
-  <string name="lichessTournaments">Турніры Lichess</string>
+  <string name="lichessTournaments">Турніры Showdrez</string>
   <string name="tournamentFAQ">Часті звіданя за арену</string>
   <string name="timeBeforeTournamentStarts">Час до зачатка турніра</string>
   <string name="averageCentipawnLoss">Серидня страта сантіпішаку</string>
@@ -830,8 +830,8 @@
   <string name="weHaveSentYouAnEmailTo">Мы загнали письмо по %s. Клопкніт на одкликованя бы зверичи паролу.</string>
   <string name="byRegisteringYouAgreeToBeBoundByOur">Реґістрованьом ся соглашаєте из %s.</string>
   <string name="readAboutOur">Почитайте за наш %s.</string>
-  <string name="networkLagBetweenYouAndLichess">Перебої сіті межи вами тай Lichess</string>
-  <string name="timeToProcessAMoveOnLichessServer">Обрабляєме ход на серверови Lichess</string>
+  <string name="networkLagBetweenYouAndLichess">Перебої сіті межи вами тай Showdrez</string>
+  <string name="timeToProcessAMoveOnLichessServer">Обрабляєме ход на серверови Showdrez</string>
   <string name="downloadAnnotated">Стьогнути из коментарьома</string>
   <string name="downloadRaw">Стьогнути чисту</string>
   <string name="downloadImported">Стерьхати перенесеноє</string>
@@ -949,7 +949,7 @@
   <string name="subscribe">Подписати ся</string>
   <string name="unsubscribe">Одписати ся</string>
   <string name="youAreNowPartOfTeam">Типирь исьте член клуба.</string>
-  <string name="lostAgainstTOSViolator">Вы прыйграли, тому тко нарушив правила Lichess</string>
+  <string name="lostAgainstTOSViolator">Вы прыйграли, тому тко нарушив правила Showdrez</string>
   <string name="refundXpointsTimeControlY">Верненя: %1$s %2$s рейтінґовых балув.</string>
   <string name="download">Стерьхати</string>
   <string name="cancelTournament">Збити турнір</string>

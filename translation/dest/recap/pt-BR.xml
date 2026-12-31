@@ -59,4 +59,5 @@
 	<string name="donateChangedMyMind">Mudei de ideia</string>
 	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Sua Recapitulação de Showdrez</string>
 	<string name="recapReady" comment="%s is the year of the recap">Sua recapitulação de %s está pronta!</string>
+  <string name="shareableTitleLichess">Meu %s no Showdrez</string>
 </resources>

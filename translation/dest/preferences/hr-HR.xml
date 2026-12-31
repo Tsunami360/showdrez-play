@@ -57,8 +57,8 @@
   <string name="notifyGameEvent">Ažuriranja dopisnih igara</string>
   <string name="notifyChallenge">Izazovi</string>
   <string name="notifyTimeAlarm">Sat za dopisivanje ističe</string>
-  <string name="notifyBell">Obavijest zvonom unutar Lichessa</string>
-  <string name="notifyPush">Obavijest uređaja kada niste na Lichess-u</string>
+  <string name="notifyBell">Obavijest zvonom unutar Showdreza</string>
+  <string name="notifyPush">Obavijest uređaja kada niste na Showdrez-u</string>
   <string name="notifyWeb">Preglednik</string>
   <string name="notifyDevice">Uređaj</string>
   <string name="bellNotificationSound">Obavijest kao zvuk</string>

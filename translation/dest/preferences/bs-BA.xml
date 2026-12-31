@@ -58,8 +58,8 @@
   <string name="notifyGameEvent">Ažuriranja u dopisnim partijama</string>
   <string name="notifyChallenge">Izazovi</string>
   <string name="notifyTimeAlarm">Istječe vrijeme za dopisnu partiju</string>
-  <string name="notifyBell">Zvučno obavještenje na Lichessu</string>
-  <string name="notifyPush">Obavještenje na uređaju kad niste na Lichessu</string>
+  <string name="notifyBell">Zvučno obavještenje na Showdrezu</string>
+  <string name="notifyPush">Obavještenje na uređaju kad niste na Showdrezu</string>
   <string name="notifyWeb">Preglednik</string>
   <string name="notifyDevice">Uređaj</string>
   <string name="bellNotificationSound">Zvuk obavještenja</string>

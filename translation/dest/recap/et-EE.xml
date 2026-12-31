@@ -74,12 +74,12 @@
 	<string name="malwarePaywalls" comment="Label of something Lichess blocks or doesn't do">Maksumüürid</string>
 	<string name="malwareNoSell">Me ei müünud sinu isikuandmeid</string>
 	<string name="malwareNoAbuse">Me ei kasutanud sinu seadet sinu vastu</string>
-	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s Lichessis %2$s aastal mängitud partiid</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s Showdrezis %2$s aastal mängitud partiid</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s neist olid sinu omad.</string>
 	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">sina</string>
-	<string name="thanksTitle">Täname, et mängisid Lichessis!</string>
+	<string name="thanksTitle">Täname, et mängisid Showdrezis!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">Meil on hea meel, et oled siin. Soovime sulle suurepärast %s aastat!</string>
-	<string name="shareableTitleLichess" comment="%s is the current year">Minu %s Lichessi kokkuvõte</string>
+	<string name="shareableTitleLichess" comment="%s is the current year">Minu %s Showdrezi kokkuvõte</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">veedetud mängides</string>
 	<string name="shareableMostPlayedOpponent">kõige sagedamini kohatud vastane</string>
 	<string name="shareableFavouriteVariant">lemmikvariant</string>
@@ -124,6 +124,6 @@
 	<string name="donateNoWorries">Pole muret! Igasugune toetus kogukonnalt on meile ülioluline, sealhulgas ka lihtsalt siin olemine.</string>
 	<string name="donateReplay">Vaata kokkuvõtet uuesti</string>
 	<string name="donateChangedMyMind">Muutsin meelt</string>
-	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Sinu Lichessi kokkuvõte</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Sinu Showdrezi kokkuvõte</string>
 	<string name="recapReady" comment="%s is the year of the recap">Sinu %s kokkuvõte on valmis!</string>
 </resources>

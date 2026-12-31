@@ -75,12 +75,12 @@
 	<string name="malwarePaywalls" comment="Label of something Lichess blocks or doesn't do">Abo Falle</string>
 	<string name="malwareNoSell">Mir verchaufed dini persönliche Date nöd</string>
 	<string name="malwareNoAbuse">Mir mached au nüt mit dim G\'rät</string>
-	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">Im Jahr %2$s sind uf Lichess %1$s Schachschpil absolviert worde</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">Im Jahr %2$s sind uf Showdrez %1$s Schachschpil absolviert worde</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s dene vu dir.</string>
 	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">DU</string>
-	<string name="thanksTitle">Danke, dass du uf Lichess schpillsch!</string>
+	<string name="thanksTitle">Danke, dass du uf Showdrez schpillsch!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">Mir freued eus, dass du da bisch und wünsched dir es super %s!</string>
-	<string name="shareableTitleLichess" comment="%s is the current year">Min Lichess Rückblick vu %s</string>
+	<string name="shareableTitleLichess" comment="%s is the current year">Min Showdrez Rückblick vu %s</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">g\'schpillt</string>
 	<string name="shareableMostPlayedOpponent">de/die am meischte g\'schpillti Gägner*i</string>
 	<string name="shareableFavouriteVariant">bevorzugti Schpil Variante</string>
@@ -125,6 +125,6 @@
 	<string name="donateNoWorries">Kei Panik! Jedi Form vu Underschtützig dur d\'Gmeinschaft, isch für eus unverzichtbar – und da dezue g\'hört au eifach nur, dass ihr da sind.</string>
 	<string name="donateReplay">Zeig min Rückblick nomal</string>
 	<string name="donateChangedMyMind">Ich hamers andersch überleit</string>
-	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Din Lichess Jahresrückblick</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Din Showdrez Jahresrückblick</string>
 	<string name="recapReady" comment="%s is the year of the recap">Dini Zämefassig für %s isch parat!</string>
 </resources>

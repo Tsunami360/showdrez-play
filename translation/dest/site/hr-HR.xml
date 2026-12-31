@@ -245,9 +245,9 @@
   <string name="forgotPassword">Zaboravio/la si lozinku?</string>
   <string name="error.weakPassword">Ova je lozinka iznimno česta i previše ju je lako pogoditi.</string>
   <string name="error.namePassword">Molimo Vas da ne koristite svoje korisničko ime kao lozinku.</string>
-  <string name="blankedPassword">Koristili ste istu lozinku na drugom mjestu, a to je mjesto ugroženo. Kako bismo osigurali sigurnost Vašeg Lichess računa, potrebno je da postavite novu lozinku. Hvala na razumijevanju.</string>
-  <string name="youAreLeavingLichess">Odlazite s Lichess-a</string>
-  <string name="neverTypeYourPassword">Nikada nemojte upisivati svoju Lichess lozinku na drugom mjestu!</string>
+  <string name="blankedPassword">Koristili ste istu lozinku na drugom mjestu, a to je mjesto ugroženo. Kako bismo osigurali sigurnost Vašeg Showdrez računa, potrebno je da postavite novu lozinku. Hvala na razumijevanju.</string>
+  <string name="youAreLeavingLichess">Odlazite s Showdrez-a</string>
+  <string name="neverTypeYourPassword">Nikada nemojte upisivati svoju Showdrez lozinku na drugom mjestu!</string>
   <string name="proceedToX">Nastavi do %s</string>
   <string name="passwordSuggestion">Ne postavljajte lozinku koju je predložio netko drugi. Iskoristit će je da Vam ukradu račun.</string>
   <string name="emailSuggestion">Ne postavljajte adresu e-pošte koju je predložio netko drugi. Iskoristit će je da Vam ukradu račun.</string>
@@ -357,7 +357,7 @@
     <item quantity="few">Dodaj protivniku %s sekunde</item>
     <item quantity="other">Dodaj protivniku %s sekundi</item>
   </plurals>
-  <string name="thisAccountViolatedTos">Korisnički račun je prekršio Lichess Uvjete Pružanja Usluge</string>
+  <string name="thisAccountViolatedTos">Korisnički račun je prekršio Showdrez Uvjete Pružanja Usluge</string>
   <string name="openingExplorerAndTablebase">Pretraživač otvaranja &amp; baza pozicija u završnici</string>
   <string name="takeback">Vrati potez</string>
   <string name="proposeATakeback">Predloži vraćanje poteza</string>
@@ -538,7 +538,7 @@ računalnu analizu, chat partije i URL za dijeljenje.</string>
   <string name="oneUrlPerLine">Jedan URL po liniji.</string>
   <string name="inlineNotation">Kompaktnija notacija</string>
   <string name="makeAStudy">Za čuvanje i dijeljenje razmislite o izradi studije.</string>
-  <string name="previouslyOnLichessTV">Prethodno na Lichess TV-u</string>
+  <string name="previouslyOnLichessTV">Prethodno na Showdrez TV-u</string>
   <string name="onlinePlayers">Online igrači</string>
   <string name="activePlayers">Aktivni igrači</string>
   <string name="bewareTheGameIsRatedButHasNoClock">Oprez, igra se za bodove ali ne i na vrijeme!</string>
@@ -702,7 +702,7 @@ računalnu analizu, chat partije i URL za dijeljenje.</string>
   <string name="simulAddExtraTime">Možeš dodati dodatno vrijeme na svoj sat da ti pomogne savladati simultanku.</string>
   <string name="simulAddExtraTimePerPlayer">Dodaj početno vrijeme svom satu za svakog igrača koji se pridruži simultanki.</string>
   <string name="simulHostExtraTimePerPlayer">Održi dodatno vrijeme po igraču</string>
-  <string name="lichessTournaments">Lichess turniri</string>
+  <string name="lichessTournaments">Showdrez turniri</string>
   <string name="tournamentFAQ">Najčešće postavljana pitanja o Arena turnirima</string>
   <string name="timeBeforeTournamentStarts">Vrijeme prije nego turnir započne</string>
   <string name="averageCentipawnLoss">Prosječni gubitak u stotim dijelovima pješaka</string>
@@ -746,8 +746,8 @@ računalnu analizu, chat partije i URL za dijeljenje.</string>
   <string name="weHaveSentYouAnEmailTo">Poslali smo email na %s. Klikni link u emailu da resetiraš lozinku.</string>
   <string name="byRegisteringYouAgreeToBeBoundByOur">Registracijom prihvaćaš %s</string>
   <string name="readAboutOur">Pročitajte naša %s.</string>
-  <string name="networkLagBetweenYouAndLichess">Mrežno kašnjenje između tebe i lichess-a</string>
-  <string name="timeToProcessAMoveOnLichessServer">Vrijeme obrade poteza na lichess serveru</string>
+  <string name="networkLagBetweenYouAndLichess">Mrežno kašnjenje između tebe i Showdrez-a</string>
+  <string name="timeToProcessAMoveOnLichessServer">Vrijeme obrade poteza na Showdrez serveru</string>
   <string name="downloadAnnotated">Preuzmi s bilješkama</string>
   <string name="downloadRaw">Preuzmi bez bilješki</string>
   <string name="downloadImported">Preuzmi uvezeno</string>
@@ -764,7 +764,7 @@ računalnu analizu, chat partije i URL za dijeljenje.</string>
   <string name="kidMode">Dječji način</string>
   <string name="kidModeIsEnabled">Način rada za djecu je upaljen.</string>
   <string name="kidModeExplanation">Ovdje se radi se o sigurnosti. U dječjem načinu, sve komunikacije na stranici su onemogućene. Omogući ovo za svoju djecu i učenike, da ih zaštitiš od drugih internet korisnika.</string>
-  <string name="inKidModeTheLichessLogoGetsIconX">U dječjem načinu, logo lichess-a dobiva %s ikonu, tako da znaš da su tvoja djeca sigurna.</string>
+  <string name="inKidModeTheLichessLogoGetsIconX">U dječjem načinu, logo Showdrez-a dobiva %s ikonu, tako da znaš da su tvoja djeca sigurna.</string>
   <string name="askYourChessTeacherAboutLiftingKidMode">Vaš račun je upravljan. Pitajte svog učitelja šaha o uklanjanju načina rada za djecu.</string>
   <string name="enableKidMode">Omogući dječji način</string>
   <string name="disableKidMode">Onemogući dječji način</string>
@@ -867,7 +867,7 @@ računalnu analizu, chat partije i URL za dijeljenje.</string>
     <item quantity="few">i uštedi %s predpoteza</item>
     <item quantity="other">i uštedi %s predpoteza</item>
   </plurals>
-  <string name="showUnreadLichessMessage">Primili ste privatnu poruku od Lichess-a</string>
+  <string name="showUnreadLichessMessage">Primili ste privatnu poruku od Showdrez-a</string>
   <string name="sorry">Oprosti :(</string>
   <string name="weHadToTimeYouOutForAWhile">Trebali smo te na neko vrijeme izbaciti.</string>
   <string name="why">Zašto?</string>
@@ -879,7 +879,7 @@ računalnu analizu, chat partije i URL za dijeljenje.</string>
   <string name="tryToWin">Pokušajte pobijediti (ili barem igrati neriješeno) svaku igru ​​koju igrate.</string>
   <string name="resignLostGames">Predajte izgubljene igre (ne dopustite da vam vrijeme istekne).</string>
   <string name="temporaryInconvenience">Ispričavamo se zbog privremene neugodnosti,</string>
-  <string name="wishYouGreatGames">i želimo vam sjajne igre na lichess.org.</string>
+  <string name="wishYouGreatGames">i želimo vam sjajne igre na showdrez.com.</string>
   <string name="thankYouForReading">Hvala na čitanju!</string>
   <string name="lifetimeScore">Ukupni rezultat</string>
   <string name="currentMatchScore">Trenutni rezultat meča</string>
@@ -923,7 +923,7 @@ računalnu analizu, chat partije i URL za dijeljenje.</string>
   <string name="congratsYouWon">Čestitamo, pobijedili ste!</string>
   <string name="gameVsX">Partija protiv %1$s</string>
   <string name="resVsX">%1$s protiv %2$s</string>
-  <string name="lostAgainstTOSViolator">Izgubio si od nekoga tko je prekršio Lichess TOS</string>
+  <string name="lostAgainstTOSViolator">Izgubio si od nekoga tko je prekršio Showdrez TOS</string>
   <string name="refundXpointsTimeControlY">Povrat: %1$s %2$s rejting bodova.</string>
   <string name="timeAlmostUp">Vrijeme uskoro ističe!</string>
   <string name="clickToRevealEmailAddress">[Klikni za prikaz e-mail adrese]</string>

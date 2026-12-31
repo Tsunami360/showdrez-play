@@ -64,8 +64,8 @@
   <string name="notifyTournamentStartReminders" comment="notifyTournamentSoon&#10;&#10;A notification setting - notifies players if a tournament is starting soon.">Pripomienky začiatku turnajov</string>
   <string name="notifyBroadcasts">Vysielania</string>
   <string name="notifyTimeAlarm">Dochádza čas v korešpondenčnej partii</string>
-  <string name="notifyBell">Upozornenie zvončekom v rámci Lichess-u</string>
-  <string name="notifyPush">Upozornenie zariadenia v čase keď nie ste na Lichess-e</string>
+  <string name="notifyBell">Upozornenie zvončekom v rámci Showdrez-u</string>
+  <string name="notifyPush">Upozornenie zariadenia v čase keď nie ste na Showdrez-e</string>
   <string name="notifyWeb">Prehliadač</string>
   <string name="notifyDevice">Zariadenie</string>
   <string name="bellNotificationSound">Zvuk upozornenia</string>

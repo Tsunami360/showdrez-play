@@ -46,7 +46,7 @@ PelaajaC PelaajaD
 Voit antaa (1 pisteen arvoisen) huilivuoron pelaajalle lisää seuraavanlaisen rivin:
 PelaajaE 1
 Puuttuvat pelaajat katsotaan poissaoleviksi, ja he saavat nolla pistettä.
-Jätä tämä kenttä tyhjäksi, jos haluat Lichessin määrittävän peliparit automaattisesti.</string>
+Jätä tämä kenttä tyhjäksi, jos haluat Showdrezin määrittävän peliparit automaattisesti.</string>
   <string name="mustHavePlayedTheirLastSwissGame">Viimeisin sveitsiläisturnauspeli täytyy olla pelattu</string>
   <string name="mustHavePlayedTheirLastSwissGameHelp">Anna vain niiden pelaajien liittyä, jotka pelasivat edellisen pelinsä sveitsiläisessä turnauksessa. Jos he eivät tulleet pelaamaan edeltävään sveitsiläiseen turnaukseen, he eivät myöskään pysty liittymään sinun turnaukseesi. Tällä tavoin sveitsiläisten turnausten pelikokemus on parempi niille pelaajille, jotka ilmoittauduttuaan myös tulevat pelaamaan.</string>
   <string name="newSwiss">Uusi sveitsiläinen turnaus</string>
@@ -79,19 +79,19 @@ Sitten järjestelmä poistaa pelaajan turnauksesta, jotta tämä ei häviäisi l
 Pelaaja voi kuitenkin milloin tahansa liittyä turnaukseen uudestaan.</string>
   <string name="protectionAgainstNoShowQ">Mitä tehdään, jos osallistuja jättää tulematta peliin?</string>
   <string name="protectionAgainstNoShowA">Voi syntyä ongelmia, jos sveitsiläiseen turnaukseen ilmoittautuneet pelaajat eivät pelaakaan turnauspelejään.
-Ongelmien lievittämiseksi ne pelaajat, jotka jättävät tulematta peliin, eivät tietyn aikaa saa osallistua Lichessissä uusiin sveitsiläisiin turnauksiin.
+Ongelmien lievittämiseksi ne pelaajat, jotka jättävät tulematta peliin, eivät tietyn aikaa saa osallistua Showdrezissä uusiin sveitsiläisiin turnauksiin.
 Sveitsiläisen turnauksen luonut pelaaja voi kuitenkin sallia tällaisten pelaajien osallistumisen turnaukseen.</string>
   <string name="lateJoinQ">Voiko turnaukseen liittyä myöhässä?</string>
   <string name="lateJoinA">Voi siihen asti, kunnes yli puolet kierroksista on alkanut. Esimerkiksi 11 kierroksen sveitsiläiseen voi vielä liittyä ennen 6. kierroksen alkua ja 12-kierroksiseen ennen 7. kierroksen alkua.
 Myöhään liittyville merkitään yksi huilaus, vaikka heiltä olisi jäänyt väliin useita kierroksia.</string>
   <string name="willSwissReplaceArenasQ">Korvaako sveitsiläinen turnaus areenaturnaukset?</string>
   <string name="willSwissReplaceArenasA">Ei. Ne täydentävät toisiaan.</string>
-  <string name="canPlayRoundRobinTournaments" comment="roundRobinQ&#10;&#10;Round-robin is a simple tournament format with some similarities to Swiss. It is not supported by Lichess.">Voinko pelata Lichessissä täyskierrosturnauksia?</string>
+  <string name="canPlayRoundRobinTournaments" comment="roundRobinQ&#10;&#10;Round-robin is a simple tournament format with some similarities to Swiss. It is not supported by Lichess.">Voinko pelata Showdrezissä täyskierrosturnauksia?</string>
   <string name="roundRobinA">Haluaisimme lisätä sen, mutta täyskierrosturnaus ei toimi verkossa.
 Siinä ei nimittäin voisi ratkaista reilulla tavalla turnauksen etuajassa jättävistä pelaajista syntyvää ongelmaa. Verkkotapahtumassa ei voi odottaa kaikkien pelaajien pelaavan kaikkia pelejään – niin ei vain tapahdu. Tämän seurauksena useimmat täyskierrosturnaukset olisivat puuttellisia ja epäreiluja, eikä niiden järjestämiselle siten ole perusteita.
 Lähimmäksi täyskierrosturnausta pääsee pelaamalla sveitsiläisessä turnauksessa, jossa on hyvin monta kierrosta. Tällöin kaikki mahdolliset parit pääsevät pelaamaan keskenään ennen kuin turnaus loppuu.</string>
   <string name="otherSystemsQ">Entä muut turnausjärjestelmät?</string>
-  <string name="otherSystemsA">Emme toistaiseksi aio lisätä Lichessiin enempää turnausjärjestelmiä.</string>
+  <string name="otherSystemsA">Emme toistaiseksi aio lisätä Showdreziin enempää turnausjärjestelmiä.</string>
   <string name="swissDescription">Sveitsiläisessä turnauksessa %1$s pelaaja ei välttämättä pelaa kaikki muita osallistujia vastaan. Osallistujat pelaavat kullakin kierroksella pareina, jotka muodostetaan tiettyjä sääntöjä noudattaen. Säännöillä varmistetaan, että kaikki pelaavat sellaisia vastustajia vastaan, joilla on jotakuinkin sama pistemäärä, mutta eivät kuitenkaan samaa vastustajaa vastaan useammin kuin kerran. Voittaja on kaikilta kierroksilta korkeimmat yhteispisteet saanut pelaaja. Kaikki osallistujat pelaavat joka kierroksella, paitsi jos pelaajia on pariton määrä.</string>
   <string name="teamOnly">Sveitsiläisiä turnauksia voivat luoda vain joukkueenjohtajat, ja niissä voivat pelata vain joukkueen jäsenet.           
 %1$s pelataksesi sveitsiläisissä turnauksissa.</string>

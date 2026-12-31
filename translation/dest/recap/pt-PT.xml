@@ -59,12 +59,12 @@
 	<string name="malwarePopups" comment="Label of something Lichess blocks or doesn't do">Janelas pop-up</string>
 	<string name="malwareNoSell">Nós não vendemos os teus dados pessoais</string>
 	<string name="malwareNoAbuse">Não usamos o teu dispositivo contra ti</string>
-	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s partidas jogadas no Lichess em %2$s</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s partidas jogadas no Showdrez em %2$s</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s foram tuas.</string>
 	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">tu</string>
-	<string name="thanksTitle">Obrigado por jogar no Lichess!</string>
+	<string name="thanksTitle">Obrigado por jogar no Showdrez!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">Nós estamos muito felizes por te ter aqui. Feliz ano %s!</string>
-	<string name="shareableTitleLichess" comment="%s is the current year">O meu %s Resumo Lichess</string>
+	<string name="shareableTitleLichess" comment="%s is the current year">O meu %s Resumo Showdrez</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">passados a jogar</string>
 	<string name="shareableMostPlayedOpponent">oponente mais vezes defrontado</string>
 	<string name="shareableFavouriteVariant">variante favorita</string>
@@ -90,6 +90,6 @@
 	<string name="donateInThoseMinutes" comment="%s is a duration e.g. '5 minutes'. Followed by numbers of moves, games, players and games analysed by Stockfish">Desses %s, o Lichess verá</string>
 	<string name="donateReplay">Reproduzir o meu resumo do ano</string>
 	<string name="donateChangedMyMind">Mudei de ideias</string>
-	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">O teu Resumo Lichess</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">O teu Resumo Showdrez</string>
 	<string name="recapReady" comment="%s is the year of the recap">O teu resumo de %s está pronto!</string>
 </resources>

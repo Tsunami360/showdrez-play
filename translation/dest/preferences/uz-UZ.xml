@@ -16,7 +16,7 @@
   <string name="zenMode" comment="zenMode&#10;&#10;This is not the religious meaning. Turning this option on takes away make elements of the user interface.&#10;&#10;Can also translate as 'Focus mode' as one example.">Zen rejimi</string>
   <string name="showPlayerRatings">Öyinçilar reytingi körsatilsin</string>
   <string name="showFlairs">Öyinçilar hisbelgilari körsatilsin</string>
-  <string name="explainShowPlayerRatings">Uşbu sozlama butun Lichess böylab barça reytinglarni yaşiradi va bor eʼtiboringizni şaxmatga qaratişga yordam beradi. Reytingli öyinlar reytingingizga baribir taʼsir qiladi, bu sozlama faqat reytinglarni yaşiriş uçun.</string>
+  <string name="explainShowPlayerRatings">Uşbu sozlama butun Showdrez böylab barça reytinglarni yaşiradi va bor eʼtiboringizni şaxmatga qaratişga yordam beradi. Reytingli öyinlar reytingingizga baribir taʼsir qiladi, bu sozlama faqat reytinglarni yaşiriş uçun.</string>
   <string name="displayBoardResizeHandle">Taxta ölçamini özgartiriş tutqiçi körsatilsin</string>
   <string name="onlyOnInitialPosition">Faqat boşlanğiç pozitsiyada</string>
   <string name="inGameOnly">Faqat öyin davomida</string>
@@ -64,8 +64,8 @@
   <string name="notifyTournamentStartReminders" comment="notifyTournamentSoon&#10;&#10;A notification setting - notifies players if a tournament is starting soon.">Turnir boşlanişi haqida bildirişnomalar</string>
   <string name="notifyBroadcasts">Translyatsiyalar</string>
   <string name="notifyTimeAlarm">Yozişmali öyin vaqti oz qolganda</string>
-  <string name="notifyBell">Lichess içida qönğiroq tovuşli bildirişnoma</string>
-  <string name="notifyPush">Lichessʼdan taşqarida bölganingizda qurilma bildirişnomalari</string>
+  <string name="notifyBell">Showdrez içida qönğiroq tovuşli bildirişnoma</string>
+  <string name="notifyPush">Showdrezʼdan taşqarida bölganingizda qurilma bildirişnomalari</string>
   <string name="notifyWeb">Brauzer</string>
   <string name="notifyDevice">Qurilma</string>
   <string name="bellNotificationSound">Qonğiroq bildirişnoma tovuşi</string>

@@ -242,9 +242,9 @@
   <string name="forgotPassword">비밀번호를 잊어버리셨나요?</string>
   <string name="error.weakPassword">이 비밀번호는 매우 흔하며 추측하기 쉽습니다.</string>
   <string name="error.namePassword">사용자 이름을 비밀번호로 사용하지 마세요.</string>
-  <string name="blankedPassword">당신이 다른 사이트에서 동일한 비밀번호를 사용했으며, 해당 사이트가 유출되었습니다. Lichess 계정의 안전을 위해 새 비밀번호를 설정해 주세요. 양해해 주셔서 감사합니다.</string>
-  <string name="youAreLeavingLichess">Lichess에서 나갑니다</string>
-  <string name="neverTypeYourPassword">다른 사이트에서 절대 Lichess 비밀번호를 입력하지 마세요!</string>
+  <string name="blankedPassword">당신이 다른 사이트에서 동일한 비밀번호를 사용했으며, 해당 사이트가 유출되었습니다. Showdrez 계정의 안전을 위해 새 비밀번호를 설정해 주세요. 양해해 주셔서 감사합니다.</string>
+  <string name="youAreLeavingLichess">Showdrez에서 나갑니다</string>
+  <string name="neverTypeYourPassword">다른 사이트에서 절대 Showdrez 비밀번호를 입력하지 마세요!</string>
   <string name="proceedToX">%s로 진행</string>
   <string name="passwordSuggestion">다른 사람이 제안한 비밀번호를 설정하지 마세요. 타인이 계정을 도용하는 데 사용할 수 있습니다.</string>
   <string name="emailSuggestion">다른 사람이 제안한 이메일 주소를 설정하지 마세요. 타인이 계정을 도용하는 데 사용할 수 있습니다.</string>
@@ -256,7 +256,7 @@
   <string name="emailSent">%s 으로 이메일을 전송했습니다.</string>
   <string name="emailCanTakeSomeTime">이메일이 도착하는데 시간이 걸릴 수 있습니다.</string>
   <string name="refreshInboxAfterFiveMinutes">5분 후 이메일 수신함을 새로고침 해주세요.</string>
-  <string name="checkSpamOrJunkFolder" comment="checkSpamFolder&#10;It = The confirmation email">만약 확인 이메일을 받지 못하셨다면, 스팸 메일 보관함이나 휴지통을 확인하세요. 중요한 연락을 계속 받기 위해 lichess.org에서 발송된 메일을 \"안전함\" 및 \"스팸이 아님\"으로 설정하세요.</string>
+  <string name="checkSpamOrJunkFolder" comment="checkSpamFolder&#10;It = The confirmation email">만약 확인 이메일을 받지 못하셨다면, 스팸 메일 보관함이나 휴지통을 확인하세요. 중요한 연락을 계속 받기 위해 showdrez.com에서 발송된 메일을 \"안전함\" 및 \"스팸이 아님\"으로 설정하세요.</string>
   <string name="sendEmailForAccountVerification">확인 이메일을 찾을 수 없는 경우 %s에 이메일을 보내주시면 계정을 확인해 드리겠습니다.</string>
   <string name="accountConfirmed">사용자 %s의 인증이 완료되었습니다.</string>
   <string name="accountCanLogin">이제 %s 계정으로 로그인할 수 있습니다.</string>
@@ -346,7 +346,7 @@
   <plurals name="giveNbSeconds">
     <item quantity="other">%s초 더 주기</item>
   </plurals>
-  <string name="thisAccountViolatedTos">이 계정은 Lichess 이용 약관을 위반하였습니다</string>
+  <string name="thisAccountViolatedTos">이 계정은 Showdrez 이용 약관을 위반하였습니다</string>
   <string name="openingExplorerAndTablebase">오프닝 탐색기 &amp; 테이블베이스</string>
   <string name="takeback">무르기</string>
   <string name="proposeATakeback">무르기 요청</string>
@@ -537,7 +537,7 @@
   <string name="autoSwitch">자동 전환</string>
   <string name="puzzles">퍼즐</string>
   <string name="onlineBots">온라인 봇</string>
-  <string name="aboutBotsOnLichess">Lichess의 봇에 대하여</string>
+  <string name="aboutBotsOnLichess">Showdrez의 봇에 대하여</string>
   <string name="featuredBots">주요 봇</string>
   <string name="tryPlayingTheseInnovativeChessEngines">이 혁신적인 체스 엔진들과 플레이해 보세요! 저희가 가장 좋아하는 엔진들입니다.</string>
   <string name="communityBots">커뮤니티 봇</string>
@@ -663,17 +663,17 @@
   </plurals>
   <string name="tpTimeSpentPlaying">플레이한 시간 : %s</string>
   <string name="watchGames">관전</string>
-  <string name="tpTimeSpentOnTV">Lichess TV에 나온 시간 : %s</string>
+  <string name="tpTimeSpentOnTV">Showdrez TV에 나온 시간 : %s</string>
   <string name="watch">중계</string>
   <string name="videoLibrary">비디오 라이브러리</string>
   <string name="streamersMenu">스트리머</string>
   <string name="mobileApp">모바일 앱</string>
   <string name="webmasters">웹마스터</string>
-  <string name="about">Lichess 개요</string>
+  <string name="about">Showdrez 개요</string>
   <string name="aboutX">%s 정보</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s는 무료(%2$s)이고, 자유로우며, 광고가 없는 오픈 소스 체스 서버입니다.</string>
   <string name="really">정말입니다!</string>
-  <string name="lichessUpdates">Lichess 피드</string>
+  <string name="lichessUpdates">Showdrez 피드</string>
   <string name="contribute">기여하기</string>
   <string name="changelog">변경 내역</string>
   <string name="termsOfService">이용 약관</string>
@@ -703,7 +703,7 @@
   <string name="extraClockTimeForHost" comment="Appears on: https://lichess.org/simul/new&#10;&#10;Allows a simul host to select extra time for the simul.&#10;&#10;Please note this string used to state &quot;Host extra clock time&quot;, without the word &quot;initial&quot;">주최자 추가 시간:</string>
   <string name="simulAddExtraTimePerPlayer">다면기에 참여하는 각 플레이어에게 기본 시간을 추가합니다.</string>
   <string name="simulHostExtraTimePerPlayer">플레이어 당 주최자의 추가 시간</string>
-  <string name="lichessTournaments">Lichess 토너먼트</string>
+  <string name="lichessTournaments">Showdrez 토너먼트</string>
   <string name="tournamentFAQ">아레나 토너먼트 FAQ</string>
   <string name="timeBeforeTournamentStarts">토너먼트 시작까지 시간</string>
   <string name="averageCentipawnLoss">평균 CP(centipawn) 손실</string>
@@ -753,8 +753,8 @@
   <string name="weHaveSentYouAnEmailTo">%s 주소로 메일을 보냈습니다. 메일에서 링크를 클릭해서 비밀번호를 재설정하세요.</string>
   <string name="byRegisteringYouAgreeToBeBoundByOur">회원가입하시면 %s에 동의한 것으로 간주됩니다.</string>
   <string name="readAboutOur">%s을 읽어보세요.</string>
-  <string name="networkLagBetweenYouAndLichess">당신과 lichess 서버 간의 네트워크 지연 시간</string>
-  <string name="timeToProcessAMoveOnLichessServer">lichess 서버에서 한 수를 계산하는 데 걸리는 시간</string>
+  <string name="networkLagBetweenYouAndLichess">당신과 Showdrez 서버 간의 네트워크 지연 시간</string>
+  <string name="timeToProcessAMoveOnLichessServer">Showdrez 서버에서 한 수를 계산하는 데 걸리는 시간</string>
   <string name="downloadAnnotated">주석이 달린 기보 다운로드</string>
   <string name="downloadRaw">기보 다운로드</string>
   <string name="downloadImported">불러온 기보 다운로드</string>
@@ -775,7 +775,7 @@
   <string name="kidMode">어린이 모드</string>
   <string name="kidModeIsEnabled">어린이 모드가 활성화되었습니다.</string>
   <string name="kidModeExplanation">이 모드는 안전에 관한 것입니다. 어린이 모드에서는 모든 통신이 비활성화됩니다. 당신의 아이들이나 학생들을 다른 인터넷 사용자들에서 보호하려면 이 모드를 켜십시오.</string>
-  <string name="inKidModeTheLichessLogoGetsIconX">어린이 모드에서는 lichess 로고가 %s 아이콘이 뜨기 때문에 안심하셔도 됩니다.</string>
+  <string name="inKidModeTheLichessLogoGetsIconX">어린이 모드에서는 Showdrez 로고가 %s 아이콘이 뜨기 때문에 안심하셔도 됩니다.</string>
   <string name="askYourChessTeacherAboutLiftingKidMode">당신의 계정은 관리되고 있습니다. 어린이 모드 해제에 대해서는 체스 선생님께 문의하세요.</string>
   <string name="enableKidMode">어린이 모드 활성화하기</string>
   <string name="disableKidMode">어린이 모드 비활성화하기</string>
@@ -889,7 +889,7 @@
   <plurals name="andSaveNbPremoveLines">
     <item quantity="other">%s 종류의 조건 수를 설정</item>
   </plurals>
-  <string name="showUnreadLichessMessage">Lichess로부터 비공개 메시지를 받았습니다.</string>
+  <string name="showUnreadLichessMessage">Showdrez로부터 비공개 메시지를 받았습니다.</string>
   <string name="readTheMessage" comment="'It' refers to a private message. This text follows after a different string which advises players they have received a private message from Lichess. For users, this is appears as a regular private message from the Lichess account: https://lichess.org/@/Lichess">메시지 읽기</string>
   <string name="sorry">죄송합니다 :(</string>
   <string name="weHadToTimeYouOutForAWhile">짧은 시간동안 정지를 받으셨습니다.</string>
@@ -902,7 +902,7 @@
   <string name="tryToWin">플레이하는 모든 대국에서 승리하도록 (적어도 비기도록) 노력하세요.</string>
   <string name="resignLostGames">가망이 없는 대국에서는 기권하세요(수를 두지 않고 고의로 시간을 끌지 마세요).</string>
   <string name="temporaryInconvenience">일시적인 불편에 사과드리며,</string>
-  <string name="wishYouGreatGames">그리고 lichess.org에서 좋은 시간을 보내시기 바랍니다.</string>
+  <string name="wishYouGreatGames">그리고 showdrez.com에서 좋은 시간을 보내시기 바랍니다.</string>
   <string name="thankYouForReading">읽어 주셔서 감사합니다!</string>
   <string name="lifetimeScore">통산 전적</string>
   <string name="currentMatchScore">현재 경기 점수</string>
@@ -948,7 +948,7 @@
   <string name="congratsYouWon">축하합니다. 승리하셨습니다!</string>
   <string name="gameVsX">Game vs %1$s</string>
   <string name="resVsX">%1$s vs %2$s</string>
-  <string name="lostAgainstTOSViolator">당신은 Lichess의 서비스 약관을 어긴 플레이어에게 패배했습니다.</string>
+  <string name="lostAgainstTOSViolator">당신은 Showdrez의 서비스 약관을 어긴 플레이어에게 패배했습니다.</string>
   <string name="refundXpointsTimeControlY">환불: %2$s 레이팅 포인트 %1$s점</string>
   <string name="timeAlmostUp">시간이 거의 다 되었어요!</string>
   <string name="clickToRevealEmailAddress">[이메일 주소를 보려면 클릭]</string>

@@ -2,8 +2,8 @@
 <resources>
   <string name="logInAsUsername">%s olarak giriş yap</string>
   <string name="welcome">Hoş geldiniz!</string>
-  <string name="welcomeToLichess">lichess.org\'a hoş geldiniz!</string>
-  <string name="welcomeToLichessX">Lichess\'e hoş geldin, %s!</string>
+  <string name="welcomeToLichess">showdrez.com\'a hoş geldiniz!</string>
+  <string name="welcomeToLichessX">Showdrez\'e hoş geldin, %s!</string>
   <string name="verifyYourAccount">Hesabınızı doğrulayın</string>
   <string name="thisIsYourProfilePage">Profil sayfanız.</string>
   <string name="enabledKidModeSuggestion">Bu hesabı bir çocuk mu kullanacak? %s\'i aktifleştirmek isteyebilirsiniz.</string>
@@ -12,9 +12,9 @@
   <string name="improveWithChessTacticsPuzzles">Satranç taktikleri bulmacası ile gelişin.</string>
   <string name="playTheArtificialIntelligence">Yapay Zeka ile oyna.</string>
   <string name="playOpponentsFromAroundTheWorld">Dünyanın dört bir yanından rakiplerle oyna.</string>
-  <string name="followYourFriendsOnLichess">Arkadaşlarını Lichess\'te takip et.</string>
+  <string name="followYourFriendsOnLichess">Arkadaşlarını Showdrez\'te takip et.</string>
   <string name="playInTournaments">Turnuvalarda oyna.</string>
   <string name="learnFromXAndY">%1$s\'den ve %2$s\'den öğren.</string>
-  <string name="configureLichess">Lichess\'i beğenilerinize göre yapılandırın.</string>
+  <string name="configureLichess">Showdrez\'i beğenilerinize göre yapılandırın.</string>
   <string name="exploreTheSiteAndHaveFun">Siteyi keşfedin ve eğlenmenize bakın :)</string>
 </resources>

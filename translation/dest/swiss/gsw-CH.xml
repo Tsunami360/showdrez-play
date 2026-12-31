@@ -46,7 +46,7 @@ Schpiler*i C Schpiler*i D
 Wänn en/e Schpiler*i es Freilos hät (1 Punkt) machsch e Zile wie folgt...
 Schpiler*i E 1
 Fählendi Schpiler*ine werded als abwesend betrachtet und kassiered en Nuller.
-Lass das Fäld leer, dass Lichess automatisch Paarige erschtellt.</string>
+Lass das Fäld leer, dass Showdrez automatisch Paarige erschtellt.</string>
   <string name="mustHavePlayedTheirLastSwissGame">Muess scho Turnier nach Schwizer Syschtem g\'schpillt ha</string>
   <string name="mustHavePlayedTheirLastSwissGameHelp">Lass nur Schpiler*ine mitmache, wo scho s\'Schwizer Syschtem g\'schpillt händ. Wer das no nie hät, sött au nöd im Turnier mitschpille. Das macht, dass usg\'wählti Teilnehmer*ine Erfahrig mit em Schwizer Syschtem händ.</string>
   <string name="newSwiss">Neus Turnier nach Schwizer Syschtem</string>
@@ -67,7 +67,7 @@ SB Zahl (Sonneborn Berger Zahl). Bi Punktglichheit entscheidet die höcheri SB Z
   <string name="pairingsA">Mit em %1$s, umgsetzt mit %2$s, in Überischtimig mit em %3$s.</string>
   <string name="moreRoundsThanPlayersQ">Was passiert, wänn es Turnier meh Runde hät, als Schpiler*ine?</string>
   <string name="moreRoundsThanPlayersA">Wänn alli mögliche Paarige g\'schpillt sind, ischs Turnier fertig und de/d\'Sieger*i wird ermittlet.</string>
-  <string name="whyAreSwissTournamentsRestrictedToTeams">Wieso sind Turnier nach Schwizer Syschtem - bi Lichess - nur für Teams?</string>
+  <string name="whyAreSwissTournamentsRestrictedToTeams">Wieso sind Turnier nach Schwizer Syschtem - bi Showdrez - nur für Teams?</string>
   <string name="restrictedToTeamsA">Turnier nach Schwizer Syschtem sind nöd für Online Schach konzipiert. 
 Vu de Schpiler*ine wird Pünktlichkeit, Durchhaltevermöge und Geduld verlangt. 
 Mir glaubed, dass so Bedingige vu Teamitglieder eher erfüllt werded, als vu 
@@ -86,7 +86,7 @@ De/d\'Schpiler*i wird vum Syschtem us em Tunrier g\'nah, dass er/sie nöd no meh
 Doch er/sie chan jederzit wieder is Turnier ischtige.</string>
   <string name="protectionAgainstNoShowQ">Was passiert wänn mer nöd am Turnier erschint?</string>
   <string name="protectionAgainstNoShowA">Schpiler*ine, wo sich für es Turnier amälded, aber nöd erschined, chönd Problem bereite.
-Um das Problem z\'entschärfe, laht Lichess so Schpiler*ine für e beschtimmti Zit nüme a neue Turnier 
+Um das Problem z\'entschärfe, laht Showdrez so Schpiler*ine für e beschtimmti Zit nüme a neue Turnier 
 nach Schwizer Syschtem mitschpille.
 En Turnier Organisator chan aber entscheide, ob er so Schpiler*ine trotzdem akzeptiert.</string>
   <string name="lateJoinQ">Chönd Schpiler*ine au no nach Turnierschtart ischtige?</string>
@@ -95,7 +95,7 @@ mit 11 Runde no ischtige, vor Rundi 6 afangt oder bi 12 Runde, bevor Rundi 7 sch
 De Schpat Ischtiger*ine wird en halbe Punkt g\'schänkt, au wänn\'s mehreri Runde verpasst händ.</string>
   <string name="willSwissReplaceArenasQ">Werded Turnier nach Schwizer Syschtem die aktuelle Arena Turnier ersetze?</string>
   <string name="willSwissReplaceArenasA">Nei - es isch nur e zuesätzlichi Schpil Art.</string>
-  <string name="canPlayRoundRobinTournaments" comment="roundRobinQ&#10;&#10;Round-robin is a simple tournament format with some similarities to Swiss. It is not supported by Lichess.">Chan ich uf Lichess Round Robin Turnier schpille?</string>
+  <string name="canPlayRoundRobinTournaments" comment="roundRobinQ&#10;&#10;Round-robin is a simple tournament format with some similarities to Swiss. It is not supported by Lichess.">Chan ich uf Showdrez Round Robin Turnier schpille?</string>
   <string name="roundRobinA">Mir würded au das gern integriere, aber leider funktioniert Round Robin online nöd.
 De Grund isch, dass es kei g\'rächti Möglichkeit git, mit Lüt umzgah, wo\'s Turnier vorzitig verlöhnd. 
 Mir chönd nöd erwarte, dass jede/i Schpiller*i so en Online Event bis zum Schluss mitschpillt. 

@@ -11,7 +11,7 @@
   <string name="newBroadcast">Uus otseülekanne</string>
   <string name="subscribedBroadcasts">Tellitud ülekanded</string>
   <string name="aboutBroadcasts">Ülekannetest</string>
-  <string name="howToUseLichessBroadcasts">Kuidas kasutada Lichessi otseülekandeid.</string>
+  <string name="howToUseLichessBroadcasts">Kuidas kasutada Showdrezi otseülekandeid.</string>
   <string name="theNewRoundHelp">Uues voorus osalevad samad liikmed ja toetajad kui eelmiseski.</string>
   <string name="addRound">Lisa voor</string>
   <string name="ongoing">Käimas</string>
@@ -22,8 +22,8 @@
   <string name="fullDescription">Sündmuse täielik kirjeldus</string>
   <string name="fullDescriptionHelp">Valikuline otseülekande kirjeldus. %1$s on saadaval. Pikkus peab olema maksimaalselt %2$s tähemärki.</string>
   <string name="sourceSingleUrl">PGN-allika URL</string>
-  <string name="sourceUrlHelp">URL, kust Lichess saab PGN-i värskenduse. See peab olema Internetist kättesaadav.</string>
-  <string name="sourceGameIds">Kuni 64 Lichessi mängu ID-d, eraldatud tühikutega.</string>
+  <string name="sourceUrlHelp">URL, kust Showdrez saab PGN-i värskenduse. See peab olema Internetist kättesaadav.</string>
+  <string name="sourceGameIds">Kuni 64 Showdrezi mängu ID-d, eraldatud tühikutega.</string>
   <string name="startDateTimeZone">Turniiri alguskuupäev kohaliku ajavööndi järgi: %s</string>
   <string name="startDateHelp">Valikuline, kui tead millal sündmus algab</string>
   <string name="currentGameUrl">Praeguse mängu URL</string>
@@ -48,7 +48,7 @@
   <string name="age">Vanus</string>
   <string name="unrated">Reitinguta</string>
   <string name="recentTournaments">Hiljutised turniirid</string>
-  <string name="openLichess">Ava Lichessis</string>
+  <string name="openLichess">Ava Showdrezis</string>
   <string name="teams">Võistkonnad</string>
   <string name="boards">Lauad</string>
   <string name="overview">Ülevaade</string>

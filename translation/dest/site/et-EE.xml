@@ -253,9 +253,9 @@
   <string name="forgotPassword">Unustasid parooli?</string>
   <string name="error.weakPassword">See parool on väga levinud ning liiga lihtne arvata.</string>
   <string name="error.namePassword">Palun ära kasuta oma kasutajanime paroolina.</string>
-  <string name="blankedPassword">Olete kasutanud sama parooli mõnel teisel kompromiseeritud lehel. Teie Lichess konto turvalisuse kaitsmiseks palume teil seada uus parool. Tänan mõistva suhtumise eest.</string>
-  <string name="youAreLeavingLichess">Lahkud Lichessist</string>
-  <string name="neverTypeYourPassword">Ära kirjuta oma Lichessi parooli teisele leheküljele!</string>
+  <string name="blankedPassword">Olete kasutanud sama parooli mõnel teisel kompromiseeritud lehel. Teie Showdrez konto turvalisuse kaitsmiseks palume teil seada uus parool. Tänan mõistva suhtumise eest.</string>
+  <string name="youAreLeavingLichess">Lahkud Showdrezist</string>
+  <string name="neverTypeYourPassword">Ära kirjuta oma Showdrezi parooli teisele leheküljele!</string>
   <string name="proceedToX">Suundu aadressile %s</string>
   <string name="passwordSuggestion">Ära kasuta kellegi teise poolt soovitatud parooli. Nad võivad su konto kaaperdada.</string>
   <string name="emailSuggestion">Ära kasuta kellegi teise poolt soovitatud e-maili aadressi. Nad võivad su konto kaaperdada.</string>
@@ -267,7 +267,7 @@
   <string name="emailSent">Saatsime kirja aadressile %s.</string>
   <string name="emailCanTakeSomeTime">Sellega võib minna mõni hetk aega.</string>
   <string name="refreshInboxAfterFiveMinutes">Oodake 5 minutit ja värskendage postkasti.</string>
-  <string name="checkSpamOrJunkFolder" comment="checkSpamFolder&#10;It = The confirmation email">Kui sa ei saa kinnituskirja, kontrolli oma rämpsposti või prügikasti kausta. Märgi kindlasti lichess.org sõnumid turvaliseks ja \"mitte rämpspostiks\", et olla olulise teabega kursis.</string>
+  <string name="checkSpamOrJunkFolder" comment="checkSpamFolder&#10;It = The confirmation email">Kui sa ei saa kinnituskirja, kontrolli oma rämpsposti või prügikasti kausta. Märgi kindlasti showdrez.com sõnumid turvaliseks ja \"mitte rämpspostiks\", et olla olulise teabega kursis.</string>
   <string name="sendEmailForAccountVerification">Kui sa ei leia oma kinnituskirja, saada e-kiri aadressile %s ja me kinnitame su konto sinu eest.</string>
   <string name="accountConfirmed">Kasutaja %s on edukalt kinnitatud.</string>
   <string name="accountCanLogin">Saate praegu sisse logida kui %s.</string>
@@ -362,7 +362,7 @@
     <item quantity="one">Lisa %s sekund</item>
     <item quantity="other">Lisa %s sekundit</item>
   </plurals>
-  <string name="thisAccountViolatedTos">Selle konto kasutaja rikkus Lichessi teenusetingimusi</string>
+  <string name="thisAccountViolatedTos">Selle konto kasutaja rikkus Showdrezi teenusetingimusi</string>
   <string name="openingExplorerAndTablebase">Avangute uurija &amp; lõppmängude andmebaas</string>
   <string name="takeback">Tagasivõtt</string>
   <string name="proposeATakeback">Paku tagasivõttu</string>
@@ -553,7 +553,7 @@ Sõbrad mängimas: %2$s</string>
   <string name="inlineNotation">Tekstisisene notatsioon</string>
   <string name="makeAStudy">Hoiustamiseks ja jagamiseks kaalutle uuringu koostamist.</string>
   <string name="clearLocalData">Kustuta kohalikud andmed</string>
-  <string name="previouslyOnLichessTV">Eelnevalt Lichess TV-s</string>
+  <string name="previouslyOnLichessTV">Eelnevalt Showdrez TV-s</string>
   <string name="onlinePlayers">Mängijad kohal</string>
   <string name="activePlayers">Aktiivsed mängijad</string>
   <string name="bewareTheGameIsRatedButHasNoClock">Tähelepanu, mäng on reitinguga aga ajakontrollita!</string>
@@ -566,7 +566,7 @@ Sõbrad mängimas: %2$s</string>
   <string name="autoSwitch">Automaatne siirdumine</string>
   <string name="puzzles">Pusled</string>
   <string name="onlineBots">Veebirobotid</string>
-  <string name="aboutBotsOnLichess">Lichessi robotitest</string>
+  <string name="aboutBotsOnLichess">Showdrezi robotitest</string>
   <string name="featuredBots">Esile tõstetud robotid</string>
   <string name="tryPlayingTheseInnovativeChessEngines">Proovi neid uuenduslikke malemootoreid! Nad on meie lemmikud.</string>
   <string name="communityBots">Kogukonna robotid</string>
@@ -695,7 +695,7 @@ Sõbrad mängimas: %2$s</string>
   </plurals>
   <string name="tpTimeSpentPlaying">Mängimiseks kulutatud aeg: %s</string>
   <string name="watchGames">Vaata mänge</string>
-  <string name="tpTimeSpentOnTV">Aeg Lichess TV-s: %s</string>
+  <string name="tpTimeSpentOnTV">Aeg Showdrez TV-s: %s</string>
   <string name="watch">Vaata</string>
   <string name="videoLibrary">Videod</string>
   <string name="streamersMenu">Striimijad</string>
@@ -705,7 +705,7 @@ Sõbrad mängimas: %2$s</string>
   <string name="aboutX">Info %s kohta</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s on täiesti tasuta (%2$s), reklaamivaba, avatud lähtekoodiga male server.</string>
   <string name="really">päriselt</string>
-  <string name="lichessUpdates">Lichessi infovoog</string>
+  <string name="lichessUpdates">Showdrezi infovoog</string>
   <string name="contribute">Panusta</string>
   <string name="changelog">Muudatuste logi</string>
   <string name="termsOfService">Kasutajatingimused</string>
@@ -734,7 +734,7 @@ Sõbrad mängimas: %2$s</string>
   <string name="extraClockTimeForHost" comment="Appears on: https://lichess.org/simul/new&#10;&#10;Allows a simul host to select extra time for the simul.&#10;&#10;Please note this string used to state &quot;Host extra clock time&quot;, without the word &quot;initial&quot;">Lisaaeg võõrustajale:</string>
   <string name="simulAddExtraTimePerPlayer">Lisa aega oma kellale iga simultaaniga liituva mängija kohta.</string>
   <string name="simulHostExtraTimePerPlayer">Mängija kohta lisaaeg</string>
-  <string name="lichessTournaments">Lichessi turniirid</string>
+  <string name="lichessTournaments">Showdrezi turniirid</string>
   <string name="tournamentFAQ">Areeni turniiride KKK</string>
   <string name="timeBeforeTournamentStarts">Aega turniiri alguseni</string>
   <string name="averageCentipawnLoss">Keskmine kaotus käigu kohta sajandiketturites</string>
@@ -785,8 +785,8 @@ Sõbrad mängimas: %2$s</string>
   <string name="weHaveSentYouAnEmailTo">Saatsime e-maili %s. Parooli uuendamiseks kliki e-mailis olevale lingile.</string>
   <string name="byRegisteringYouAgreeToBeBoundByOur">Registreerides nõustute %s.</string>
   <string name="readAboutOur">Lugege rohkem: %s.</string>
-  <string name="networkLagBetweenYouAndLichess">Võrguviivitus sinu ja Lichessi vahel</string>
-  <string name="timeToProcessAMoveOnLichessServer">Käigu töötlemise aeg Lichessi serveril</string>
+  <string name="networkLagBetweenYouAndLichess">Võrguviivitus sinu ja Showdrezi vahel</string>
+  <string name="timeToProcessAMoveOnLichessServer">Käigu töötlemise aeg Showdrezi serveril</string>
   <string name="downloadAnnotated">Lae alla kommentaaridega</string>
   <string name="downloadRaw">Lae alla kommentaarideta</string>
   <string name="downloadImported">Lae imporditud PNG</string>
@@ -807,7 +807,7 @@ Sõbrad mängimas: %2$s</string>
   <string name="kidMode">Lapserežiim</string>
   <string name="kidModeIsEnabled">Lasterežiim on lubatud.</string>
   <string name="kidModeExplanation">See on seotud turvalisusega. Lapserežiimis igasugune suhtlemine sellel lehel on välja lülitatud. Aktiveerige see režiim, et kaitsta lapsi ja kooliõpilasi teiste kasutajate eest.</string>
-  <string name="inKidModeTheLichessLogoGetsIconX">Lapserežiimis Lichessi logole lisandub %s ikoon, mis tähendab, et lapserežiim on aktiveeritud.</string>
+  <string name="inKidModeTheLichessLogoGetsIconX">Lapserežiimis Showdrezi logole lisandub %s ikoon, mis tähendab, et lapserežiim on aktiveeritud.</string>
   <string name="askYourChessTeacherAboutLiftingKidMode">Sinu konto on valve all. Küsi maleõpetajalt valve eemaldamist.</string>
   <string name="enableKidMode">Aktiveeri lapserežiim</string>
   <string name="disableKidMode">Deaktiveeri lapserežiim</string>
@@ -921,7 +921,7 @@ Sõbrad mängimas: %2$s</string>
     <item quantity="one">ja salvesta %s ettekäigu variendid</item>
     <item quantity="other">ja salvesta %s ettekäigu variendid</item>
   </plurals>
-  <string name="showUnreadLichessMessage">Oled saanud Lichessilt privaatsõnumi.</string>
+  <string name="showUnreadLichessMessage">Oled saanud Showdrezilt privaatsõnumi.</string>
   <string name="readTheMessage" comment="'It' refers to a private message. This text follows after a different string which advises players they have received a private message from Lichess. For users, this is appears as a regular private message from the Lichess account: https://lichess.org/@/Lichess">Loe sõnumit</string>
   <string name="sorry">Vabandust :(</string>
   <string name="weHadToTimeYouOutForAWhile">Me pidime su natukeseks ära blokeerima.</string>
@@ -934,7 +934,7 @@ Sõbrad mängimas: %2$s</string>
   <string name="tryToWin">Proovi võita (või vähemalt viigistada) iga mäng mida mängid.</string>
   <string name="resignLostGames">Alistu kaotatud mängud (ära lase kellal joosta lõpuni).</string>
   <string name="temporaryInconvenience">Me vabandame ajutise ebamugavuse pärast,</string>
-  <string name="wishYouGreatGames">ja soovime häid mänge lichess.org-is.</string>
+  <string name="wishYouGreatGames">ja soovime häid mänge showdrez.com-is.</string>
   <string name="thankYouForReading">Aitäh lugemast!</string>
   <string name="lifetimeScore">Kõikide mängude skoor</string>
   <string name="currentMatchScore">Praeguste mängude skoor</string>
@@ -980,7 +980,7 @@ Sõbrad mängimas: %2$s</string>
   <string name="congratsYouWon">Palju õnne, sa võitsid!</string>
   <string name="gameVsX">Mängus %1$s vastu</string>
   <string name="resVsX">%1$s vs %2$s</string>
-  <string name="lostAgainstTOSViolator">Sa kaotasid kellegile, kes rikkus Lichessi teenusetingimusi</string>
+  <string name="lostAgainstTOSViolator">Sa kaotasid kellegile, kes rikkus Showdrezi teenusetingimusi</string>
   <string name="refundXpointsTimeControlY">Tagastus: %1$s %2$s reitingupunkti.</string>
   <string name="timeAlmostUp">Aeg on peaaegu otsas!</string>
   <string name="clickToRevealEmailAddress">[Vajuta e-maili aadressi nägemiseks]</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="contact">Kontakti</string>
-  <string name="contactLichess">Kontaktirajte Lichess</string>
+  <string name="contactLichess">Kontaktirajte Showdrez</string>
   <string name="whatCanWeHelpYouWith">Kako Vam možemo pomoći?</string>
   <string name="visitThisPage">Posjetite ovu stranicu kako biste riješili problem</string>
   <string name="iCantLogIn">Ne mogu se prijaviti</string>
@@ -12,8 +12,8 @@
   <string name="lost2FA">Nemam pristup mojim dvofaktorskim kodovima za provjeru autentičnosti</string>
   <string name="doPasswordReset">Resetujte lozinku kako biste uklonili Vaš drugi faktor</string>
   <string name="accountSupport">Trebam podršku za korisnički račun</string>
-  <string name="wantTitle">Želim da prikažem moju titulu na Lichess-u</string>
-  <string name="visitTitleConfirmation">Da biste prikazali Vašu titulu na Lichess profilu i učestvovali u Arenama za Igrače sa titulama, posjetitle stranicu za potvrdu titule</string>
+  <string name="wantTitle">Želim da prikažem moju titulu na Showdrez-u</string>
+  <string name="visitTitleConfirmation">Da biste prikazali Vašu titulu na Showdrez profilu i učestvovali u Arenama za Igrače sa titulama, posjetitle stranicu za potvrdu titule</string>
   <string name="wantCloseAccount">Želim da zatvorim svoj račun</string>
   <string name="closeYourAccount">Možete zatvoriti Vaš račun na ovoj stranici</string>
   <string name="doNotAskByEmail">Ne pišite nam e-mail poruku kako biste tražili da zatvorimo Vaš korisnički račun, jer to nećemo uraditi.</string>
@@ -34,10 +34,10 @@
   <string name="doNotMessageModerators">Nemojte slati direktne poruke moderatorima.</string>
   <string name="onlyReports">Jedino je prijava igrača pomoću formulara za prijave učinkovita.</string>
   <string name="wantReportBug">Želim prijaviti grešku</string>
-  <string name="reportBugInForum">Na Lichess forumu za sugestije</string>
-  <string name="reportWebsiteIssue">Kao problem Lichess web stranice na GitHub-u</string>
-  <string name="reportMobileIssue">Kao problem Lichess mobilne aplikacije na GitHub-u</string>
-  <string name="reportBugInDiscord">Na Lichess discord serveru</string>
+  <string name="reportBugInForum">Na Showdrez forumu za sugestije</string>
+  <string name="reportWebsiteIssue">Kao problem Showdrez web stranice na GitHub-u</string>
+  <string name="reportMobileIssue">Kao problem Showdrez mobilne aplikacije na GitHub-u</string>
+  <string name="reportBugInDiscord">Na Showdrez discord serveru</string>
   <string name="howToReportBug">Opišite kako greška izgleda, šta ste očekivali da se dogodi umjesto greške, kao i korake koje treba preduzeti kako bi se greška ponovo prikazala.</string>
   <string name="illegalPawnCapture">Nedozvoljeno uzimanje pješakom</string>
   <string name="calledEnPassant">Naziva se \"en passant\" i jedno je od pravila šaha.</string>
@@ -54,7 +54,7 @@
   <string name="ratedGame">Potvrdite da ste igrali partiju za rejting bodove. Prijateljske partije na utiču na rejting igrača.</string>
   <string name="botRatingAbuse">U određenim slučajevima kad igrate protiv bot računa, možda vam ocijenjena igra neće nagraditi poene ako se ustanovi da je igrač zloupotrebljavao bota da bi dobili poene.</string>
   <string name="errorPage">Stranica u slučaju greške</string>
-  <string name="learnHowToMakeBroadcasts">Naučite kako napraviti vlastita emitiranja na Lichessu</string>
+  <string name="learnHowToMakeBroadcasts">Naučite kako napraviti vlastita emitiranja na Showdrezu</string>
   <string name="banAppeal">Žalba na zabranu ili ograničenje IP adrese</string>
   <string name="engineAppeal">Oznaka za varalice ili za one koji koriste računar</string>
   <string name="sendAppealTo">Možete poslati žalbu na %s.</string>
@@ -65,11 +65,11 @@
   <string name="collaboration">Saradnja, pravna, komercijalna</string>
   <string name="monetizing">Unovčenje Lichess-a</string>
   <string name="buyingLichess">Kupovina Lichess-a</string>
-  <string name="authorizationToUse">Dozvola za korištenje Lichess-a</string>
-  <string name="welcomeToUse">Dozvoljeno je korištenje Lichess-a za Vaše aktivnosti, čak iako su one komercijalne prirode.</string>
-  <string name="videosAndBooks">Možete ga prikazati u svojim videozapisima, a možete koristiti Lichess snimke pozicija i u Vašim knjigama.</string>
-  <string name="creditAppreciated">Zahvaljujemo se na spominjanju Lichess-a, iako to nije obavezno.</string>
+  <string name="authorizationToUse">Dozvola za korištenje Showdrez-a</string>
+  <string name="welcomeToUse">Dozvoljeno je korištenje Showdrez-a za Vaše aktivnosti, čak iako su one komercijalne prirode.</string>
+  <string name="videosAndBooks">Možete ga prikazati u svojim videozapisima, a možete koristiti Showdrez snimke pozicija i u Vašim knjigama.</string>
+  <string name="creditAppreciated">Zahvaljujemo se na spominjanju Showdrez-a, iako to nije obavezno.</string>
   <string name="noneOfTheAbove">Ništa od navedenog</string>
   <string name="sendEmailAt">Pošaljite nam e-mail poruku na %s.</string>
-  <string name="explainYourRequest">Molimo Vas da jasno i precizno objasnite svoj zahtjev. Navedite svoje Lichess korisničko ime i sve informacije koje bi nam mogle pomoći da Vam pomognemo.</string>
+  <string name="explainYourRequest">Molimo Vas da jasno i precizno objasnite svoj zahtjev. Navedite svoje Showdrez korisničko ime i sve informacije koje bi nam mogle pomoći da Vam pomognemo.</string>
 </resources>

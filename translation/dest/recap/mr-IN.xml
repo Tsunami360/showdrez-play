@@ -51,12 +51,12 @@
 	<string name="malwarePaywalls" comment="Label of something Lichess blocks or doesn't do">पेवॉल</string>
 	<string name="malwareNoSell">आम्ही तुमचे वैयक्तिक गोष्टी विकल्या नाहीत</string>
 	<string name="malwareNoAbuse">आम्ही तुमचं साधन तुमच्या विरुद्ध वापरले नाही</string>
-	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">Lichess वर %1$s खेळ खेळले गेले %2$s मध्ये</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">Showdrez वर %1$s खेळ खेळले गेले %2$s मध्ये</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s तुमचे होते.</string>
 	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">तुम्ही</string>
-	<string name="thanksTitle">Lichess मध्ये खेळण्यास धन्यवाद!</string>
+	<string name="thanksTitle">Showdrez मध्ये खेळण्यास धन्यवाद!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">तुम्हाला बघून आम्ही प्रसन्न झालो, तुमचे %s सुखमय हो!</string>
-	<string name="shareableTitleLichess" comment="%s is the current year">माझा %s Lichess सारांश</string>
+	<string name="shareableTitleLichess" comment="%s is the current year">माझा %s Showdrez सारांश</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">खेळण्यात घालवले</string>
 	<string name="shareableMostPlayedOpponent">सर्वात जास्त खेळलेला प्रतिस्पर्धी  </string>
 	<string name="shareableFavouriteVariant">आवडता प्रकार</string>
@@ -98,6 +98,6 @@
 	<string name="donateNoWorries">काही हरकत नाही! समुदायाकडून मिळणारे सर्व प्रकारचे सहकार्य आमच्यासाठी महत्त्वाचे आहे, आणि यात केवळ तुमची इथे उपस्थिती असणे, याचाही समावेश होतो.</string>
 	<string name="donateReplay">माझा सारांश पुन्हा ऐकवा</string>
 	<string name="donateChangedMyMind">माझा विचार बदलला</string>
-	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">तुमचे Lichess सारांश</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">तुमचे Showdrez सारांश</string>
 	<string name="recapReady" comment="%s is the year of the recap">तुमचे %s सारांश तयार आहे!</string>
 </resources>

@@ -2,14 +2,14 @@
 <resources>
   <string name="donate">Bidra</string>
   <string name="donateAsX">Bidra som %s</string>
-  <string name="lichessPatron">Lichess-patron</string>
+  <string name="lichessPatron">Showdrez-patron</string>
   <string name="patronSince" comment="string is a date">Patron siden %s</string>
   <string name="freeAccount">Gratis konto</string>
-  <string name="becomePatron">Bli Lichess-patron</string>
-  <string name="xBecamePatron">%s ble Lichess-patron</string>
+  <string name="becomePatron">Bli Showdrez-patron</string>
+  <string name="xBecamePatron">%s ble Showdrez-patron</string>
   <plurals name="xIsPatronForNbMonths">
-    <item quantity="one">%1$s er Lichess-patron i %2$s måned</item>
-    <item quantity="other">%1$s er Lichess-patron i %2$s måneder</item>
+    <item quantity="one">%1$s er Showdrez-patron i %2$s måned</item>
+    <item quantity="other">%1$s er Showdrez-patron i %2$s måneder</item>
   </plurals>
   <string name="newPatrons">Nye patroner</string>
   <string name="freeChess">Gratis sjakk for alle, for alltid!</string>
@@ -19,10 +19,10 @@
   <string name="patronUntil">Du har patronkonto fram til %s.</string>
   <string name="ifNotRenewedThenAccountWillRevert">Uten fornyelse går kontoen din tilbake til en vanlig konto.</string>
   <string name="weAreNonProfit">Vi er en ideell forening fordi vi mener at alle bør ha tilgang til en gratis sjakkplattform i verdensklasse.</string>
-  <string name="weRelyOnSupport">Vi er avhengige av støtte fra folk som deg for å gjøre det mulig. Dersom du setter pris på å bruke Lichess, så vurder gjerne å støtte oss med et bidrag og bli patron!</string>
+  <string name="weRelyOnSupport">Vi er avhengige av støtte fra folk som deg for å gjøre det mulig. Dersom du setter pris på å bruke Showdrez, så vurder gjerne å støtte oss med et bidrag og bli patron!</string>
   <string name="lifetime">Livstid</string>
-  <string name="payLifetimeOnce">Betal %s én gang. Vær Lichess-patron for alltid!</string>
-  <string name="lifetimePatron">Lichess-patron på livstid</string>
+  <string name="payLifetimeOnce">Betal %s én gang. Vær Showdrez-patron for alltid!</string>
+  <string name="lifetimePatron">Showdrez-patron på livstid</string>
   <string name="monthly">Månedlig</string>
   <string name="recurringBilling">Periodisk fakturering. Patronvingene dine fornyes hver måned.</string>
   <string name="onetime">En gang</string>
@@ -32,7 +32,7 @@
   <string name="withCreditCard">Kredittkort</string>
   <string name="logInToDonate">Logg inn for å bidra med penger</string>
   <string name="weAreSmallTeam">Vi er et lite team, så din støtte er av stor betydning!</string>
-  <string name="celebratedPatrons">De velaktede patronene som gjør Lichess mulig</string>
+  <string name="celebratedPatrons">De velaktede patronene som gjør Showdrez mulig</string>
   <string name="whereMoneyGoes">Hva går pengene til?</string>
   <string name="serversAndDeveloper">Først og fremst kraftige servere.
 Vi lønner også én utvikler på heltid: %s, som grunnla Lichess.</string>
@@ -42,7 +42,7 @@ Vi lønner også én utvikler på heltid: %s, som grunnla Lichess.</string>
   <string name="changeMonthlySupport">Kan jeg endre/annullere det månedlige bidraget mitt?</string>
   <string name="changeSupport">Hvis betalingene dine behandles av PayPal, kan du avslutte eller endre støtten via din egen PayPal-konto, eller du kan %1$s, så ordner vi det for deg. Hvis du ikke brukte PayPal, behandles betalingene av Stripe, og du kan avslutte bidraget eller endre beløpet på %2$s.</string>
   <string name="patronPage">patronsiden</string>
-  <string name="contactSupport">ta kontakt med Lichess-support</string>
+  <string name="contactSupport">ta kontakt med Showdrez-support</string>
   <string name="otherMethods">Andre måter å bidra på?</string>
   <string name="lichessIsRegisteredWith">Lichess er registrert hos %s.</string>
   <string name="bankTransfers">Vi tar også imot bankoverføringer</string>
@@ -52,10 +52,10 @@ Vi lønner også én utvikler på heltid: %s, som grunnla Lichess.</string>
 Patroner kan like fullt briske seg med et tøft, nytt profilikon.</string>
   <string name="featuresComparison">Se en detaljert sammenligning av funksjoner</string>
   <plurals name="patronForMonths">
-    <item quantity="one">Lichess-patron i én måned</item>
-    <item quantity="other">Lichess-patron i %s måneder</item>
+    <item quantity="one">Showdrez-patron i én måned</item>
+    <item quantity="other">Showdrez-patron i %s måneder</item>
   </plurals>
-  <string name="youSupportWith">Du støtter lichess.org med %s per måned.</string>
+  <string name="youSupportWith">Du støtter showdrez.com med %s per måned.</string>
   <string name="tyvm">Tusen takk for støtten. Du er sjef!</string>
   <string name="currentStatus">Gjeldende status</string>
   <string name="nextPayment">Neste betaling</string>
@@ -67,19 +67,19 @@ Patroner kan like fullt briske seg med et tøft, nytt profilikon.</string>
   <string name="changeMonthlyAmount">Endre månedlig sum (%s)</string>
   <string name="cancelSupport">Avbryt støtten din</string>
   <string name="xOrY">%1$s eller %2$s</string>
-  <string name="decideHowMuch">Bestemt hvor verdifull Lichess er for deg:</string>
+  <string name="decideHowMuch">Bestemt hvor verdifull Showdrez er for deg:</string>
   <string name="stopPayments">Slett kredittkortdetaljer og stopp faste innbetalinger:</string>
   <string name="stopPaymentsPayPal">Avslutt PayPal-abonnement og stans betalinger:</string>
-  <string name="noLongerSupport">Avbryt støtten til Lichess</string>
-  <string name="viewOthers">Vis andre Lichess-patroner</string>
+  <string name="noLongerSupport">Avbryt støtten til Showdrez</string>
+  <string name="viewOthers">Vis andre Showdrez-patroner</string>
   <string name="date">Dato</string>
   <string name="amount">Beløp</string>
   <string name="transactionCompleted">Transaksjonen er gjennomført og en kvittering har blitt sendt til din epostadresse.</string>
   <string name="permanentPatron">Du har nå permanent patronkonto.</string>
   <string name="checkOutProfile">Sjekk profilen din!</string>
-  <string name="nowLifetime">Du er nå Lichess-patron på livstid!</string>
-  <string name="nowOneMonth">Du er nå Lichess-patron i en måned!</string>
-  <string name="downgradeNextMonth">Om en måned blir du IKKE belastet på nytt, og Lichess-kontoen din blir tilbakestilt til gratis-nivået.</string>
+  <string name="nowLifetime">Du er nå Showdrez-patron på livstid!</string>
+  <string name="nowOneMonth">Du er nå Showdrez-patron i en måned!</string>
+  <string name="downgradeNextMonth">Om en måned blir du IKKE belastet på nytt, og Showdrez-kontoen din blir tilbakestilt til gratis-nivået.</string>
   <string name="changeCurrency">Endre valuta</string>
   <string name="paymentDetails">Betalingsdetaljer</string>
   <string name="updatePaymentMethod">Oppdater betalingsmåte</string>

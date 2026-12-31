@@ -3,7 +3,7 @@
   <string name="activity">פעילות</string>
   <string name="hostedALiveStream">על\תה לשידור חי</string>
   <plurals name="supportedNbMonths">
-    <item quantity="one">תמכ/ה ב-lichess במשך חודש %1$s כ%2$s</item>
+    <item quantity="one">תמכ/ה ב-Showdrez במשך חודש %1$s כ%2$s</item>
     <item quantity="two">תמכ/ה בליצ\'ס במשך %1$s חודשים כ%2$s</item>
     <item quantity="other">תמכ/ה בליצ\'ס במשך %1$s חודשים כ%2$s</item>
   </plurals>
@@ -88,7 +88,7 @@
     <item quantity="other">השתתף/ה ב־%s טורנירים שוויצריים</item>
   </plurals>
   <string name="rankedInSwissTournament">סיים/ה במקום %1$s ב־%2$s</string>
-  <string name="signedUp">נרשם/ה לlichess.org</string>
+  <string name="signedUp">נרשם/ה לshowdrez.com</string>
   <plurals name="joinedNbTeams">
     <item quantity="one">הצטרף/ה לקבוצה %s</item>
     <item quantity="two">הצטרף/ה ל־%s קבוצות</item>

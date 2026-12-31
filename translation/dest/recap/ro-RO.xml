@@ -86,12 +86,12 @@
 	<string name="malwarePaywalls" comment="Label of something Lichess blocks or doesn't do">Paywall-uri</string>
 	<string name="malwareNoSell">Noi nu ți-am vândut datele personale</string>
 	<string name="malwareNoAbuse">Noi nu ți-am folosit dispozitivul împotriva ta</string>
-	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s partide jucate pe Lichess în %2$s</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s partide jucate pe Showdrez în %2$s</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s dintre ele au fost ale tale.</string>
 	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">pe tine</string>
-	<string name="thanksTitle">Îți mulțumim că ai jucat pe Lichess!</string>
+	<string name="thanksTitle">Îți mulțumim că ai jucat pe Showdrez!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">Ne bucurăm că ești aici. Să ai un %s grozav!</string>
-	<string name="shareableTitleLichess" comment="%s is the current year">Recapitularea mea Lichess din %s</string>
+	<string name="shareableTitleLichess" comment="%s is the current year">Recapitularea mea Showdrez din %s</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">petrecut jucând</string>
 	<string name="shareableMostPlayedOpponent">oponentul cel mai frecvent</string>
 	<string name="shareableFavouriteVariant">variantă favorită</string>
@@ -140,6 +140,6 @@
 	<string name="donateNoWorries">Nu vă faceți griji! Toate formele de sprijin din partea comunității sunt vitale pentru noi, iar acest lucru include doar a fi aici.</string>
 	<string name="donateReplay">Reia recapitularea mea</string>
 	<string name="donateChangedMyMind">M-am răzgândit</string>
-	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Recapitularea ta Lichess</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Recapitularea ta Showdrez</string>
 	<string name="recapReady" comment="%s is the year of the recap">Recapitularea ta pentru %s este gata!</string>
 </resources>
