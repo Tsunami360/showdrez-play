@@ -62,8 +62,8 @@ A Hostinger atua como operadora: hospeda o servidor e não usa os dados para fin
 - **Sessões de login:** enquanto a conta existir, inclusive as sessões já encerradas. São apagadas quando a conta é excluída.
 - **Registros de bloqueio por abuso:** apagados automaticamente em 90 dias.
 - **Registros de acesso do servidor:** guardamos no máximo 60 MB de registros. Os mais antigos são apagados automaticamente quando esse limite enche e, em qualquer caso, depois de 90 dias. Com o movimento atual, isso equivale a poucos dias.
-- **Fotos da verificação de título:** apagadas na hora em que o pedido é aprovado, recusado ou cancelado, e em qualquer caso depois de 30 dias. Ainda podem existir nas cópias de segurança por até 8 dias depois disso.
-- **Cópias de segurança (backup) do banco:** feitas diariamente no mesmo servidor e guardadas por 7 dias.
+- **Fotos da verificação de título:** apagadas na hora em que o pedido é aprovado, recusado ou cancelado, e em qualquer caso depois de 30 dias. Ainda podem existir nas cópias de segurança por até 15 dias depois disso.
+- **Cópias de segurança (backup) do banco:** feitas diariamente. Ficam guardadas por 7 dias no mesmo servidor e por 14 dias em um computador do responsável, no Brasil, copiadas por conexão cifrada.
 
 ## Seus direitos, e como exercê-los
 
@@ -71,7 +71,7 @@ Pela LGPD (art. 18), você pode pedir: confirmação de que tratamos seus dados,
 
 - **Acesso e portabilidade:** baixe seus dados pessoais nas configurações da conta (página "Dados pessoais", em [/account/personal-data](/account/personal-data)).
 - **Correção:** edite o perfil e as preferências nas configurações.
-- **Exclusão:** peça em [/account/delete](/account/delete). A conta é apagada **7 dias depois do pedido**, e as cópias de segurança que ainda a contenham são descartadas em até 7 dias depois disso. Na exclusão:
+- **Exclusão:** peça em [/account/delete](/account/delete). A conta é apagada **7 dias depois do pedido**, e as cópias de segurança que ainda a contenham são descartadas em até 14 dias depois disso. Na exclusão:
   - são apagados o perfil, as preferências, as sessões de login, as partidas contra o computador e as suas mensagens no chat das partidas;
   - **as partidas contra outras pessoas continuam no site**, com o seu nome de usuário, porque também pertencem ao histórico do adversário e dos torneios;
   - as mensagens privadas que você enviou continuam na caixa de entrada de quem as recebeu;
