@@ -161,8 +161,7 @@ final class AccountSecurity(helpers: Helpers)(
                     )
                   )
                 )
-              case Status.EmailSent(name, email, sendTo) =>
-                val mailto = s"mailto:$sendTo?subject=Confirm+account+$name"
+              case Status.EmailSent(_, email) =>
                 ol(
                   li(
                     p(trans.site.emailSent(strong(email.conceal))),
@@ -174,9 +173,8 @@ final class AccountSecurity(helpers: Helpers)(
                   ),
                   li(trans.site.checkSpamOrJunkFolder()),
                   li(
-                    p(trans.site.sendEmailForAccountVerification(strong(a(href := mailto)(sendTo)))),
-                    a(cls := "button", href := mailto):
-                      trans.site.send()
+                    // showdrez-play: o original manda escrever para um endereço @verify.lichess.org
+                    p("Se o e-mail não chegar, ", a(href := "/contact")("fale com a gente"), ".")
                   )
                 )
               case Status.Confirmed(name) =>

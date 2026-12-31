@@ -28,18 +28,18 @@ final class Reopen(
     user <- userRepo.byId(u)
     user <- user.raiseIfNone("noUser" -> "No account found with this username.")
     _ <- raiseIf(user.enabled.yes):
-      "alreadyActive" -> "This account is already active."
+      "alreadyActive" -> "Esta conta já está ativa."
     userEmail <- userRepo.currentOrPrevEmail(user.id)
     userEmail <- userEmail.raiseIfNone:
-      "noEmail" -> "That account doesn't have any associated email, and cannot be reopened."
+      "noEmail" -> "Essa conta não tem e-mail e não pode ser reaberta."
     _ <- raiseIf(!email.similarTo(userEmail)):
-      "differentEmail" -> "That account has a different email address."
+      "differentEmail" -> "Essa conta tem outro endereço de e-mail."
     modClosed <- closedByMod(user)
     _ <- raiseIf(modClosed):
-      "nope" -> "Sorry, that account can no longer be reopened."
+      "nope" -> "Essa conta não pode mais ser reaberta."
     flags <- userRepo.closedFlags(user)
     _ <- raiseIf(flags.exists(_.forever)):
-      "nope" -> "Sorry, but you explicitly requested that your account could never be reopened."
+      "nope" -> "Você pediu que essa conta nunca pudesse ser reaberta."
   yield user
 
   def send(user: User, email: EmailAddress)(using lang: Lang): Funit =
@@ -49,7 +49,7 @@ final class Reopen(
       mailer.sendOrFail:
         Mailer.Message(
           to = email,
-          subject = s"Reopen your lichess.org account: ${user.username}",
+          subject = s"Reabrir a sua conta no Showdrez: ${user.username}",
           text = Mailer.txt.addServiceNote(s"""
 ${trans.passwordReset_clickOrIgnore.txt()}
 

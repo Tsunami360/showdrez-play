@@ -33,15 +33,15 @@ final class PushApi(
     import NotificationContent.*
     content match
       case PrivateMessage(sender, text) =>
-        lightUser(sender).flatMap(luser => privateMessage(to.head, sender, luser.titleName, text))
+        lightUser(sender).flatMap(luser => privateMessage(to.head, sender, lila.core.TituloBr.comNome(luser), text))
       case MentionedInThread(mentioner, topic, _, _, postId) =>
-        lightUser(mentioner).flatMap(luser => forumMention(to.head, luser.titleName, topic, postId))
+        lightUser(mentioner).flatMap(luser => forumMention(to.head, lila.core.TituloBr.comNome(luser), topic, postId))
       case StreamStart(streamerId, streamerName) =>
         streamStart(to, streamerId, streamerName)
       case BroadcastRound(url, title, body) =>
         broadcastRound(to, url, title, body)
       case InvitedToStudy(invitedBy, studyName, studyId) =>
-        lightUser(invitedBy).flatMap(luser => invitedToStudy(to.head, luser.titleName, studyName, studyId))
+        lightUser(invitedBy).flatMap(luser => invitedToStudy(to.head, lila.core.TituloBr.comNome(luser), studyName, studyId))
       case _ => funit
 
   private val offlineRoundNotif = Data.FirebaseMod.NotifOnly(_.filterNot(_._1 == "round")).some
@@ -57,11 +57,11 @@ final class PushApi(
               opponent <- asyncOpponentName(pov)
             yield Data(
               title = pov.win match
-                case Some(true) => "You won!"
-                case Some(false) => "You lost."
-                case _ => "It's a draw."
+                case Some(true) => "Você venceu!"
+                case Some(false) => "Você perdeu."
+                case _ => "Empate."
               ,
-              body = s"Your game with $opponent is over.",
+              body = s"A sua partida com $opponent terminou.",
               key = Key.gameFinish,
               urgency = Urgency.VeryLow,
               payload = payload(userId)(
@@ -98,8 +98,8 @@ final class PushApi(
                       opponent <- asyncOpponentName(pov)
                       payload <- corresGamePayload(pov, "gameMove", userId)
                     yield Data(
-                      title = "It's your turn!",
-                      body = s"$opponent played $sanMove",
+                      title = "É a sua vez!",
+                      body = s"$opponent jogou $sanMove",
                       key = Key.gameMove,
                       urgency = if pov.isMyTurn then Urgency.Normal else Urgency.Low,
                       payload = payload,
@@ -130,8 +130,8 @@ final class PushApi(
                       opponent <- asyncOpponentName(pov)
                       payload <- corresGamePayload(pov, "gameTakebackOffer", userId)
                     yield Data(
-                      title = "Takeback offer",
-                      body = s"$opponent proposes a takeback",
+                      title = "Pedido para voltar o lance",
+                      body = s"$opponent pediu para voltar o lance",
                       key = Key.gameTakebackOffer,
                       urgency = Urgency.Normal,
                       payload = payload,
@@ -159,8 +159,8 @@ final class PushApi(
                       opponent <- asyncOpponentName(pov)
                       payload <- corresGamePayload(pov, "gameDrawOffer", userId)
                     yield Data(
-                      title = "Draw offer",
-                      body = s"$opponent offers a draw",
+                      title = "Proposta de empate",
+                      body = s"$opponent propõe empate",
                       key = Key.gameDrawOffer,
                       urgency = Urgency.Normal,
                       payload = payload,
@@ -179,8 +179,8 @@ final class PushApi(
           opponent <- asyncOpponentName(pov)
           payload <- corresGamePayload(pov, "corresAlarm", userId)
         yield Data(
-          title = "Time is almost up!",
-          body = s"You are about to lose on time against $opponent",
+          title = "O tempo está acabando!",
+          body = s"Você está prestes a perder por tempo contra $opponent",
           key = Key.gameMove,
           urgency = Urgency.High,
           payload = payload,
@@ -229,7 +229,7 @@ final class PushApi(
       LazyFu.sync:
         Data(
           title = studyName.value,
-          body = s"$invitedBy invited you to $studyName",
+          body = s"$invitedBy convidou você para $studyName",
           key = Key.invitedStudy,
           urgency = Urgency.Normal,
           mobileCompatible = None,
@@ -238,7 +238,7 @@ final class PushApi(
             "invitedBy" -> invitedBy,
             "studyName" -> studyName.value,
             "studyId" -> studyId.value,
-            "url" -> s"https://lichess.org/study/$studyId"
+            "url" -> s"https://showdrez.com/study/$studyId"
           )
         )
     )
@@ -255,7 +255,7 @@ final class PushApi(
               PrefEvent.challenge,
               LazyFu.sync:
                 Data(
-                  title = s"${lightChallenger.titleName} (${challenger.rating.show}) challenges you!",
+                  title = s"${lila.core.TituloBr.comNome(lightChallenger)} (${challenger.rating.show}) desafiou você!",
                   body = describeChallenge(c),
                   key = Key.challengeCreate,
                   urgency = Urgency.Normal,
@@ -281,7 +281,7 @@ final class PushApi(
               PrefEvent.challenge,
               LazyFu.sync:
                 Data(
-                  title = s"${lightJoiner.fold("A player")(_.titleName)} accepts your challenge!",
+                  title = s"${lightJoiner.fold("Um jogador")(lila.core.TituloBr.comNome)} aceitou o seu desafio!",
                   body = describeChallenge(c),
                   key = Key.challengeAccept,
                   urgency = Urgency.Normal,
@@ -304,7 +304,7 @@ final class PushApi(
         LazyFu.sync:
           Data(
             title = tour.tourName,
-            body = "The tournament is about to start!",
+            body = "O torneio vai começar!",
             key = Key.challengeAccept,
             urgency = Urgency.Normal,
             mobileCompatible = None,
@@ -336,7 +336,7 @@ final class PushApi(
                 "mentionedBy" -> mentionedBy,
                 "topic" -> topicName,
                 "postId" -> postId.value,
-                "url" -> s"https://lichess.org/forum/redirect/post/$postId"
+                "url" -> s"https://showdrez.com/forum/redirect/post/$postId"
               )
             )
     )
@@ -345,13 +345,13 @@ final class PushApi(
     val pushData = LazyFu.sync:
       Data(
         title = streamerName,
-        body = streamerName + " started streaming",
+        body = streamerName + " começou uma transmissão",
         key = Key.streamStart,
         urgency = Urgency.Low,
         payload = payload(
           "type" -> "streamStart",
           "streamerId" -> streamerId.value,
-          "url" -> s"https://lichess.org/streamer/$streamerId/redirect"
+          "url" -> s"https://showdrez.com/streamer/$streamerId/redirect"
         ),
         mobileCompatible = None
       )
@@ -429,10 +429,10 @@ final class PushApi(
   private def describeChallenge(c: Challenge) =
     import lila.core.challenge.Challenge.TimeControl.*
     List(
-      if c.rated.yes then "Rated" else "Casual",
+      if c.rated.yes then "Valendo rating" else "Amistosa",
       c.timeControl match
-        case Unlimited => "Unlimited"
-        case Correspondence(d) => s"$d days"
+        case Unlimited => "Sem limite de tempo"
+        case Correspondence(d) => s"$d dias"
         case c: Clock => c.show
       ,
       c.variant.name

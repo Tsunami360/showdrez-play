@@ -239,7 +239,7 @@ object EmailConfirm:
       case Closed(name: UserName)
       case Confirmed(name: UserName)
       case NoEmail(name: UserName)
-      case EmailSent(name: UserName, email: EmailAddress, sendTo: EmailAddress)
+      case EmailSent(name: UserName, email: EmailAddress)
 
     import play.api.data.*
     import play.api.data.Forms.*
@@ -263,9 +263,7 @@ object EmailConfirm:
                     emails.current match
                       case None => NoEmail(user.username)
                       case Some(email) =>
-                        val sendTo = EmailAddress:
-                          s"${user.username}.${EmailConfirm.creationMillis(user)}@verify.lichess.org"
-                        EmailSent(user.username, email, sendTo)
+                        EmailSent(user.username, email)
                   else Confirmed(user.username)
 
   private[security] def emailText(url: Url)(using Translate) = s"""
@@ -277,5 +275,5 @@ $url
 
 ${trans.common_linkNotWorking.txt()}
 
-${trans.emailConfirm_justIgnore.txt("https://lichess.org")}
+${trans.emailConfirm_justIgnore.txt("https://showdrez.com")}
 """

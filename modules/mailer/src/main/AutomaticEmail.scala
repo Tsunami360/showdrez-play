@@ -19,9 +19,9 @@ final class AutomaticEmail(
 
   import Mailer.html.*
 
-  val regards = """Regards,
+  val regards = """Um abraço,
 
-The Lichess team"""
+Equipe Showdrez"""
 
   def welcomeEmail(user: User, email: EmailAddress)(using Lang): Funit =
     mailer.canSend.so:
@@ -43,27 +43,27 @@ The Lichess team"""
   def welcomePM(user: User): Funit = funit
 
   def emailAlreadyInUse(email: EmailAddress): Funit =
-    given Lang = lila.core.i18n.defaultLang
+    given Lang = lila.core.i18n.ptBrLang
     mailer.canSend.so:
       mailer.sendOrSkip:
-        val text = """Sorry, but it's not possible to register a new account with this email address.
-  If you already have an account linked to this email, you can try to log in with it, or reset your password if you forgot it."""
+        val text = """Não é possível criar uma conta nova com este endereço de e-mail.
+  Se você já tem uma conta com este e-mail, tente entrar com ela ou redefina a senha, se esqueceu."""
         Mailer.Message(
           to = email,
-          subject = "Could not verify your new Lichess account",
+          subject = "Não foi possível confirmar a sua nova conta no Showdrez",
           text = text,
           htmlBody = standardEmail(text).some
         )
 
   def alreadyConfirmed(email: EmailAddress): Funit =
-    given Lang = lila.core.i18n.defaultLang
+    given Lang = lila.core.i18n.ptBrLang
     mailer.canSend.so:
       mailer.sendOrSkip:
         val text =
-          """Your new Lichess account has already been verified, so you can log in and start playing right away."""
+          """A sua nova conta no Showdrez já foi confirmada. É só entrar e começar a jogar."""
         Mailer.Message(
           to = email,
-          subject = "Your account is verified and ready to use",
+          subject = "A sua conta está confirmada e pronta para usar",
           text = text,
           htmlBody = standardEmail(text).some
         )
@@ -73,10 +73,10 @@ The Lichess team"""
       user <- userApi.byId(username).orFail(s"No such user $username")
       emailOption <- userApi.email(user.id)
       body = alsoSendAsPrivateMessage(user): _ =>
-        s"""Hello,
+        s"""Olá,
 
-Thank you for confirming your $title title on Lichess.
-It is now visible on your profile page: ${routeUrl(routes.User.show(user.username))}.
+O seu título de ${lila.core.TituloBr.nome(title)} (${lila.core.TituloBr.sigla(title)}) foi confirmado no Showdrez.
+Ele já aparece no seu perfil: ${routeUrl(routes.User.show(user.username))}.
 
 $regards
 """
@@ -85,7 +85,7 @@ $regards
         mailer.sendOrSkip:
           Mailer.Message(
             to = email,
-            subject = s"$title title confirmed on lichess.org",
+            subject = s"Título de ${lila.core.TituloBr.nome(title)} confirmado no Showdrez",
             text = Mailer.txt.addServiceNote(body),
             htmlBody = standardEmail(body).some
           )
@@ -97,11 +97,11 @@ $regards
 
   def onBecomeCoach(user: User): Funit =
     sendAsPrivateMessageAndEmail(user)(
-      subject = _ => "Coach profile unlocked on lichess.org",
-      body = _ => s"""Hello,
+      subject = _ => "Perfil de treinador liberado no Showdrez",
+      body = _ => s"""Olá,
 
-It is our pleasure to welcome you as a Lichess coach.
-Your coach profile awaits you on ${routeUrl(routes.Coach.edit)}.
+É um prazer receber você como treinador(a) no Showdrez.
+O seu perfil de treinador(a) está em ${routeUrl(routes.Coach.edit)}.
 
 $regards
 """
@@ -109,15 +109,15 @@ $regards
 
   def onFishnetKey(userId: UserId, key: String): Funit =
     sendAsPrivateMessageAndEmail(userId)(
-      subject = _ => "Your private fishnet key",
+      subject = _ => "A sua chave particular do fishnet",
       body = _ =>
-        s"""Hello,
+        s"""Olá,
 
-This message contains your private fishnet key. Please treat it like a password. You can use the same key on multiple machines (even at the same time), but you should not share it with anyone.
+Esta mensagem traz a sua chave particular do fishnet. Trate-a como uma senha. Você pode usar a mesma chave em várias máquinas, até ao mesmo tempo, mas não a compartilhe com ninguém.
 
-Thank you very much for your help! Thanks to you, chess lovers all around the world will enjoy swift and powerful analysis for their games.
+Muito obrigado pela ajuda! Com ela, mais jogadores terão análises rápidas das suas partidas.
 
-Your key is:
+A sua chave é:
 
 $key
 
@@ -128,10 +128,10 @@ $regards
   def onAppealReply(user: User): Funit =
     val url = routeUrl(routes.Appeal.home)
     sendAsPrivateMessageAndEmail(user)(
-      subject = _ => "Appeal response on lichess.org",
-      body = _ => s"""Hello,
+      subject = _ => "Resposta ao seu recurso no Showdrez",
+      body = _ => s"""Olá,
 
-Your appeal has received a response from the moderation team, to see it click here: $url
+A moderação respondeu ao seu recurso. Para ver a resposta, acesse: $url
 
 $regards
 """
@@ -139,9 +139,9 @@ $regards
 
   def delete(user: User): Funit =
     val body =
-      s"""Hello,
+      s"""Olá,
 
-Following your request, the Lichess account "${user.username}" will be deleted in 7 days from now.
+Conforme o seu pedido, a conta "${user.username}" do Showdrez será excluída em 7 dias.
 
 $regards
 """
@@ -150,7 +150,7 @@ $regards
       mailer.sendOrSkip:
         Mailer.Message(
           to = email,
-          subject = "lichess.org account deletion",
+          subject = "Exclusão da sua conta no Showdrez",
           text = Mailer.txt.addServiceNote(body),
           htmlBody = standardEmail(body).some
         )
@@ -163,11 +163,9 @@ $regards
         _.foreach: user =>
           alsoSendAsPrivateMessage(user)(
             body = _ =>
-              s"""Thank you for supporting Lichess!
+              s"""Obrigado por apoiar o Showdrez!
 
-Thank you for your donation to Lichess - your patronage directly goes to keeping the site running and new features coming.
-Lichess is entirely funded by user's donations like yours, and we truly appreciate the help we're getting.
-As a small token of our thanks, your account now has the awesome Patron wings!"""
+O seu apoio ajuda a manter o site no ar. Como agradecimento, a sua conta agora tem as asas de apoiador."""
           )
 
   def onPatronStop(userId: UserId): Funit =
@@ -177,13 +175,9 @@ As a small token of our thanks, your account now has the awesome Patron wings!""
         _.foreach: user =>
           alsoSendAsPrivateMessage(user)(
             body = _ =>
-              val helpUrl = routeUrl(routes.Cms.help)
-              s"""End of Lichess Patron subscription
+              s"""Fim do apoio ao Showdrez
 
-Thank you for your support over the last month.
-We appreciate all donations, being a small team relying entirely on generous donors like you!
-If you're still interested in supporting us in other ways, you can see non-financial ways of supporting us here $helpUrl.
-To make a new donation, head to ${routeUrl(routes.Plan.index())}."""
+Obrigado pelo seu apoio no último mês."""
           )
 
   def onPatronGift(from: UserId, to: UserId, lifetime: Boolean): Funit =
@@ -192,18 +186,17 @@ To make a new donation, head to ${routeUrl(routes.Plan.index())}."""
       .map:
         _.foreach: (from, to) =>
           val wings =
-            if lifetime then "Lifetime Patron wings"
-            else "Patron wings for one month"
+            if lifetime then "asas de apoiador vitalício"
+            else "asas de apoiador por um mês"
           alsoSendAsPrivateMessage(from): _ =>
-            s"""You gifted @${to.username} $wings. Thank you so much!"""
+            s"""Você deu a @${to.username} $wings. Muito obrigado!"""
           alsoSendAsPrivateMessage(to): _ =>
-            s"""@${from.username} gifted you $wings!"""
+            s"""@${from.username} deu a você $wings!"""
 
   def onPatronFree(dest: User): Unit =
     alsoSendAsPrivateMessage(dest)(
-      body = _ => s"""Thank you for being an active member of our community!
-As a token of our appreciation, you have been gifted Patron Wings for a month.
-${routeUrl(routes.Plan.index())}"""
+      body = _ => s"""Obrigado por participar da nossa comunidade!
+Como agradecimento, você ganhou asas de apoiador por um mês."""
     )
 
   private[mailer] def dailyCorrespondenceNotice(
@@ -217,20 +210,20 @@ ${routeUrl(routes.Plan.index())}"""
           .so: email =>
             given Lang = userLang(userWithEmail.user)
             val hello =
-              "Hello and thank you for playing correspondence chess on Lichess!"
+              "Olá! Obrigado por jogar xadrez por correspondência no Showdrez."
             val disableSettingNotice =
-              "You are receiving this email because you have correspondence email notification turned on. You can turn it off in your settings:"
+              "Você recebe este e-mail porque ativou o aviso de partidas por correspondência. Para desativar, acesse as suas configurações:"
             val disableLink =
               routeUrl(routes.Pref.form("notification")).map(_ + "#correspondence-email-notif")
             def gameUrl(op: CorrespondenceOpponent) = routeUrl(routes.Round.watcher(op.gameId, chess.White))
             mailer.sendOrSkip:
               Mailer.Message(
                 to = email,
-                subject = "Daily correspondence notice",
+                subject = "Aviso diário de partidas por correspondência",
                 text = Mailer.txt.addServiceNote {
                   s"""$hello
 
-${opponents.map(opponent => s"${showGame(opponent)} $gameUrl").mkString("\n\n")}
+${opponents.map(opponent => s"${showGame(opponent)} ${gameUrl(opponent)}").mkString("\n\n")}
 
 $disableSettingNotice $disableLink"""
                 },
@@ -249,9 +242,9 @@ $disableSettingNotice $disableLink"""
     }
 
   private def showGame(opponent: CorrespondenceOpponent)(using Lang) =
-    val opponentName = opponent.opponentId.fold("Anonymous")(lightUser.syncFallback(_).name)
-    opponent.remainingTime.fold(s"It's your turn in your game with $opponentName:"): remainingTime =>
-      s"You have ${translator.duration(remainingTime)} remaining in your game with $opponentName:"
+    val opponentName = opponent.opponentId.fold("Anônimo")(lightUser.syncFallback(_).name)
+    opponent.remainingTime.fold(s"É a sua vez na partida com $opponentName:"): remainingTime =>
+      s"Você tem ${translator.duration(remainingTime)} na partida com $opponentName:"
 
   private def alsoSendAsPrivateMessage(user: User)(body: Lang => String): String =
     body(userLang(user)).tap: txt =>
@@ -279,4 +272,4 @@ $disableSettingNotice $disableLink"""
       .flatMapz: user =>
         sendAsPrivateMessageAndEmail(user)(subject, body)
 
-  private def userLang(user: User): Lang = user.realLang | lila.core.i18n.defaultLang
+  private def userLang(user: User): Lang = user.realLang | lila.core.i18n.ptBrLang

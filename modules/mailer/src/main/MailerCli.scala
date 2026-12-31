@@ -12,8 +12,8 @@ final private class MailerCli(mailer: Mailer):
             case Some(client) =>
               val msg = Mailer.Message(
                 to = email,
-                subject = "Lichess test email",
-                text = "This is a test email from Lichess: https://lichess.org/dev/cli"
+                subject = "E-mail de teste do Showdrez",
+                text = "Este é um e-mail de teste do Showdrez: https://showdrez.com"
               )
               mailer
                 .sendTest(msg, client)

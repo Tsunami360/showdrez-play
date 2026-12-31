@@ -63,17 +63,17 @@ final class LoginToken(
           import Mailer.html.*
           sendEmail(user, email)(
             List(
-              "Enter this code to log in with your Lichess account:",
+              "Digite este código para entrar na sua conta do Showdrez:",
               "",
               code,
               "",
-              "This code expires in 5 minutes. If you didn’t request it, you can safely ignore this email."
+              "O código vale por 5 minutos. Se você não pediu, ignore este e-mail."
             ),
             emailMessage(
-              p("Enter this code to log in with your Lichess account:"),
+              p("Digite este código para entrar na sua conta do Showdrez:"),
               loginCode(metaName("Log in code"), code),
               p(
-                "This code expires in 5 minutes. If you didn’t request it, you can safely ignore this email."
+                "O código vale por 5 minutos. Se você não pediu, ignore este e-mail."
               ),
               serviceNote
             )

@@ -537,7 +537,7 @@ final class PlanApi(
     (before, after).pairMap(_.patronTier.map(_.color.id)) match
       case (Some(tierBefore), Some(tierAfter)) if tierAfter > tierBefore =>
         Bus.pub:
-          lila.core.msg.SystemMsg.standard(after.id, s"New wing unlocked! ${routeUrl(routes.Plan.index())}")
+          lila.core.msg.SystemMsg.standard(after.id, "Você ganhou uma nova asa de apoiador!")
       case _ =>
 
   import PlanApi.SyncResult.{ ReloadUser, Synced }
