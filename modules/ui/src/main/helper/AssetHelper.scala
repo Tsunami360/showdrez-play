@@ -103,7 +103,7 @@ trait AssetHelper:
       fen: chess.format.StandardFen,
       color: Option[chess.Color] = None,
       variant: chess.variant.Variant = chess.variant.Standard
-  )(using ctx: Context): Url = Url:
+  )(using ctx: Context): Url = routeUrl: // showdrez-play: endereço completo, exigido nas prévias de link
     routes.Export.fenThumbnail(
       fen.value,
       color,
