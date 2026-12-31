@@ -167,7 +167,8 @@ final class Study(
   private def showQuery(query: Option[WithChapter])(using ctx: Context): Fu[Result] =
     Found(query): oldSc =>
       CanView(oldSc.study):
-        if !oldSc.study.notable && ctx.req.client.isCrawler
+        // showdrez-play: estudo público aparece para robôs (prévia no WhatsApp, Google); os demais, não
+        if !oldSc.study.isPublic && ctx.req.client.isCrawler
         then notFound
         else
           negotiate(
