@@ -33,7 +33,7 @@ export const tablebaseGuaranteed = (variant: VariantKey, fen: FEN) =>
 
 // showdrez-play: o explorador de aberturas e as tabelas de finais (lila-openingexplorer, lila-tablebase)
 // não estão instalados. Trocar para true se forem; também em app/controllers/Opening.scala e TopNav.scala.
-export const EXPLORADOR_INSTALADO: boolean = false;
+export const EXPLORADOR_INSTALADO = false as boolean;
 
 export default class ExplorerCtrl {
   allowed: Prop<boolean>;

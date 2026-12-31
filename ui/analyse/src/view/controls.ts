@@ -5,6 +5,7 @@ import { licon, type LiconValue } from 'lib/licon';
 import { addPointerListeners } from 'lib/pointer';
 import { type VNode, type LooseVNode, onInsert, hl } from 'lib/view';
 
+import { EXPLORADOR_INSTALADO } from '@/explorer/explorerCtrl';
 import type AnalyseCtrl from '../ctrl';
 
 type Action = 'first' | 'prev' | 'next' | 'last' | 'opening-explorer' | 'menu' | 'analysis' | 'engine-mode';
@@ -38,7 +39,7 @@ export function renderControls(ctrl: AnalyseCtrl) {
           })
         : [
             displayColumns() === 1 && ctrl.isCevalAllowed() && renderMobileCevalTab(ctrl),
-            hl('button.fbt', {
+            EXPLORADOR_INSTALADO && hl('button.fbt', {
               attrs: {
                 title: i18n.site.openingExplorerAndTablebase,
                 'data-act': 'opening-explorer',
