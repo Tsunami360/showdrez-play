@@ -157,13 +157,6 @@ function view(ctrl: StudyForm) {
         selected: data.settings.computer,
         visible: isEditable,
       }),
-      select({
-        key: 'explorer',
-        name: i18n.site.openingExplorerAndTablebase,
-        choices: userSelectionChoices,
-        selected: data.settings.explorer,
-        visible: isEditable,
-      }),
     ]),
     hl('div.form-split', [
       select({
@@ -279,7 +272,7 @@ function view(ctrl: StudyForm) {
                 flair: getVal('flair'),
                 visibility: getVal('visibility'),
                 computer: getVal('computer'),
-                explorer: getVal('explorer'),
+                explorer: data.settings.explorer, // showdrez-play: campo escondido, valor mantido
                 cloneable: getVal('cloneable'),
                 shareable: getVal('shareable'),
                 chat: getVal('chat'),

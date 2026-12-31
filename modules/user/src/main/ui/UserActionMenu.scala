@@ -31,13 +31,7 @@ final class UserActionMenu(helpers: Helpers):
       ).flatten ++
         relationActions ++
         List(
-          Some(
-            MenuItem(
-              trans.site.openingExplorer.txt(),
-              Icon.Book,
-              s"${routes.UserAnalysis.index}#explorer/${u.username}"
-            )
-          ),
+          // showdrez-play: sem "Explorador de aberturas" (não está instalado)
           Some(
             MenuItem(trans.site.exportGames.txt(), Icon.Download, routes.User.download(u.username).url)
           ),

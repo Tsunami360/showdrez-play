@@ -31,6 +31,10 @@ function tablebasePieces(variant: VariantKey) {
 export const tablebaseGuaranteed = (variant: VariantKey, fen: FEN) =>
   pieceCount(fen) <= tablebasePieces(variant);
 
+// showdrez-play: o explorador de aberturas e as tabelas de finais (lila-openingexplorer, lila-tablebase)
+// não estão instalados. Trocar para true se forem; também em app/controllers/Opening.scala e TopNav.scala.
+export const EXPLORADOR_INSTALADO: boolean = false;
+
 export default class ExplorerCtrl {
   allowed: Prop<boolean>;
   enabled: Prop<boolean>;
@@ -52,8 +56,8 @@ export default class ExplorerCtrl {
     readonly opts: ExplorerOpts,
     previous?: ExplorerCtrl,
   ) {
-    this.allowed = prop(previous ? previous.allowed() : !root.isEmbed);
-    this.enabled = storedBooleanProp('analyse.explorer.enabled', false);
+    this.allowed = EXPLORADOR_INSTALADO ? prop(previous ? previous.allowed() : !root.isEmbed) : () => false;
+    this.enabled = EXPLORADOR_INSTALADO ? storedBooleanProp('analyse.explorer.enabled', false) : () => false;
     this.withGames = root.synthetic || replayable(root.data) || !!root.data.opponent.ai;
     this.effectiveVariant =
       root.data.game.variant.key === 'fromPosition' ? 'standard' : root.data.game.variant.key;
@@ -220,6 +224,7 @@ export default class ExplorerCtrl {
   };
   isIndexing = () => !!this.lastStream && !defined(this.lastStream.sync);
   fetchMasterOpening = async (fen: FEN): Promise<OpeningData> => {
+    if (!EXPLORADOR_INSTALADO) throw 'explorer unavailable';
     const deferred = defer<OpeningData>();
     await xhr.opening(
       {
@@ -234,6 +239,7 @@ export default class ExplorerCtrl {
     return await deferred.promise;
   };
   fetchTablebaseHit = async (fen: FEN, timeout?: number): Promise<SimpleTablebaseHit> => {
+    if (!EXPLORADOR_INSTALADO) throw 'tablebase unavailable';
     const res = await xhr.tablebase(
       this.opts.tablebaseEndpoint,
       this.effectiveVariant,

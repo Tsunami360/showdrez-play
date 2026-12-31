@@ -26,10 +26,7 @@ export default function theme(ctrl: PuzzleCtrl): MaybeVNode {
   return hl('div.puzzle__side__theme', [
     backToTheme(backHref, ['« ', angle.name], { class: { long: angle.name.length > 20 } }),
     angle.opening
-      ? hl('a', { attrs: { href: `/opening/${angle.opening.key}` } }, [
-          'Learn more about ',
-          angle.opening.name,
-        ])
+      ? hl('p', [angle.opening.name]) // showdrez-play: sem link para /opening
       : hl('p', [
           angle.desc,
         ]),

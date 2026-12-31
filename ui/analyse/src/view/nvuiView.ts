@@ -47,6 +47,7 @@ import { text as xhrText } from 'lib/xhr';
 
 import type { AnalyseNvuiContext } from '../analyse.nvui';
 import type AnalyseCtrl from '../ctrl';
+import { EXPLORADOR_INSTALADO } from '../explorer/explorerCtrl';
 import explorerView from '../explorer/explorerView';
 import { makeConfig as makeCgConfig } from '../ground';
 import type { AnalyseData } from '../interfaces';
@@ -122,7 +123,7 @@ export function renderNvui(ctx: AnalyseNvuiContext): VNode {
       d.clock ? hl('p', `Clock: ${d.clock.initial / 60} + ${d.clock.increment}`) : null,
       hl('h2', i18n.nvui.moveList),
       hl('p.moves', { attrs: { role: 'log', 'aria-live': 'off' } }, renderCurrentLine(ctx)),
-      !ctrl.study?.practice && [
+      EXPLORADOR_INSTALADO && !ctrl.study?.practice && [
         hl(
           'button',
           {

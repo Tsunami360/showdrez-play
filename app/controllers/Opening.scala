@@ -7,42 +7,12 @@ import lila.opening.OpeningQuery.queryFromUrl
 
 final class Opening(env: Env) extends LilaController(env):
 
-  def index(q: Option[String] = None) = Open:
-    val searchQuery = ~q
-    if searchQuery.nonEmpty then
-      val results = env.opening.search(searchQuery)
-      if HTTPRequest.isXhr(ctx.req)
-      then Ok.snip(views.opening.ui.resultsList(results))
-      else Ok.page(views.opening.ui.resultsPage(searchQuery, results, env.opening.api.readConfig))
-    else
-      FoundPage(env.opening.api.index): page =>
-        isGrantedOpt(_.OpeningWiki)
-          .so(env.opening.wiki.popularOpeningsWithShortWiki)
-          .map(views.opening.ui.index(page, _))
+  // showdrez-play: as páginas de abertura dependem do lila-openingexplorer, que não está instalado.
+  private def semExplorador = Redirect(routes.UserAnalysis.index)
 
-  val limiter = limit.authOrAsnIp("opening.byKeyAndMoves")(60, 10.minutes)
+  def index(q: Option[String] = None) = Anon(semExplorador)
 
-  def byKeyAndMoves(key: String, moves: String) = Open:
-    WithProxy: proxy ?=>
-      RequireAuthIf((moves.sizeIs > 10 && req.client.isCrawler) || (moves.sizeIs > 6 && proxy.couldBeEnum)):
-        limiter(1, rateLimited):
-          env.opening.api
-            .lookup(queryFromUrl(key, moves.some), proxy)
-            .flatMap:
-              case None => Redirect(routes.Opening.index(key.some))
-              case Some(page) =>
-                val query = page.query.query
-                if query.key.isEmpty then Redirect(routes.Opening.index(key.some))
-                else if query.key != key then Redirect(routes.Opening.byKeyAndMoves(query.key, moves))
-                else if moves.nonEmpty && page.query.pgnUnderscored != moves && !getBool("r") then
-                  Redirect:
-                    s"${routes.Opening.byKeyAndMoves(query.key, page.query.pgnUnderscored)}?r=1"
-                else
-                  Ok.async:
-                    page.query.exactOpening.so(env.puzzle.opening.getClosestTo(_)).map { puzzle =>
-                      val puzzleKey = puzzle.map(_.fold(_.family.key.value, _.opening.key.value))
-                      views.opening.ui.show(page, puzzleKey)
-                    }
+  def byKeyAndMoves(key: String, moves: String) = Anon(semExplorador)
 
   def config(thenTo: String) = OpenBody:
     NoCrawlersRes:
@@ -73,5 +43,4 @@ final class Opening(env: Env) extends LilaController(env):
         )
   }
 
-  def tree = Open:
-    Ok.page(views.opening.ui.tree(lila.opening.OpeningTree.compute, env.opening.api.readConfig))
+  def tree = Anon(semExplorador)
