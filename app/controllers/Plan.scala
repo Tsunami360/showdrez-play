@@ -4,17 +4,13 @@ import play.api.libs.json.*
 import play.api.mvc.*
 
 import lila.app.{ *, given }
-import lila.common.HTTPRequest
 import lila.plan.{
-  CustomerInfo,
   Freq,
   Money,
   NextUrls,
   PayPalOrderId,
-  PayPalSubscription,
   PayPalSubscriptionId,
   PlanCheckout,
-  StripeCustomer,
   StripeCustomerId
 }
 

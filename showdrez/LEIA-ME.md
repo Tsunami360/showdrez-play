@@ -43,8 +43,9 @@ código para outro site deve trocar o nome e o logo pelos seus.
 4. **Marca do Showdrez na página inicial e no menu** — sem os textos e links próprios do Lichess
    (sobre, doação, loja, app, redes sociais, "Lichess TV", "lichess.org" no menu e no login,
    pedido de doação nas boas-vindas). O crédito ao Lichess fica visível na página inicial
-   ("Baseado no Lichess") junto com o link do código-fonte. Textos de ajuda e páginas internas
-   herdados do Lichess (FAQ, contato, patrono etc.) ainda citam o Lichess.
+   ("Baseado no Lichess") junto com o link do código-fonte. As páginas que
+   descrevem o próprio Lichess (`/faq`, `/lag`, `/patron`, `/features`, `/app`, `/developers`...)
+   redirecionam para `/about`.
 5. **Logo do Showdrez no lugar do cavalo do Lichess** — favicon, ícones de "instalar como app",
    selo de notificação, logo da tela de login, imagem de compartilhamento (og:image), ícone do
    cabeçalho e a marca-d'água da página inicial. As imagens são geradas por
@@ -59,6 +60,18 @@ código para outro site deve trocar o nome e o logo pelos seus.
 8. **Páginas do site** (`showdrez/paginas/`) — Termos de Uso, Política de Privacidade, Sobre,
    Fair play e Dicas de evento, em Markdown, gravadas no CMS do lila (coleção `cms_page`) por
    `showdrez/paginas/paginas.sh`, sem mudar código.
+
+9. **Coroa nas demais imagens** — troféus, `favicon.ico`, ícone do iPhone, imagens padrão e o glifo
+   `logo` da fonte de ícones: `showdrez/marca/gerar-imagens.mjs`, `gerar.mjs` e `fonte.py`.
+10. **Mensagens automáticas em português** — chat de torneio suíço e de partida, avisos de moderação,
+   e-mails e notificações. As antigas já gravadas: `showdrez/mongo/chat-em-portugues.js`.
+11. **Siglas brasileiras de títulos só na tela** (`TituloBr.scala` e `userLink.ts`): banco, API, PGN e
+   CSV continuam com as siglas internacionais.
+12. **Traduções** — `showdrez/traducoes-showdrez.py` troca o nome em todos os idiomas. Ao juntar uma
+   versão nova do lila, em conflito dentro de `translation/` fique com a deles e rode o script de novo.
+
+Continuam citando o Lichess de propósito: o link do código-fonte, "Baseado no Lichess", as páginas
+Sobre e Termos, e a origem da base pública de problemas.
 
 Nada mais foi alterado. O lila-ws, o MongoDB e o Redis são as imagens oficiais, sem mudança.
 
