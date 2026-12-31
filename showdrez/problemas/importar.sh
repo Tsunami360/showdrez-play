@@ -84,10 +84,12 @@ limitar() {
   echo "mongo limitado a $LIMITE_CPU CPU, ionice baixo, índice com $MEM_INDICE_MB MB (antes: $MEM_INDICE_ANTES)"
 }
 soltar() {
-  docker update --cpus 0 "$CID" > /dev/null
+  # "docker update --cpus 0" NÃO tira o limite (testado em 31/12/2026): o equivalente a "sem
+  # limite" é o número de núcleos da máquina (na KVM, 1)
+  docker update --cpus "$(nproc)" "$CID" > /dev/null
   mongo --eval "db.adminCommand({setParameter: 1, maxIndexBuildMemoryUsageMegabytes: $MEM_INDICE_ANTES})" > /dev/null
   ionice -c0 -p "$PID" 2> /dev/null || sudo -n ionice -c0 -p "$PID" 2> /dev/null || true
-  echo "mongo sem limite de CPU de novo"
+  echo "mongo sem limite de CPU de novo ($(docker inspect -f '{{.HostConfig.NanoCpus}}' "$CID") nano-CPUs = $(nproc) núcleo(s))"
 }
 
 case "$ACAO" in
