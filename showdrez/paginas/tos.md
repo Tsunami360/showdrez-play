@@ -14,7 +14,7 @@ O Showdrez Play é mantido por **Daniel Aguiar de Souza**, microempreendedor ind
 
 Um site para jogar xadrez online e organizar torneios (arena e suíço) e equipes.
 
-O Showdrez Play é construído sobre o **lila**, o software livre do [Lichess](https://lichess.org), e usa esse código conforme a licença **GNU AGPL-3.0**. O código-fonte completo do que roda no site, com as nossas alterações, está em [github.com/Tsunami360/showdrez-play](https://github.com/Tsunami360/showdrez-play). O Showdrez Play é independente: não é afiliado ao Lichess nem endossado por ele.
+O Showdrez Play é construído sobre o **lila**, o software livre do [Lichess](https://github.com/lichess-org/lila), e usa esse código conforme a licença **GNU AGPL-3.0**. O código-fonte completo do que roda no site, com as nossas alterações, está em [github.com/Tsunami360/showdrez-play](https://github.com/Tsunami360/showdrez-play). O Showdrez Play é independente: não é afiliado ao Lichess nem endossado por ele.
 
 O nome Showdrez e o logo da coroa são marca do responsável e não estão sob a licença AGPL.
 
