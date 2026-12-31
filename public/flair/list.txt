@@ -48,11 +48,6 @@ activity.lichess-blitz
 activity.lichess-bullet
 activity.lichess-classical
 activity.lichess-correspondence
-activity.lichess-glitchsey
-activity.lichess-hogger
-activity.lichess-horsey
-activity.lichess-horsey-yin-yang
-activity.lichess-mohawk
 activity.lichess-rapid
 activity.lichess-ultrabullet
 activity.lichess-variant-960
@@ -100,7 +95,6 @@ activity.video-game
 activity.volleyball
 activity.wind-chime
 activity.wrapped-gift
-activity.xmas-lichess-horsey
 activity.yo-yo
 food-drink.amphora
 food-drink.avocado
@@ -3382,7 +3376,6 @@ symbols.left-right-arrow
 symbols.left-speech-bubble
 symbols.leo
 symbols.libra
-symbols.lichess-4545-flag
 symbols.light-blue-heart
 symbols.linux-tux-penguin
 symbols.litter-in-bin-sign

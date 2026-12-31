@@ -51,5 +51,25 @@ await png('lichess-tile-wide.png', 1200, 630, `
     <div style="font-size:26px;color:#8b8994;margin-top:44px">showdrez.com</div>
   </div>
 </div>`)
+// na raiz de public/: ícone do iPhone (quadrado cheio, o iOS arredonda) e favicon.ico (PNGs dentro)
+await png('../apple-touch-icon.png', 180, 180, quadrado(ROXO, '#fff').replace(' rx="77"', ''))
+const lados = [16, 32, 48, 64, 128, 256], pngs = []
+for (const t of lados) {
+  await png('../ico.tmp.png', t, t, svgs['lichess-favicon.svg'])
+  pngs.push(fs.readFileSync(path.join(RAIZ, 'public/ico.tmp.png')))
+}
+fs.unlinkSync(path.join(RAIZ, 'public/ico.tmp.png'))
+const cab = Buffer.alloc(6 + 16 * lados.length)
+cab.writeUInt16LE(1, 2); cab.writeUInt16LE(lados.length, 4)
+let pos = cab.length
+lados.forEach((t, i) => {
+  const o = 6 + 16 * i
+  cab[o] = cab[o + 1] = t % 256 // 256 é gravado como 0
+  cab.writeUInt16LE(1, o + 4); cab.writeUInt16LE(32, o + 6)
+  cab.writeUInt32LE(pngs[i].length, o + 8); cab.writeUInt32LE(pos, o + 12)
+  pos += pngs[i].length
+})
+fs.writeFileSync(path.join(RAIZ, 'public/favicon.ico'), Buffer.concat([cab, ...pngs]))
+
 await b.close()
-console.log('marca gerada em public/logo/')
+console.log('marca gerada em public/logo/ e public/')
