@@ -89,6 +89,7 @@ export interface PuzzleGame {
   players: [PuzzlePlayer, PuzzlePlayer];
   pgn: string;
   clock?: string;
+  fen?: string; // showdrez-play: problema sem a partida de origem
 }
 
 export interface PuzzlePlayer {

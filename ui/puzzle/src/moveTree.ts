@@ -12,17 +12,21 @@ import type { TreeNode, TreePath } from 'lib/tree/types';
 
 import type PuzzleCtrl from './ctrl';
 
-export function pgnToTree(pgn: San[]): TreeNode {
-  const pos = Chess.default();
+// showdrez-play: com `fen`, a árvore começa na posição do problema (problemas importados sem a
+// partida de origem); sem `fen`, começa na posição inicial, como no lila original
+export function pgnToTree(pgn: San[], fen?: string): TreeNode {
+  const setup = fen ? parseFen(fen).unwrap() : undefined;
+  const pos = setup ? Chess.fromSetup(setup).unwrap() : Chess.default();
+  const startPly = setup ? (setup.fullmoves - 1) * 2 + (setup.turn === 'white' ? 0 : 1) : 0;
   const root: TreeNode = completeNode('standard')({
-    ply: 0,
-    fen: INITIAL_FEN,
+    ply: startPly,
+    fen: fen ?? INITIAL_FEN,
   });
   let current = root;
   pgn.forEach((san, i) => {
     const move = parseSan(pos, san)!;
     pos.play(move);
-    const nextNode = makeNode(pos.clone(), move, i + 1, san);
+    const nextNode = makeNode(pos.clone(), move, startPly + i + 1, san);
     current.children.push(nextNode);
     current = nextNode;
   });

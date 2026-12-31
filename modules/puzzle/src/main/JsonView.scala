@@ -215,8 +215,23 @@ object JsonView:
         game -> (branch :: branches)
     branches.reduceOption((child, branch) => branch.addChild(child))
 
+  // showdrez-play: sem a partida de origem, o tabuleiro começa na posição do problema (fen) e a
+  // "partida" é só o lance do adversário que antecede o problema
+  private def fromPositionGame(puzzle: Puzzle, game: JsObject): JsObject =
+    if !GameJson.isNoGame(game) then game
+    else
+      // initialGame já está DEPOIS desse lance; a notação sai da posição original (fen)
+      val firstSan = Fen.read(puzzle.fen).flatMap(_.move(puzzle.line.head).toOption).map(_.toSanStr)
+      Json.obj(
+        "id" -> puzzle.gameId,
+        "rated" -> true,
+        "players" -> Json.arr(),
+        "fen" -> puzzle.fen,
+        "pgn" -> firstSan.fold("")(_.value)
+      )
+
   def puzzleAndGamejson(puzzle: Puzzle, game: JsObject, withInitialPos: Boolean) = Json.obj(
-    "game" -> game,
+    "game" -> fromPositionGame(puzzle, game),
     "puzzle" -> {
       puzzleJsonBase(puzzle) ++
         withInitialPos.so(puzzleJsonInitialPos(puzzle)) ++

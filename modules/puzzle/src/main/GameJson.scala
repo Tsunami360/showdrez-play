@@ -45,13 +45,16 @@ final private class GameJson(
         generate(id, plies, true)
 
   private def generate(gameId: GameId, plies: Ply, bc: Boolean): Fu[JsObject] =
-    gameRepo.gameFromSecondary(gameId).orFail(s"Missing puzzle game $gameId!").flatMap { game =>
-      lightUserApi
-        .preloadMany(game.userIds)
-        .inject:
-          if bc then generateBc(game, plies)
-          else generate(game, plies)
-    }
+    // showdrez-play: os problemas importados da base pública do Lichess não trazem a partida de
+    // origem; sem ela, devolve um marcador e o JsonView monta o tabuleiro a partir da posição
+    gameRepo.gameFromSecondary(gameId).flatMap:
+      case None => fuccess(GameJson.noGame(gameId))
+      case Some(game) =>
+        lightUserApi
+          .preloadMany(game.userIds)
+          .inject:
+            if bc then generateBc(game, plies)
+            else generate(game, plies)
 
   private def generate(game: Game, plies: Ply): JsObject =
     Json
@@ -104,3 +107,8 @@ final private class GameJson(
         }
       )
       .add("clock", game.clock.map(_.config.show))
+
+private object GameJson:
+  // showdrez-play: partida de origem ausente (problemas da base pública do Lichess)
+  def noGame(gameId: GameId): JsObject = Json.obj("id" -> gameId, "noGame" -> true)
+  def isNoGame(js: JsObject) = js.value.get("noGame").contains(JsBoolean(true))

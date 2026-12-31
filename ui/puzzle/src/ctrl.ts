@@ -237,7 +237,9 @@ export default class PuzzleCtrl implements CevalHandler {
 
   initiate = (fromData: PuzzleData): void => {
     this.data = fromData;
-    this.tree = makeTree(pgnToTree(this.data.game.pgn.split(' ')));
+    this.tree = makeTree(
+      pgnToTree(this.data.game.pgn.split(' ').filter(Boolean), this.data.game.fen), // showdrez-play
+    );
     const initialPath = treePath.fromNodeList(treeOps.mainlineNodeList(this.tree.root));
     this.mode = 'play';
     this.next = defer();

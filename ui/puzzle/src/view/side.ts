@@ -59,6 +59,11 @@ const puzzleInfos = (ctrl: PuzzleCtrl): VNode => {
 
 function gameInfos(ctrl: PuzzleCtrl): VNode {
   const { game, puzzle } = ctrl.data;
+  // showdrez-play: problemas importados não têm a partida de origem; mostra a fonte da base
+  if (game.fen)
+    return hl('div.infos', { attrs: dataIcon(licon.Target) }, [
+      hl('div', [hl('p', 'Problema da base pública do Lichess (CC0)')]),
+    ]);
   const gameName = game.clock && game.perf ? `${game.clock} • ${game.perf.name}` : 'import';
   return hl('div.infos', { attrs: game.perf && dataIcon(perfIcons[game.perf.key]) }, [
     hl('div', [
