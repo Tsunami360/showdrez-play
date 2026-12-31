@@ -56,7 +56,8 @@ final class Limiters(using Executor, lila.core.config.RateLimit):
   val events = CtxConcurrencyLimiter("api.events", 4, 4, 8)
   val download = CtxConcurrencyLimiter("api.download", 2, 3, 8)
 
-  val setupPost = RateLimit[IpAddress](5, 1.minute, "setup.post", log = false)
+  // showdrez-play: 30 por minuto (era 5), para escolas e clubes no mesmo Wi-Fi
+  val setupPost = RateLimit[IpAddress](30, 1.minute, "setup.post", log = false)
 
   val setupAnonHook = RateLimit
     .composite[IpAddress](
