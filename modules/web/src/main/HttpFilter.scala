@@ -109,6 +109,9 @@ final class HttpFilter(
 
   private def redirectWrongDomain(req: Req): Option[Result] = {
     req.host != net.domain.value &&
+    // showdrez-play: o cliente fishnet da análise fala direto com o lila pela rede do Docker
+    // (Host "lila:9663"); redirecionado para o domínio público, ele se perdia
+    !req.path.startsWith("/fishnet/") &&
     HTTPRequest.isRedirectable(using req) &&
     !isProgrammatic(req) &&
     // asset request, don't redirect
