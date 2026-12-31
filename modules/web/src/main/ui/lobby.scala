@@ -34,7 +34,8 @@ object lobby:
       // showdrez-play: sem os links do Lichess (sobre, FAQ, contato, app, termos, anúncios, redes
       // sociais). Ficam o código-fonte desta versão modificada (AGPL-3.0) e o crédito ao Lichess.
       a(href := "https://github.com/Tsunami360/showdrez-play", targetBlank)(trans.site.sourceCode()),
-      a(href := "/about")("Baseado no Lichess") // showdrez-play: /about (o Sobre dá o crédito ao Lichess)
+      a(href := "/about")("Baseado no Lichess"), // showdrez-play: /about (o Sobre dá o crédito ao Lichess)
+      a(cls := "cookies-mudar", href := "/privacy#cookies")("Cookies")
     )
 
   val app = div(cls := "lobby__app")(

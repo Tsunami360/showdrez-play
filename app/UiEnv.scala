@@ -45,6 +45,7 @@ object UiEnv
   def manifest = env.web.manifest
   def staticContent = env.web.static
   def analyseEndpoints = env.web.analyseEndpoints
+  lazy val ga4 = env.config.getOptional[String]("showdrez.analytics.ga4").filter(_.matches("G-[A-Z0-9]+"))
   val translator = lila.i18n.Translator
   val langList = lila.i18n.LangList
   lazy val gameOpening = env.game.gameOpening.of

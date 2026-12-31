@@ -134,6 +134,7 @@ object page:
           dataAssetUrl,
           dataAssetVersion := assetVersion,
           dataNonce := ctx.nonce,
+          attr("data-ga4") := ga4,
           dataTheme := pref.currentThemeData,
           dataBoard := pref.currentTheme.name,
           dataPieceSet := pref.currentPieceSet.name,

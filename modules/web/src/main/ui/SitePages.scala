@@ -26,6 +26,7 @@ final class SitePages(helpers: Helpers):
       a(activeCls("contact"), href := "/contact")(trans.contact.contact()),
       a(activeCls("tos"), href := routes.Cms.tos)(trans.site.termsOfService()),
       a(activeCls("privacy"), href := "/privacy")(trans.site.privacy()),
+      a(cls := "cookies-mudar", href := "/privacy#cookies")("Cookies"),
       a(activeCls("fair-play"), href := "/page/fair-play")("Fair play"),
       a(activeCls("title"), href := routes.TitleVerify.index)(trans.site.titleVerification()),
       sep,

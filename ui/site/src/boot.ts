@@ -13,6 +13,7 @@ import * as xhr from 'lib/xhr';
 
 import { display as announceDisplay } from './announce';
 import { upgradeNag } from './browserSupport';
+import cookies from './cookies';
 import { addDomHandlers } from './domHandlers';
 import OnlineFriends from './friends';
 import powertip from './powertip';
@@ -26,6 +27,7 @@ export function boot() {
   const showDebug = location.hash.startsWith('#debug');
 
   updateTimeAgo(1000);
+  cookies(); // showdrez-play
 
   requestAnimationFrame(() => {
     initMiniBoards();

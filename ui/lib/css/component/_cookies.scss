@@ -1,0 +1,42 @@
+// showdrez-play: aviso de cookies no rodapé e links "Cookies" (ui/site/src/cookies.ts)
+#cookies {
+  @extend %flex-center, %popup-shadow;
+
+  position: fixed;
+  inset: auto 0 0;
+  z-index: $z-tour-reminder-104;
+  justify-content: center;
+  gap: 0.6em 1.5em;
+  padding: 0.6em 1em calc(0.6em + env(safe-area-inset-bottom));
+  background: $c-bg-popup;
+  border-top: $border;
+  font-size: 0.9em;
+
+  p {
+    margin: 0;
+  }
+
+  div {
+    @extend %flex-center;
+
+    gap: 0.6em;
+  }
+
+  .button {
+    padding: 0.4em 1.2em;
+  }
+
+  // nunca por cima da partida de quem está jogando: pergunta na próxima página
+  .playing & {
+    display: none;
+  }
+}
+
+body:not(.playing):has(#cookies) {
+  padding-bottom: 6em;
+}
+
+// sem ID do Analytics no lila.conf não há o que escolher
+body:not([data-ga4]) .cookies-mudar {
+  display: none;
+}

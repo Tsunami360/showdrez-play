@@ -35,6 +35,12 @@ case class ContentSecurityPolicy(
     frameSrc = "https://*.stripe.com" :: "https://*.paypal.com" :: frameSrc
   )
 
+  // showdrez-play: Google Analytics 4, sem anúncios nem Google Signals (img-src já aceita qualquer origem)
+  def withGoogleAnalytics = copy(
+    connectSrc = "https://www.googletagmanager.com" :: "https://*.google-analytics.com" :: connectSrc,
+    scriptSrc = "https://www.googletagmanager.com" :: scriptSrc
+  )
+
   def withAnyWs = copy(connectSrc = "ws:" :: "wss:" :: connectSrc)
 
   def withWikiBooks = copy(connectSrc = "en.wikibooks.org" :: connectSrc)

@@ -71,6 +71,8 @@ código para outro site deve trocar o nome e o logo pelos seus.
    versão nova do lila, em conflito dentro de `translation/` fique com a deles e rode o script de novo.
 13. **Imagem de link dos torneios** — arena e suíço usam uma imagem por ritmo (`public/logo/torneio-*.png`),
    geradas por `showdrez/marca/torneios.mjs`.
+14. **Google Analytics 4 com consentimento** — aviso de cookies e Consent Mode v2 (`ui/site/src/cookies.ts`).
+   Ligado só se `showdrez.analytics.ga4` tiver um ID no `lila.conf`; o padrão é desligado.
 
 Continuam citando o Lichess de propósito: o link do código-fonte, "Baseado no Lichess", as páginas
 Sobre e Termos, e a origem da base pública de problemas.
