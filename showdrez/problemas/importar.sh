@@ -139,6 +139,9 @@ case "$ACAO" in
       nice -n 19 ionice -c3 tar -xOf "$ARQ" "$(basename "$ARQ").$parte" | cliente mongorestore --quiet \
         --uri "mongodb://mongodb/" --archive --gzip --numInsertionWorkersPerCollection 1
     done
+    # o lila guarda no Mongo as contagens por tema e por abertura (coleção cache, 25 h); calculadas
+    # com a coleção vazia, ficariam em 0. Apagando, ele recalcula ao reiniciar.
+    mongo --eval 'print("cache de contagens apagado:", db.cache.deleteMany({_id: /^puzzle:/}).deletedCount)'
     mongo --eval 'print("problemas:", db.puzzle2_puzzle.estimatedDocumentCount(), " trilhas:",
       db.puzzle2_path.estimatedDocumentCount(), " índices:", db.puzzle2_puzzle.getIndexes().length,
       "+", db.puzzle2_path.getIndexes().length)'
@@ -146,6 +149,7 @@ case "$ACAO" in
   voltar)
     mongo --eval 'print("apagando puzzle2_puzzle (" + db.puzzle2_puzzle.estimatedDocumentCount() +
       ") e puzzle2_path (" + db.puzzle2_path.estimatedDocumentCount() + ")");
-      db.puzzle2_puzzle.drop(); db.puzzle2_path.drop(); print("feito")' ;;
+      db.puzzle2_puzzle.drop(); db.puzzle2_path.drop();
+      print("cache de contagens apagado:", db.cache.deleteMany({_id: /^puzzle:/}).deletedCount); print("feito")' ;;
   *) echo "uso: $0 [conferir|aplicar ARQ.jsonl|trilhas|exportar SAIDA|restaurar ARQ|voltar]" >&2; exit 2 ;;
 esac
