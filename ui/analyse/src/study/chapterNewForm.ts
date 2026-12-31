@@ -295,7 +295,7 @@ export class StudyChapterNewForm {
               ),
             this.tab() === 'game' &&
               div('.form-group', [
-                label('.form-label', { for: 'chapter-game' }, 'Load Lichess games'),
+                label('.form-label', { for: 'chapter-game' }, 'Carregar partidas do Showdrez'),
                 textarea()('#chapter-game.form-control', {
                   placeholder: i18n.study.urlOfTheGame,
                   hook: onInsert((el: HTMLTextAreaElement) => {

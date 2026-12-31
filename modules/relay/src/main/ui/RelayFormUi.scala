@@ -141,7 +141,7 @@ final class RelayFormUi(helpers: Helpers, ui: RelayUi, pageMenu: RelayMenuUi):
           standardFlash,
           nav.targetRound.map: tr =>
             flashMessage("success")(
-              "Your tournament round is officially broadcasted by Lichess!",
+              "Your tournament round is officially broadcasted by Showdrez!",
               br,
               strong(a(href := tr.path, cls := "text", dataIcon := Icon.RadioTower)(tr.fullName)),
               "."
@@ -169,13 +169,12 @@ final class RelayFormUi(helpers: Helpers, ui: RelayUi, pageMenu: RelayMenuUi):
         url: play.api.mvc.Call,
         nav: FormNavigation
     )(using ctx: Context) =
-      val broadcastEmailContact = a(href := "mailto:broadcast@lichess.org")("broadcast@lichess.org")
+      val broadcastEmailContact = a(href := "/contact")("showdrez.com/contact")
       val lccWarning = for
         round <- nav.round
         upstream <- round.sync.upstream
         if upstream.hasLcc
       yield flashMessage("box relay-form__warning")(
-        p(strong("Please use the ", a(href := broadcasterUrl)("Lichess Broadcaster App"))),
         p(
           "LiveChessCloud support is deprecated and will be removed soon.",
           br,
@@ -187,7 +186,7 @@ final class RelayFormUi(helpers: Helpers, ui: RelayUi, pageMenu: RelayMenuUi):
       val contactUsForOfficial = nav.featurableRound.isDefined.option:
         flashMessage("box relay-form__contact-us")(
           p(
-            "Is this a tournament you organize? Do you want Lichess to feature it on the ",
+            "Is this a tournament you organize? Do you want Showdrez to feature it on the ",
             a(href := routes.RelayTour.index(1))("broadcast page"),
             "?"
           ),
@@ -276,15 +275,13 @@ final class RelayFormUi(helpers: Helpers, ui: RelayUi, pageMenu: RelayMenuUi):
           )(form3.input(_))(cls := "relay-form__sync relay-form__sync-ids none"),
           form3.group(
             form("syncUsers"),
-            "Up to 100 Lichess usernames, separated by spaces",
+            "Up to 100 Showdrez usernames, separated by spaces",
             half = false
           )(form3.input(_))(cls := "relay-form__sync relay-form__sync-users none"),
           div(cls := "form-group relay-form__sync relay-form__sync-push none")(
             contactUsForOfficial,
             p(
-              "Send your local games to Lichess using the ",
-              a(href := broadcasterUrl)("Lichess Broadcaster App"),
-              "."
+              "As partidas chegam pela API de envio de PGN."
             )
           ),
           form3.split(cls := "relay-form__sync relay-form__sync-url relay-form__sync-urls none")(
@@ -360,7 +357,7 @@ final class RelayFormUi(helpers: Helpers, ui: RelayUi, pageMenu: RelayMenuUi):
               form("status"),
               "Current status",
               help = frag(
-                "Lichess can usually detect the round status, but you can also set it manually if needed."
+                "Showdrez can usually detect the round status, but you can also set it manually if needed."
               ).some,
               half = true
             ):
@@ -599,7 +596,7 @@ Hanna Marie ; Kozul, Zdenko"""),
             form3.group(
               form("info.location"),
               trb.tournamentLocation(),
-              help = frag("""e.g. "Paris, France" or "lichess.org"""").some,
+              help = frag("""e.g. "Paris, France" or "showdrez.com"""").some,
               half = true
             )(form3.input(_))
           ),
@@ -783,7 +780,7 @@ Team Dogs ; Scooby Doo"""),
               form3.split(
                 form3.group(
                   form("tier"),
-                  raw("Official Lichess broadcast tier"),
+                  raw("Official Showdrez broadcast tier"),
                   help = raw("Priority and ranking - for admins only").some,
                   half = true
                 )(form3.select(_, RelayTour.Tier.options)),
@@ -884,7 +881,7 @@ Team Dogs ; Scooby Doo"""),
               toggle = form("extraStreams[0].url").value.isDefined.some
             )(
               p(cls := "form-help")(
-                "Additional YouTube or Twitch streams, listed in the streamers menu next to Lichess streamers. Example URLs:"
+                "Additional YouTube or Twitch streams, listed in the streamers menu next to Showdrez streamers. Example URLs:"
               ),
               streamUrlExamples(cls := "form-help"),
               br,
@@ -948,7 +945,7 @@ Team Dogs ; Scooby Doo"""),
       isDisabled.option:
         div(cls := "form-group"):
           span(dataIcon := Icon.CautionTriangle, cls := "text"):
-            "This broadcast is now official. Please contact the Lichess broadcast team to request changes."
+            "This broadcast is now official. Please contact the Showdrez broadcast team to request changes."
       ,
       form3.group(
         form("grouping.info.name"),

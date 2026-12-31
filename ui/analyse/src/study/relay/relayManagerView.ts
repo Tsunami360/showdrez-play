@@ -92,7 +92,7 @@ const statePush = (ctrl: RelayCtrl) =>
   hl('div.state.push', { attrs: dataIcon(licon.UploadCloud) }, [
     hl('span', [
       'Listening to ',
-      hl('a', { attrs: { href: '/broadcast/app' } }, 'Broadcaster App'),
+      'API',
       hl('br'),
       hl('small', [
         hl('a', { attrs: { href: broadcasterDeepLink(ctrl.round.url) } }, 'Open this round in the app'),

@@ -757,7 +757,6 @@ object Quote:
       "Atomic is just like regular chess, except you're exploding, everything's exploding, and you're in bullet hell.",
       "Unihedron 0"
     ),
-    Quote("lichess is better, but it's free.", "Thibault Duplessis"),
     Quote(
       "When you trade, the key concern is not always the value of the pieces being exchanged, but what's left on the board.",
       "Dan Heisman"
@@ -1645,10 +1644,6 @@ object Quote:
       "Arpad Elo"
     ),
     // lichess facts
-    Quote("All features for free; for everyone; forever.", "lichess.org"),
-    Quote("We will never display ads.", "lichess.org"),
-    Quote("We do not track you. It's a rare feature, nowadays.", "lichess.org"),
-    Quote("Every chess player is a premium user.", "lichess.org"),
     Quote("I never lose. I either win or learn.", "Nelson Mandela")
   )
 

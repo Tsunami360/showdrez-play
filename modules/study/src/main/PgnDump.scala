@@ -63,8 +63,8 @@ final class PgnDump(
     val date = dateFormatter.print(study.createdAt)
     fileR.replaceAllIn(
       if study.isRelay
-      then s"lichess_broadcast_${slug(study.name.value)}_$date"
-      else s"lichess_study_${slug(study.name.value)}_by_${ownerName(study)}_$date",
+      then s"showdrez_broadcast_${slug(study.name.value)}_$date"
+      else s"showdrez_study_${slug(study.name.value)}_by_${ownerName(study)}_$date",
       ""
     )
 
@@ -72,9 +72,9 @@ final class PgnDump(
     val date = dateFormatter.print(chapter.createdAt)
     fileR.replaceAllIn(
       if study.isRelay
-      then s"lichess_broadcast_${slug(study.name.value)}_${slug(chapter.name.value)}_$date"
+      then s"showdrez_broadcast_${slug(study.name.value)}_${slug(chapter.name.value)}_$date"
       else
-        s"lichess_study_${slug(study.name.value)}_${slug(chapter.name.value)}_by_${ownerName(study)}_$date"
+        s"showdrez_study_${slug(study.name.value)}_${slug(chapter.name.value)}_by_${ownerName(study)}_$date"
       ,
       ""
     )

@@ -190,7 +190,7 @@ function relayForm() {
   showSource();
 }
 
-const githubRepoRoot = 'https://github.com/lichess-org/lila';
+const githubRepoRoot = 'https://github.com/Tsunami360/showdrez-play';
 
 function setAssetInfo() {
   $('#asset-version-date').text(site.info.date);

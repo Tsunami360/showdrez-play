@@ -78,4 +78,4 @@ final class GameMod(env: Env)(using org.apache.pekko.stream.Materializer) extend
           playerFile = none
         )
     .as(PGN)
-      .asAttachmentStream(s"lichess_mod_${user.username}_${gameIds.size}_games.pgn")
+      .asAttachmentStream(s"showdrez_mod_${user.username}_${gameIds.size}_games.pgn")

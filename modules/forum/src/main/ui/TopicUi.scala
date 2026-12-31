@@ -35,7 +35,7 @@ final class TopicUi(helpers: Helpers, bits: ForumBits, postUi: PostUi)(
             h2(dataIcon := Icon.CautionTriangle, cls := "text")(trans.site.important()),
             p:
               trans.site.yourQuestionMayHaveBeenAnswered:
-                strong(a(href := routes.Main.faq)(trans.site.inTheFAQ()))
+                strong(a(href := "/contact")(trans.site.inTheFAQ()))
             ,
             p:
               trans.site.toReportSomeoneForCheatingOrBadBehavior:
@@ -284,7 +284,7 @@ final class TopicUi(helpers: Helpers, bits: ForumBits, postUi: PostUi)(
 
   private val relocateTo = List(
     "general-chess-discussion" -> "General Chess Discussion",
-    "lichess-feedback" -> "Lichess Feedback",
+    "lichess-feedback" -> "Showdrez Feedback",
     "game-analysis" -> "Game Analysis",
     "off-topic-discussion" -> "Off-Topic Discussion"
   )

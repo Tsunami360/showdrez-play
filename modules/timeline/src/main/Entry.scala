@@ -37,7 +37,7 @@ object Entry:
       "userId" -> "lichess",
       "id" -> "rightnow",
       "slug" -> "get-the-new-lichess-mobile-app",
-      "title" -> "Get the new Lichess mobile app"
+      "title" -> "Get the new Showdrez mobile app"
     ),
     nowInstant
   )

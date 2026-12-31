@@ -76,10 +76,10 @@ export default function makeRenderers(): Renderers {
     titledTourney: {
       html: n =>
         generic(n, '/tournament/' + n.content.id, licon.Trophy, [
-          h('span', [h('strong', 'Lichess Titled Arena'), drawTime(n)]),
+          h('span', [h('strong', 'Arena de titulados do Showdrez'), drawTime(n)]),
           h('span', n.content.text),
         ]),
-      text: _ => 'Lichess Titled Arena',
+      text: _ => 'Arena de titulados do Showdrez',
     },
     gameEnd: {
       html: n => {
@@ -116,7 +116,7 @@ export default function makeRenderers(): Renderers {
     },
     ratingRefund: {
       html: n =>
-        generic(n, '/faq#rating-refund', licon.InfoCircle, [
+        generic(n, '/page/fair-play', licon.InfoCircle, [
           h('span', [h('strong', i18n.site.lostAgainstTOSViolator), drawTime(n)]),
           h('span', i18n.site.refundXpointsTimeControlY(n.content.points, n.content.perf)),
         ]),

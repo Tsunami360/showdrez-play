@@ -4,7 +4,7 @@ package ui
 import lila.ui.*
 import lila.ui.ScalatagsTemplate.{ *, given }
 
-final class UblogPostUi(helpers: Helpers, ui: UblogUi, structured: UblogStructuredData)(connectLinks: Frag):
+final class UblogPostUi(helpers: Helpers, ui: UblogUi, structured: UblogStructuredData):
   import helpers.{ *, given }
 
   def page(
@@ -103,12 +103,6 @@ final class UblogPostUi(helpers: Helpers, ui: UblogUi, structured: UblogStructur
             ),
             strong(cls := "ublog-post__intro")(post.intro),
             div(cls := "ublog-post__markup expand-text")(markup),
-            post.isLichess.option(
-              div(cls := "ublog-post__lichess")(
-                connectLinks,
-                p(a(href := routes.Plan.index())(trans.site.lichessPatronInfo()))
-              )
-            ),
             div(cls := "ublog-post__footer")(
               (post.live && ~post.discuss && ctx.kid.no).option(
                 a(

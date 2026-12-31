@@ -24,7 +24,7 @@ final class Export(env: Env) extends LilaController(env):
   ) = Anon:
     exportImageOf(env.game.gameRepo.gameWithInitialFen(id)): g =>
       val options = lila.game.GifExport.Options.fromReq
-      val filename = s"lichess-game-${g.game.id}-${color.name}.gif"
+      val filename = s"showdrez-game-${g.game.id}-${color.name}.gif"
       stream(filename, cache = if g.game.finishedOrAborted then 10.days else 10.seconds):
         for
           analysis <- options.glyphs.so(env.analyse.repo.byGame(g.game))
@@ -43,7 +43,7 @@ final class Export(env: Env) extends LilaController(env):
 
   def gameThumbnail(id: GameId, theme: Option[String], piece: Option[String]) = Anon:
     exportImageOf(env.game.gameRepo.game(id)) { game =>
-      val filename = s"lichess-game-${game.id}-thumbnail.gif"
+      val filename = s"showdrez-game-${game.id}-thumbnail.gif"
       env.game.gifExport
         .gameThumbnail(game, Theme(theme).name, PieceSet.get(piece).name)
         .pipe(stream(filename, cache = if game.finishedOrAborted then 10.days else 10.seconds))
@@ -60,7 +60,7 @@ final class Export(env: Env) extends LilaController(env):
           piece = ctx.pref.pieceSet,
           description = s"puzzleThumbnail ${puzzle.id}"
         )
-        .pipe(stream(s"lichess-puzzle-${puzzle.id}.gif"))
+        .pipe(stream(s"showdrez-puzzle-${puzzle.id}.gif"))
 
   def fenThumbnail(
       fen: String,
@@ -80,7 +80,7 @@ final class Export(env: Env) extends LilaController(env):
           piece = PieceSet.get(piece).name,
           description = s"fenThumbnail $fen"
         )
-        .pipe(stream("lichess-fen.gif"))
+        .pipe(stream("showdrez-fen.gif"))
 
   private def stream(filename: String, cache: FiniteDuration = 10.days)(
       upstream: Fu[Source[ByteString, ?]]

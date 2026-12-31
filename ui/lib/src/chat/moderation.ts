@@ -140,7 +140,7 @@ export function moderationView(ctrl?: ModerationCtrl): VNode[] | undefined {
                 ctrl.timeout(ctrl.opts.reasons[0], data.text);
               }),
             },
-            'Timeout and report to Lichess',
+            'Silenciar e denunciar ao Showdrez',
           ),
         ]);
 

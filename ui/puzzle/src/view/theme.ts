@@ -6,7 +6,6 @@ import type { ThemeKey, RoundThemes } from '@/interfaces';
 
 import { renderColorForm } from './side';
 
-const STUDY_URL = 'https://lichess.org/study/viiWlKjv';
 
 export default function theme(ctrl: PuzzleCtrl): MaybeVNode {
   const { angle, replay } = ctrl.data;
@@ -33,12 +32,6 @@ export default function theme(ctrl: PuzzleCtrl): MaybeVNode {
         ])
       : hl('p', [
           angle.desc,
-          angle.chapter &&
-            hl(
-              'a.puzzle__side__theme__chapter.text',
-              { attrs: { href: `${STUDY_URL}/${angle.chapter}`, target: '_blank' } },
-              [' ', i18n.puzzle.example],
-            ),
         ]),
     showEditor
       ? hl('div.puzzle__themes', editor(ctrl))

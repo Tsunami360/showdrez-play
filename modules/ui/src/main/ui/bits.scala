@@ -154,8 +154,7 @@ object bits:
     Json.obj(
       "@type" -> "Organization",
       "@id" -> s"${net.baseUrl}/#org",
-      "name" -> "Lichess",
+      "name" -> "Showdrez",
       "url" -> net.baseUrl.value,
-      "logo" -> s"${net.baseUrl}/assets/logo/lichess.svg",
-      "sameAs" -> List("https://www.wikidata.org/wiki/Q19831807", "https://en.wikipedia.org/wiki/Lichess")
+      "logo" -> s"${net.baseUrl}/assets/logo/lichess.svg"
     )

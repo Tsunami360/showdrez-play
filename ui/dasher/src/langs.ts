@@ -37,10 +37,7 @@ export class LangsCtrl extends PaneCtrl {
           ),
         ),
       ),
-      a('https://crowdin.com/project/lichess')('.help', [
-        span('.heart-icon', svgIcon('heart')),
-        'Help translate Lichess',
-      ]),
+      // showdrez-play: sem o convite para traduzir o Lichess
     ]);
 
   private get data() {

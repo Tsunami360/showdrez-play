@@ -48,7 +48,7 @@ object EventForm:
     val broadcast = "broadcast.icon"
     val choices = List(
       default -> "Microphone",
-      "lichess.event.png" -> "Lichess",
+      "lichess.event.png" -> "Showdrez",
       "trophy.event.png" -> "Trophy",
       broadcast -> "Broadcast"
     )

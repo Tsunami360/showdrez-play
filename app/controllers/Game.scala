@@ -97,7 +97,7 @@ final class Game(env: Env) extends LilaController(env):
                     limit.download(env.api.gameApiV2.exportByUser(config)): source =>
                       Ok.chunked(source)
                         .asAttachmentStream:
-                          s"lichess_${user.username}_${fileDate}.${format.toString.toLowerCase}"
+                          s"showdrez_${user.username}_${fileDate}.${format.toString.toLowerCase}"
                         .as(config.contentType)
 
   private def fileDate = DateTimeFormatter.ofPattern("yyyy-MM-dd").print(nowInstant)
@@ -111,7 +111,7 @@ final class Game(env: Env) extends LilaController(env):
         .copy(literate = getBoolOpt("literate") | annotated)
     )
     limit.download(env.api.gameApiV2.exportUserImportedGames(config)): source =>
-      Ok.chunked(source).as(PGN).asAttachmentStream(s"lichess_${me.username}_$fileDate.imported.pgn")
+      Ok.chunked(source).as(PGN).asAttachmentStream(s"showdrez_${me.username}_$fileDate.imported.pgn")
   }
 
   def apiExportByUserBookmarks() = Scoped() { ctx ?=> me ?=>
@@ -128,7 +128,7 @@ final class Game(env: Env) extends LilaController(env):
     limit.download(env.api.gameApiV2.exportUserBookmarks(config)): source =>
       Ok.chunked(source)
         .asAttachmentStream:
-          s"lichess_${me.username}_$fileDate.bookmarks.${config.format.toString.toLowerCase}"
+          s"showdrez_${me.username}_$fileDate.bookmarks.${config.format.toString.toLowerCase}"
         .as(config.contentType)
   }
 

@@ -32,7 +32,7 @@ export class PingCtrl {
   };
 
   render = (): VNode =>
-    h('a.status', { attrs: { href: '/lag' }, hook: { insert: this.connect, destroy: this.disconnect } }, [
+    h('span.status', { hook: { insert: this.connect, destroy: this.disconnect } }, [
       this.signalBars(),
       h(
         'span.ping',

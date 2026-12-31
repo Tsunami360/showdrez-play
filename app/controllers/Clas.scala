@@ -231,7 +231,7 @@ final class Clas(env: Env, authC: Auth) extends LilaController(env):
             user <- env.user.lightUserApi.asyncFallback(student.userId)
           yield s"${user.name}, ${student.realName}, ${token.plain}"
         .map: lines =>
-          Ok(lines.mkString("\n")).asAttachment(s"lichess-student-tokens.${clas.id}.csv")
+          Ok(lines.mkString("\n")).asAttachment(s"showdrez-student-tokens.${clas.id}.csv")
   }
 
   def students(id: ClasId) = Secure(_.Teacher) { ctx ?=> me ?=>

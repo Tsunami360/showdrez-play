@@ -67,14 +67,13 @@ trait ResponseBuilder(using Executor)
       path + req.rawQueryString.nonEmptyOption.so("?" + _)
 
   private val movedMap: Map[String, String] = Map(
-    "yt" -> "https://youtube.com/@LichessDotOrg",
-    "dmca" -> "https://docs.google.com/forms/d/e/1FAIpQLSdRVaJ6Wk2KHcrLcY0BxM7lTwYSQHDsY2DsGwbYoLUBo3ngfQ/viewform",
+    "dmca" -> "/contact",
     "fishnet" -> "https://github.com/lichess-org/fishnet",
-    "qa" -> "/faq",
+    "qa" -> "/about",
     "help" -> "/contact",
     "support" -> "/contact",
-    "donate" -> "/patron",
-    "how-to-cheat" -> "/page/how-to-cheat"
+    "donate" -> "/about",
+    "how-to-cheat" -> "/page/fair-play"
   )
   def staticRedirect(key: String): Option[Fu[Result]] = movedMap.get(key).map(MovedPermanently(_))
 

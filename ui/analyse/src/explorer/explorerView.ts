@@ -321,12 +321,13 @@ const explorerTitle = (ctrl: AnalyseCtrl) => {
   const configOpened = config.data.open();
   const playerName = config.data.playerName.value();
   const masterDbExplanation = i18n.site.masterDbExplanation(2200, '1952', '2026-01');
-  const broadcastsDbExplanation = 'OTB games from Lichess broadcasts (experimental)';
+  const broadcastsDbExplanation = 'Partidas presenciais de transmissões (experimental)';
+  const onlineDbExplanation = 'Partidas valendo rating jogadas online, de uma base pública';
   const db = explorer.db();
   const data = explorer.current();
   const queuePosition = data && isOpening(data) && data.queuePosition;
 
-  const otherLink = (name: string, title: string) =>
+  const otherLink = (name: string, title: string, db = name.toLowerCase()) =>
     hl(
       'button.button-link',
       {
@@ -335,7 +336,7 @@ const explorerTitle = (ctrl: AnalyseCtrl) => {
         hook: bind(
           'click',
           () => {
-            config.data.db(name.toLowerCase() as ExplorerDb);
+            config.data.db(db as ExplorerDb);
             document.querySelector('.explorer-box')?.scrollTo({
               top: 0,
             });
@@ -360,8 +361,8 @@ const explorerTitle = (ctrl: AnalyseCtrl) => {
       ? active([hl('strong', 'Masters'), ' database'], masterDbExplanation, licon.Book)
       : explorer.config.allDbs.includes('masters') && otherLink('Masters', masterDbExplanation),
     db === 'lichess'
-      ? active([hl('strong', 'Lichess'), ' database'], i18n.site.lichessDbExplanation, licon.Logo)
-      : otherLink('Lichess', i18n.site.lichessDbExplanation),
+      ? active([hl('strong', 'Online')], onlineDbExplanation, licon.Globe)
+      : otherLink('Online', onlineDbExplanation, 'lichess'),
     db === 'player'
       ? playerName
         ? active(

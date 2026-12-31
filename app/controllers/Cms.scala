@@ -82,10 +82,7 @@ final class Cms(env: Env) extends LilaController(env):
     negotiateCms(key): page =>
       views.site.page.withMenu(key.value, page)
 
-  def source = Open:
-    pageHit
-    negotiateCms(CmsPageKey("source")): page =>
-      views.site.ui.source(page.title, views.cms.render(page), env.web.lilaVersion)
+  def source = Anon(Redirect("https://github.com/Tsunami360/showdrez-play")) // showdrez-play
 
   def variantHome = Open:
     negotiate(

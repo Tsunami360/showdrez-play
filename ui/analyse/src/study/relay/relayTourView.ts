@@ -237,14 +237,6 @@ const share = (ctx: RelayViewContext) => {
           ),
           ' for stupendous speed and efficiency.',
           hl('br'),
-          'To download all the broadcasts, use ',
-          hl(
-            'a',
-            { attrs: { href: 'https://database.lichess.org/#broadcasts' } },
-            'our full database exports',
-          ),
-          '.',
-          hl('br'),
           hl('p.form-help', [
             'You can remove clocks and evals from the PGN by adding query parameters, for example: ',
             hl('br'),
@@ -419,7 +411,7 @@ const games = (ctx: RelayViewContext) => [
           hl(
             'small',
             i18n.broadcast.boardsCanBeLoaded.asArray(
-              hl('a', { attrs: { href: '/broadcast/app' } }, 'Broadcaster App'),
+              'API',
             ),
           ),
       )

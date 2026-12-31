@@ -23,91 +23,12 @@ final class Plan(env: Env) extends LilaController(env):
   import lila.plan.logger
   import env.plan.currencyApi.guessCurrency
 
-  def index(page: Int = 1) = Open:
-    pageHit
-    Reasonable(page):
-      if HTTPRequest.isXhr(req) then
-        Ok.snipAsync:
-          env.plan.api.paginator(page).map(views.plan.topPatrons)
-      else
-        ctx.me.foldUse(indexAnon): me ?=>
-          import lila.plan.PlanApi.SyncResult.*
-          env.plan.api
-            .sync(me)
-            .flatMap:
-              case ReloadUser => Redirect(routes.Plan.index())
-              case Synced(Some(patron), None, None) =>
-                env.user.repo.email(me).flatMap { email =>
-                  renderIndex(email, patron.some)
-                }
-              case Synced(Some(patron), Some(stripeCus), _) => indexStripePatron(patron, stripeCus)
-              case Synced(Some(_), _, Some(payPalSub)) => indexPayPalPatron(payPalSub)
-              case _ => indexFreeUser
+  // showdrez-play: sem a página de doação ao Lichess
+  def index(@annotation.nowarn page: Int = 1) = Anon(Redirect("/about"))
 
-  def list = Open:
-    ctx.me.foldUse(Redirect(routes.Plan.index()).toFuccess): me ?=>
-      import lila.plan.PlanApi.SyncResult.*
-      env.plan.api
-        .sync(me)
-        .flatMap:
-          case ReloadUser => Redirect(routes.Plan.list)
-          case Synced(Some(_), _, _) => indexFreeUser
-          case _ => Redirect(routes.Plan.index())
+  def list = Anon(Redirect("/about"))
 
-  private def indexAnon(using Context) = renderIndex(email = none, patron = none)
-
-  private def indexFreeUser(using ctx: Context, me: Me) =
-    env.user.repo.email(me).flatMap(renderIndex(_, patron = none))
-
-  private def renderIndex(email: Option[EmailAddress], patron: Option[lila.plan.Patron])(using
-      Context
-  ): Fu[Result] =
-    for
-      recentIds <- env.plan.api.recentChargeUserIds
-      _ <- env.user.lightUserApi.preloadMany(recentIds)
-      bestScores <- env.plan.api.paginator(1)
-      pricing <- env.plan.priceApi.pricingOrDefault(guessCurrency)
-      page <- renderPage:
-        views.plan.index(
-          stripePublicKey = env.plan.stripePublicKey,
-          payPalPublicKey = env.plan.payPalPublicKey,
-          email = email,
-          patron = patron,
-          recentIds = recentIds,
-          bestScores = bestScores,
-          pricing = pricing
-        )
-    yield Ok(page).withHeaders(crossOriginPolicy.unsafe*)
-
-  private def indexStripePatron(patron: lila.plan.Patron, customer: StripeCustomer)(using
-      ctx: Context,
-      me: Me
-  ) = for
-    pricing <- env.plan.priceApi.pricingOrDefault(guessCurrency)
-    info <- env.plan.api.stripe.customerInfo(me, customer)
-    gifts <- env.plan.api.giftsFrom(me)
-    res <- info match
-      case Some(info: CustomerInfo.Monthly) =>
-        Ok.page(views.plan.indexStripe(me, info, env.plan.stripePublicKey, pricing, gifts))
-          .map(_.withHeaders(crossOriginPolicy.unsafe*))
-      case Some(CustomerInfo.OneTime(cus)) =>
-        renderIndex(cus.email.map(EmailAddress(_)), patron.some)
-      case None =>
-        env.user.repo
-          .email(me)
-          .flatMap:
-            renderIndex(_, patron.some)
-  yield res
-
-  private def indexPayPalPatron(sub: PayPalSubscription)(using ctx: Context, me: Me) =
-    Ok.async:
-      env.plan.api.giftsFrom(me).map(views.plan.indexPayPal(me, sub, _))
-    .map:
-        _.withHeaders(crossOriginPolicy.unsafe*)
-
-  def features = Open:
-    pageHit
-    Ok.page(views.planPages.features)
+  def features = Anon(Redirect("/about")) // showdrez-play
 
   def switch = AuthBody { ctx ?=> me ?=>
     for

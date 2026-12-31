@@ -230,11 +230,7 @@ final class StudyListUi(helpers: Helpers, bits: StudyBits):
         val group = StudyGroup.topic(topic.some)
         a(activeCls(group), href := routes.Study.byTopic(topic.value, newOrder(group)))(topic.value)
       ,
-      a(activeCls(StudyGroup.staffPicks), href := routes.Study.staffPicks)("Staff picks"),
-      a(
-        dataIcon := Icon.InfoCircle,
-        href := "/@/lichess/blog/study-chess-the-lichess-way/V0KrLSkA"
-      )(trs.whatAreStudies())
+      a(activeCls(StudyGroup.staffPicks), href := routes.Study.staffPicks)("Staff picks") // showdrez-play: sem o link para o blog do Lichess
     )
 
   def searchForm(placeholder: String, value: String, order: StudyOrder) =

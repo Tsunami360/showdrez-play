@@ -49,12 +49,12 @@ export function showEngineError(engine: string, error: string): void {
           <p>Please check the network and restart your provider if possible.</p>`
         : $html`
           <pre>${escapeHtml(error)}</pre>
-          <h2>Things to try</h2>
+          <h2>O que tentar</h2>
           <ul>
-            <li>Decrease memory slider in engine settings</li>
-            <li>Clear site data for lichess.org</li>
-            <li>Select another engine</li>
-            <li>Update your browser</li>
+            <li>Diminua a memória nas configurações do motor</li>
+            <li>Limpe os dados do site showdrez.com</li>
+            <li>Escolha outro motor</li>
+            <li>Atualize o navegador</li>
           </ul>`),
   }).then(dlg => {
     const select = () =>

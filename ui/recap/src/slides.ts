@@ -5,7 +5,6 @@ import { percentFormat } from 'lib/i18n';
 
 import { makeBoard, parsePgnMoves } from './board';
 import { grandPianoGrams, lotrSeconds, ounceGrams, pieceGrams, poundGrams, totalGames } from './constants';
-import { renderDonate } from './donate';
 import {
   countSpan,
   easeInOut,
@@ -64,7 +63,7 @@ export function buildSlides(ctx: SlideCtx): SlideDef[] {
         <div class="intro__orbit"><div class="intro__ring">
           ${kinds.map(k => `<img src="${pieceSrc(k[0] as 'w' | 'b', k[1])}" alt="">`).join('')}
         </div></div>
-        <img class="intro__logo reveal" src="${logo()}" alt="Lichess">
+        <img class="intro__logo reveal" src="${logo()}" alt="Showdrez">
         <p class="kicker reveal" style="--d:.25s">${trHtml(i18n.recap.hiUser.asArray(raw(userLabel(U))))}</p>
         <h1 class="intro__year">${String(R.year)
           .split('')
@@ -372,28 +371,7 @@ export function buildSlides(ctx: SlideCtx): SlideDef[] {
     },
   };
 
-  const lichessGames: SlideDef | false = G.nbs.total > 0 && {
-    key: 'lichess-games',
-    theme: ['#312e81', '#c084fc', '#38bdf8'],
-    dur: 7500,
-    render(el, sc) {
-      const mark = raw('');
-      const playedIn = i18n.recap.lichessGamesPlayedIn
-        .asArray<Raw | string>(mark, String(R.year))
-        .filter(p => p !== mark)
-        .join('')
-        .trim();
-      el.innerHTML = `
-          <div class="galaxy"></div>
-          <p class="mega mega--sm num" data-count="${totalGames}">0</p>
-          <p class="headline">${words(playedIn, 0.3)}</p>
-          <p class="lead reveal" style="--d:2.4s">${trHtml(i18n.recap.lichessGamesOfThemYours.asArray(raw(`<strong>${esc(percentFormat(G.nbs.total / totalGames, 6))}</strong>`)))} ✨</p>
-          <p class="small reveal" style="--d:3.2s">${esc(i18n.recap.gamesNextQuestion)}</p>`;
-      countAll(sc, el, { dur: 2600 });
-      galaxy(el.querySelector('.galaxy')!, i18n.recap.lichessGamesYou);
-    },
-  };
-
+  // showdrez-play: sem o slide de doação ao Lichess e sem o de total de partidas do Lichess
   const malware: SlideDef = {
     key: 'malware',
     theme: ['#0f766e', '#2dd4bf', '#84cc16'],
@@ -432,7 +410,7 @@ export function buildSlides(ctx: SlideCtx): SlideDef[] {
       el.innerHTML = `
         <div class="card">
           <div class="card__head"><img src="${logo()}" alt="">
-            <div><h3>${esc(i18n.recap.shareableTitleLichess(R.year))}</h3><small>${userLabel(U)} · lichess.org</small></div></div>
+            <div><h3>${esc(i18n.recap.shareableTitleLichess(R.year))}</h3><small>${userLabel(U)} · showdrez.com</small></div></div>
           <div class="card__grid">
             ${countStat(G.nbs.total, i18n.site.nbGames)}
             ${countStat(G.moves, i18n.recap.nbMovesPlayed)}
@@ -474,20 +452,10 @@ export function buildSlides(ctx: SlideCtx): SlideDef[] {
     },
   };
 
-  const donate: SlideDef = {
-    key: 'donate',
-    theme: ['#14b8a6', '#fbbf24', '#6366f1'],
-    // the last slide stays put: this is just how long its bar takes to fill, as its content comes in
-    dur: 4500,
-    top: true,
-    render: (el, sc) => renderDonate(el, sc, ctx),
-  };
-
   return [
     intro,
     noGames,
     games,
-    lichessGames,
     time,
     moves,
     perfs,
@@ -497,6 +465,5 @@ export function buildSlides(ctx: SlideCtx): SlideDef[] {
     puzzles,
     malware,
     share,
-    !opts.kid && donate,
   ].filter((s): s is SlideDef => !!s);
 }

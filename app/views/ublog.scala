@@ -13,7 +13,7 @@ lazy val ui = lila.ublog.ui.UblogUi(helpers, views.atomUi, views.mod.ui.menu("ca
 
 private lazy val structured = lila.ublog.ui.UblogStructuredData(helpers, netConfig)
 
-lazy val post = lila.ublog.ui.UblogPostUi(helpers, ui, structured)(connectLinks = views.bits.connectLinks)
+lazy val post = lila.ublog.ui.UblogPostUi(helpers, ui, structured)
 
 lazy val form = lila.ublog.ui.UblogFormUi(helpers, ui)(
   renderCaptcha = (form, captcha) =>

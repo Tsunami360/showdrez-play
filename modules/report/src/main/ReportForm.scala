@@ -24,7 +24,7 @@ final private class ReportForm(lightUserAsync: LightUser.Getter)(using domain: N
         .verifying("Unknown username", blockingFetchUser(_).isDefined)
         .verifying("You cannot report yourself", me.isnt(_))
         .verifying(
-          "Don't report Lichess. Use lichess.org/contact instead.",
+          "Don't report Showdrez. Use showdrez.com/contact instead.",
           u => !UserId.isOfficial(u)
         ),
       "reason" -> text.verifying("error.required", Reason.userSelectable.map(_.key).contains),

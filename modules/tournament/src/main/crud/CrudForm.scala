@@ -46,7 +46,7 @@ object CrudForm:
   val maxHomepageHours = 24
 
   val imageChoices = List(
-    "" -> "Lichess",
+    "" -> "Showdrez",
     "offerspill.logo.png" -> "Offerspill"
   )
   val imageDefault = ""

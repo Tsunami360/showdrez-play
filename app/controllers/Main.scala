@@ -27,27 +27,21 @@ final class Main(env: Env, assetsC: ExternalAssets) extends LilaController(env):
       Ok(if valid then 1 else 0)
     }
 
-  def webmasters = Open:
-    Ok.page(views.site.page.webmasters)
+  // showdrez-play: páginas que descrevem o Lichess (FAQ, lag, app, embeds) levam ao Sobre
+  private val aoSobre = Redirect("/about")
 
-  def lag = Open:
-    Ok.page(views.site.ui.lag)
+  def webmasters = Anon(aoSobre)
 
-  def app = Open(serveApp)
-  def appLang = LangPage(routes.Main.app)(serveApp)
-  def mobile = Anon(MovedPermanently(routes.Main.app.url))
-  def mobileLang(lang: Language) = Anon(MovedPermanently(routes.Main.appLang(lang).url))
+  def lag = Anon(aoSobre)
 
-  def redirectToAppStore = Anon:
-    pageHit
-    Redirect(env.web.static.appStoreUrl.value)
+  def app = Anon(aoSobre)
+  def appLang(@annotation.nowarn lang: Language) = Anon(aoSobre)
+  def mobile = Anon(aoSobre)
+  def mobileLang(@annotation.nowarn lang: Language) = Anon(aoSobre)
 
-  def redirectToSwag = Anon:
-    env.web.static.swagUrl(lila.common.HTTPRequest.country).so(Redirect(_))
+  def redirectToAppStore = Anon(aoSobre)
 
-  private def serveApp(using Context) =
-    pageHit
-    Ok.page(views.mobile)
+  def redirectToSwag = Anon(aoSobre)
 
   def playerCount = Open:
     NoCrawlers:
@@ -89,13 +83,9 @@ final class Main(env: Env, assetsC: ExternalAssets) extends LilaController(env):
         case Some(page) => Ok.page(views.site.page.withMenu("contact", page))
         case None => Ok.page(views.site.page.contact)
 
-  def faq = Open:
-    pageHit
-    Ok.page(views.site.page.faq)
+  def faq = Anon(aoSobre)
 
-  def survey = Open:
-    pageHit
-    Ok.page(views.site.page.survey)
+  def survey = Anon(aoSobre)
 
   def temporarilyDisabled(@annotation.nowarn path: String) = Open:
     NotImplemented.page(views.site.message.temporarilyDisabled)

@@ -52,8 +52,7 @@ function renderContent(ctrl: Ctrl, d: NotifyData): LooseVNodes {
 
 function notificationDenied(): VNode {
   return hl(
-    'a.browser-notification.denied',
-    { attrs: { href: '/faq#browser-notifications', target: '_blank' } },
+    'div.browser-notification.denied',
     i18n.site.browserNotificationsDenied,
   );
 }

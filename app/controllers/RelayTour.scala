@@ -52,7 +52,7 @@ final class RelayTour(env: Env, apiC: => Api, roundC: => RelayRound, studyC: => 
       yield JsonOk(tours.map(jsonView.tourWithAnyRound)).publicCache(env.relay.calendar.ttl)
 
   def help = page("broadcasts", "help")
-  def app = page("broadcaster-app", "app")
+  def app = Anon(Redirect("/about")) // showdrez-play
 
   def by(owner: UserStr, page: Int) = Open:
     Reasonable(page, Max(20)):

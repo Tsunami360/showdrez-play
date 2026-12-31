@@ -64,7 +64,7 @@ export function boot() {
 
     serviceWorker();
 
-    console.info('Lichess is open source! See https://lichess.org/source');
+    console.info('Showdrez Play: https://github.com/Tsunami360/showdrez-play');
 
     // if not already connected by a ui module, setup default connection
     eventuallySetupDefaultConnection();
@@ -114,7 +114,6 @@ export function boot() {
       mql.addEventListener('change', e => applySystemThemeClasses(e.matches));
 
     upgradeNag();
-    mirrorCheck();
     playerCounter();
   }, 800);
 }
@@ -126,11 +125,6 @@ function applySystemThemeClasses(prefersLight: boolean) {
   } else if (dataTheme === 'transp system') {
     document.documentElement.className = prefersLight ? 'transp light' : 'transp dark';
   }
-}
-
-function mirrorCheck() {
-  const mirrors: string[] = ['bealive.fit', 'www.fotosr.cyou', 'sweet.hair'];
-  if (mirrors.includes(location.host)) location.href = 'https://lichess.org' + location.pathname;
 }
 
 function playerCounter() {
