@@ -18,7 +18,7 @@ O Showdrez Play usa o **lila**, o software livre do Lichess, com alterações no
 
 **Dados que você informa:**
 
-- **Nome de usuário, e-mail e senha:** para criar e acessar a conta. A senha é guardada cifrada (hash); nós não conseguimos lê-la. Hoje o site **não envia e-mails**: o endereço fica guardado para identificar a conta e será usado na recuperação de senha quando o envio de e-mails for ativado.
+- **Nome de usuário, e-mail e senha:** para criar e acessar a conta. A senha é guardada cifrada (hash); nós não conseguimos lê-la. O e-mail é usado para **recuperar a senha** (mandamos um link quando você pede) e para outros e-mails de serviço sobre a sua conta, como confirmar a troca de e-mail ou avisar da exclusão da conta. Não mandamos propaganda por e-mail.
 - **Perfil (opcional):** biografia, país, links e o que mais você preencher.
 - **Preferências:** idioma, tema, tabuleiro, peças e outras configurações.
 - **Verificação de título (opcional):** quem pede um título no site informa o nome completo, o título e o ID FIDE ou o link do perfil na CBX ou em outra federação, ou envia a foto do diploma, e envia a foto de um documento de identidade com o mesmo nome. Esses dados servem só para conferir o título, e a análise é manual, feita pela administração do Showdrez Play. **As fotos do documento e do diploma são apagadas assim que o pedido é aprovado ou recusado** (ou quando você cancela o pedido). Fica guardado o registro do pedido (nome, título, links informados e a decisão) e, se aprovado, o título no seu perfil. O nome real só aparece no perfil se você marcar essa opção.
@@ -41,12 +41,14 @@ O Showdrez Play usa o **lila**, o software livre do Lichess, com alterações no
 
 Os dados ficam num **servidor alugado da Hostinger, localizado nos Estados Unidos** (Boston), num banco de dados **MongoDB**. Por isso, ao usar o site, seus dados são transferidos para fora do Brasil.
 
-A Hostinger atua como operadora: hospeda o servidor e não usa os dados para fins próprios. [A CONFIRMAR: mecanismo da LGPD que ampara a transferência.]
+A Hostinger atua como operadora: hospeda o servidor e não usa os dados para fins próprios. Os e-mails do site são enviados pelo **Resend**, também nos Estados Unidos. [A CONFIRMAR: mecanismo da LGPD que ampara a transferência.]
 
 ## Com quem compartilhamos
 
 - **Não vendemos dados** e não fazemos publicidade.
-- O único serviço de terceiros que recebe os seus dados é a **Hostinger**, como hospedagem.
+- Dois serviços de terceiros recebem os seus dados, como operadores:
+  - a **Hostinger**, que hospeda o servidor;
+  - o **Resend**, que envia os e-mails do site. A cada envio, ele recebe o seu endereço de e-mail e o texto da mensagem (por exemplo, o link de recuperação de senha).
 - **Ficam públicos por natureza do serviço:** seu nome de usuário, perfil, partidas, ratings, participação em torneios e equipes, e o chat público.
 - Podemos fornecer dados a autoridades quando a lei exigir.
 

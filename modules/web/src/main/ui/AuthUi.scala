@@ -191,15 +191,9 @@ final class AuthUi(helpers: Helpers):
             agreement(form("agreement"), form.errors.exists(_.key.startsWith("agreement."))),
             simple.not.option(turnstile.widget(hidden = true)),
             turnstile.submit(trans.site.signUp()),
-            simple.option(small(cls := "form-help")(tosLink)),
-            avisoSemRecuperacao
+            simple.option(small(cls := "form-help")(tosLink))
           )
         )
-
-  // showdrez-play: enquanto o envio de e-mail não estiver ligado. Tirar junto com a frase do Sobre.
-  private val avisoSemRecuperacao = p(cls := "form-help", dataIcon := Icon.InfoCircle)(
-    " O Showdrez Play acabou de abrir. Por enquanto, não é possível recuperar a senha por e-mail: guarde bem a sua."
-  )
 
   private def tosLink(using Translate) = trans.site.byRegisteringYouAgreeToBeBoundByOur(
     a(href := routes.Cms.tos)(trans.site.termsOfService())

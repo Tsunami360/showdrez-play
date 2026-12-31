@@ -19,7 +19,7 @@ Pedidos sobre os seus dados: escreva para showdrez@gmail.com. Responderemos em a
 ## Conta
 
 - A senha pode ser trocada nas configurações da conta.
-- Hoje o site não envia e-mails, então a recuperação de senha por e-mail ainda não funciona. Se perder o acesso, escreva para showdrez@gmail.com.
+- Esqueceu a senha? Peça um link em [/password/reset](/password/reset): ele chega no e-mail da conta e vale por 10 minutos. Se não tiver mais acesso a esse e-mail, escreva para showdrez@gmail.com.
 - A conta pode ser encerrada ou excluída nas configurações da conta.
 
 ## Outros assuntos
