@@ -51,7 +51,7 @@ final class TitleApi(
     coll
       .byId[TitleRequest](id)
       .map:
-        _.filter(_.userId.is(me) || Granter(_.Admin))
+        _.filter(_.userId.is(me) || Granter(_.TitleRequest)) // showdrez-play: quem aprova títulos, sem exigir Admin
 
   def allOf(u: User): Fu[List[TitleRequest]] =
     coll.list[TitleRequest](bdoc("userId" -> u.id))
