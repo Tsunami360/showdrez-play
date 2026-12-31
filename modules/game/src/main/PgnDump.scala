@@ -66,7 +66,7 @@ final class PgnDump(
   def player(p: Player, u: Option[LightUser]): String | UserName =
     p.aiLevel.fold(
       u.fold(p.nameSplit.map(_._1.value).orElse(p.name.map(_.value)) | UserName.anonymous)(_.name)
-    )("lichess AI level " + _)
+    )("Showdrez AI level " + _) // showdrez-play
 
   private val customStartPosition: Set[chess.variant.Variant] =
     Set(chess.variant.Chess960, chess.variant.FromPosition, chess.variant.Horde, chess.variant.RacingKings)
@@ -74,8 +74,9 @@ final class PgnDump(
   private def eventOf(game: Game) =
     val perf = game.perfType.nameKey
     game.tournamentId
-      .map(id => s"${game.rated.name} $perf tournament https://lichess.org/tournament/$id")
-      .orElse(game.simulId.map(id => s"$perf simul https://lichess.org/simul/$id"))
+      // showdrez-play: endereço do próprio site (baseUrl da configuração), não lichess.org
+      .map(id => s"${game.rated.name} $perf tournament ${routeUrl(routes.Tournament.show(id))}")
+      .orElse(game.simulId.map(id => s"$perf simul ${routeUrl(routes.Simul.show(id))}"))
       .getOrElse(s"${game.rated.name} $perf game")
 
   private def ratingDiffTag(p: Player, tag: Tag.type => TagType) =
