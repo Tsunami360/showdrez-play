@@ -21,6 +21,7 @@ O Showdrez Play usa o **lila**, o software livre do Lichess, com alterações no
 - **Nome de usuário, e-mail e senha:** para criar e acessar a conta. A senha é guardada cifrada (hash); nós não conseguimos lê-la. Hoje o site **não envia e-mails**: o endereço fica guardado para identificar a conta e será usado na recuperação de senha quando o envio de e-mails for ativado.
 - **Perfil (opcional):** biografia, país, links e o que mais você preencher.
 - **Preferências:** idioma, tema, tabuleiro, peças e outras configurações.
+- **Verificação de título (opcional):** quem pede um título no site informa o nome completo, o título e o ID FIDE ou o link do perfil na CBX ou em outra federação, ou envia a foto do diploma, e envia a foto de um documento de identidade com o mesmo nome. Esses dados servem só para conferir o título, e a análise é manual, feita pela administração do Showdrez Play. **As fotos do documento e do diploma são apagadas assim que o pedido é aprovado ou recusado** (ou quando você cancela o pedido). Fica guardado o registro do pedido (nome, título, links informados e a decisão) e, se aprovado, o título no seu perfil. O nome real só aparece no perfil se você marcar essa opção.
 
 **Dados gerados pelo uso:**
 
@@ -61,6 +62,7 @@ A Hostinger atua como operadora: hospeda o servidor e não usa os dados para fin
 - **Sessões de login:** enquanto a conta existir, inclusive as sessões já encerradas. São apagadas quando a conta é excluída.
 - **Registros de bloqueio por abuso:** apagados automaticamente em 90 dias.
 - **Registros de acesso do servidor:** guardamos no máximo 60 MB de registros. Os mais antigos são apagados automaticamente quando esse limite enche e, em qualquer caso, depois de 90 dias. Com o movimento atual, isso equivale a poucos dias.
+- **Fotos da verificação de título:** apagadas na hora em que o pedido é aprovado, recusado ou cancelado, e em qualquer caso depois de 30 dias. Ainda podem existir nas cópias de segurança por até 8 dias depois disso.
 - **Cópias de segurança (backup) do banco:** feitas diariamente no mesmo servidor e guardadas por 7 dias.
 
 ## Seus direitos, e como exercê-los
