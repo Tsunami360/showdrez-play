@@ -84,7 +84,11 @@ final class TournamentShow(helpers: Helpers, gathering: GatheringUi)(
         description =
           s"Torneio em arena, ${lila.ui.CartaoPt.dataHora(tour.startsAt)}. " +
             s"Partidas de ${tour.clock.show}, ${if tour.rated.yes then "valendo pontos" else "amistosas"}, por ${tour.minutes} minutos. " +
-            tour.winnerId.fold(s"${lila.ui.CartaoPt.quantos(tour.nbPlayers, "jogador", "jogadores")}. Entre e jogue!"): winnerId =>
+            tour.winnerId.fold(
+              if tour.isFinished then "Torneio encerrado."
+              else if tour.nbPlayers == 0 then "Entre e jogue!"
+              else s"${lila.ui.CartaoPt.quantos(tour.nbPlayers, "jogador", "jogadores")}. Entre e jogue!"
+            ): winnerId =>
               s"Campeão: ${titleNameOrId(winnerId)}."
       )
 

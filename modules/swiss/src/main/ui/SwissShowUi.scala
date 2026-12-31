@@ -16,7 +16,7 @@ import lila.ui.ScalatagsTemplate.{ *, given }
 final class SwissShowUi(helpers: Helpers, ui: SwissBitsUi, gathering: GatheringUi)(using NetDomain):
   import helpers.{ *, given }
 
-  private def fullName(s: Swiss, t: LightTeam) = s"${s.name} by ${t.name}"
+  private def fullName(s: Swiss, t: LightTeam) = s"${s.name} • ${t.name}"
 
   def apply(
       s: Swiss,
@@ -77,7 +77,7 @@ final class SwissShowUi(helpers: Helpers, ui: SwissBitsUi, gathering: GatheringU
         title = s"${fullName(s, team)} • ${s.clock.show}${s.variant.exotic.so(s" ${s.variant.name}")}",
         url = routeUrl(routes.Swiss.show(s.id)),
         description =
-          s"Torneio suíço da equipe ${team.name}, ${lila.ui.CartaoPt.dataHora(s.startsAt)}. " +
+          s"Torneio suíço • ${team.name}, ${lila.ui.CartaoPt.dataHora(s.startsAt)}. " +
             s"${lila.ui.CartaoPt.quantos(s.settings.nbRounds, "rodada", "rodadas")}. " +
             s.winnerId.fold(s"${lila.ui.CartaoPt.quantos(s.nbPlayers, "jogador", "jogadores")}."): winnerId =>
               s"Campeão: ${titleNameOrId(winnerId)}."
