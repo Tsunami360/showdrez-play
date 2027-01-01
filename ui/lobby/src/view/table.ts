@@ -1,4 +1,5 @@
 import { numberFormat } from 'lib/i18n';
+import { tres } from 'lib/tres';
 import { bind, onInsert, hl, thunk } from 'lib/view';
 
 import type LobbyController from '@/ctrl';
@@ -10,13 +11,26 @@ type ButtonInfo = { gameType: GameType | 'dev' | 'bots'; label: string; disabled
 const instalarApp = () =>
   hl('div.lobby__instalar.instalar-app-cartao', [
     hl('div.lobby__instalar__texto', [
-      hl('strong', 'App do Showdrez'),
-      hl('small', 'Direto na sua tela inicial'),
+      hl('strong', tres('App do Showdrez', 'Showdrez app', 'App de Showdrez')),
+      hl(
+        'small',
+        tres('Direto na sua tela inicial', 'Right on your home screen', 'Directo en tu pantalla de inicio'),
+      ),
     ]),
-    hl('button.lobby__instalar__botao.instalar-app__abrir', { attrs: { type: 'button' } }, 'Instalar app'),
+    hl(
+      'button.lobby__instalar__botao.instalar-app__abrir',
+      { attrs: { type: 'button' } },
+      tres('Instalar app', 'Install app', 'Instalar app'),
+    ),
     hl(
       'button.lobby__instalar__fechar.instalar-app__fechar',
-      { attrs: { type: 'button', title: 'Fechar', 'aria-label': 'Fechar' } },
+      {
+        attrs: {
+          type: 'button',
+          title: tres('Fechar', 'Close', 'Cerrar'),
+          'aria-label': tres('Fechar', 'Close', 'Cerrar'),
+        },
+      },
       '×',
     ),
   ]);

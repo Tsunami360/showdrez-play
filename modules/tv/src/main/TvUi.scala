@@ -38,8 +38,11 @@ final class TvUi(helpers: lila.ui.Helpers)(
       .css("bits.tv.single")
       .graph(
         title = s"Showdrez TV • ${channel.name}",
-        description =
+        description = tres(
           "Assista ao vivo às partidas de xadrez do Showdrez Play.",
+          "Watch live chess games on Showdrez Play.",
+          "Mira en vivo las partidas de ajedrez de Showdrez Play."
+        ),
         url =
           routeUrl(if channel == Tv.Channel.Best then routes.Tv.index else routes.Tv.onChannel(channel.key))
       )
@@ -122,7 +125,8 @@ final class TvUi(helpers: lila.ui.Helpers)(
                     .get(c)
                     .fold[Frag](raw(" - ")): p =>
                       frag(
-                        p.user.title.fold[Frag](p.user.name)(t => frag(lila.core.TituloBr.sigla(t), nbsp, p.user.name)),
+                        p.user.title
+                          .fold[Frag](p.user.name)(t => frag(lila.core.TituloBr.sigla(t), nbsp, p.user.name)),
                         ratingTag(
                           " ",
                           p.rating

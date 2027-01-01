@@ -190,7 +190,7 @@ final class OpeningUi(helpers: Helpers, bits: OpeningBits, wiki: WikiUi):
       if fold then details(content) else content
     }
 
-  private def exampleGames(page: OpeningPage) =
+  private def exampleGames(page: OpeningPage)(using Translate) =
     div(cls := "opening__games")(page.exploredOption.so(_.games).map { game =>
       div(
         cls := "opening__games__game lpv lpv--todo lpv--moves-bottom is2d",

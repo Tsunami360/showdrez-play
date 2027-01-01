@@ -63,17 +63,35 @@ final class LoginToken(
           import Mailer.html.*
           sendEmail(user, email)(
             List(
-              "Digite este código para entrar na sua conta do Showdrez:",
+              lila.core.i18n.tresEm(summon[Lang])(
+                "Digite este código para entrar na sua conta do Showdrez:",
+                "Enter this code to log in to your Showdrez account:",
+                "Escribe este código para entrar en tu cuenta de Showdrez:"
+              ),
               "",
               code,
               "",
-              "O código vale por 5 minutos. Se você não pediu, ignore este e-mail."
+              lila.core.i18n.tresEm(summon[Lang])(
+                "O código vale por 5 minutos. Se você não pediu, ignore este e-mail.",
+                "The code is valid for 5 minutes. If you didn't request it, ignore this email.",
+                "El código vale por 5 minutos. Si no lo pediste, ignora este correo."
+              )
             ),
             emailMessage(
-              p("Digite este código para entrar na sua conta do Showdrez:"),
+              p(
+                lila.core.i18n.tresEm(summon[Lang])(
+                  "Digite este código para entrar na sua conta do Showdrez:",
+                  "Enter this code to log in to your Showdrez account:",
+                  "Escribe este código para entrar en tu cuenta de Showdrez:"
+                )
+              ),
               loginCode(metaName("Log in code"), code),
               p(
-                "O código vale por 5 minutos. Se você não pediu, ignore este e-mail."
+                lila.core.i18n.tresEm(summon[Lang])(
+                  "O código vale por 5 minutos. Se você não pediu, ignore este e-mail.",
+                  "The code is valid for 5 minutes. If you didn't request it, ignore this email.",
+                  "El código vale por 5 minutos. Si no lo pediste, ignora este correo."
+                )
               ),
               serviceNote
             )

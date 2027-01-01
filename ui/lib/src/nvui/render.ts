@@ -6,6 +6,8 @@ import { h, type VNode, type VNodeChildren } from 'snabbdom';
 import { plyToTurn, sanToWords, transRole } from '@/game';
 import type { CrazyPocket, NodeCrazy, TreeComment, TreeNode, TreePath } from '@/tree/types';
 
+import { comentarioNaTela } from '../comentarios';
+import { tres } from '../tres';
 import type { MoveStyle, PieceStyle, PositionStyle, PrefixStyle, BoardStyle } from './setting';
 
 export const renderPieceStyle = (ch: string, pieceStyle: PieceStyle): string =>
@@ -283,9 +285,10 @@ const keysWithPiece = (pieces: Pieces, role?: Role, color?: Color, pov?: Color):
 
 const augmentLichessComment = (comment: TreeComment, style: MoveStyle): string =>
   comment.by === 'lichess'
-    ? comment.text.replace(
-        /([^\s]+) (?:was best|era melhor)\./,
-        (_, san) => `O melhor lance era ${renderSan(san, undefined, style)}`,
+    ? comentarioNaTela(comment.text).replace(
+        /([^\s]+) (?:was best|era mejor|era melhor)\./,
+        (_, san) =>
+          `${tres('O melhor lance era', 'Best move was', 'La mejor jugada era')} ${renderSan(san, undefined, style)}`,
       )
     : comment.text;
 

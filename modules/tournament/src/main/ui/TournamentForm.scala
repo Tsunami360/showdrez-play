@@ -68,7 +68,7 @@ final class TournamentForm(val helpers: Helpers, showUi: TournamentShow)(
       .js(Esm("bits.tourForm")):
         main(cls := "page-small")(
           div(cls := "tour__form box box-pad")(
-            h1(cls := "box__top")("Editar ", tour.name()),
+            h1(cls := "box__top")(tres("Editar ", "Edit ", "Editar "), tour.name()),
             postForm(cls := "form3", action := routes.Tournament.update(tour.id))(
               setupEdit(tour, form, myTeams),
               form3.actions(
@@ -228,8 +228,7 @@ final class TournamentForm(val helpers: Helpers, showUi: TournamentShow)(
         form3.group(
           form("id"),
           raw("ID do torneio (no endereço)"),
-          help =
-            raw("ID único de 8 letras; não pode ser alterado depois que o torneio é criado.").some,
+          help = raw("ID único de 8 letras; não pode ser alterado depois que o torneio é criado.").some,
           half = true
         )(f => form3.input(f)(tour.isDefined.option(readonly := true)))
       ),

@@ -41,8 +41,12 @@ final class PracticeUi(helpers: Helpers)(
       .css("bits.practice.index")
       .i18n(_.practice)
       .graph(
-        title = "Pratique xadrez",
-        description = "Domine as posições mais comuns do xadrez.",
+        title = tres("Pratique xadrez", "Practice your chess", "Practica ajedrez"),
+        description = tres(
+          "Domine as posições mais comuns do xadrez.",
+          "Master the most common chess positions.",
+          "Domina las posiciones más comunes del ajedrez."
+        ),
         url = routeUrl(routes.Practice.index)
       ):
         main(cls := "page-menu force-ltr")(

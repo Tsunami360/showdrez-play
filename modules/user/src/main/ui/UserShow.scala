@@ -140,7 +140,16 @@ final class UserShow(helpers: Helpers, bits: UserBits):
     val nbGames = user.count.game
     val desde = lila.ui.CartaoPt.data(user.createdAt)
     val currentRating = user.perfs.bestRatedPerf.so: p =>
-      s" Rating atual (${p.key.perfTrans}): ${p.perf.intRating}."
-    s"Perfil de $name no Showdrez Play: ${lila.ui.CartaoPt.quantos(nbGames, "partida", "partidas")} desde $desde.$currentRating"
+      tres(
+        s" Rating atual (${p.key.perfTrans}): ${p.perf.intRating}.",
+        s" Current ${p.key.perfTrans} rating: ${p.perf.intRating}.",
+        s" Rating actual (${p.key.perfTrans}): ${p.perf.intRating}."
+      )
+    val partidas = lila.ui.CartaoPt.partidas(nbGames)
+    tres(
+      s"Perfil de $name no Showdrez Play: $partidas desde $desde.$currentRating",
+      s"$name on Showdrez Play: $partidas since $desde.$currentRating",
+      s"Perfil de $name en Showdrez Play: $partidas desde el $desde.$currentRating"
+    )
 
   val dataUsername = attr("data-username")

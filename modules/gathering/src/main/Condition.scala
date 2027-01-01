@@ -36,7 +36,12 @@ object Condition:
   case class Titled(public: Boolean = false) extends Condition:
     def name(pt: PerfType)(using Translate) = name
     def name(using Translate) =
-      if public then "Contas tituladas públicas"
+      if public then
+        lila.core.i18n.tres(
+          "Contas tituladas públicas",
+          "Public titled accounts",
+          "Cuentas tituladas públicas"
+        )
       else trans.arena.onlyTitled.txt()
     def apply(using me: Me, getPublicTitle: PublicTitleOf)(using Executor) =
       if !me.title.exists(_.isFederation) then fuccess(Refused(name(using _)))
@@ -48,8 +53,18 @@ object Condition:
 
   case class Bots(allowed: Boolean) extends Condition with FlatCond:
     def name(pt: PerfType)(using Translate) =
-      if allowed then "Contas de bots são permitidas"
-      else "Contas de bots não são permitidas"
+      if allowed then
+        lila.core.i18n.tres(
+          "Contas de bots são permitidas",
+          "Bot players are allowed",
+          "Se permiten cuentas de bots"
+        )
+      else
+        lila.core.i18n.tres(
+          "Contas de bots não são permitidas",
+          "Bot players are not allowed",
+          "No se permiten cuentas de bots"
+        )
     def apply(pt: PerfType)(using me: Me, perf: Perf) =
       if me.isBot && !allowed then Refused(name(pt)(using _)) else Accepted
 
@@ -68,17 +83,29 @@ object Condition:
   case class AccountAge(days: Days) extends Condition:
     def name(perf: PerfType)(using Translate): String =
       val d = days.value
-      if d < 30 then s"Conta criada há pelo menos ${lila.ui.CartaoPt.quantos(d, "dia", "dias")}"
-      else if d < 365 then s"Conta criada há pelo menos ${lila.ui.CartaoPt.quantos(d / 30, "mês", "meses")}"
-      else s"Conta criada há pelo menos ${lila.ui.CartaoPt.quantos(d / 365, "ano", "anos")}"
+      val idade =
+        if d < 30 then lila.ui.CartaoPt.dias(d)
+        else if d < 365 then lila.ui.CartaoPt.meses(d / 30)
+        else lila.ui.CartaoPt.anos(d / 365)
+      lila.core.i18n.tres(
+        s"Conta criada há pelo menos $idade",
+        s"Account at least $idade old",
+        s"Cuenta creada hace al menos $idade"
+      )
     def apply(using getAge: GetAge)(using Me, Executor): Fu[Verdict] =
       if summon[Me].title.isDefined then fuccess(Accepted)
       else
         getAge(summon[Me]).map:
           case age if age.value >= days.value => Accepted
-          case age => 
-            val faltam = lila.ui.CartaoPt.quantos(days.value - age.value, "dia", "dias")
-            Refused(_ => s"Sua conta é muito nova para este torneio (diferença: $faltam).")
+          case age =>
+            Refused: t =>
+              given Translate = t
+              val faltam = lila.ui.CartaoPt.dias(days.value - age.value)
+              lila.core.i18n.tres(
+                s"Sua conta é muito nova para este torneio (diferença: $faltam).",
+                s"Your account is too young for this tournament, by $faltam.",
+                s"Tu cuenta es muy nueva para este torneo (diferencia: $faltam)."
+              )
 
   abstract trait RatingCondition:
     val rating: IntRating
@@ -143,9 +170,16 @@ object Condition:
     def apply(pt: PerfType)(using me: Me, perf: Perf): Condition.Verdict =
       if segments.contains(me.userId.value) then Accepted
       else if allowAnyTitledUser && me.title.isDefined then Accepted
-      else Refused(_ => "Seu nome não está na lista de participantes deste torneio.")
+      else
+        Refused: t =>
+          lila.core.i18n.tres(
+            "Seu nome não está na lista de participantes deste torneio.",
+            "Your name is not in the tournament line-up.",
+            "Tu nombre no está en la lista de participantes de este torneo."
+          )(using t)
     def userIds: Set[UserId] = UserId.from(segments - titled)
-    def name(pt: PerfType)(using Translate) = "Lista fixa de participantes"
+    def name(pt: PerfType)(using Translate) =
+      lila.core.i18n.tres("Lista fixa de participantes", "Fixed line-up", "Lista fija de participantes")
     def allows(u: LightUser): Boolean =
       userIds.contains(u.id) || (allowAnyTitledUser && u.title.isDefined)
 

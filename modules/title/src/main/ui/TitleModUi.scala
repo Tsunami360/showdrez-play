@@ -9,7 +9,7 @@ final class TitleModUi(helpers: Helpers)(ui: TitleUi)(using NetDomain):
   import helpers.{ *, given }
 
   // showdrez-play: o pedido é de título ou de selo de treinador
-  private def pedido(r: TitleRequest): Frag =
+  private def pedido(r: TitleRequest)(using Translate): Frag =
     r.data.selo.fold[Frag](frag(r.data.title.map(userTitleTag)))(s => frag(userSeloTag(s), " ", s.nome))
 
   def queue(reqs: List[TitleRequest], treinadores: List[TitleRequest])(using ctx: Context): Frag =

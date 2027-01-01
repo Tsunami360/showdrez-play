@@ -22,6 +22,7 @@ import {
 } from '@/view';
 import { userLink } from '@/view/userLink';
 
+import { tres } from '../tres';
 import type { ChatCtrl } from './chatCtrl';
 import type { Line, PositionRef } from './interfaces';
 import { lineAction as modLineAction, flagReport } from './moderation';
@@ -125,7 +126,7 @@ function renderInput(ctrl: ChatCtrl): MaybeVNode {
           enterkeyhint: 'send',
           maxlength: 140,
           disabled: ctrl.vm.timeout || !ctrl.vm.writeable,
-          'aria-label': 'Mensagem do chat',
+          'aria-label': tres('Mensagem do chat', 'Chat input', 'Mensaje del chat'),
           hook: onInsert<HTMLInputElement>(el => setupHooks(ctrl, el)),
         });
 
@@ -298,14 +299,18 @@ const actionIcons = (ctrl: ChatCtrl, line: Line): Array<VNode | null> => {
   if (ctrl.canPostArbitraryText() && !ctrl.data.resourceId.startsWith('game'))
     icons.push(
       snabH('action.reply', {
-        attrs: { 'data-icon': licon.Back, title: 'Responder' },
+        attrs: { 'data-icon': licon.Back, title: tres('Responder', 'Reply', 'Responder') },
       }),
     );
   icons.push(
     ctrl.moderation
       ? modLineAction()
       : snabH('action.flag', {
-          attrs: { 'data-icon': licon.CautionTriangle, title: 'Denunciar', 'data-text': line.t },
+          attrs: {
+            'data-icon': licon.CautionTriangle,
+            title: tres('Denunciar', 'Report', 'Denunciar'),
+            'data-text': line.t,
+          },
         }),
   );
   return icons;

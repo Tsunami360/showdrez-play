@@ -2,7 +2,9 @@ import { capitalize } from 'lib/game';
 import perfIcons from 'lib/game/perfIcons';
 import { displayLocale, numberFormat } from 'lib/i18n';
 import { licon, type LiconValue } from 'lib/licon';
+import { tres } from 'lib/tres';
 import { bind, dataIcon, type MaybeVNode, type LooseVNodes, type VNode, hl, onInsert, icon } from 'lib/view';
+import { displayTitle } from 'lib/view/userLink';
 
 import type AnalyseCtrl from '../ctrl';
 import { view as renderConfig } from './explorerConfig';
@@ -19,7 +21,6 @@ import {
   type ExplorerGameRef,
 } from './interfaces';
 import { showTablebase } from './tablebaseView';
-import { displayTitle } from 'lib/view/userLink';
 
 function resultBar(move: OpeningMoveStats): VNode {
   const sum = move.white + move.draws + move.black;
@@ -155,7 +156,11 @@ function showGameTable(ctrl: AnalyseCtrl, fen: FEN, title: string, games: Openin
                   [game.white, game.black].map(p =>
                     hl('div', [
                       p.title
-                        ? hl('span.utitle', { attrs: { 'data-bot': p.title === 'BOT' } }, displayTitle(p.title) + '\xa0')
+                        ? hl(
+                            'span.utitle',
+                            { attrs: { 'data-bot': p.title === 'BOT' } },
+                            displayTitle(p.title) + '\xa0',
+                          )
                         : null,
                       p.name,
                     ]),
@@ -321,8 +326,16 @@ const explorerTitle = (ctrl: AnalyseCtrl) => {
   const configOpened = config.data.open();
   const playerName = config.data.playerName.value();
   const masterDbExplanation = i18n.site.masterDbExplanation(2200, '1952', '2026-01');
-  const broadcastsDbExplanation = 'Partidas presenciais de transmissões (experimental)';
-  const onlineDbExplanation = 'Partidas valendo rating jogadas online, de uma base pública';
+  const broadcastsDbExplanation = tres(
+    'Partidas presenciais de transmissões (experimental)',
+    'OTB games from broadcasts (experimental)',
+    'Partidas presenciales de transmisiones (experimental)',
+  );
+  const onlineDbExplanation = tres(
+    'Partidas valendo rating jogadas online, de uma base pública',
+    'Rated games played online, from a public database',
+    'Partidas por puntos jugadas en línea, de una base pública',
+  );
   const db = explorer.db();
   const data = explorer.current();
   const queuePosition = data && isOpening(data) && data.queuePosition;

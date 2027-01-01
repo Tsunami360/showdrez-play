@@ -153,6 +153,12 @@ object LangList extends lila.core.i18n.LangList:
     .map: (l, name) =>
       l.code -> name
     .toList
+    // showdrez-play: no alto do seletor, os idiomas em que os nossos textos existem
+    .sortBy((code, _) =>
+      List("pt-BR", "en-US", "es-ES").indexOf(code) match
+        case -1 => 3
+        case i => i
+    )
 
   lazy val allLanguagesForm = new LangForm:
     val choices = languageChoices

@@ -5,12 +5,14 @@ import reactivemongo.api.bson.*
 
 import lila.core.{ LightUser, SeloTreinador }
 import lila.core.config.BaseUrl
+import lila.core.i18n.{ Translate, Translator, tres }
 import lila.core.id.TitleRequestId
 import lila.core.msg.SystemMsg
 import lila.core.perm.Granter
 import lila.core.user.{ PublicTitle, RealName, UserApi }
 import lila.db.dsl.{ *, given }
 import lila.memo.{ CacheApi, PicfitApi }
+import lila.ui.SeloNaTela.nomeNaTela
 
 final class TitleApi(
     coll: Coll,
@@ -18,7 +20,7 @@ final class TitleApi(
     cacheApi: CacheApi,
     baseUrl: BaseUrl,
     userApi: UserApi
-)(using Executor):
+)(using Executor)(using translator: Translator):
 
   import TitleRequest.*
 
@@ -99,8 +101,8 @@ final class TitleApi(
     val newReq = req.pushStatus(data.status)
     newReq.status match
       case Status.feedback(feedback) => sendFeedback(req, feedback)
-      case Status.approved => req.data.selo.foreach(avisaSelo(req.userId, _, aprovado = true))
-      case Status.rejected => req.data.selo.foreach(avisaSelo(req.userId, _, aprovado = false))
+      case Status.approved => req.data.selo.so(avisaSelo(req.userId, _, aprovado = true))
+      case Status.rejected => req.data.selo.so(avisaSelo(req.userId, _, aprovado = false))
       case _ =>
     for
       _ <- coll.update.one(bid(req.id), newReq)
@@ -171,36 +173,67 @@ final class TitleApi(
 
     def realName(user: LightUser): Fu[Option[RealName]] = get(user).dmap(_._1F)
 
-  private def avisaSelo(to: UserId, selo: SeloTreinador, aprovado: Boolean): Unit =
-    val pm =
-      if aprovado then s"""
-Seu selo de treinador ${selo.sigla} (${selo.nome}) foi confirmado pela administração do Showdrez Play.
+  // showdrez-play: mensagens no idioma de quem pediu
+  private def comIdioma(to: UserId)(pm: Translate ?=> String): Funit =
+    userApi
+      .langOf(to)
+      .map: lang =>
+        given Translate =
+          translator.to(lang.flatMap(l => play.api.i18n.Lang.get(l.value)) | lila.core.i18n.ptBrLang)
+        lila.common.Bus.pub(SystemMsg.mustRead(to, pm))
+
+  private def avisaSelo(to: UserId, selo: SeloTreinador, aprovado: Boolean): Funit = comIdioma(to):
+    val nome = s"${selo.sigla} (${selo.nomeNaTela})"
+    val texto =
+      if aprovado then
+        tres(
+          s"""Seu selo de treinador $nome foi confirmado pela administração do Showdrez Play.
 Ele já aparece ao lado do seu nome.
-As fotos enviadas foram apagadas.
-
-$baseUrl/account/coach
-"""
+As fotos enviadas foram apagadas.""",
+          s"""Your coach badge $nome has been confirmed by the Showdrez Play team.
+It already appears next to your name.
+The photos you sent have been deleted.""",
+          s"""Tu insignia de entrenador $nome fue confirmada por la administración de Showdrez Play.
+Ya aparece junto a tu nombre.
+Las fotos enviadas fueron borradas."""
+        )
       else
-        s"""
-Seu pedido do selo de treinador ${selo.sigla} (${selo.nome}) não foi aprovado pela administração do Showdrez Play.
-As fotos enviadas foram apagadas.
+        tres(
+          s"""Seu pedido do selo de treinador $nome não foi aprovado pela administração do Showdrez Play.
+As fotos enviadas foram apagadas.""",
+          s"""Your request for the coach badge $nome was not approved by the Showdrez Play team.
+The photos you sent have been deleted.""",
+          s"""Tu solicitud de la insignia de entrenador $nome no fue aprobada por la administración de Showdrez Play.
+Las fotos enviadas fueron borradas."""
+        )
+    s"""
+$texto
 
 $baseUrl/account/coach
 """
-    lila.common.Bus.pub(SystemMsg.mustRead(to, pm))
 
-  private def sendFeedback(req: TitleRequest, feedback: String): Unit =
-    val pm = s"""
-Seu pedido de ${
-        if req.deTreinador then "selo de treinador" else "título"
-      } foi analisado pela administração do Showdrez Play.
-Este é o retorno:
+  private def sendFeedback(req: TitleRequest, feedback: String): Funit = comIdioma(req.userId):
+    val texto =
+      if req.deTreinador then
+        tres(
+          "Seu pedido de selo de treinador foi analisado pela administração do Showdrez Play.",
+          "Your coach badge request has been reviewed by the Showdrez Play team.",
+          "Tu solicitud de insignia de entrenador fue revisada por la administración de Showdrez Play."
+        )
+      else
+        tres(
+          "Seu pedido de título foi analisado pela administração do Showdrez Play.",
+          "Your title request has been reviewed by the Showdrez Play team.",
+          "Tu solicitud de título fue revisada por la administración de Showdrez Play."
+        )
+    s"""
+$texto
+${tres("Este é o retorno:", "Here is the feedback:", "Esta es la respuesta:")}
 
 $feedback
 
 $baseUrl/${if req.deTreinador then "account/coach" else "verify-title"}
 """
-    lila.common.Bus.pub(SystemMsg.mustRead(req.userId, pm))
 
   object image:
     private val tags = Set("idDocument", "diploma")

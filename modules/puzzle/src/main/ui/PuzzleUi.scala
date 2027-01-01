@@ -54,7 +54,13 @@ final class PuzzleUi(helpers: Helpers, val bits: PuzzleBits)(
           image = routeUrl(routes.Export.puzzleThumbnail(puzzle.id)).some,
           title =
             if isStreak then "Puzzle Streak"
-            else s"Problema de xadrez #${puzzle.id} • ${puzzle.color.fold("Brancas", "Pretas")} jogam",
+            else
+              tres(
+                s"Problema de xadrez #${puzzle.id} • ${puzzle.color.fold("Brancas", "Pretas")} jogam",
+                s"Chess puzzle #${puzzle.id} • ${puzzle.color.name.capitalize} to play",
+                s"Problema de ajedrez #${puzzle.id} • Juegan ${puzzle.color.fold("blancas", "negras")}"
+              )
+          ,
           url = routeUrl(routes.Puzzle.show(puzzle.id.value)),
           description =
             if isStreak then trans.puzzle.streakDescription.txt()
@@ -63,7 +69,11 @@ final class PuzzleUi(helpers: Helpers, val bits: PuzzleBits)(
                 trans.puzzle.findTheBestMoveForWhite.txt(),
                 trans.puzzle.findTheBestMoveForBlack.txt()
               )
-              s"$findMove Problema já jogado ${lila.ui.CartaoPt.quantos(puzzle.plays, "vez", "vezes")}." // showdrez-play
+              tres(
+                s"$findMove Problema já jogado ${lila.ui.CartaoPt.quantos(puzzle.plays, "vez", "vezes")}.",
+                s"$findMove Puzzle played ${lila.ui.CartaoPt.quantos(puzzle.plays, "time", "times")}.",
+                s"$findMove Problema jugado ${lila.ui.CartaoPt.quantos(puzzle.plays, "vez", "veces")}."
+              ) // showdrez-play
         )
       )
       .hrefLangs(langPath)

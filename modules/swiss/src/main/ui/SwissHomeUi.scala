@@ -14,7 +14,11 @@ final class SwissHomeUi(helpers: Helpers):
         OpenGraph(
           url = routeUrl(routes.Swiss.home),
           title = trans.swiss.swissTournaments.txt(),
-          description = "Torneios no sistema suíço: todos jogam todas as rodadas, sem eliminação. Xadrez online grátis.",
+          description = tres(
+            "Torneios no sistema suíço: todos jogam todas as rodadas, sem eliminação. Xadrez online grátis.",
+            "Swiss tournaments: everyone plays every round, no elimination. Free online chess.",
+            "Torneos por sistema suizo: todos juegan todas las rondas, sin eliminación. Ajedrez en línea gratis."
+          ),
           image = assetFullUrl(lila.ui.CartaoPt.imagemListaSuico).some,
           imagemLarga = true
         )

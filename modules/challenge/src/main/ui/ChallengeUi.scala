@@ -23,9 +23,13 @@ final class ChallengeUi(helpers: Helpers):
     Page(title)
       .graph(
         OpenGraph(
-          title = "Desafio no Showdrez Play",
+          title = tres("Desafio no Showdrez Play", "Challenge on Showdrez Play", "Desafío en Showdrez Play"),
           url = routeUrl(routes.Round.watcher(c.gameId, Color.white)),
-          description = s"Você foi desafiado para uma partida de xadrez (${ritmoDoDesafio(c)}). Toque para aceitar.",
+          description = tres(
+            s"Você foi desafiado para uma partida de xadrez (${ritmoDoDesafio(c)}). Toque para aceitar.",
+            s"You have been challenged to a chess game (${ritmoDoDesafio(c)}). Tap to accept.",
+            s"Te desafiaron a una partida de ajedrez (${ritmoDoDesafio(c)}). Toca para aceptar."
+          ),
           image = assetFullUrl(CartaoPt.imagemDuelo).some,
           imagemLarga = true
         )
@@ -43,7 +47,7 @@ final class ChallengeUi(helpers: Helpers):
       )
       .css("challenge.page")
 
-  private def ritmoDoDesafio(c: Challenge) =
+  private def ritmoDoDesafio(c: Challenge)(using Translate) =
     val speed = c.clock.map(_.config).fold(CartaoPt.ritmo(chess.Speed.Correspondence)) { clock =>
       s"${CartaoPt.ritmo(chess.Speed(clock))} ${clock.show}"
     }
@@ -57,10 +61,12 @@ final class ChallengeUi(helpers: Helpers):
     val challenger = c.challengerUser.fold(trans.site.anonymous.txt()): reg =>
       s"${titleNameOrId(reg.id)}${ctx.pref.showRatings.so(s" (${reg.rating.show})")}"
     val players =
-      if c.isOpen then "Desafio aberto"
+      if c.isOpen then tres("Desafio aberto", "Open challenge", "Desafío abierto")
       else
-        c.destUser.fold(s"Desafio de $challenger"): dest =>
-          s"$challenger desafia ${titleNameOrId(dest.id)}${ctx.pref.showRatings.so(s" (${dest.rating.show})")}"
+        c.destUser.fold(
+          tres(s"Desafio de $challenger", s"Challenge from $challenger", s"Desafío de $challenger")
+        ): dest =>
+          s"$challenger ${tres("desafia", "challenges", "desafía a")} ${titleNameOrId(dest.id)}${ctx.pref.showRatings.so(s" (${dest.rating.show})")}"
     s"$players • $speed$variant, ${CartaoPt.modalidade(c.rated)}"
 
   private def details(c: Challenge, requestedColor: Option[Color])(using ctx: Context) =
@@ -129,7 +135,8 @@ final class ChallengeUi(helpers: Helpers):
           case Status.Created | Status.Offline =>
             div(id := "ping-challenge")(
               h1(cls := "box__top")(
-                if c.isOpen then c.name | "Desafio aberto" else trans.challenge.challengeToPlay.txt()
+                if c.isOpen then c.name | tres("Desafio aberto", "Open challenge", "Desafío abierto")
+                else trans.challenge.challengeToPlay.txt()
               ),
               details(c, color),
               c.destUserId
@@ -247,7 +254,7 @@ final class ChallengeUi(helpers: Helpers):
             frag(
               boxTop:
                 h1:
-                  if c.isOpen then c.name | "Desafio aberto"
+                  if c.isOpen then c.name | tres("Desafio aberto", "Open challenge", "Desafío abierto")
                   else
                     user.fold[Frag]("Anonymous"): u =>
                       frag(

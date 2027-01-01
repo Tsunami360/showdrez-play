@@ -58,7 +58,11 @@ final class StudyUi(helpers: Helpers)(endpoints: AnalyseEndpoints):
         OpenGraph(
           title = s.name.value,
           url = routeUrl(routes.Study.show(s.id)),
-          description = s"Estudo de xadrez de ${titleNameOrId(s.ownerId)}",
+          description = tres(
+            s"Estudo de xadrez de ${titleNameOrId(s.ownerId)}",
+            s"A chess study by ${titleNameOrId(s.ownerId)}",
+            s"Estudio de ajedrez de ${titleNameOrId(s.ownerId)}"
+          ),
           image = fenThumbnailUrl(
             chapter.root.fen.opening,
             chapter.setup.orientation.some,

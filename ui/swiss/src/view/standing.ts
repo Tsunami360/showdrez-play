@@ -1,6 +1,7 @@
 import { h, type VNode } from 'snabbdom';
 
 import { licon } from 'lib/licon';
+import { tres } from 'lib/tres';
 import { bind, icon, type MaybeVNodes, onInsert } from 'lib/view';
 
 import type SwissCtrl from '../ctrl';
@@ -20,7 +21,7 @@ function playerTr(ctrl: SwissCtrl, player: Player) {
       h(
         'td.rank',
         player.absent && ctrl.data.status !== 'finished'
-          ? icon(licon.Pause)({ title: 'Ausente' })
+          ? icon(licon.Pause)({ title: tres('Ausente', 'Absent', 'Ausente') })
           : player.rank,
       ),
       h('td.player', renderPlayer(player, false, ctrl.opts.showRatings)),
@@ -31,11 +32,11 @@ function playerTr(ctrl: SwissCtrl, player: Player) {
           player.sheet
             .map(p =>
               p === 'absent'
-                ? h(p, title('Ausente'), '-')
+                ? h(p, title(tres('Ausente', 'Absent', 'Ausente')), '-')
                 : p === 'bye'
-                  ? h(p, title('Folga (bye)'), '1')
+                  ? h(p, title(tres('Folga (bye)', 'Bye', 'Descanso (bye)')), '1')
                   : p === 'late'
-                    ? h(p, title('Entrou atrasado'), '½')
+                    ? h(p, title(tres('Entrou atrasado', 'Late', 'Entró tarde')), '½')
                     : h(
                         'a.glpt.' + (p.o ? 'ongoing' : p.w ? 'win' : p.w === false ? 'loss' : 'draw'),
                         {
@@ -48,8 +49,8 @@ function playerTr(ctrl: SwissCtrl, player: Player) {
             .concat([...Array(Math.max(0, ctrl.data.nbRounds - player.sheet.length))].map(_ => h('r'))),
         ),
       ),
-      h('td.points', title('Pontos'), player.points),
-      h('td.tieBreak', title('Desempate'), player.tieBreak),
+      h('td.points', title(tres('Pontos', 'Points', 'Puntos')), player.points),
+      h('td.tieBreak', title(tres('Desempate', 'Tie Break', 'Desempate')), player.tieBreak),
     ],
   );
 }

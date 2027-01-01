@@ -85,7 +85,11 @@ object tournaments:
   def page(t: lila.team.Team, tours: TeamInfo.PastAndNext)(using Context) =
     Page(s"${t.name} • ${trans.site.tournaments.txt()}")
       .graph(
-        title = s"Torneios da equipe ${t.name}",
+        title = tres(
+          s"Torneios da equipe ${t.name}",
+          s"${t.name} team tournaments",
+          s"Torneos del equipo ${t.name}"
+        ),
         url = routeUrl(routes.Team.tournaments(t.id)),
         description = shorten(t.description.unlink, 152)
       )

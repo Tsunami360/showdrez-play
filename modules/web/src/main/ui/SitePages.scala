@@ -22,11 +22,15 @@ final class SitePages(helpers: Helpers):
     // de alterações, obrigado, webmasters, banco de dados, API, "está com atraso?" e anúncios
     // (textos do Lichess ou serviços que não temos). O código-fonte aponta para o nosso GitHub.
     lila.ui.bits.pageMenuSubnav(
-      a(activeCls("about"), href := "/about")("Sobre o Showdrez Play"),
+      a(activeCls("about"), href := "/about")(
+        tres("Sobre o Showdrez Play", "About Showdrez Play", "Acerca de Showdrez Play")
+      ),
       a(activeCls("contact"), href := "/contact")(trans.contact.contact()),
       a(activeCls("tos"), href := routes.Cms.tos)(trans.site.termsOfService()),
       a(activeCls("privacy"), href := "/privacy")(trans.site.privacy()),
-      a(cls := "medicao-sair", href := "/privacy#nao-medir")("Não quero ser medido"),
+      a(cls := "medicao-sair", href := "/privacy#nao-medir")(
+        tres("Não quero ser medido", "Opt out of analytics", "No quiero que me midan")
+      ),
       a(activeCls("fair-play"), href := "/page/fair-play")("Fair play"),
       a(activeCls("title"), href := routes.TitleVerify.index)(trans.site.titleVerification()),
       sep,

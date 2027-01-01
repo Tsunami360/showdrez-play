@@ -14,14 +14,22 @@ final class CategUi(helpers: Helpers, bits: ForumBits):
       .css("bits.forum")
       .csp(_.withInlineIconFont)
       .graph(
-        title = "Fórum da comunidade Showdrez", // showdrez-play
+        title = tres(
+          "Fórum da comunidade Showdrez",
+          "Showdrez community forum",
+          "Foro de la comunidad Showdrez"
+        ), // showdrez-play
         url = routeUrl(routes.ForumCateg.index),
-        description = "Conversas sobre xadrez na comunidade do Showdrez" // showdrez-play
+        description = tres(
+          "Conversas sobre xadrez na comunidade do Showdrez",
+          "Chess discussions in the Showdrez community",
+          "Conversaciones sobre ajedrez en la comunidad de Showdrez"
+        ) // showdrez-play
       ):
         val (teamCategs, globalCategs) = categs.partition(_.categ.isTeam)
         main(cls := "forum index box")(
           boxTop(
-            h1(dataIcon := Icon.BubbleConvo, cls := "text")("Fórum"), // showdrez-play
+            h1(dataIcon := Icon.BubbleConvo, cls := "text")(tres("Fórum", "Forum", "Foro")), // showdrez-play
             bits.searchForm()
           ),
           showCategs(globalCategs),
@@ -68,7 +76,7 @@ final class CategUi(helpers: Helpers, bits: ForumBits):
       .csp(_.withInlineIconFont)
       .js(infiniteScrollEsmInit)
       .graph(
-        title = s"Fórum: ${categ.name}",
+        title = tres(s"Fórum: ${categ.name}", s"Forum: ${categ.name}", s"Foro: ${categ.name}"),
         url = routeUrl(routes.ForumCateg.show(categ.id)),
         description = categ.desc
       ):

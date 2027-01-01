@@ -22,6 +22,8 @@ final private class SimulSocket(
       .find(simulId)
       .foreach:
         _.foreach: simul =>
+          given play.api.i18n.Lang =
+            lila.core.i18n.ptBrLang // showdrez-play: ver reload em ui/simul/src/ctrl.ts
           jsonView(simul, simul.conditions.accepted).foreach: obj =>
             rooms.tell(simulId.into(RoomId), NotifyVersion("reload", obj))
 

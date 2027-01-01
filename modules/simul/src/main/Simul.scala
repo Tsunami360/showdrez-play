@@ -36,6 +36,8 @@ case class Simul(
     conditions: SimulCondition.All
 ) extends lila.core.simul.Simul:
   def fullName = s"Simultânea $name"
+  def nomeNaTela(using lila.core.i18n.Translate) =
+    lila.core.i18n.tres(fullName, s"$name simul", s"Simultánea $name")
 
   def isCreated = !isStarted
 

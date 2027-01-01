@@ -83,8 +83,12 @@ final class AccountUi(helpers: Helpers):
           a(activeCls("username"), href := routes.Account.username)(
             trans.site.changeUsername()
           ),
-          a(activeCls("cne"), href := "/account/cne")("Verificar minha CNE"), // showdrez-play
-          a(activeCls("treinador"), href := "/account/coach")("Sou treinador"), // showdrez-play
+          a(activeCls("cne"), href := "/account/cne")(
+            tres("Verificar minha CNE", "Verify my CNE", "Verificar mi CNE")
+          ), // showdrez-play
+          a(activeCls("treinador"), href := "/account/coach")(
+            tres("Sou treinador", "I am a coach", "Soy entrenador")
+          ), // showdrez-play
           Granter
             .opt(_.Coach)
             .option(

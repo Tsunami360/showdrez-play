@@ -69,3 +69,12 @@ def playAcceptLanguages(req: RequestHeader): Seq[Lang] =
 
 trait JsDump:
   def keysToObject(keys: Seq[I18nKey])(using Translate): play.api.libs.json.JsObject
+
+/* showdrez-play: textos nossos, que não existem nas traduções do lila. As três versões ficam juntas no
+ * código, no lugar em que aparecem: tres("português", "English", "español"). Quem usa outro idioma vê inglês. */
+def tres(pt: String, en: String, es: String)(using t: Translate): String = tresEm(t.lang)(pt, en, es)
+
+def tresEm(lang: Lang)(pt: String, en: String, es: String): String = lang.language match
+  case "pt" => pt
+  case "es" => es
+  case _ => en

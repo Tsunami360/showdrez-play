@@ -15,10 +15,12 @@ trait GameHelper:
 
   val gameLink = a(noFollow)
 
-  def titleGame(g: Game) =
+  def titleGame(g: Game)(using Translate) =
     val speed = CartaoPt.ritmo(chess.Speed(g.clock.map(_.config)))
     val variant = g.variant.exotic.so(s" ${g.variant.name}")
-    CartaoPt.jogador(s"$speed$variant • ${playerText(g.whitePlayer)} x ${playerText(g.blackPlayer)}")
+    CartaoPt.jogador(
+      s"$speed$variant • ${playerText(g.whitePlayer)} ${tres("x", "vs", "vs")} ${playerText(g.blackPlayer)}"
+    )
 
   def shortClockName(clock: Option[Clock.Config])(using t: Translate): Frag =
     clock.fold[Frag](trans.site.unlimited())(shortClockName)

@@ -427,7 +427,7 @@ final class AuthUi(helpers: Helpers):
     form.globalError.map: err =>
       div(cls := "form-group is-invalid auth-global-error")(
         span(cls := "text", dataIcon := Icon.CautionCircle)(
-          transKey(trans.unchecked(err.message), err.args)
+          transKey(trans.unchecked(Avisos(err.message)), err.args)
         )
       )
 

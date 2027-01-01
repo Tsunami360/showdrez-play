@@ -21,7 +21,7 @@ final class CoachUi(helpers: Helpers)(
   import helpers.{ *, given }
   import trans.coach as trc
 
-  def titleName(c: Coach.WithUser) =
+  def titleName(c: Coach.WithUser)(using Translate) =
     frag(c.user.title.map(t => frag(userTitleTag(t), " ")), c.user.realNameOrUsername)
 
   def thumbnailUrl(c: Coach): Url =

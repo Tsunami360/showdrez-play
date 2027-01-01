@@ -1,5 +1,6 @@
 import type { Classes } from 'snabbdom';
 
+import { comentarioNaTela } from 'lib/comentarios';
 import { isSafari } from 'lib/device';
 import { playable } from 'lib/game';
 import { enrichText, innerHTML } from 'lib/richText';
@@ -75,16 +76,22 @@ export class InlineView {
               {
                 class: {
                   inaccuracy: /^(Inaccuracy|Imprecisão)\./.test(comment.text),
-                  mistake: /^(Mistake|Erro|Checkmate is now unavoidable|O xeque-mate agora é inevitável)\./.test(
-                    comment.text,
-                  ),
+                  mistake:
+                    /^(Mistake|Erro|Checkmate is now unavoidable|O xeque-mate agora é inevitável)\./.test(
+                      comment.text,
+                    ),
                   blunder: /^(Blunder|Capivarada)\./.test(comment.text),
                   ...classes,
                 },
               },
               [
                 comments.length > 1 && [hl('span.by', authorText(comment.by)), ' '],
-                hl('span', { hook: innerHTML(comment.text, enrichText) }),
+                hl('span', {
+                  hook: innerHTML(
+                    comment.by === 'lichess' ? comentarioNaTela(comment.text) : comment.text,
+                    enrichText,
+                  ),
+                }),
               ],
             ),
       )

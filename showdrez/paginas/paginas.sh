@@ -11,8 +11,9 @@
 #   chave: tos
 #   titulo: Termos de Uso
 #   ---
-# Cada página é gravada duas vezes, em "pt" e uma cópia em "en" (reserva para
-# navegador em outro idioma), com _id fixo "showdrez-<chave>-<idioma>". É esse _id
+# O português fica em showdrez/paginas/, o inglês em en/ e o espanhol em es/ (mesmo nome de arquivo).
+# Quem usa outro idioma vê o inglês. Termos e Privacidade só existem em português: nos outros idiomas
+# sai o texto em português com um aviso no alto. O _id é fixo, "showdrez-<chave>-<idioma>". É esse _id
 # que torna o script idempotente e que limita o "voltar" ao que ele mesmo criou.
 # Se já existir uma página com a mesma chave e idioma criada por outro caminho
 # (painel /cms), o script para sem gravar nada.
@@ -27,8 +28,12 @@ COMPOSE_DIR=${COMPOSE_DIR:-.}
 JS=$(python3 - "$AQUI" "$ACAO" <<'PY'
 import json, pathlib, sys
 pasta, acao = pathlib.Path(sys.argv[1]), sys.argv[2]
-paginas = []
-for f in sorted(pasta.glob("*.md")):
+SO_PT = {"tos", "privacy"}
+AVISO = {
+    "en": "> **The official version of this page is in Portuguese.** It is shown below.",
+    "es": "> **La versión oficial de esta página está en portugués.** Es la que aparece abajo.",
+}
+def ler(f):
     linhas = f.read_text(encoding="utf-8").split("\n")
     if linhas[0].strip() != "---":
         sys.exit(f"{f.name}: falta o cabeçalho ---")
@@ -37,15 +42,25 @@ for f in sorted(pasta.glob("*.md")):
     cab = {k.strip(): v.strip() for k, v in cab.items()}
     if not cab.get("chave") or not cab.get("titulo"):
         sys.exit(f"{f.name}: cabeçalho sem chave ou titulo")
-    paginas.append({"chave": cab["chave"], "titulo": cab["titulo"],
-                    "markdown": "\n".join(linhas[fim + 1:]).strip() + "\n"})
+    return {"chave": cab["chave"], "titulo": cab["titulo"],
+            "markdown": "\n".join(linhas[fim + 1:]).strip() + "\n"}
+paginas = []
+for f in sorted(pasta.glob("*.md")):
+    pt = ler(f)
+    paginas.append({**pt, "lang": "pt"})
+    for lang, aviso in AVISO.items():
+        if pt["chave"] in SO_PT:
+            paginas.append({**pt, "lang": lang, "markdown": f"{aviso}\n\n{pt['markdown']}"})
+        else:
+            outra = ler(pasta / lang / f.name)
+            if outra["chave"] != pt["chave"]:
+                sys.exit(f"{lang}/{f.name}: chave diferente da versão em português")
+            paginas.append({**outra, "lang": lang})
 print(f"const ACAO = {json.dumps(acao)};")
 print(f"const PAGINAS = {json.dumps(paginas, ensure_ascii=False)};")
 print(r"""
-const IDIOMAS = ['pt', 'en'];
 const coll = db.cms_page;
-const alvos = [];
-PAGINAS.forEach(p => IDIOMAS.forEach(lang => alvos.push({ id: `showdrez-${p.chave}-${lang}`, lang, p })));
+const alvos = PAGINAS.map(p => ({ id: `showdrez-${p.chave}-${p.lang}`, lang: p.lang, p }));
 
 if (ACAO === 'voltar') {
   const r = coll.deleteMany({ _id: { $in: alvos.map(a => a.id) } });

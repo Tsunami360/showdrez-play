@@ -70,7 +70,7 @@ final class SwissShowUi(helpers: Helpers, ui: SwissBitsUi, gathering: GatheringU
           )
       )
 
-  private def basePage(s: Swiss, team: LightTeam) =
+  private def basePage(s: Swiss, team: LightTeam)(using Translate) =
     Page(fullName(s, team))
       .css("swiss.show")
       .i18n(_.swiss, _.team)
@@ -78,11 +78,18 @@ final class SwissShowUi(helpers: Helpers, ui: SwissBitsUi, gathering: GatheringU
         OpenGraph(
           title = s"${fullName(s, team)} • ${s.clock.show}${s.variant.exotic.so(s" ${s.variant.name}")}",
           url = routeUrl(routes.Swiss.show(s.id)),
-          description =
-            s"Torneio suíço • ${team.name}, ${lila.ui.CartaoPt.dataHora(s.startsAt)}. " +
-              s"${lila.ui.CartaoPt.quantos(s.settings.nbRounds, "rodada", "rodadas")}. " +
-              s.winnerId.fold(s"${lila.ui.CartaoPt.quantos(s.nbPlayers, "jogador", "jogadores")}."): winnerId =>
+          description = tres(
+            s"Torneio suíço • ${team.name}, ${lila.ui.CartaoPt.dataHora(s.startsAt)}. ",
+            s"Swiss tournament • ${team.name}, ${lila.ui.CartaoPt.dataHora(s.startsAt)}. ",
+            s"Torneo suizo • ${team.name}, ${lila.ui.CartaoPt.dataHora(s.startsAt)}. "
+          ) +
+            s"${lila.ui.CartaoPt.rodadas(s.settings.nbRounds)}. " +
+            s.winnerId.fold(s"${lila.ui.CartaoPt.jogadores(s.nbPlayers)}."): winnerId =>
+              tres(
                 s"Campeão: ${titleNameOrId(winnerId)}.",
+                s"Winner: ${titleNameOrId(winnerId)}.",
+                s"Campeón: ${titleNameOrId(winnerId)}."
+              ),
           image = assetFullUrl(lila.ui.CartaoPt.imagemTorneio(s.speed)).some,
           imagemLarga = true
         )
@@ -90,14 +97,14 @@ final class SwissShowUi(helpers: Helpers, ui: SwissBitsUi, gathering: GatheringU
   def round(s: Swiss, r: SwissRoundNumber, team: LightTeam, pairings: Paginator[SwissPairing])(using
       Context
   ) =
-    Page(s"${fullName(s, team)} • Rodada $r/${s.round}")
+    Page(s"${fullName(s, team)} • ${tres("Rodada", "Round", "Ronda")} $r/${s.round}")
       .css("swiss.show"):
         val pager = pagination(p => routes.Swiss.round(s.id, p).url, r.value, s.round.value, showPost = true)
         main(cls := "box swiss__round")(
           boxTop(
             h1(
               a(href := routes.Swiss.show(s.id))(s.name),
-              s" • Rodada $r/${s.round}"
+              s" • ${tres("Rodada", "Round", "Ronda")} $r/${s.round}"
             )
           ),
           pager(cls := "pagination--top"),
@@ -116,8 +123,8 @@ final class SwissShowUi(helpers: Helpers, ui: SwissBitsUi, gathering: GatheringU
 
   private val separator = " • "
 
-  def side(s: Swiss, verdicts: WithVerdicts, streamers: Frag, chat: Option[Frag], topo: Frag = emptyFrag)(using
-      ctx: Context
+  def side(s: Swiss, verdicts: WithVerdicts, streamers: Frag, chat: Option[Frag], topo: Frag = emptyFrag)(
+      using ctx: Context
   ) =
     frag(
       topo,
@@ -140,7 +147,10 @@ final class SwissShowUi(helpers: Helpers, ui: SwissBitsUi, gathering: GatheringU
               (Granter.opt(_.ManageTournament) || (ctx.is(s.createdBy) && s.isNotFinished)).option:
                 frag(
                   " ",
-                  a(href := routes.Swiss.edit(s.id), title := "Editar torneio")(iconTag(Icon.Gear))
+                  a(
+                    href := routes.Swiss.edit(s.id),
+                    title := tres("Editar torneio", "Edit tournament", "Editar torneo")
+                  )(iconTag(Icon.Gear))
                 )
             ),
             ui.showInterval(s)

@@ -2,6 +2,7 @@ import { h, thunk, type VNode } from 'snabbdom';
 
 import { getPlayer } from 'lib/game';
 import { licon } from 'lib/licon';
+import { tres } from 'lib/tres';
 import { bind, dataIcon, onInsert } from 'lib/view';
 import { userLink } from 'lib/view/userLink';
 
@@ -119,7 +120,15 @@ export function puzzleLink(ctrl: AnalyseCtrl): VNode | undefined {
           href: `/training/${puzzle.key}/${ctrl.bottomColor()}`,
         },
       },
-      ['Treino de problemas recomendado', h('br'), puzzle.name] // showdrez-play: texto fixo no lila,
+      [
+        tres(
+          'Treino de problemas recomendado',
+          'Recommended puzzle training',
+          'Entrenamiento de problemas recomendado',
+        ),
+        h('br'),
+        puzzle.name,
+      ], // showdrez-play: texto fixo no lila,
     ),
   );
 }

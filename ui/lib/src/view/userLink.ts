@@ -1,5 +1,6 @@
 import { type Attrs, h, type VNode, type VNodeData } from 'snabbdom';
 
+import { tres } from '../tres';
 import { type MaybeVNodes } from './snabbdom';
 
 export type AnyUser = {
@@ -40,23 +41,28 @@ export const userLine = (u: Pick<AnyUser, 'line' | 'patronColor' | 'moderator'>)
           moderator: !!u.moderator,
           ...(u.patronColor ? { [`paco${u.patronColor}`]: true } : {}),
         },
-        attrs: u.patronColor ? { title: 'Apoiador do Showdrez' } : {},
+        attrs: u.patronColor
+          ? { title: tres('Apoiador do Showdrez', 'Showdrez Patron', 'Mecenas de Showdrez') }
+          : {},
       })
     : undefined;
 
 // showdrez-play: siglas brasileiras SÓ na tela (API, JSON e PGN seguem com o código internacional).
 // A mesma tabela existe no servidor em modules/core/src/main/TituloBr.scala.
 const titulosBr: Record<string, [string, string]> = {
-  GM: ['GM', 'Grande Mestre'],
-  IM: ['MI', 'Mestre Internacional'],
-  FM: ['MF', 'Mestre FIDE'],
-  CM: ['CM', 'Candidato a Mestre'],
-  NM: ['MN', 'Mestre Nacional'],
-  WGM: ['GMF', 'Grande Mestre Feminina'],
-  WIM: ['MIF', 'Mestre Internacional Feminina'],
-  WFM: ['MFF', 'Mestre FIDE Feminina'],
-  WCM: ['WCM', 'Candidata a Mestre'],
-  WNM: ['MNF', 'Mestre Nacional Feminina'],
+  GM: ['GM', tres('Grande Mestre', 'Grandmaster', 'Gran Maestro')],
+  IM: ['MI', tres('Mestre Internacional', 'International Master', 'Maestro Internacional')],
+  FM: ['MF', tres('Mestre FIDE', 'FIDE Master', 'Maestro FIDE')],
+  CM: ['CM', tres('Candidato a Mestre', 'Candidate Master', 'Candidato a Maestro')],
+  NM: ['MN', tres('Mestre Nacional', 'National Master', 'Maestro Nacional')],
+  WGM: ['GMF', tres('Grande Mestre Feminina', 'Woman Grandmaster', 'Gran Maestra Femenina')],
+  WIM: [
+    'MIF',
+    tres('Mestre Internacional Feminina', 'Woman International Master', 'Maestra Internacional Femenina'),
+  ],
+  WFM: ['MFF', tres('Mestre FIDE Feminina', 'Woman FIDE Master', 'Maestra FIDE Femenina')],
+  WCM: ['WCM', tres('Candidata a Mestre', 'Woman Candidate Master', 'Candidata a Maestra')],
+  WNM: ['MNF', tres('Mestre Nacional Feminina', 'Woman National Master', 'Maestra Nacional Femenina')],
 };
 export const displayTitle = (title: string): string => titulosBr[title]?.[0] ?? title;
 export const displayTitleName = (title: string): string | undefined => titulosBr[title]?.[1];
@@ -80,12 +86,28 @@ export const userTitle = ({ title }: Pick<AnyUser, 'title'>): VNode | undefined 
 
 // showdrez-play: selo de treinador, depois do nome. Mesma tabela de modules/core/src/main/SeloTreinador.scala.
 const selosTreinador: Record<string, string> = {
-  FST: 'Treinador Sênior FIDE — verificado',
-  FT: 'Treinador FIDE — verificado',
-  FI: 'Instrutor FIDE — verificado',
-  NI: 'Instrutor Nacional — verificado',
-  DI: 'Instrutor de Desenvolvimento — verificado',
-  PROF: 'Professor de xadrez — verificado pelo Showdrez',
+  FST: tres(
+    'Treinador Sênior FIDE — verificado',
+    'FIDE Senior Trainer — verified',
+    'Entrenador Sénior FIDE — verificado',
+  ),
+  FT: tres('Treinador FIDE — verificado', 'FIDE Trainer — verified', 'Entrenador FIDE — verificado'),
+  FI: tres('Instrutor FIDE — verificado', 'FIDE Instructor — verified', 'Instructor FIDE — verificado'),
+  NI: tres(
+    'Instrutor Nacional — verificado',
+    'National Instructor — verified',
+    'Instructor Nacional — verificado',
+  ),
+  DI: tres(
+    'Instrutor de Desenvolvimento — verificado',
+    'Developmental Instructor — verified',
+    'Instructor de Desarrollo — verificado',
+  ),
+  PROF: tres(
+    'Professor de xadrez — verificado pelo Showdrez',
+    'Chess teacher — verified by Showdrez',
+    'Profesor de ajedrez — verificado por Showdrez',
+  ),
 };
 export const displaySelo = (selo?: string): string | undefined => selo && selosTreinador[selo];
 
@@ -94,7 +116,7 @@ export const userSelo = ({ selo }: Pick<AnyUser, 'selo'>): VNode | undefined =>
 
 // a conta de sistema continua se chamando "lichess" no banco; na tela é a equipe do Showdrez
 export const displayName = (name: string): string =>
-  name.toLowerCase() === 'lichess' ? 'Equipe Showdrez' : name;
+  name.toLowerCase() === 'lichess' ? tres('Equipe Showdrez', 'Showdrez team', 'Equipo Showdrez') : name;
 
 export const fullName = (u: AnyUser): MaybeVNodes => [
   userTitle(u),

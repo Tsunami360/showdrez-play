@@ -3,6 +3,7 @@ import Tagify from '@yaireo/tagify';
 import { notNull } from 'lib';
 import { debounce } from 'lib/async';
 import { isSafari } from 'lib/device';
+import { tres } from 'lib/tres';
 import * as xhr from 'lib/xhr';
 
 import { wireCropDialog } from './crop';
@@ -19,7 +20,11 @@ site.load.then(() => {
 
     const must = [
       {
-        html: '<a href="/account/profile">Complete o seu perfil no Showdrez</a>',
+        html: tres(
+          '<a href="/account/profile">Complete o seu perfil no Showdrez</a>',
+          '<a href="/account/profile">Complete your Showdrez profile</a>',
+          '<a href="/account/profile">Completa tu perfil en Showdrez</a>',
+        ),
         check() {
           return $el.data('profile');
         },

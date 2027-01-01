@@ -3,6 +3,7 @@ import { type Classes, h, type VNode } from 'snabbdom';
 
 import perfIcons from 'lib/game/perfIcons';
 import { licon } from 'lib/licon';
+import { tres } from 'lib/tres';
 import { dataIcon, icon, onInsert } from 'lib/view';
 
 import type { Tournament, Clock } from '../interfaces';
@@ -182,7 +183,7 @@ function renderTournament(tour: Tournament) {
         h('span.infos', [
           h('span.text', [
             displayClock(tour.clock) + ' ',
-            tour.position ? 'Temático • ' : null,
+            tour.position ? tres('Temático • ', 'Thematic • ', 'Temático • ') : null,
             i18n.site[`${tour.rated ? 'rated' : 'casual'}Tournament`],
           ]),
           tour.nbPlayers ? h('span.nb-players', { attrs: dataIcon(licon.User) }, tour.nbPlayers) : null,

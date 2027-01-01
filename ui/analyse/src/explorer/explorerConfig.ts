@@ -6,6 +6,7 @@ import { capitalize } from 'lib/game';
 import perfIcons from 'lib/game/perfIcons';
 import { licon } from 'lib/licon';
 import { storedProp, storedJsonProp, type StoredProp, storedStringProp } from 'lib/storage';
+import { tres } from 'lib/tres';
 import { snabDialog, bind, dataIcon, icon, onInsert } from 'lib/view';
 import { userComplete } from 'lib/view/userComplete';
 
@@ -174,7 +175,7 @@ export const view = (ctrl: ExplorerConfigCtrl): VNode[] => [
   ),
 ];
 
-const selectText = 'Escolha um jogador';
+const selectText = tres('Escolha um jogador', 'Select a player', 'Elige un jugador');
 
 const playerDb = (ctrl: ExplorerConfigCtrl) => {
   const name = ctrl.data.playerName.value();

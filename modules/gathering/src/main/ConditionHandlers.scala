@@ -33,8 +33,12 @@ object ConditionHandlers:
               case Accepted => JsString("ok")
               case Refused(reason) => reason(translate)
               case RefusedUntil(until) =>
-                val date = lila.ui.CartaoPt.dataHora(until)
-                s"Você faltou à sua última partida em torneio suíço e só poderá entrar em outro a partir de $date"
+                val date = lila.ui.CartaoPt.dataHora(until)(using translate)
+                lila.core.i18n.tres(
+                  s"Você faltou à sua última partida em torneio suíço e só poderá entrar em outro a partir de $date",
+                  s"Because you missed your last Swiss game, you cannot enter a new Swiss tournament until $date",
+                  s"Faltaste a tu última partida en un torneo suizo y solo podrás entrar en otro a partir del $date"
+                )(using translate)
           )
         },
         "accepted" -> verdicts.accepted

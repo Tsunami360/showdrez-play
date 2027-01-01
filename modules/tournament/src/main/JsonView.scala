@@ -141,7 +141,7 @@ final class JsonView(
               if useLilaHttp(tour) then reloadEndpointSetting.get() else reloadEndpointSetting.default
             }.replace("{id}", tour.id.value)))
 
-  private def quoteOf(tour: Tournament) =
+  private def quoteOf(tour: Tournament)(using Lang) =
     tour.isCreated.option(lila.quote.Quote.one(s"${tour.id} ${tour.name}"))
 
   def clearCache(tour: Tournament): Unit =

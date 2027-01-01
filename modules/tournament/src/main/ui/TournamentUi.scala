@@ -103,7 +103,9 @@ final class TournamentUi(helpers: Helpers)(getTourName: GetTourName):
     )(tournamentIdToName(tourId))
 
   def tournamentIdToName(id: TourId)(using Lang)(using client: ClientName): String =
-    client.isHuman.so(getTourName.sync(id)).getOrElse(s"Torneio #$id")
+    client.isHuman
+      .so(getTourName.sync(id))
+      .getOrElse(lila.core.i18n.tresEm(summon[Lang])(s"Torneio #$id", s"Tournament #$id", s"Torneo #$id"))
 
   def teamTournamentRow(myTeams: Option[Set[TeamId]])(t: Tournament)(using Translate) =
     val when =

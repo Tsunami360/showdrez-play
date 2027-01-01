@@ -3,6 +3,7 @@ import perfIcons from 'lib/game/perfIcons';
 import { numberFormat } from 'lib/i18n';
 import { licon } from 'lib/licon';
 import { colors } from 'lib/setup/color';
+import { tres } from 'lib/tres';
 import { type VNode, dataIcon, onInsert, type MaybeVNode, hl } from 'lib/view';
 import { cmnToggleWrap } from 'lib/view/cmn-toggle';
 import { userLink } from 'lib/view/userLink';
@@ -62,7 +63,16 @@ function gameInfos(ctrl: PuzzleCtrl): VNode {
   // showdrez-play: problemas importados não têm a partida de origem; mostra a fonte da base
   if (game.fen)
     return hl('div.infos', { attrs: dataIcon(licon.Target) }, [
-      hl('div', [hl('p', 'Problema da base pública do Lichess (CC0)')]),
+      hl('div', [
+        hl(
+          'p',
+          tres(
+            'Problema da base pública do Lichess (CC0)',
+            'Puzzle from the public Lichess database (CC0)',
+            'Problema de la base pública de Lichess (CC0)',
+          ),
+        ),
+      ]),
     ]);
   const gameName = game.clock && game.perf ? `${game.clock} • ${game.perf.name}` : 'import';
   return hl('div.infos', { attrs: game.perf && dataIcon(perfIcons[game.perf.key]) }, [

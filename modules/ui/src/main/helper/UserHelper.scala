@@ -26,12 +26,13 @@ trait UserHelper:
   def titleNameOrAnon(userId: Option[UserId]): String =
     userId.flatMap(lightUserSync).fold(UserName.anonymous.value)(lila.core.TituloBr.comNome)
 
-  def titleTag(title: Option[PlayerTitle]): Option[Frag] =
+  def titleTag(title: Option[PlayerTitle])(using Translate): Option[Frag] =
     title.map: t =>
       frag(userTitleTag(t), nbsp)
-  def titleTag(lu: LightUser): Frag = titleTag(lu.title)
+  def titleTag(lu: LightUser)(using Translate): Frag = titleTag(lu.title)
 
-  def seloTag(selo: Option[lila.core.SeloTreinador]): Option[Frag] = selo.map(userSeloTag) // showdrez-play
+  def seloTag(selo: Option[lila.core.SeloTreinador])(using Translate): Option[Frag] =
+    selo.map(userSeloTag) // showdrez-play
 
   def userFlair(user: User): Option[Tag] = user.flair.map(userFlair)
   def userFlair(flair: Flair): Tag = img(cls := "uflair", src := flairSrc(flair))
@@ -45,8 +46,9 @@ trait UserHelper:
     case p: UserPerfs => ratingApi.bestRated(p).map(_.perf).so(renderRating)
 
   // showdrez-play: a conta de sistema "lichess" aparece como a equipe do Showdrez
-  private def nomeNaTela(name: UserName): String =
-    if name.id.is(UserId.lichess) then "Equipe Showdrez" else name.value
+  private def nomeDaConta(name: UserName)(using Translate): String =
+    if name.id.is(UserId.lichess) then tres("Equipe Showdrez", "Showdrez team", "Equipo Showdrez")
+    else name.value
 
   def anonUserSpan(cssClass: Option[String] = None, modIcon: Boolean = false) =
     span(cls := List("offline" -> true, "user-link" -> true, ~cssClass -> cssClass.isDefined))(
@@ -116,7 +118,7 @@ trait UserHelper:
     )(
       withOnline.so(lineIcon(user.patronAndColor)),
       titleTag(user.title),
-      nomeNaTela(user.name),
+      nomeDaConta(user.name),
       seloTag(user.selo),
       user.flair.map(userFlair)
     )
@@ -161,7 +163,7 @@ trait UserHelper:
   )(using Translate) = frag(
     withOnline.so(lineIcon(user)),
     withTitle.option(titleTag(user.title)),
-    name | nomeNaTela(user.username),
+    name | nomeDaConta(user.username),
     withTitle.so(seloTag(user.selo)),
     withFlair.so(userFlair(user)),
     withPerfRating.map(userRating)
@@ -187,7 +189,7 @@ trait UserHelper:
     )(
       withOnline.so(if modIcon then moderatorIcon else lineIcon(patron)),
       titleTag(title),
-      truncate.fold(nomeNaTela(username))(nomeNaTela(username).take),
+      truncate.fold(nomeDaConta(username))(nomeDaConta(username).take),
       seloTag(selo),
       flair.map(userFlair)
     )
@@ -201,7 +203,7 @@ trait UserHelper:
     )(
       withOnline.so(lineIcon(user)),
       user.map(titleTag),
-      nomeNaTela(name),
+      nomeDaConta(name),
       user.flatMap(u => seloTag(u.selo))
     )
 

@@ -43,6 +43,8 @@ trait I18nHelper:
   val trans = lila.core.i18n.I18nKey
 
   export lila.core.i18n.Translate
+  export lila.core.i18n.{ tres, Avisos } // showdrez-play: textos nossos em pt, en e es
+  export lila.ui.SeloNaTela.{ nomeNaTela, dica }
   export I18nKey.{ txt, pluralTxt, pluralSameTxt, apply, plural, pluralSame, rawHtml, pluralRawHtml }
 
   given (using ctx: Context): Translate = Translate(translator, ctx.lang)

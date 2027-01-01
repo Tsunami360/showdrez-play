@@ -9,6 +9,7 @@ import { defined, prop, type Prop, toggle } from 'lib';
 import { licon } from 'lib/licon';
 import { pubsub } from 'lib/pubsub';
 import { storedProp } from 'lib/storage';
+import { tres } from 'lib/tres';
 import {
   snabDialog,
   alert,
@@ -295,7 +296,15 @@ export class StudyChapterNewForm {
               ),
             this.tab() === 'game' &&
               div('.form-group', [
-                label('.form-label', { for: 'chapter-game' }, 'Carregar partidas do Showdrez'),
+                label(
+                  '.form-label',
+                  { for: 'chapter-game' },
+                  tres(
+                    'Carregar partidas do Showdrez',
+                    'Load games from Showdrez',
+                    'Cargar partidas de Showdrez',
+                  ),
+                ),
                 textarea()('#chapter-game.form-control', {
                   placeholder: i18n.study.urlOfTheGame,
                   hook: onInsert((el: HTMLTextAreaElement) => {

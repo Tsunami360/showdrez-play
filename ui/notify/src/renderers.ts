@@ -2,6 +2,7 @@ import { h, type VNode } from 'snabbdom';
 
 import { timeago } from 'lib/i18n';
 import { licon, type LiconValue } from 'lib/licon';
+import { tres } from 'lib/tres';
 import { icon } from 'lib/view';
 import { profileUrl, displayTitle } from 'lib/view/userLink';
 
@@ -76,10 +77,21 @@ export default function makeRenderers(): Renderers {
     titledTourney: {
       html: n =>
         generic(n, '/tournament/' + n.content.id, licon.Trophy, [
-          h('span', [h('strong', 'Arena de titulados do Showdrez'), drawTime(n)]),
+          h('span', [
+            h(
+              'strong',
+              tres(
+                'Arena de titulados do Showdrez',
+                'Showdrez Titled Arena',
+                'Arena de titulados de Showdrez',
+              ),
+            ),
+            drawTime(n),
+          ]),
           h('span', n.content.text),
         ]),
-      text: _ => 'Arena de titulados do Showdrez',
+      text: _ =>
+        tres('Arena de titulados do Showdrez', 'Showdrez Titled Arena', 'Arena de titulados de Showdrez'),
     },
     gameEnd: {
       html: n => {

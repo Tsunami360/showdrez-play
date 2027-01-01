@@ -4,6 +4,7 @@ import { throttle } from 'lib/async';
 import { type Simul, setOnGame, isPlayerTurn, plyColor } from 'lib/game';
 import { pubsub } from 'lib/pubsub';
 import { wsSign, wsVersion } from 'lib/socket';
+import { tres } from 'lib/tres';
 import { domDialog } from 'lib/view';
 
 import type RoundController from './ctrl';
@@ -158,9 +159,9 @@ export function make(send: RoundSocketSend, ctrl: RoundController): RoundSocket 
       $(`.round__now-playing .now-playing a[href*="/${score.gameId}"]`).remove();
       if (ctrl.data.simul?.id !== score.id) return;
       const $header = $('.round__now-playing .simul');
-      $header.find('.win').text(`${score.wins} V`);
-      $header.find('.draw').text(`${score.draws} E`);
-      $header.find('.loss').text(`${score.losses} D`);
+      $header.find('.win').text(`${score.wins} ${tres('V', 'W', 'G')}`);
+      $header.find('.draw').text(`${score.draws} ${tres('E', 'D', 'T')}`);
+      $header.find('.loss').text(`${score.losses} ${tres('D', 'L', 'P')}`);
       $header.find('.ongoing').text(`${score.ongoing}`);
     },
     simulEnd(simul: Simul) {
@@ -168,8 +169,8 @@ export function make(send: RoundSocketSend, ctrl: RoundController): RoundSocket 
         closeButton: true,
         easyClose: 'clickOutside',
         htmlText:
-          '<div><p>Simultânea encerrada!</p><br /><br />' +
-          `<a class="button" href="/simul/${simul.id}">Voltar à simultânea ${simul.name}</a></div>`,
+          `<div><p>${tres('Simultânea encerrada!', 'Simul complete!', '¡Simultánea finalizada!')}</p><br /><br />` +
+          `<a class="button" href="/simul/${simul.id}">${tres('Voltar à simultânea', 'Back to simul', 'Volver a la simultánea')} ${simul.name}</a></div>`,
       });
     },
   };

@@ -17,7 +17,7 @@ final class JsonView(
     if simul.isFinished then gameRepo.gamesFromSecondary(simul.gameIds)
     else simul.gameIds.parallel(gameProxy.game).dmap(_.flatten)
 
-  def apply(simul: Simul, verdicts: WithVerdicts): Fu[JsObject] = for
+  def apply(simul: Simul, verdicts: WithVerdicts)(using play.api.i18n.Lang): Fu[JsObject] = for
     games <- fetchGames(simul)
     lightHost <- getLightUser(simul.hostId)
     applicants <- simul.applicants.sortBy(-_.player.rating.value).sequentially(applicantJson)

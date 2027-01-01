@@ -13,7 +13,7 @@ final class Env(
     cacheApi: lila.memo.CacheApi,
     baseUrl: lila.core.config.BaseUrl,
     userApi: lila.core.user.UserApi
-)(using
+)(using lila.core.i18n.Translator)(using
     ec: Executor,
     scheduler: Scheduler,
     mat: org.apache.pekko.stream.Materializer

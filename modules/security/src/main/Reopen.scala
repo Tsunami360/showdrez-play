@@ -49,7 +49,11 @@ final class Reopen(
       mailer.sendOrFail:
         Mailer.Message(
           to = email,
-          subject = s"Reabrir a sua conta no Showdrez: ${user.username}",
+          subject = lila.core.i18n.tresEm(lang)(
+            s"Reabrir a sua conta no Showdrez: ${user.username}",
+            s"Reopen your Showdrez account: ${user.username}",
+            s"Reabrir tu cuenta en Showdrez: ${user.username}"
+          ),
           text = Mailer.txt.addServiceNote(s"""
 ${trans.passwordReset_clickOrIgnore.txt()}
 

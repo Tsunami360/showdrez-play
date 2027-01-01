@@ -2,6 +2,7 @@ import { h, type VNode } from 'snabbdom';
 
 import { isComposing } from '../common';
 import { licon } from '../licon';
+import { tres } from '../tres';
 import { bind, onInsert, type MaybeVNodes } from './snabbdom';
 import { svgIcon } from './svg';
 import { userComplete, type UserCompleteOpts } from './userComplete';
@@ -48,7 +49,10 @@ function navButton(
 function scrollToMeButton(ctrl: PaginatedCtrl<unknown>): VNode | undefined {
   return ctrl.data.me && myPage(ctrl) !== ctrl.page
     ? h('button.fbt', {
-        attrs: { 'data-icon': licon.Target, title: 'Ir até você' },
+        attrs: {
+          'data-icon': licon.Target,
+          title: tres('Ir até você', 'Scroll to your player', 'Ir a tu posición'),
+        },
         hook: bind('mousedown', ctrl.userScrollToMe, ctrl.redraw),
       })
     : undefined;
@@ -64,23 +68,29 @@ export function renderPager<A>(ctrl: PaginatedCtrl<A>, searchButton: VNode, sear
           ? [searchInput]
           : [
               navButton(
-                'Primeira página',
+                tres('Primeira página', 'First page', 'Primera página'),
                 licon.JumpFirst,
                 () => ctrl.userSetPage(1),
                 enabled && ctrl.page > 1,
                 ctrl.redraw,
               ),
-              navButton('Anterior', licon.JumpPrev, ctrl.userPrevPage, enabled && ctrl.page > 1, ctrl.redraw),
+              navButton(
+                tres('Anterior', 'Previous', 'Anterior'),
+                licon.JumpPrev,
+                ctrl.userPrevPage,
+                enabled && ctrl.page > 1,
+                ctrl.redraw,
+              ),
               h('span.page', (pag.nbResults ? pag.from + 1 : 0) + '-' + pag.to + ' / ' + pag.nbResults),
               navButton(
-                'Próxima',
+                tres('Próxima', 'Next', 'Siguiente'),
                 licon.JumpNext,
                 ctrl.userNextPage,
                 enabled && ctrl.page < pag.nbPages,
                 ctrl.redraw,
               ),
               navButton(
-                'Última página',
+                tres('Última página', 'Last page', 'Última página'),
                 licon.JumpLast,
                 ctrl.userLastPage,
                 enabled && ctrl.page < pag.nbPages,
@@ -115,7 +125,10 @@ export function searchButton(ctrl: PaginatedCtrl<unknown>): VNode {
     'button.fbt',
     {
       class: { active: ctrl.searching },
-      attrs: { ...(ctrl.searching ? { 'data-icon': licon.X } : {}), title: 'Procurar jogador no torneio' },
+      attrs: {
+        ...(ctrl.searching ? { 'data-icon': licon.X } : {}),
+        title: tres('Procurar jogador no torneio', 'Search tournament player', 'Buscar jugador en el torneo'),
+      },
       hook: bind('click', ctrl.toggleSearch, ctrl.redraw),
     },
     ctrl.searching ? [] : [svgIcon('search')],

@@ -1,5 +1,6 @@
 import notify from 'lib/notification';
 import { once } from 'lib/storage';
+import { tres } from 'lib/tres';
 
 import type { TournamentData } from './interfaces';
 
@@ -25,7 +26,7 @@ function doCountDown(targetTime: number) {
 
     if (!started && bestTick <= 10) {
       started = true;
-      notify('O torneio vai começar!');
+      notify(tres('O torneio vai começar!', 'The tournament is starting!', '¡El torneo va a empezar!'));
     }
   };
 }

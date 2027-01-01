@@ -111,7 +111,7 @@ final class TournamentList(helpers: Helpers, ui: TournamentUi)(
         )
 
   def history(freq: Freq, pager: Paginator[Tournament])(using Context) =
-    Page("Histórico de torneios")
+    Page(tres("Histórico de torneios", "Tournament history", "Historial de torneos"))
       .js(infiniteScrollEsmInit)
       .css("tournament.history"):
         main(cls := "page-menu arena-history")(
@@ -122,7 +122,7 @@ final class TournamentList(helpers: Helpers, ui: TournamentUi)(
               )
           ),
           div(cls := "page-menu__content box")(
-            boxTop(h1("Torneios: ", nameOf(freq))),
+            boxTop(h1(tres("Torneios: ", "Tournaments: ", "Torneos: "), nameOf(freq))),
             div(cls := "arena-list")(
               table(cls := "slist slist-pad")(
                 tbody(cls := "infinite-scroll")(
@@ -135,7 +135,7 @@ final class TournamentList(helpers: Helpers, ui: TournamentUi)(
         )
 
   def calendar(json: play.api.libs.json.JsObject)(using Context) =
-    Page("Calendário de torneios")
+    Page(tres("Calendário de torneios", "Tournament calendar", "Calendario de torneos"))
       .js(PageModule("tournament.calendar", Json.obj("data" -> json)))
       .css("tournament.calendar"):
         main(cls := "box")(
@@ -168,7 +168,8 @@ final class TournamentList(helpers: Helpers, ui: TournamentUi)(
               if tour.isDistant then span(cls := "more")(momentFromNow(tour.startsAt))
               else
                 frag(
-                  span(cls := "headline")(spot.headline),
+                  span(cls := "headline")(if tour.isShield then EscudoTextos.chamada(spot.headline)
+                  else spot.headline),
                   span(cls := "more")(
                     trans.site.nbPlayers.plural(tour.nbPlayers, tour.nbPlayers.localize),
                     " • ",
@@ -202,17 +203,17 @@ final class TournamentList(helpers: Helpers, ui: TournamentUi)(
         )
       )
 
-  private def nameOf(f: Freq) = f match
-    case Freq.Hourly => "de hora em hora"
-    case Freq.Daily => "diários"
-    case Freq.Eastern => "do Oriente"
-    case Freq.Weekly => "semanais"
+  private def nameOf(f: Freq)(using Translate) = f match
+    case Freq.Hourly => tres("de hora em hora", "hourly", "cada hora")
+    case Freq.Daily => tres("diários", "daily", "diarios")
+    case Freq.Eastern => tres("do Oriente", "Eastern", "de Oriente")
+    case Freq.Weekly => tres("semanais", "weekly", "semanales")
     case Freq.Weekend => "Elite"
-    case Freq.Monthly => "mensais"
-    case Freq.Shield => "Escudo"
-    case Freq.Marathon | Freq.ExperimentalMarathon => "Maratona"
-    case Freq.Yearly => "anuais"
-    case Freq.Unique => "únicos"
+    case Freq.Monthly => tres("mensais", "monthly", "mensuales")
+    case Freq.Shield => tres("Escudo", "Shield", "Escudo")
+    case Freq.Marathon | Freq.ExperimentalMarathon => tres("Maratona", "Marathon", "Maratón")
+    case Freq.Yearly => tres("anuais", "yearly", "anuales")
+    case Freq.Unique => tres("únicos", "unique", "únicos")
 
   private val allFreqs = List(
     Freq.Unique,
@@ -272,7 +273,7 @@ final class TournamentList(helpers: Helpers, ui: TournamentUi)(
           }
         )
       )
-      Page("Vencedores de torneios")
+      Page(tres("Vencedores de torneios", "Tournament winners", "Ganadores de torneos"))
         .css("tournament.leaderboard")
         .flag(_.fullScreen):
           main(cls := "page-menu")(

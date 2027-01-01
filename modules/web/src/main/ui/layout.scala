@@ -103,17 +103,21 @@ final class layout(helpers: Helpers, assetHelper: lila.web.ui.AssetFullHelper)(
     )
 
   // showdrez-play: instalar o site como app. Escondido até ui/site/src/instalarApp.ts ver que cabe mostrar.
-  private val instalarApp =
+  private def instalarApp(using Translate) =
     button(
       tpe := "button",
       cls := "instalar-app instalar-app--topo instalar-app__abrir",
-      title := "Instalar o app do Showdrez",
-      aria.label := "Instalar o app do Showdrez"
+      title := tres("Instalar o app do Showdrez", "Install the Showdrez app", "Instalar la app de Showdrez"),
+      aria.label := tres(
+        "Instalar o app do Showdrez",
+        "Install the Showdrez app",
+        "Instalar la app de Showdrez"
+      )
     )(
       raw:
         """<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7.5 10l4.5 4.5 4.5-4.5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>"""
       ,
-      span("Instalar", span(cls := "instalar-app__resto")(" app"))
+      span(tres("Instalar", "Install", "Instalar"), span(cls := "instalar-app__resto")(" app"))
     )
 
   val warnNoAutoplay =

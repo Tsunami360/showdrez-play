@@ -12,6 +12,9 @@ final class HomeCache(cacheApi: lila.memo.CacheApi, relayHome: lila.relay.RelayH
 
   private val supportedLangs = lila.i18n.LangList.popularLanguages.toSet
 
+  // showdrez-play: a chave só tem o idioma; sem isto, pt-PT e pt-BR (ou en-GB e en-US) dividiam a mesma cópia
+  private val regiaoPadrao = lila.i18n.LangList.popularNoRegion.toSet
+
   private val cache = cacheApi.notLoading[(Language, Option[Continent]), Result](
     supportedLangs.size * (Continent.values.size + 1),
     "pageCache"
@@ -20,7 +23,9 @@ final class HomeCache(cacheApi: lila.memo.CacheApi, relayHome: lila.relay.RelayH
 
   def apply(compute: () => Fu[Result])(using ctx: Context): Fu[Result] =
     val lang = toLanguage(ctx.lang)
-    if ctx.isAnon && supportedLangs(lang) && defaultPrefs(using ctx.req) && !hasCookies(ctx.req)
+    if ctx.isAnon && supportedLangs(lang) && regiaoPadrao(ctx.lang) && defaultPrefs(using
+        ctx.req
+      ) && !hasCookies(ctx.req)
     then cache.getFuture((lang, continent), _ => compute())
     else compute()
 

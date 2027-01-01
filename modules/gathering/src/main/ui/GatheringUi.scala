@@ -13,12 +13,20 @@ def translateRated(rated: chess.Rated)(using lila.core.i18n.Translate): Frag =
 final class GatheringUi(helpers: Helpers)(prizeTournamentMakers: () => UserIds):
   import helpers.{ *, given }
 
-  def userPrizeDisclaimer(ownerId: UserId): Option[Frag] =
+  def userPrizeDisclaimer(ownerId: UserId)(using Translate): Option[Frag] =
     (!prizeTournamentMakers().value.contains(ownerId)).option:
       st.section(cls := "tour__prize")(
-        "Este torneio não é organizado pelo Showdrez.",
+        tres(
+          "Este torneio não é organizado pelo Showdrez.",
+          "This tournament is not organized by Showdrez.",
+          "Este torneo no está organizado por Showdrez."
+        ),
         br,
-        "Se houver prêmios, o Showdrez não é responsável pelo pagamento."
+        tres(
+          "Se houver prêmios, o Showdrez não é responsável pelo pagamento.",
+          "If it has prizes, Showdrez is not responsible for paying them.",
+          "Si hay premios, Showdrez no es responsable del pago."
+        )
       )
 
   def verdicts(vs: WithVerdicts, pk: PerfKey, relevant: Boolean = true)(using
@@ -56,17 +64,23 @@ final class GatheringUi(helpers: Helpers)(prizeTournamentMakers: () => UserIds):
                     v.verdict match
                       case Condition.RefusedUntil(until) =>
                         frag(
-                          "Você faltou à sua última partida em torneio suíço e só poderá entrar em outro a partir de ",
+                          tres(
+                            "Você faltou à sua última partida em torneio suíço e só poderá entrar em outro a partir de ",
+                            "Because you missed your last Swiss game, you cannot enter a new Swiss tournament until ",
+                            "Faltaste a tu última partida en un torneo suizo y solo podrás entrar en otro a partir del "
+                          ),
                           absClientInstant(until),
                           "."
                         )
                       case _ => condition.name(pk)
           )
 
-  def payouts(txt: Payouts) =
+  def payouts(txt: Payouts)(using Translate) =
     st.section(cls := "description"):
       p(
-        a(href := routes.Cms.lonePage(lila.core.id.CmsPageKey("lichess-prizes")))("Prêmios: "),
+        a(href := routes.Cms.lonePage(lila.core.id.CmsPageKey("lichess-prizes")))(
+          tres("Prêmios: ", "Prizes: ", "Premios: ")
+        ),
         txt
       )
 

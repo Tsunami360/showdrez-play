@@ -394,7 +394,7 @@ final class Account(
                         .inject(Redirect(routes.Account.reopenSent))
               .rescue: (code, msg) =>
                 lila.mon.user.auth.reopenRequest(code).increment()
-                BadRequest.async(renderReopen(none, msg.some))
+                BadRequest.async(renderReopen(none, lila.core.i18n.Avisos(msg).some))
           )
       else BadRequest.async(renderReopen(none, none))
     }

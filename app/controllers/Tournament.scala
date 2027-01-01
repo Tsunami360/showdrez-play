@@ -190,7 +190,7 @@ final class Tournament(env: Env, apiC: => Api)(using org.apache.pekko.stream.Mat
         limit.tourJoinOrResume(me, rateLimited):
           doJoin(id, TournamentForm.tournamentJoin(ctx.body.body)).map:
             _.error.fold(jsonOkResult): error =>
-              BadRequest(Json.obj("joined" -> false, "error" -> error))
+              BadRequest(Json.obj("joined" -> false, "error" -> lila.core.i18n.Avisos(error)))
   }
 
   def apiJoin(id: TourId) = ScopedBody(_.Tournament.Write, _.Bot.Play, _.Web.Mobile, _.Web.Takex3) {
@@ -202,7 +202,7 @@ final class Tournament(env: Env, apiC: => Api)(using org.apache.pekko.stream.Mat
               bindForm(TournamentForm.joinForm)(_ => TournamentForm.TournamentJoin(none, none), identity)
             doJoin(id, data).map:
               _.error.fold(jsonOkResult): error =>
-                BadRequest(Json.obj("error" -> error))
+                BadRequest(Json.obj("error" -> lila.core.i18n.Avisos(error)))
   }
 
   private def doJoin(tourId: TourId, data: TournamentForm.TournamentJoin)(using Me) =

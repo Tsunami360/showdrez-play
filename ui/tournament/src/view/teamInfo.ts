@@ -1,6 +1,7 @@
 import { h, type VNode } from 'snabbdom';
 
 import { licon } from 'lib/licon';
+import { tres } from 'lib/tres';
 import { spinnerVdom, bind, dataIcon } from 'lib/view';
 import { numberRow } from 'lib/view/util';
 
@@ -43,7 +44,7 @@ export default function (ctrl: TournamentController): VNode | undefined {
           : []),
       ]),
       data.joined
-        ? 'Você faz parte desta equipe'
+        ? tres('Você faz parte desta equipe', 'You are part of this team', 'Formas parte de este equipo')
         : h(
             'form',
             {

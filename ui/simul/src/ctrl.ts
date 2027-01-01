@@ -34,7 +34,8 @@ export default class SimulCtrl {
   };
 
   reload = (data: SimulData) => {
-    this.data = data;
+    // showdrez-play: a atualização é a mesma para todos; a citação fica no idioma em que a página abriu
+    this.data = { ...data, quote: data.quote && this.data.quote };
   };
 
   createdByMe = () => this.opts.userId === this.data.host.id;

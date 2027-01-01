@@ -183,7 +183,7 @@ final class StreamerBits(helpers: Helpers)(picfitUrl: lila.memo.PicfitUrl):
       )
     )
 
-  def streamerTitle(s: Streamer.WithContext, live: Boolean = false) =
+  def streamerTitle(s: Streamer.WithContext, live: Boolean = false)(using Translate) =
     span(cls := "streamer-title")(
       h1(dataIcon := Icon.Mic, cls := List("live" -> live))(titleTag(s.user.title), s.streamer.name),
       s.streamer.lastStreamLang.map: language =>

@@ -1,8 +1,9 @@
+import { storage } from 'lib/storage';
 // showdrez-play: Google Analytics 4 (medição de audiência, por legítimo interesse) com opção de saída.
 // Mede por padrão, menos quem clicou em "Não quero ser medido" e as contas em modo infantil, em que o
 // servidor nem põe o ID na página. Anúncios e Google Signals, nunca.
 // O ID vem do lila.conf (showdrez.analytics.ga4); sem ele, nada disto existe na página.
-import { storage } from 'lib/storage';
+import { tres } from 'lib/tres';
 
 // 'nao' = não quer ser medido. É a mesma chave do antigo aviso de cookies: quem recusou lá continua fora.
 const escolha = storage.make('showdrez.cookies');
@@ -61,7 +62,8 @@ function medir(id: string) {
 /** O gtag.js junta eventos e envia segundos depois: quem acabou de sair não pode ter essa fila enviada. */
 function barrarFila() {
   const barra = (alvo: unknown) =>
-    saiu() && /^https:\/\/[\w.-]*google-analytics\.com\//.test(alvo instanceof Request ? alvo.url : String(alvo));
+    saiu() &&
+    /^https:\/\/[\w.-]*google-analytics\.com\//.test(alvo instanceof Request ? alvo.url : String(alvo));
   const buscar = window.fetch.bind(window);
   window.fetch = (alvo, opcoes) =>
     barra(alvo) ? Promise.resolve(new Response(null, { status: 204 })) : buscar(alvo, opcoes);
@@ -84,7 +86,12 @@ function aplicar(id: string) {
   else medir(id);
   document
     .querySelectorAll(links)
-    .forEach(a => (a.textContent = saiu() ? 'Voltar a ser medido' : 'Não quero ser medido'));
+    .forEach(
+      a =>
+        (a.textContent = saiu()
+          ? tres('Voltar a ser medido', 'Opt back in to analytics', 'Volver a ser medido')
+          : tres('Não quero ser medido', 'Opt out of analytics', 'No quiero que me midan')),
+    );
 }
 
 export default function medicao(): void {

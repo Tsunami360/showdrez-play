@@ -8,7 +8,10 @@ final class Quote(val text: String, val author: String)
 
 object Quote:
 
-  def one(seed: String) = all(Random(seed.hashCode).nextInt(all.size))
+  // showdrez-play: português para quem usa o site em português; nos outros idiomas, o original em inglês
+  def one(seed: String)(using lang: play.api.i18n.Lang): Quote =
+    val quotes = if lang.language == "pt" then all else QuoteEn.all
+    quotes(Random(seed.hashCode).nextInt(quotes.size))
 
   // courtesy of http://www.chess-poster.com/english/notes_and_facts/chess_quotes.htm
   // and other various sources

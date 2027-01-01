@@ -21,6 +21,7 @@ import {
 import { userLink, profileUrl } from '@/view/userLink';
 
 import { licon } from '../licon';
+import { tres } from '../tres';
 import type {
   ModerationCtrl,
   ModerationOpts,
@@ -140,7 +141,11 @@ export function moderationView(ctrl?: ModerationCtrl): VNode[] | undefined {
                 ctrl.timeout(ctrl.opts.reasons[0], data.text);
               }),
             },
-            'Silenciar e denunciar ao Showdrez',
+            tres(
+              'Silenciar e denunciar ao Showdrez',
+              'Timeout and report to Showdrez',
+              'Silenciar y denunciar a Showdrez',
+            ),
           ),
         ]);
 

@@ -1,6 +1,7 @@
-// showdrez-play: janelas de ajuda do botão "Instalar app" (ui/site/src/instalarApp.ts)
 import { frag } from 'lib';
 import { licon } from 'lib/licon';
+// showdrez-play: janelas de ajuda do botão "Instalar app" (ui/site/src/instalarApp.ts)
+import { tres } from 'lib/tres';
 import { domDialog } from 'lib/view';
 
 type Modo = 'safari' | 'outro' | 'ajuda';
@@ -24,25 +25,25 @@ const passo = (n: number, desenho: string, texto: string, nota = '') =>
 
 const conteudo: Record<Modo, string> = {
   safari: `
-    <h2>Instalar no iPhone ou iPad</h2>
+    <h2>${tres('Instalar no iPhone ou iPad', 'Install on iPhone or iPad', 'Instalar en iPhone o iPad')}</h2>
     <ol class="instalar-ajuda__passos">
-      ${passo(1, desenhos.compartilhar, 'Toque no botão Compartilhar', 'O quadrado com a seta para cima, na barra do Safari. Se ele não aparecer, toque antes em •••')}
-      ${passo(2, desenhos.adicionarTela, 'Escolha “Adicionar à Tela de Início”', 'Role a lista para baixo até encontrar.')}
-      ${passo(3, desenhos.confirmar, 'Toque em “Adicionar”', 'O Showdrez aparece na tela do aparelho, como um app.')}
+      ${passo(1, desenhos.compartilhar, tres('Toque no botão Compartilhar', 'Tap the Share button', 'Toca el botón Compartir'), tres('O quadrado com a seta para cima, na barra do Safari. Se ele não aparecer, toque antes em •••', 'The square with an arrow pointing up, in the Safari bar. If you don’t see it, tap ••• first', 'El cuadrado con la flecha hacia arriba, en la barra de Safari. Si no aparece, toca antes •••'))}
+      ${passo(2, desenhos.adicionarTela, tres('Escolha “Adicionar à Tela de Início”', 'Choose “Add to Home Screen”', 'Elige “Agregar a Inicio”'), tres('Role a lista para baixo até encontrar.', 'Scroll down the list to find it.', 'Baja por la lista hasta encontrarlo.'))}
+      ${passo(3, desenhos.confirmar, tres('Toque em “Adicionar”', 'Tap “Add”', 'Toca “Agregar”'), tres('O Showdrez aparece na tela do aparelho, como um app.', 'Showdrez appears on your home screen, like an app.', 'Showdrez aparece en la pantalla del dispositivo, como una app.'))}
     </ol>`,
   outro: `
-    <h2>Instalar no iPhone ou iPad</h2>
-    <p>Para instalar, abra <strong>showdrez.com</strong> no <strong>Safari</strong>.</p>
+    <h2>${tres('Instalar no iPhone ou iPad', 'Install on iPhone or iPad', 'Instalar en iPhone o iPad')}</h2>
+    <p>${tres('Para instalar, abra <strong>showdrez.com</strong> no <strong>Safari</strong>.', 'To install, open <strong>showdrez.com</strong> in <strong>Safari</strong>.', 'Para instalar, abre <strong>showdrez.com</strong> en <strong>Safari</strong>.')}</p>
     <div class="copy-me">
-      <input class="copy-me__target instalar-ajuda__link" readonly value="${endereco}" aria-label="Endereço do site">
-      <button type="button" class="copy-me__button button button-metal instalar-ajuda__copiar">Copiar link</button>
+      <input class="copy-me__target instalar-ajuda__link" readonly value="${endereco}" aria-label="${tres('Endereço do site', 'Site address', 'Dirección del sitio')}">
+      <button type="button" class="copy-me__button button button-metal instalar-ajuda__copiar">${tres('Copiar link', 'Copy link', 'Copiar enlace')}</button>
     </div>
-    <p class="instalar-ajuda__nota">Depois, no Safari, toque outra vez em “Instalar”.</p>`,
+    <p class="instalar-ajuda__nota">${tres('Depois, no Safari, toque outra vez em “Instalar”.', 'Then, in Safari, tap “Install” again.', 'Después, en Safari, toca otra vez “Instalar”.')}</p>`,
   ajuda: `
-    <h2>Instalar o app do Showdrez</h2>
-    <p>Toque nos 3 pontinhos <strong>⋮</strong> e escolha <strong>“Instalar app”</strong> ou <strong>“Adicionar à tela inicial”</strong>.</p>
+    <h2>${tres('Instalar o app do Showdrez', 'Install the Showdrez app', 'Instalar la app de Showdrez')}</h2>
+    <p>${tres('Toque nos 3 pontinhos <strong>⋮</strong> e escolha <strong>“Instalar app”</strong> ou <strong>“Adicionar à tela inicial”</strong>.', 'Tap the 3 dots <strong>⋮</strong> and choose <strong>“Install app”</strong> or <strong>“Add to Home screen”</strong>.', 'Toca los 3 puntos <strong>⋮</strong> y elige <strong>“Instalar app”</strong> o <strong>“Agregar a la pantalla principal”</strong>.')}</p>
     <div class="instalar-ajuda__video"></div>
-    <p class="instalar-ajuda__nota">Em alguns aparelhos a opção se chama “Instalar e criar atalho”. Não achou? Abra showdrez.com no Chrome.</p>`,
+    <p class="instalar-ajuda__nota">${tres('Em alguns aparelhos a opção se chama “Instalar e criar atalho”. Não achou? Abra showdrez.com no Chrome.', 'On some devices the option is called “Install and create shortcut”. Can’t find it? Open showdrez.com in Chrome.', 'En algunos dispositivos la opción se llama “Instalar y crear acceso directo”. ¿No la encuentras? Abre showdrez.com en Chrome.')}</p>`,
 };
 
 export async function initModule({ modo }: { modo: Modo }): Promise<void> {
@@ -70,7 +71,9 @@ async function copiar(view: HTMLElement) {
     campo.select();
     copiou = document.execCommand('copy');
   }
-  botao.textContent = copiou ? 'Link copiado' : 'Copie o endereço ao lado';
+  botao.textContent = copiou
+    ? tres('Link copiado', 'Link copied', 'Enlace copiado')
+    : tres('Copie o endereço ao lado', 'Copy the address shown', 'Copia la dirección de al lado');
 }
 
 // O vídeo só é baixado no toque. Antes disso só se pergunta (HEAD) se o arquivo existe no servidor.
@@ -82,7 +85,7 @@ async function oferecerVideo(lugar: HTMLElement) {
   );
   if (!existe) return;
   const botao = frag<HTMLButtonElement>(
-    `<button type="button" class="button button-metal text" data-icon="${licon.PlayTriangle}">Ver vídeo</button>`,
+    `<button type="button" class="button button-metal text" data-icon="${licon.PlayTriangle}">${tres('Ver vídeo', 'Watch video (in Portuguese)', 'Ver video (en portugués)')}</button>`,
   );
   botao.addEventListener('click', () => {
     const v = document.createElement('video');

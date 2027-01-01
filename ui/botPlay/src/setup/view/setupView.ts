@@ -1,4 +1,5 @@
 import { botAssetUrl } from 'lib/bot/botLoader';
+import { tres } from 'lib/tres';
 import { bind, hl } from 'lib/view';
 
 import { miniBoard } from '@/ground';
@@ -23,7 +24,10 @@ const viewOngoing = (ctrl: SetupCtrl) => {
           hl('p.bot-setup__ongoing__text', 'Should we resume our game?'),
         ]),
       ])
-    : hl('h1.bot-setup__title', ['Robôs do Showdrez', hl('strong.beta', 'EARLY BETA')]);
+    : hl('h1.bot-setup__title', [
+        tres('Robôs do Showdrez', 'Showdrez bots', 'Bots de Showdrez'),
+        hl('strong.beta', 'EARLY BETA'),
+      ]);
 };
 
 const viewBotList = (ctrl: SetupCtrl) => {

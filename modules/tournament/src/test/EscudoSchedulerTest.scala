@@ -77,3 +77,18 @@ class EscudoSchedulerTest extends munit.FunSuite:
   test("grade errada não cria nada"):
     List(bullet.copy(limite = 300), bullet.copy(hora = "8 da noite"), bullet.copy(_id = "xadrez")).foreach:
       g => assert(acao(g, Nil, hoje).isInstanceOf[Acao.Invalida])
+
+  test("nome e textos do escudo em inglês e espanhol"):
+    def em(l: String)(f: lila.core.i18n.Translate ?=> String) =
+      f(using lila.core.i18n.Translate(null, play.api.i18n.Lang(l)))
+    val t = criado(acao(rapida, Nil, hoje))
+    assertEquals(em("pt-BR")(EscudoTextos.nome(t.name)), t.name)
+    assertEquals(em("en-US")(EscudoTextos.nome(t.name)), "Rapid Shield — January 2027")
+    assertEquals(em("es-ES")(EscudoTextos.nome(t.name)), "Escudo Rápida — Enero 2027")
+    assertEquals(em("fr-FR")(EscudoTextos.chamada(t.spotlight.get.headline)), "Battle for the Rapid Shield")
+    assert(em("es-ES")(EscudoTextos.descricao(t.description.get)).startsWith("El Escudo Rápida es único."))
+    nomesMes.foreach: mes =>
+      assertNotEquals(
+        em("en-US")(EscudoTextos.nome(s"Escudo Bullet — $mes 2027")),
+        s"Escudo Bullet — $mes 2027"
+      )

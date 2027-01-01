@@ -5,6 +5,7 @@ import standaloneChat from 'lib/chat/standalone';
 import { use24h } from 'lib/i18n';
 import { licon } from 'lib/licon';
 import { once } from 'lib/storage';
+import { tres } from 'lib/tres';
 import {
   spinnerVdom,
   initMiniGames,
@@ -107,7 +108,15 @@ function nextRound(ctrl: SwissCtrl): VNode | undefined {
     },
     [
       hl('input', {
-        attrs: { name: 'date', placeholder: 'Marcar a próxima rodada', value: ctrl.data.nextRound?.at || '' },
+        attrs: {
+          name: 'date',
+          placeholder: tres(
+            'Marcar a próxima rodada',
+            'Schedule the next round',
+            'Programar la próxima ronda',
+          ),
+          value: ctrl.data.nextRound?.at || '',
+        },
         hook: onInsert((el: HTMLInputElement) =>
           flatpickr(el, {
             minDate: 'today',

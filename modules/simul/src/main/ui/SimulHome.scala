@@ -27,7 +27,14 @@ final class SimulHome(helpers: Helpers, ui: SimulUi):
         main(cls := "page-menu simul-list")(
           st.aside(cls := "page-menu__menu simul-list__help")(
             p(trans.site.aboutSimul()),
-            img(src := assetPath("images/fischer-simul.jpg"), alt := "Simultânea presencial com Bobby Fischer")(
+            img(
+              src := assetPath("images/fischer-simul.jpg"),
+              alt := tres(
+                "Simultânea presencial com Bobby Fischer",
+                "Simul IRL with Bobby Fischer",
+                "Simultánea presencial con Bobby Fischer"
+              )
+            )(
               em("[1964] ", trans.site.aboutSimulImage()),
               p(trans.site.aboutSimulRealLife()),
               p(trans.site.aboutSimulRules()),
@@ -127,10 +134,10 @@ final class SimulHome(helpers: Helpers, ui: SimulUi):
       )
     )
 
-  private def simTd(sim: Simul) =
+  private def simTd(sim: Simul)(using Translate) =
     td(cls := "header")(
       a(href := routes.Simul.show(sim.id))(
-        span(cls := "name")(sim.fullName),
+        span(cls := "name")(sim.nomeNaTela),
         ui.setup(sim)
       )
     )
@@ -147,18 +154,38 @@ final class SimulHome(helpers: Helpers, ui: SimulUi):
     )
 
   def hosted(user: User, pager: Paginator[Simul])(using Context) =
-    Page(s"Simultâneas de ${user.username}")
+    Page(
+      tres(
+        s"Simultâneas de ${user.username}",
+        s"${user.username} hosted simuls",
+        s"Simultáneas de ${user.username}"
+      )
+    )
       .css("simul.user.list")
       .js(infiniteScrollEsmInit):
         main(cls := "page-small box simul-list")(
           if pager.nbResults == 0 then
-            div(cls := "box__top")(h1(userLink(user), " ainda não organizou nenhuma simultânea!"))
+            div(cls := "box__top")(
+              h1(
+                userLink(user),
+                tres(
+                  " ainda não organizou nenhuma simultânea!",
+                  " hasn't hosted any simuls yet!",
+                  " aún no ha organizado ninguna simultánea."
+                )
+              )
+            )
           else
             table(cls := "slist slist-pad")(
               thead(
                 tr(
                   th(cls := "count")(pager.nbResults),
-                  th(colspan := 2)(h1("Simultâneas de ", userLink(user, withOnline = true))),
+                  th(colspan := 2)(
+                    h1(
+                      tres("Simultâneas de ", "Simuls by ", "Simultáneas de "),
+                      userLink(user, withOnline = true)
+                    )
+                  ),
                   th(s"${trans.site.wins.txt()}/${trans.site.draws.txt()}/${trans.site.losses.txt()}")
                 )
               ),
@@ -167,7 +194,7 @@ final class SimulHome(helpers: Helpers, ui: SimulUi):
                   val hostColor = s.color | "random"
                   tr(cls := "paginated")(
                     td(cls := "icon")(iconTag(s.mainPerfType.icon)),
-                    td(cls := "name")(a(href := routes.Simul.show(s.id))(s.fullName)),
+                    td(cls := "name")(a(href := routes.Simul.show(s.id))(s.nomeNaTela)),
                     td(
                       span(cls := s"color-icon is $hostColor text", title := hostColor)(s.clock.config.show),
                       br,

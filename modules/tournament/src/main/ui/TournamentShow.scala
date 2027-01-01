@@ -83,15 +83,32 @@ final class TournamentShow(helpers: Helpers, gathering: GatheringUi)(
         OpenGraph(
           title = s"${tour.name()} • ${tour.clock.show}${tour.variant.exotic.so(s" ${tour.variant.name}")}",
           url = routeUrl(routes.Tournament.show(tour.id)),
-          description =
-            s"Torneio em arena, ${lila.ui.CartaoPt.dataHora(tour.startsAt)}. " +
-              s"Partidas de ${tour.clock.show}, ${if tour.rated.yes then "valendo pontos" else "amistosas"}, por ${tour.minutes} minutos. " +
-              tour.winnerId.fold(
-                if tour.isFinished then "Torneio encerrado."
-                else if tour.nbPlayers == 0 then "Entre e jogue!"
-                else s"${lila.ui.CartaoPt.quantos(tour.nbPlayers, "jogador", "jogadores")}. Entre e jogue!"
-              ): winnerId =>
+          description = tres(
+            s"Torneio em arena, ${lila.ui.CartaoPt.dataHora(tour.startsAt)}. ",
+            s"Arena tournament, ${lila.ui.CartaoPt.dataHora(tour.startsAt)}. ",
+            s"Torneo arena, ${lila.ui.CartaoPt.dataHora(tour.startsAt)}. "
+          ) +
+            {
+              val tipo =
+                if tour.rated.yes then tres("valendo pontos", "rated", "por puntos")
+                else tres("amistosas", "casual", "amistosas")
+              tres(
+                s"Partidas de ${tour.clock.show}, $tipo, por ${tour.minutes} minutos. ",
+                s"${tour.clock.show} $tipo games for ${tour.minutes} minutes. ",
+                s"Partidas de ${tour.clock.show}, $tipo, durante ${tour.minutes} minutos. "
+              )
+            } +
+            tour.winnerId.fold(
+              if tour.isFinished then tres("Torneio encerrado.", "Tournament finished.", "Torneo finalizado.")
+              else if tour.nbPlayers == 0 then tres("Entre e jogue!", "Join and play!", "¡Únete y juega!")
+              else
+                s"${lila.ui.CartaoPt.jogadores(tour.nbPlayers)}. ${tres("Entre e jogue!", "Join and play!", "¡Únete y juega!")}"
+            ): winnerId =>
+              tres(
                 s"Campeão: ${titleNameOrId(winnerId)}.",
+                s"Winner: ${titleNameOrId(winnerId)}.",
+                s"Campeón: ${titleNameOrId(winnerId)}."
+              ),
           image = assetFullUrl(lila.ui.CartaoPt.imagemTorneio(tour.speed)).some,
           imagemLarga = true
         )
@@ -139,7 +156,7 @@ final class TournamentShow(helpers: Helpers, gathering: GatheringUi)(
                     " ",
                     a(
                       href := routes.Tournament.moderation(tour.id, "recentlyCreated"),
-                      title := "Moderação"
+                      title := tres("Moderação", "Moderation", "Moderación")
                     )(iconTag(Icon.Agent))
                   )
                 )
@@ -165,7 +182,9 @@ final class TournamentShow(helpers: Helpers, gathering: GatheringUi)(
                 )
               ),
             tour.description.map: d =>
-              st.section(cls := "description")(markdownLinksOrRichText(d)),
+              st.section(cls := "description")(markdownLinksOrRichText(if tour.isShield then
+                EscudoTextos.descricao(d)
+              else d)),
             tour.payouts.map(gathering.payouts),
             List(
               tour.noBerserk.option(
@@ -200,18 +219,30 @@ final class TournamentShow(helpers: Helpers, gathering: GatheringUi)(
         chat
       )
 
-    private def sideBotsWarning(tour: Tournament) =
+    private def sideBotsWarning(tour: Tournament)(using Translate) =
       tour.conditions.allowsBots.option:
         div(cls := "tour__bots-warning")(
           img(src := staticAssetPath("images/icons/bot.webp")),
           div(
-            h2("Torneio com bots"),
+            h2(tres("Torneio com bots", "Bot tournament", "Torneo con bots")),
             p(
-              "A organização decidiu permitir que contas ",
+              tres(
+                "A organização decidiu permitir que contas ",
+                "The organizer has decided to let ",
+                "La organización decidió permitir que cuentas "
+              ),
               userTitleTag(chess.PlayerTitle.BOT),
-              " joguem neste torneio."
+              tres(" joguem neste torneio.", " accounts play in this tournament.", " jueguen en este torneo.")
             ),
-            p("Em algumas partidas, você vai enfrentar ", strong("programas de xadrez"), ".")
+            p(
+              tres(
+                "Em algumas partidas, você vai enfrentar ",
+                "In some of your games you will face ",
+                "En algunas partidas te enfrentarás a "
+              ),
+              strong(tres("programas de xadrez", "chess engines", "programas de ajedrez")),
+              "."
+            )
           )
         )
 

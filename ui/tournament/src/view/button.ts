@@ -1,6 +1,7 @@
 import { h, type VNode } from 'snabbdom';
 
 import { licon } from 'lib/licon';
+import { tres } from 'lib/tres';
 import { spinnerVdom, bind, dataIcon, onInsert } from 'lib/view';
 
 import type TournamentController from '../ctrl';
@@ -36,23 +37,35 @@ export function join(ctrl: TournamentController): VNode {
       i18n.site.join,
     );
     return delay
-      ? h('div.delay-wrap', { attrs: { title: 'Aguarde para poder voltar ao torneio' } }, [
-          h(
-            'div.delay',
-            {
-              hook: onInsert(el => {
-                el.style.animation = `tour-delay ${delay}s linear`;
-                setTimeout(() => {
-                  if (delay === ctrl.data.me!.pauseDelay) {
-                    ctrl.data.me!.pauseDelay = 0;
-                    ctrl.redraw();
-                  }
-                }, delay * 1000);
-              }),
+      ? h(
+          'div.delay-wrap',
+          {
+            attrs: {
+              title: tres(
+                'Aguarde para poder voltar ao torneio',
+                'Waiting to be able to re-join the tournament',
+                'Espera para poder volver al torneo',
+              ),
             },
-            button,
-          ),
-        ])
+          },
+          [
+            h(
+              'div.delay',
+              {
+                hook: onInsert(el => {
+                  el.style.animation = `tour-delay ${delay}s linear`;
+                  setTimeout(() => {
+                    if (delay === ctrl.data.me!.pauseDelay) {
+                      ctrl.data.me!.pauseDelay = 0;
+                      ctrl.redraw();
+                    }
+                  }, delay * 1000);
+                }),
+              },
+              button,
+            ),
+          ],
+        )
       : button;
   });
 }

@@ -352,7 +352,9 @@ final class ActivityUi(helpers: Helpers)(
   private def renderSignup(using Context) =
     entryTag(
       iconTag(Icon.StarOutline),
-      div("Cadastrou-se no showdrez") // showdrez-play: o original diz "lichess.org"
+      div(
+        tres("Cadastrou-se no showdrez", "Signed up to showdrez", "Se registró en showdrez")
+      ) // showdrez-play: o original diz "lichess.org"
     )
 
   val entryTag = div(cls := "entry")

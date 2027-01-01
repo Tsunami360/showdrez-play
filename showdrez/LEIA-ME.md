@@ -59,7 +59,8 @@ código para outro site deve trocar o nome e o logo pelos seus.
    mensagem automática de boas-vindas para contas novas.
 8. **Páginas do site** (`showdrez/paginas/`) — Termos de Uso, Política de Privacidade, Sobre,
    Fair play e Dicas de evento, em Markdown, gravadas no CMS do lila (coleção `cms_page`) por
-   `showdrez/paginas/paginas.sh`, sem mudar código.
+   `showdrez/paginas/paginas.sh`, sem mudar código. Inglês e espanhol ficam em
+   `en/` e `es/`; Termos e Privacidade só existem em português, com aviso nos outros idiomas.
 
 9. **Coroa nas demais imagens** — troféus, `favicon.ico`, ícone do iPhone, imagens padrão e o glifo
    `logo` da fonte de ícones: `showdrez/marca/gerar-imagens.mjs`, `gerar.mjs` e `fonte.py`.

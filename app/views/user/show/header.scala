@@ -161,8 +161,8 @@ object header:
                 // showdrez-play: selo de treinador por extenso
                 u.selo.map: s =>
                   p(cls := "selo-treinador text", dataIcon := Icon.GraduateCap)(
-                    "Treinador verificado: ",
-                    strong(s.nome)
+                    tres("Treinador verificado: ", "Verified coach: ", "Entrenador verificado: "),
+                    strong(s.nomeNaTela)
                   ),
                 info.publicFideId.map: id =>
                   p(a(href := routes.Fide.show(id, u.username.value))("FIDE player #" + id)),

@@ -44,7 +44,7 @@ final class SwissBitsUi(helpers: Helpers, getName: GetSwissName):
     a(href := routes.Swiss.show(s.id), cls := "tour-spotlight little")(
       iconTag(s.perfType.icon)(cls := "img icon"),
       span(cls := "content")(
-        span(cls := "name")("Suíço ", s.name),
+        span(cls := "name")(tres("Suíço ", "Swiss ", "Suizo "), s.name),
         span(cls := "more")(
           trans.site.nbPlayers.plural(s.nbPlayers, s.nbPlayers.localize),
           " • ",

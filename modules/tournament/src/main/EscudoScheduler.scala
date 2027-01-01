@@ -7,6 +7,7 @@ import reactivemongo.api.bson.*
 import java.time.{ LocalDateTime, LocalTime, YearMonth, ZoneId }
 
 import lila.common.LilaScheduler
+import lila.core.i18n.{ Translate, tres }
 import lila.core.tournament.Status
 import lila.db.dsl.{ *, given }
 import lila.ui.Icon
@@ -86,7 +87,7 @@ private object EscudoScheduler:
     case Nada
     case Invalida(motivo: String)
 
-  private val nomesMes = Vector(
+  private[tournament] val nomesMes = Vector(
     "Janeiro",
     "Fevereiro",
     "Março",
@@ -179,3 +180,49 @@ Quem vence fica com ele no perfil até o próximo torneio e depois o defende!"""
         homepageHours = 6.some
       ).some
     )
+
+/* Os escudos ficam gravados em português; quem usa o site em outro idioma vê o nome e os textos traduzidos. */
+private object EscudoTextos:
+
+  private val padraoNome = """^Escudo (.+) — (\p{L}+) (\d{4})$""".r
+  private val padraoDescricao = """(?s)^O Escudo (.+?) é único\..*""".r
+  private val padraoChamada = """^Dispute o Escudo (.+)$""".r
+
+  private val meses = Map(
+    "Janeiro" -> ("January", "Enero"),
+    "Fevereiro" -> ("February", "Febrero"),
+    "Março" -> ("March", "Marzo"),
+    "Abril" -> ("April", "Abril"),
+    "Maio" -> ("May", "Mayo"),
+    "Junho" -> ("June", "Junio"),
+    "Julho" -> ("July", "Julio"),
+    "Agosto" -> ("August", "Agosto"),
+    "Setembro" -> ("September", "Septiembre"),
+    "Outubro" -> ("October", "Octubre"),
+    "Novembro" -> ("November", "Noviembre"),
+    "Dezembro" -> ("December", "Diciembre")
+  )
+
+  private def en(modalidade: String) = if modalidade == "Rápida" then "Rapid" else modalidade
+
+  def nome(gravado: String)(using Translate): String = gravado match
+    case padraoNome(m, mes, ano) =>
+      meses
+        .get(mes)
+        .fold(gravado): (mesEn, mesEs) =>
+          tres(gravado, s"${en(m)} Shield — $mesEn $ano", s"Escudo $m — $mesEs $ano")
+    case _ => gravado
+
+  def descricao(gravada: String)(using Translate): String = gravada match
+    case padraoDescricao(m) =>
+      tres(
+        gravada,
+        s"The ${en(m)} Shield is unique.\nThe winner keeps it on their profile until the next tournament, and then defends it!",
+        s"El Escudo $m es único.\n¡Quien gana lo conserva en su perfil hasta el próximo torneo y después lo defiende!"
+      )
+    case _ => gravada
+
+  def chamada(gravada: String)(using Translate): String = gravada match
+    case padraoChamada(m) =>
+      tres(gravada, s"Battle for the ${en(m)} Shield", s"Disputa el Escudo $m")
+    case _ => gravada

@@ -22,10 +22,14 @@ final class UserList(helpers: Helpers, bits: UserBits):
       .css("user.list")
       .flag(_.fullScreen)
       .graph(
-        title = "Jogadores e classificações",
+        title =
+          tres("Jogadores e classificações", "Chess players and leaderboards", "Jugadores y clasificaciones"),
         url = routeUrl(routes.User.list),
-        description =
-          "Os melhores do Showdrez Play em bullet, blitz, rápida, clássica e variantes."
+        description = tres(
+          "Os melhores do Showdrez Play em bullet, blitz, rápida, clássica e variantes.",
+          "The best Showdrez Play players in bullet, blitz, rapid, classical and variants.",
+          "Los mejores de Showdrez Play en bullet, blitz, rápida, clásica y variantes."
+        )
       ):
         main(cls := "page-menu")(
           bits.communityMenu("leaderboard"),
@@ -97,9 +101,17 @@ final class UserList(helpers: Helpers, bits: UserBits):
       .css("bits.slist")
       .js(infiniteScrollEsmInit)
       .graph(
-        title = s"Classificação de ${perf.trans}",
+        title = tres(
+          s"Classificação de ${perf.trans}",
+          s"${perf.trans} leaderboard",
+          s"Clasificación de ${perf.trans}"
+        ),
         url = routeUrl(routes.User.top(perf.key)),
-        description = s"Os maiores ratings de ${perf.trans} no Showdrez Play."
+        description = tres(
+          s"Os maiores ratings de ${perf.trans} no Showdrez Play.",
+          s"The top ${perf.trans} ratings on Showdrez Play.",
+          s"Los ratings más altos de ${perf.trans} en Showdrez Play."
+        )
       ):
         main(cls := "page-small box")(
           boxTop(h1(a(href := routes.User.list, dataIcon := Icon.LessThan, cls := "text"), title)),

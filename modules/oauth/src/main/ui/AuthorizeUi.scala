@@ -21,7 +21,10 @@ final class AuthorizeUi(helpers: Helpers)(
     val otherUserRequested = prompt.userId.filterNot(me.is(_)).map(lightUserFallback)
     val cssClass = customUi.map(_.cssClass)
     val logo = customUi.map(customLogo) |
-      iconTag(Icon.Logo)(alt := "logo do Showdrez", cls := "oauth__logo--font")
+      iconTag(Icon.Logo)(
+        alt := tres("logo do Showdrez", "Showdrez logo", "logo de Showdrez"),
+        cls := "oauth__logo--font"
+      )
     Page(signedClient.fold("Authorization")(c => s"Allow ${c.displayName}"))
       .css("bits.oauth")
       .js(Esm("bits.oauth"))

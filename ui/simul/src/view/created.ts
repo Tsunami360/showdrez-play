@@ -1,6 +1,7 @@
 import type { VNode } from 'snabbdom';
 
 import { licon } from 'lib/licon';
+import { tres } from 'lib/tres';
 import { domDialog, confirm, bind, hl, dataIcon } from 'lib/view';
 
 import type SimulCtrl from '@/ctrl';
@@ -69,12 +70,23 @@ export default function (showText: (ctrl: SimulCtrl) => VNode | false) {
       ]),
       showText(ctrl),
       ctrl.acceptedContainsMe()
-        ? hl('p.instructions', 'Você foi escolhido! Aguarde, a simultânea já vai começar.')
+        ? hl(
+            'p.instructions',
+            tres(
+              'Você foi escolhido! Aguarde, a simultânea já vai começar.',
+              'You have been selected! Hold still, the simul is about to begin.',
+              '¡Fuiste elegido! Espera, la simultánea está por empezar.',
+            ),
+          )
         : isHost &&
           ctrl.data.applicants.length < 6 &&
           hl(
             'p.instructions',
-            'Compartilhe o endereço desta página para que mais gente entre na simultânea!',
+            tres(
+              'Compartilhe o endereço desta página para que mais gente entre na simultânea!',
+              'Share this page URL to let people enter the simul!',
+              '¡Comparte la dirección de esta página para que más gente entre en la simultánea!',
+            ),
           ),
       hl(
         'div.halves',
@@ -90,7 +102,9 @@ export default function (showText: (ctrl: SimulCtrl) => VNode | false) {
                   'tr',
                   hl('th', { attrs: { colspan: 3 } }, [
                     hl('strong', candidates.length),
-                    candidates.length === 1 ? ' candidato' : ' candidatos',
+                    candidates.length === 1
+                      ? tres(' candidato', ' candidate player', ' candidato')
+                      : tres(' candidatos', ' candidate players', ' candidatos'),
                   ]),
                 ),
               ),
@@ -107,7 +121,10 @@ export default function (showText: (ctrl: SimulCtrl) => VNode | false) {
                         'td.action',
                         isHost &&
                           hl('a.button', {
-                            attrs: { ...dataIcon(licon.Checkmark), title: 'Aceitar' },
+                            attrs: {
+                              ...dataIcon(licon.Checkmark),
+                              title: tres('Aceitar', 'Accept', 'Aceptar'),
+                            },
                             hook: bind('click', () => xhr.accept(applicant.player.id)(ctrl.data.id)),
                           }),
                       ),
@@ -125,13 +142,25 @@ export default function (showText: (ctrl: SimulCtrl) => VNode | false) {
                   'tr',
                   hl('th', { attrs: { colspan: 3 } }, [
                     hl('strong', accepted.length),
-                    accepted.length === 1 ? ' jogador aceito' : ' jogadores aceitos',
+                    accepted.length === 1
+                      ? tres(' jogador aceito', ' accepted player', ' jugador aceptado')
+                      : tres(' jogadores aceitos', ' accepted players', ' jugadores aceptados'),
                   ]),
                 ),
                 isHost &&
                   candidates.length > 0 &&
                   !accepted.length &&
-                  hl('tr.help', hl('th', 'Agora aceite alguns jogadores e depois inicie a simultânea')),
+                  hl(
+                    'tr.help',
+                    hl(
+                      'th',
+                      tres(
+                        'Agora aceite alguns jogadores e depois inicie a simultânea',
+                        'Now you get to accept some players, then start the simul',
+                        'Ahora acepta a algunos jugadores y después inicia la simultánea',
+                      ),
+                    ),
+                  ),
               ]),
               hl(
                 'tbody',
@@ -184,7 +213,7 @@ const randomButton = (ctrl: SimulCtrl) =>
         xhr.accept(randomCandidate.player.id)(ctrl.data.id);
       }),
     },
-    'Aceitar candidato ao acaso',
+    tres('Aceitar candidato ao acaso', 'Accept random candidate', 'Aceptar un candidato al azar'),
   );
 
 const startOrCancel = (ctrl: SimulCtrl, accepted: Applicant[]) =>
@@ -192,14 +221,19 @@ const startOrCancel = (ctrl: SimulCtrl, accepted: Applicant[]) =>
     ? hl(
         'a.button.button-green.text',
         { attrs: dataIcon(licon.PlayTriangle), hook: bind('click', () => xhr.start(ctrl.data.id)) },
-        `Iniciar (${accepted.length})`,
+        `${tres('Iniciar', 'Start', 'Iniciar')} (${accepted.length})`,
       )
     : hl(
         'a.button.button-red.text',
         {
           attrs: dataIcon(licon.X),
           hook: bind('click', async () => {
-            if (await confirm('Excluir esta simultânea?')) xhr.abort(ctrl.data.id);
+            if (
+              await confirm(
+                tres('Excluir esta simultânea?', 'Delete this simul?', '¿Eliminar esta simultánea?'),
+              )
+            )
+              xhr.abort(ctrl.data.id);
           }),
         },
         i18n.site.cancel,

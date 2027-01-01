@@ -7,8 +7,10 @@ import lila.ui.ScalatagsTemplate.{ *, given }
 final class SimulUi(helpers: Helpers):
   import helpers.{ *, given }
 
-  def link(simulId: SimulId): Tag =
-    a(href := routes.Simul.show(simulId))("Exibição simultânea")
+  def link(simulId: SimulId)(using Translate): Tag =
+    a(href := routes.Simul.show(simulId))(
+      tres("Exibição simultânea", "Simultaneous exhibition", "Exhibición simultánea")
+    )
 
   def notFound(using Context) =
     Page(trans.site.noSimulFound.txt()):
@@ -22,7 +24,7 @@ final class SimulUi(helpers: Helpers):
     a(href := routes.Simul.show(s.id), cls := "tour-spotlight little")(
       img(cls := "img icon", src := assetPath("images/fire-silhouette.svg")),
       span(cls := "content")(
-        span(cls := "name")(s.fullName),
+        span(cls := "name")(s.nomeNaTela),
         span(cls := "more")(
           trans.site.nbPlayers.plural(s.applicants.size, s.applicants.size.localize),
           " • ",
@@ -36,7 +38,7 @@ final class SimulUi(helpers: Helpers):
       simuls.map: simul =>
         val url = routes.Simul.show(simul.id)
         tr(
-          withName.option(td(cls := "name")(a(href := url)(simul.fullName))),
+          withName.option(td(cls := "name")(a(href := url)(simul.nomeNaTela))),
           td:
             if withName then userIdLink(simul.hostId.some)
             else a(href := url)(userIdSpanMini(simul.hostId, true))
@@ -52,15 +54,15 @@ final class SimulUi(helpers: Helpers):
       sim.variants.map(_.name).mkString(", ")
     )
 
-  def roundOtherGames(s: Simul) =
+  def roundOtherGames(s: Simul)(using Translate) =
     span(cls := "simul")(
-      a(href := routes.Simul.show(s.id))("SIMULTÂNEA"),
-      span(cls := "win")(s.wins, " V"),
+      a(href := routes.Simul.show(s.id))(tres("SIMULTÂNEA", "SIMUL", "SIMULTÁNEA")),
+      span(cls := "win")(s.wins, tres(" V", " W", " G")),
       " / ",
-      span(cls := "draw")(s.draws, " E"),
+      span(cls := "draw")(s.draws, tres(" E", " D", " T")),
       " / ",
-      span(cls := "loss")(s.losses, " D"),
+      span(cls := "loss")(s.losses, tres(" D", " L", " P")),
       " / ",
       span(cls := "ongoing")(s.ongoing),
-      " em andamento"
+      tres(" em andamento", " ongoing", " en curso")
     )

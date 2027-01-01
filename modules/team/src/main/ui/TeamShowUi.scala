@@ -28,7 +28,7 @@ final class TeamShowUi(helpers: Helpers, teamUi: TeamUi, requestUi: TeamRequestU
     teamUi
       .TeamPage(team.name)
       .graph(
-        title = s"Equipe ${team.name}",
+        title = tres(s"Equipe ${team.name}", s"${team.name} team", s"Equipo ${team.name}"),
         url = routeUrl(routes.Team.show(team.id)),
         description = team.intro.so(shorten(_, 152))
       )

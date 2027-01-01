@@ -6,16 +6,25 @@ import play.api.i18n.Lang
 import lila.ui.*
 import lila.ui.ScalatagsTemplate.*
 
+import lila.core.i18n.{ Translate, tres }
+
 object OpenGraph:
 
   // showdrez-play: cartão padrão (WhatsApp, redes sociais). Arte do Daniel (og-lateral-02), 1200×630, JPEG < 300 KB:
   // o WhatsApp falha com imagem pesada. Trocar a arte = substituir o arquivo, com o mesmo nome.
-  val tituloPadrao = "Showdrez Play · Xadrez online grátis"
-  val descricaoPadrao =
-    "Jogue xadrez online grátis: partidas rápidas, torneios em arena e suíço, problemas e jogo contra o computador."
+  def tituloPadrao(using Translate) = tres(
+    "Showdrez Play · Xadrez online grátis",
+    "Showdrez Play · Free online chess",
+    "Showdrez Play · Ajedrez en línea gratis"
+  )
+  def descricaoPadrao(using Translate) = tres(
+    "Jogue xadrez online grátis: partidas rápidas, torneios em arena e suíço, problemas e jogo contra o computador.",
+    "Play chess online for free: quick games, arena and Swiss tournaments, puzzles and games against the computer.",
+    "Juega al ajedrez en línea gratis: partidas rápidas, torneos arena y suizos, problemas y partidas contra la computadora."
+  )
   val imagemPadrao = "logo/og-padrao.jpg"
 
-  def padrao(url: Url) = lila.ui.OpenGraph(tituloPadrao, descricaoPadrao, url)
+  def padrao(url: Url)(using Translate) = lila.ui.OpenGraph(tituloPadrao, descricaoPadrao, url)
 
   private val property = attr("property")
 
@@ -34,12 +43,17 @@ object OpenGraph:
       "url" -> url.value,
       "type" -> `type`,
       "site_name" -> siteName,
-      "locale" -> (if title == tituloPadrao then "pt_BR" else lang.code.replace('-', '_'))
+      "locale" -> lang.code.replace('-', '_')
     ).map(ogTag) :::
       List(ogTag("image", (image | imagemPadraoUrl).value)) :::
       cartaoLargo.so:
         val tipo = if (image | imagemPadraoUrl).value.endsWith(".png") then "image/png" else "image/jpeg"
-        List("image:type" -> tipo, "image:width" -> "1200", "image:height" -> "630", "image:alt" -> "Showdrez")
+        List(
+          "image:type" -> tipo,
+          "image:width" -> "1200",
+          "image:height" -> "630",
+          "image:alt" -> "Showdrez"
+        )
           .map(ogTag)
       :::
       List(

@@ -11,16 +11,27 @@ final class TitleVerify(env: Env, cmsC: => Cms, reportC: => report.Report, userC
   import env.title.api
   import views.title.ui
 
-  private def inSiteMenu(title: String = "Verificação de título")(using Context) =
-    views.site.ui.SitePage(title, "title", "page box box-pad force-ltr").css("bits.titleRequest")
+  private def inSiteMenu(title: Option[String] = None)(using Context) =
+    views.site.ui
+      .SitePage(title | tituloDaPagina, "title", "page box box-pad force-ltr")
+      .css("bits.titleRequest")
+
+  private def tituloDaPagina(using Context) =
+    lila.core.i18n.tres("Verificação de título", "Title verification", "Verificación de título")
 
   private def paginaDe(req: TitleRequest)(using Context) =
-    inSiteMenu(if req.deTreinador then "Selo de treinador" else "Verificação de título")
+    inSiteMenu(
+      req.deTreinador.option(
+        lila.core.i18n.tres("Selo de treinador", "Coach badge", "Insignia de entrenador")
+      )
+    )
 
   // ---- showdrez-play: selo de treinador ("Sou treinador" nas configurações da conta) ----
 
   private def paginaSelo(using Context)(body: scalatags.Text.all.Frag) =
-    views.account.ui.AccountPage("Sou treinador", "treinador").css("bits.titleRequest")(body)
+    views.account.ui
+      .AccountPage(lila.core.i18n.tres("Sou treinador", "I am a coach", "Soy entrenador"), "treinador")
+      .css("bits.titleRequest")(body)
 
   def selo = Auth { _ ?=> me ?=>
     api
@@ -94,7 +105,7 @@ final class TitleVerify(env: Env, cmsC: => Cms, reportC: => report.Report, userC
         .getCurrent(deTreinador = false)
         .flatMap:
           case Some(req) => Redirect(routes.TitleVerify.show(req.id))
-          case None => Ok.async(ui.index(inSiteMenu(page.title), views.cms.pageContent(page)))
+          case None => Ok.async(ui.index(inSiteMenu(page.title.some), views.cms.pageContent(page)))
   }
 
   def form = Auth { _ ?=> _ ?=>
@@ -179,7 +190,7 @@ final class TitleVerify(env: Env, cmsC: => Cms, reportC: => report.Report, userC
               .upload(req, image, tag)
               .inject(Ok)
               .recover:
-                case e: Exception => BadRequest(e.getMessage)
+                case e: Exception => BadRequest(lila.core.i18n.Avisos(e.getMessage))
         case None => api.image.delete(req, tag).inject(Ok)
   }
 

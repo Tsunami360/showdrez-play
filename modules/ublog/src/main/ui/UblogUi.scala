@@ -135,7 +135,12 @@ final class UblogUi(
     Page(trans.ublog.communityBlogs.txt())
       .css("bits.ublog")
       .js(posts.hasNextPage.option(infiniteScrollEsmInit))
-      .copy(atomLink = (routes.Ublog.communityAtom(languageOrAll), "Blogs da comunidade Showdrez").some) // showdrez-play
+      .copy(atomLink =
+        (
+          routes.Ublog.communityAtom(languageOrAll),
+          tres("Blogs da comunidade Showdrez", "Showdrez community blogs", "Blogs de la comunidad Showdrez")
+        ).some
+      ) // showdrez-play
       .hrefLangs(lila.ui.LangPath(langHref(routes.Ublog.communityAll(filter.some)))):
         main(cls := "page-menu")(
           menu(Right("community")),
@@ -528,7 +533,11 @@ final class UblogUi(
         elems = posts,
         htmlCall = routes.Ublog.communityLang(language),
         atomCall = routes.Ublog.communityAtom(language),
-        title = "Blogs da comunidade Showdrez", // showdrez-play
+        title = tres(
+          "Blogs da comunidade Showdrez",
+          "Showdrez community blogs",
+          "Blogs de la comunidad Showdrez"
+        ), // showdrez-play
         updated = posts.headOption.flatMap(_.post.lived).map(_.at),
         language = _.post.language
       ): (post, html) =>

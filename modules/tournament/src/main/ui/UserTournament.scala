@@ -10,15 +10,39 @@ final class UserTournament(helpers: Helpers, ui: TournamentUi):
   import helpers.{ *, given }
 
   def best(u: User, pager: Paginator[LeaderboardApi.TourEntry])(using Context) =
-    page(u, s"Melhores torneios de ${u.username}", "best").js(infiniteScrollEsmInit):
-      list(u, "best", pager, "MELHORES")
+    page(
+      u,
+      tres(
+        s"Melhores torneios de ${u.username}",
+        s"${u.username} best tournaments",
+        s"Mejores torneos de ${u.username}"
+      ),
+      "best"
+    ).js(infiniteScrollEsmInit):
+      list(u, "best", pager, tres("MELHORES", "BEST", "MEJORES"))
 
   def recent(u: User, pager: Paginator[LeaderboardApi.TourEntry])(using Context) =
-    page(u, s"Torneios recentes de ${u.username}", "recent").js(infiniteScrollEsmInit):
+    page(
+      u,
+      tres(
+        s"Torneios recentes de ${u.username}",
+        s"${u.username} recent tournaments",
+        s"Torneos recientes de ${u.username}"
+      ),
+      "recent"
+    ).js(infiniteScrollEsmInit):
       list(u, "recent", pager, pager.nbResults.toString)
 
   def created(u: User, pager: Paginator[lila.tournament.Tournament])(using Context) =
-    page(u, s"Torneios criados por ${u.username}", "created")
+    page(
+      u,
+      tres(
+        s"Torneios criados por ${u.username}",
+        s"${u.username} created tournaments",
+        s"Torneos creados por ${u.username}"
+      ),
+      "created"
+    )
       .js(infiniteScrollEsmInit):
         if pager.nbResults == 0 then
           div(cls := "box-pad")(
@@ -55,7 +79,15 @@ final class UserTournament(helpers: Helpers, ui: TournamentUi):
           )
 
   def upcoming(u: User, pager: Paginator[lila.tournament.Tournament])(using Context) =
-    page(u, s"Próximos torneios de ${u.username}", "upcoming"):
+    page(
+      u,
+      tres(
+        s"Próximos torneios de ${u.username}",
+        s"${u.username} upcoming tournaments",
+        s"Próximos torneos de ${u.username}"
+      ),
+      "upcoming"
+    ):
       if pager.nbResults == 0 then div(cls := "box-pad")(trans.site.nothingToSeeHere())
       else
         div(cls := "tournament-list")(

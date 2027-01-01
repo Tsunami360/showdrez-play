@@ -5,6 +5,7 @@ import type { ClientEval } from '@/tree/types';
 import { domDialog } from '@/view';
 
 import { escapeHtml } from '../index';
+import { tres } from '../tres';
 
 export const useFirstEval = (a: ClientEval, b: ClientEval, desiredPvs: number): boolean =>
   (a.pvs.length === desiredPvs && b.pvs.length !== desiredPvs) || a.nodes >= b.nodes;
@@ -49,12 +50,12 @@ export function showEngineError(engine: string, error: string): void {
           <p>Please check the network and restart your provider if possible.</p>`
         : $html`
           <pre>${escapeHtml(error)}</pre>
-          <h2>O que tentar</h2>
+          <h2>${tres('O que tentar', 'Things to try', 'Qué probar')}</h2>
           <ul>
-            <li>Diminua a memória nas configurações do motor</li>
-            <li>Limpe os dados do site showdrez.com</li>
-            <li>Escolha outro motor</li>
-            <li>Atualize o navegador</li>
+            <li>${tres('Diminua a memória nas configurações do motor', 'Decrease memory in engine settings', 'Reduce la memoria en la configuración del motor')}</li>
+            <li>${tres('Limpe os dados do site showdrez.com', 'Clear site settings for showdrez.com', 'Borra los datos del sitio showdrez.com')}</li>
+            <li>${tres('Escolha outro motor', 'Select another engine', 'Elige otro motor')}</li>
+            <li>${tres('Atualize o navegador', 'Update your browser', 'Actualiza el navegador')}</li>
           </ul>`),
   }).then(dlg => {
     const select = () =>

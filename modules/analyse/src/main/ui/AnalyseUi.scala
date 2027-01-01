@@ -45,9 +45,13 @@ final class AnalyseUi(helpers: Helpers)(val endpoints: AnalyseEndpoints):
       .i18nOpt(ctx.speechSynthesis, _.nvui)
       .i18nOpt(ctx.blind, _.keyboardMove)
       .graph(
-        title = "Tabuleiro de análise",
+        title = tres("Tabuleiro de análise", "Chess analysis board", "Tablero de análisis"),
         url = routeUrl(routes.UserAnalysis.index),
-        description = "Analise posições e variantes de xadrez em um tabuleiro interativo."
+        description = tres(
+          "Analise posições e variantes de xadrez em um tabuleiro interativo.",
+          "Analyse chess positions and variations on an interactive chess board.",
+          "Analiza posiciones y variantes de ajedrez en un tablero interactivo."
+        )
       )
       .flag(_.zoom):
         main(

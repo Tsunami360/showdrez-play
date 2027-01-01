@@ -28,9 +28,13 @@ final class BoardEditorUi(helpers: Helpers):
       .csp(_.withWebAssembly)
       .flag(_.zoom)
       .graph(
-        title = "Editor de tabuleiro",
+        title = tres("Editor de tabuleiro", "Chess board editor", "Editor de tablero"),
         url = routeUrl(routes.Editor.index),
-        description = "Monte uma posição de xadrez e jogue ou analise a partir dela."
+        description = tres(
+          "Monte uma posição de xadrez e jogue ou analise a partir dela.",
+          "Set up a chess position, then play or analyse from it.",
+          "Monta una posición de ajedrez y juega o analiza desde ella."
+        )
       ):
         main(id := "board-editor")(
           div(cls := "board-editor")(

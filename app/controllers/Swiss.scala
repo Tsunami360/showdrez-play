@@ -170,7 +170,7 @@ final class Swiss(
       for
         teamIds <- env.team.cached.teamIds(me)
         error <- env.swiss.api.join(id, teamIds.contains, password)
-      yield error.fold(jsonOkResult)(err => JsonBadRequest(jsonError(err)))
+      yield error.fold(jsonOkResult)(err => JsonBadRequest(jsonError(lila.core.i18n.Avisos(err))))
 
   def withdraw(id: SwissId) = AuthOrScoped(_.Tournament.Write) { ctx ?=> me ?=>
     env.swiss.api.withdraw(id, me) >>

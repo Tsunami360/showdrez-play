@@ -174,7 +174,15 @@ final class AccountSecurity(helpers: Helpers)(
                   li(trans.site.checkSpamOrJunkFolder()),
                   li(
                     // showdrez-play: o original manda escrever para um endereço @verify.lichess.org
-                    p("Se o e-mail não chegar, ", a(href := "/contact")("fale com a gente"), ".")
+                    p(
+                      tres(
+                        "Se o e-mail não chegar, ",
+                        "If the email doesn't arrive, ",
+                        "Si el correo no llega, "
+                      ),
+                      a(href := "/contact")(tres("fale com a gente", "contact us", "escríbenos")),
+                      "."
+                    )
                   )
                 )
               case Status.Confirmed(name) =>

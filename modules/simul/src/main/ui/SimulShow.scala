@@ -21,7 +21,7 @@ final class SimulShow(helpers: Helpers, gathering: GatheringUi):
       verdicts: WithVerdicts
   )(using ctx: Context) =
     val userIsHost = ctx.is(sim.hostId)
-    Page(sim.fullName)
+    Page(sim.nomeNaTela)
       .css("simul.show")
       .js(
         PageModule(
@@ -50,7 +50,10 @@ final class SimulShow(helpers: Helpers, gathering: GatheringUi):
                       (Granter.opt(_.ManageSimul) || userIsHost).option(
                         frag(
                           " • ",
-                          a(href := routes.Simul.edit(sim.id), title := "Editar simultânea")(
+                          a(
+                            href := routes.Simul.edit(sim.id),
+                            title := tres("Editar simultânea", "Edit simul", "Editar simultánea")
+                          )(
                             iconTag(Icon.Gear)
                           )
                         )
@@ -60,15 +63,15 @@ final class SimulShow(helpers: Helpers, gathering: GatheringUi):
                 ),
                 trans.site.extraClockTimeForHost(),
                 " ",
-                lila.ui.CartaoPt.quantos(sim.clock.hostExtraMinutes.value, "minuto", "minutos"),
+                lila.ui.CartaoPt.minutos(sim.clock.hostExtraMinutes.value),
                 br,
                 sim.clock.hostExtraTimePerPlayerForDisplay.map: time =>
                   frag(
                     trans.site.simulHostExtraTimePerPlayer(),
                     ": ",
                     time match
-                      case Left(minutes) => lila.ui.CartaoPt.quantos(minutes.value, "minuto", "minutos")
-                      case Right(seconds) => lila.ui.CartaoPt.quantos(seconds.value, "segundo", "segundos")
+                      case Left(minutes) => lila.ui.CartaoPt.minutos(minutes.value)
+                      case Right(seconds) => lila.ui.CartaoPt.segundos(seconds.value)
                     ,
                     br
                   ),
@@ -84,7 +87,7 @@ final class SimulShow(helpers: Helpers, gathering: GatheringUi):
                   .orElse(sim.position.map { fen =>
                     frag(
                       br,
-                      "Posição personalizada • ",
+                      tres("Posição personalizada • ", "Custom position • ", "Posición personalizada • "),
                       lila.ui.bits.fenAnalysisLink(fen)
                     )
                   })

@@ -283,7 +283,14 @@ final class AccountPages(helpers: Helpers, ui: AccountUi, flagApi: lila.core.use
       div(cls := "security personal-data box box-pad")(
         h1(cls := "box__top")("My personal data"),
         div(cls := "personal-data__header")(
-          p("Estes são todos os dados pessoais que o Showdrez tem sobre ", userLink(u)), // showdrez-play
+          p(
+            tres(
+              "Estes são todos os dados pessoais que o Showdrez tem sobre ",
+              "Here is all personal information Showdrez has about ",
+              "Estos son todos los datos personales que Showdrez tiene sobre "
+            ),
+            userLink(u)
+          ), // showdrez-play
           a(cls := "button", href := s"${routes.Account.data}?user=${u.id}&text=1", downloadAttr):
             trans.site.download()
         )

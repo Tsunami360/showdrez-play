@@ -1,7 +1,7 @@
 package lila.web
 package ui
 
-import lila.core.i18n.Translate
+import lila.core.i18n.{ Translate, tres }
 import lila.ui.*
 import lila.ui.ScalatagsTemplate.{ *, given }
 import lila.core.i18n.I18nKey as trans
@@ -21,11 +21,17 @@ object lobby:
       // showdrez-play: texto do Showdrez no lugar do "Lichess é um servidor…", com o crédito ao
       // Lichess e o link do código-fonte (exigência da AGPL)
       strong("Showdrez Play"),
-      ": construído sobre o ",
-      a(cls := "about-side__source", href := "https://github.com/Tsunami360/showdrez-play", targetBlank)("código-fonte"),
-      " do ",
+      tres(": construído sobre o ", ": built on the ", ": construido sobre el "),
+      a(cls := "about-side__source", href := "https://github.com/Tsunami360/showdrez-play", targetBlank)(
+        tres("código-fonte", "source code", "código fuente")
+      ),
+      tres(" do ", " of ", " de "),
       a(href := "/about")("Lichess"), // showdrez-play: /about, para o Android não abrir o app do Lichess
-      ", usado conforme a licença AGPL."
+      tres(
+        ", usado conforme a licença AGPL.",
+        ", used under the AGPL license.",
+        ", usado según la licencia AGPL."
+      )
     )
 
   def aboutLinks(using ctx: Context)(using Translate) =
@@ -34,8 +40,12 @@ object lobby:
       // showdrez-play: sem os links do Lichess (sobre, FAQ, contato, app, termos, anúncios, redes
       // sociais). Ficam o código-fonte desta versão modificada (AGPL-3.0) e o crédito ao Lichess.
       a(href := "https://github.com/Tsunami360/showdrez-play", targetBlank)(trans.site.sourceCode()),
-      a(href := "/about")("Baseado no Lichess"), // showdrez-play: /about (o Sobre dá o crédito ao Lichess)
-      a(cls := "medicao-sair", href := "/privacy#nao-medir")("Não quero ser medido")
+      a(href := "/about")(
+        tres("Baseado no Lichess", "Based on Lichess", "Basado en Lichess")
+      ), // showdrez-play: /about (o Sobre dá o crédito ao Lichess)
+      a(cls := "medicao-sair", href := "/privacy#nao-medir")(
+        tres("Não quero ser medido", "Opt out of analytics", "No quiero que me midan")
+      )
     )
 
   val app = div(cls := "lobby__app")(
@@ -74,7 +84,7 @@ object lobby:
       ),
       br,
       br,
-      "ou", // showdrez-play: o lila não tem chave de tradução para este "or"
+      tres("ou", "or", "o"), // showdrez-play: o lila não tem chave de tradução para este "or"
       br,
       br,
       form(method := "post", action := routes.Round.resign(pov.fullId))(
