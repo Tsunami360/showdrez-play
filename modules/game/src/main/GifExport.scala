@@ -117,12 +117,15 @@ final class GifExport(
 
   private def upstreamResponse(
       description: String
-  )(res: Fu[StandaloneWSResponse]): Fu[Source[ByteString, ?]] =
-    res.flatMap:
-      case res if res.status != 200 =>
-        logger.warn(s"GifExport $description ${res.status}")
-        fufail(GifExport.UpstreamStatus(res.status))
-      case res => fuccess(res.bodyAsSource)
+  )(res: => Fu[StandaloneWSResponse]): Fu[Source[ByteString, ?]] =
+    // showdrez-play: sem gerador de GIF configurado, nada sai do servidor
+    if url.isEmpty then fufail(GifExport.UpstreamStatus(404))
+    else
+      res.flatMap:
+        case res if res.status != 200 =>
+          logger.warn(s"GifExport $description ${res.status}")
+          fufail(GifExport.UpstreamStatus(res.status))
+        case res => fuccess(res.bodyAsSource)
 
   private def scaleMoveTimes(moveTimes: Vector[Centis]): Vector[Centis] =
     // goal for bullet: close to real-time

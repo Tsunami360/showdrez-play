@@ -10,6 +10,7 @@ import { view as cevalView } from 'lib/ceval';
 import { displayColumns, isTouchDevice, hasFeature, isAndroid, isChrome } from 'lib/device';
 import { fenToEpd } from 'lib/game/chess';
 import { variants } from 'lib/game/perf';
+import { GIF_INSTALADO } from 'lib/gif';
 import { licon, type LiconValue } from 'lib/licon';
 import {
   copyMeInput,
@@ -384,19 +385,23 @@ function inputs(ctrl: EditorCtrl, fen: FEN): MaybeVNode {
       strong('.name', 'URL'),
       copyMeInput(ctrl.makeEditorUrl(fen, ctrl.bottomColor()), { inputAttrs: { readonly: true } }),
     ]),
-    a(
-      xhrUrl(`${site.asset.baseUrl()}/export/fen.gif`, {
-        fen: ctrl.urlFen(fen),
-        color: ctrl.bottomColor(),
-        theme: document.body.dataset.board,
-        piece: document.body.dataset.pieceSet,
-      }),
-    )(
-      {
-        download: true,
-      },
-      i18n.site.positionAsImage,
-    ),
+    ...(GIF_INSTALADO
+      ? [
+          a(
+            xhrUrl(`${site.asset.baseUrl()}/export/fen.gif`, {
+              fen: ctrl.urlFen(fen),
+              color: ctrl.bottomColor(),
+              theme: document.body.dataset.board,
+              piece: document.body.dataset.pieceSet,
+            }),
+          )(
+            {
+              download: true,
+            },
+            i18n.site.positionAsImage,
+          ),
+        ]
+      : []),
   ]);
 }
 

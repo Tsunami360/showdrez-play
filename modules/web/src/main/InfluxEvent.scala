@@ -12,7 +12,8 @@ final class InfluxEvent(
 
   private val seed = ThreadLocalRandom.nextString(6)
 
-  def start() = apply("lila_start", s"Lila starts: $seed")
+  // showdrez-play: sem endereço configurado, nada é enviado
+  def start(): Unit = if endpoint.nonEmpty then apply("lila_start", s"Lila starts: $seed")
 
   private def apply(key: String, text: String) =
     ws.url(endpoint)

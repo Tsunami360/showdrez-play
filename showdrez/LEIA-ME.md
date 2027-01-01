@@ -93,6 +93,9 @@ código para outro site deve trocar o nome e o logo pelos seus.
    perfil de treinador; para quem já tinha selo:
    `db.user4.updateMany({selo:{$exists:true}},{$addToSet:{roles:"ROLE_COACH"}})`.
 19. **Pódio no celular** — aparece também em telas estreitas, até 650 px (`_podium.scss`).
+20. **Nada sai sozinho para o Lichess** — vazios por padrão no `base.conf`: `api.influx_event.endpoint`, `game.gifUrl`
+    (GIFs desligados; `ui/lib/src/gif.ts`), espelho da FIDE e push do app. Fora também: livro de aberturas dos robôs,
+    página de pesquisa, liberação de `http.lichess.org` nos torneios e imagens do Lichess em textos. `SemLichessTest` vigia o `base.conf`.
 
 Continuam citando o Lichess de propósito: o link do código-fonte, "Baseado no Lichess", as páginas
 Sobre e Termos, e a origem da base pública de problemas.

@@ -30,7 +30,7 @@ final class TournamentShow(helpers: Helpers, gathering: GatheringUi)(
     val extraCls = tour.scheduleData.so: (freq, speed) =>
       s" tour-sched tour-sched-${freq.name} tour-speed-${speed.name} tour-variant-${tour.variant.key} tour-id-${tour.id}"
     basePage(tour)
-      .js:
+      .js(
         PageModule(
           "tournament",
           Json.obj(
@@ -40,7 +40,7 @@ final class TournamentShow(helpers: Helpers, gathering: GatheringUi)(
             "showRatings" -> ctx.pref.showRatings
           )
         )
-      .csp(_.withLilaHttp):
+      ):
         main(cls := s"tour variant-${tour.variant.key}$extraCls")(
           st.aside(cls := "tour__side"):
             side(tour, verdicts, shieldOwner, chat._1F, streamers, topo)

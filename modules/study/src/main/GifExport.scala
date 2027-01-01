@@ -21,35 +21,38 @@ final class GifExport(
       piece: Option[String],
       showGlyphs: Boolean = true
   ): Fu[Source[ByteString, ?]] =
-    ws.url(s"$url/game.gif")
-      .withMethod("POST")
-      .addHttpHeaders("Content-Type" -> "application/json")
-      .withBody(
-        Json.obj(
-          "delay" -> 80,
-          "orientation" -> chapter.setup.orientation.name,
-          "white" -> List(
-            chapter.tags(_.WhiteTitle),
-            chapter.tags(_.White),
-            chapter.tags(_.WhiteElo).map(elo => s"($elo)")
-          ).flatten.mkString(" "),
-          "black" -> List(
-            chapter.tags(_.BlackTitle),
-            chapter.tags(_.Black),
-            chapter.tags(_.BlackElo).map(elo => s"($elo)")
-          ).flatten.mkString(" "),
-          "frames" -> framesRec(chapter.root :: chapter.root.mainline, showGlyphs, Json.arr()),
-          "theme" -> theme.|("brown"),
-          "piece" -> piece.|("cburnett")
+    // showdrez-play: sem gerador de GIF configurado, nada sai do servidor
+    if url.isEmpty then fufail(LilaInvalid("GIF export is not available"))
+    else
+      ws.url(s"$url/game.gif")
+        .withMethod("POST")
+        .addHttpHeaders("Content-Type" -> "application/json")
+        .withBody(
+          Json.obj(
+            "delay" -> 80,
+            "orientation" -> chapter.setup.orientation.name,
+            "white" -> List(
+              chapter.tags(_.WhiteTitle),
+              chapter.tags(_.White),
+              chapter.tags(_.WhiteElo).map(elo => s"($elo)")
+            ).flatten.mkString(" "),
+            "black" -> List(
+              chapter.tags(_.BlackTitle),
+              chapter.tags(_.Black),
+              chapter.tags(_.BlackElo).map(elo => s"($elo)")
+            ).flatten.mkString(" "),
+            "frames" -> framesRec(chapter.root :: chapter.root.mainline, showGlyphs, Json.arr()),
+            "theme" -> theme.|("brown"),
+            "piece" -> piece.|("cburnett")
+          )
         )
-      )
-      .stream()
-      .flatMap:
-        case res if res.status == 200 => fuccess(res.bodyAsSource)
-        case res if res.status == 400 => fufail(LilaInvalid(res.body))
-        case res =>
-          logger.warn(s"GifExport study ${chapter.studyId}/${chapter.id} ${res.status}")
-          fufail(res.statusText)
+        .stream()
+        .flatMap:
+          case res if res.status == 200 => fuccess(res.bodyAsSource)
+          case res if res.status == 400 => fufail(LilaInvalid(res.body))
+          case res =>
+            logger.warn(s"GifExport study ${chapter.studyId}/${chapter.id} ${res.status}")
+            fufail(res.statusText)
 
   @annotation.tailrec
   private def framesRec(nodes: List[Node], showGlyphs: Boolean, arr: JsArray): JsArray =

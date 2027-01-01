@@ -7,7 +7,6 @@ import { type OpeningBook, makeBookFromPolyglot } from '@/game/polyglot';
 import { myUserId, myUsername } from '../index';
 import * as xhr from '../xhr';
 import { Bot } from './bot';
-import { makeLichessBook } from './lichessBook';
 import type { BotInfo, MoveSource, LocalSpeed, AssetType } from './types';
 
 export { makeZerofish, type Zerofish };
@@ -97,13 +96,12 @@ export class BotLoader {
   getBook(key: string): Promise<OpeningBook | undefined> {
     if (!key) return Promise.resolve(undefined);
     if (this.book.has(key)) return Promise.resolve(this.book.get(key));
-    const bookPromise =
-      key === 'lichess'
-        ? Promise.resolve(makeLichessBook())
-        : fetch(botAssetUrl('book', `${key}.bin`))
-            .then(res => res.arrayBuffer())
-            .then(buf => makeBookFromPolyglot({ bytes: new DataView(buf) }))
-            .then(result => result.getMoves);
+    // showdrez-play: o livro 'lichess' consultava explorer.lichess.ovh a cada lance; aqui o robô joga sem ele
+    if (key === 'lichess') return Promise.resolve(undefined);
+    const bookPromise = fetch(botAssetUrl('book', `${key}.bin`))
+      .then(res => res.arrayBuffer())
+      .then(buf => makeBookFromPolyglot({ bytes: new DataView(buf) }))
+      .then(result => result.getMoves);
     this.book.set(key, bookPromise);
     return bookPromise;
   }

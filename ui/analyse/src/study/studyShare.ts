@@ -1,4 +1,5 @@
 import { prop } from 'lib';
+import { GIF_INSTALADO } from 'lib/gif';
 import { licon } from 'lib/licon';
 import type { TreeNode } from 'lib/tree/types';
 import { type VNode, bind, dataIcon, hl, copyMeInput, type MaybeVNode } from 'lib/view';
@@ -140,39 +141,41 @@ export function view(ctrl: StudyShare): VNode {
         `/study/${studyId}/${chapter.id}.pgn?clocks=false&comments=false&variations=false`,
         i18n.study.copyRawChapterPgn,
       ),
-      hl(
-        'a.button.text',
-        {
-          attrs: {
-            ...dataIcon(licon.Download),
-            href: xhrUrl(site.asset.baseUrl() + '/export/fen.gif', {
-              fen: currentNode.fen,
-              color: ctrl.bottomColor(),
-              lastMove: currentNode.uci,
-              variant: ctrl.variantKey,
-              theme: document.body.dataset.board,
-              piece: document.body.dataset.pieceSet,
-            }),
-            download: true,
+      GIF_INSTALADO &&
+        hl(
+          'a.button.text',
+          {
+            attrs: {
+              ...dataIcon(licon.Download),
+              href: xhrUrl(site.asset.baseUrl() + '/export/fen.gif', {
+                fen: currentNode.fen,
+                color: ctrl.bottomColor(),
+                lastMove: currentNode.uci,
+                variant: ctrl.variantKey,
+                theme: document.body.dataset.board,
+                piece: document.body.dataset.pieceSet,
+              }),
+              download: true,
+            },
           },
-        },
-        i18n.site.board,
-      ),
-      hl(
-        'a.button.text',
-        {
-          attrs: {
-            ...dataIcon(licon.Download),
-            href: xhrUrl(`/study/${studyId}/${chapter.id}.gif`, {
-              theme: document.body.dataset.board,
-              piece: document.body.dataset.pieceSet,
-              showGlyphs: true,
-            }),
-            download: true,
+          i18n.site.board,
+        ),
+      GIF_INSTALADO &&
+        hl(
+          'a.button.text',
+          {
+            attrs: {
+              ...dataIcon(licon.Download),
+              href: xhrUrl(`/study/${studyId}/${chapter.id}.gif`, {
+                theme: document.body.dataset.board,
+                piece: document.body.dataset.pieceSet,
+                showGlyphs: true,
+              }),
+              download: true,
+            },
           },
-        },
-        'GIF',
-      ),
+          'GIF',
+        ),
     ]),
     hl('form.form3', [
       (relay
