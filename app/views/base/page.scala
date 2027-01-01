@@ -156,6 +156,7 @@ object page:
           Option.unless(p.flags(PageFlags.noHeader)):
             ui.siteHeader(
               zenable = zenable,
+              playing = playing,
               isAppealUser = ctx.isAppealUser,
               challenges = ctx.nbChallenges,
               notifications = ctx.nbNotifications.value,

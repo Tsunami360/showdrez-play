@@ -1,0 +1,81 @@
+// showdrez-play: janelas de ajuda do botão "Instalar app" (ui/bits/src/bits.instalarApp.ts)
+@import '../../lib/css/component/copy-me';
+
+.instalar-ajuda {
+  width: min(440px, 94vw);
+  padding: 2em 1.5em;
+  text-align: start;
+
+  h2 {
+    margin: 0 1.5em 0.8em 0;
+    font-size: 1.5em;
+  }
+
+  p {
+    line-height: 1.5;
+  }
+
+  &__nota,
+  small {
+    color: $c-font-dim;
+  }
+
+  &__nota {
+    margin: 1em 0 0;
+    font-size: 0.9em;
+  }
+
+  .copy-me {
+    margin-top: 1em;
+
+    &__target {
+      width: 0;
+      color: $c-font;
+    }
+  }
+
+  &__passos {
+    @extend %flex-column;
+
+    gap: 1.2em;
+
+    li {
+      @extend %flex-center-nowrap;
+
+      gap: 1em;
+      list-style: none;
+    }
+
+    small {
+      display: block;
+      margin-top: 0.3em;
+      font-size: 0.9em;
+      line-height: 1.4;
+    }
+  }
+
+  &__desenho {
+    @extend %flex-center-center, %box-radius;
+
+    flex: 0 0 64px;
+    height: 64px;
+    background: $c-bg-zebra;
+    color: #e8b23a;
+
+    svg {
+      width: 38px;
+      height: 38px;
+    }
+  }
+
+  &__video {
+    margin-top: 1em;
+    text-align: center;
+
+    video {
+      max-width: 100%;
+      max-height: 60vh;
+      border-radius: $box-radius-size;
+    }
+  }
+}

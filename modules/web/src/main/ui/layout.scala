@@ -99,6 +99,20 @@ final class layout(helpers: Helpers, assetHelper: lila.web.ui.AssetFullHelper)(
       )
     )
 
+  // showdrez-play: instalar o site como app. Escondido até ui/site/src/instalarApp.ts ver que cabe mostrar.
+  private val instalarApp =
+    button(
+      tpe := "button",
+      cls := "instalar-app instalar-app--topo instalar-app__abrir",
+      title := "Instalar o app do Showdrez",
+      aria.label := "Instalar o app do Showdrez"
+    )(
+      raw:
+        """<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7.5 10l4.5 4.5 4.5-4.5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>"""
+      ,
+      span("Instalar", span(cls := "instalar-app__resto")(" app"))
+    )
+
   val warnNoAutoplay =
     div(id := "warn-no-autoplay")(
       a(dataIcon := Icon.Mute, targetBlank, href := s"${routes.Main.faq}#autoplay")
@@ -115,6 +129,7 @@ final class layout(helpers: Helpers, assetHelper: lila.web.ui.AssetFullHelper)(
 
   val favicons = raw:
     s"""<link rel="alternate icon" type="image/png" href="/assets/logo/lichess-favicon-64.png">""" +
+      """<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">""" + // showdrez-play: app no iPhone
       s"""<link id="favicon" rel="icon" type="image/svg+xml" href="/assets/logo/lichess-favicon.svg">"""
 
   def blindModeForm(using ctx: Context) = raw:
@@ -302,6 +317,7 @@ final class layout(helpers: Helpers, assetHelper: lila.web.ui.AssetFullHelper)(
 
     def apply(
         zenable: Boolean,
+        playing: Boolean, // showdrez-play
         isAppealUser: Boolean,
         challenges: Int,
         notifications: Int,
@@ -327,6 +343,7 @@ final class layout(helpers: Helpers, assetHelper: lila.web.ui.AssetFullHelper)(
         div(cls := "site-buttons")(
           warnNoAutoplay,
           (!isAppealUser).option(clinput),
+          (!isAppealUser && !playing).option(instalarApp),
           privileges,
           teamRequests(ctx.teamNbRequests),
           if isAppealUser then

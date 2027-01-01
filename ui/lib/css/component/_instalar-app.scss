@@ -1,0 +1,82 @@
+// showdrez-play: botão "Instalar app" do cabeçalho e cartão da página inicial (ui/site/src/instalarApp.ts).
+// Começam escondidos: o JS decide quem vê e põe as classes no <body>.
+.instalar-app {
+  display: none;
+
+  body.pode-instalar-app & {
+    display: inline-flex;
+  }
+
+  &--topo {
+    align-items: center;
+    flex: 0 0 auto;
+    gap: 0.4em;
+    height: 2.2em;
+    margin-inline: 0.3em;
+    padding: 0 0.7em;
+    background: none;
+    border: 1px solid rgb(232 178 58 / 0.45);
+    border-radius: $box-radius-size;
+    color: $c-font;
+    font-size: 0.95em;
+    white-space: nowrap;
+    cursor: pointer;
+
+    @include transition;
+
+    &:hover {
+      border-color: #e8b23a;
+      color: $c-font-clearer;
+    }
+
+    svg {
+      margin-top: 0;
+      color: #e8b23a;
+    }
+  }
+
+  @media (max-width: at-most($small)) {
+    &__resto {
+      display: none;
+    }
+  }
+
+  @media (max-width: at-most($xx-small)) {
+    &--topo {
+      gap: 0.25em;
+      margin-inline: 0;
+      padding: 0 0.45em;
+      font-size: 0.85em;
+    }
+  }
+
+  // telas de 320px: só cabe o ícone
+  @media (max-width: 350px) {
+    &--topo span {
+      display: none;
+    }
+  }
+
+  &-cartao {
+    display: none;
+  }
+
+  body.pode-ver-cartao-app &-cartao {
+    display: flex;
+  }
+}
+
+// celular: abre espaço para o botão no cabeçalho, ao lado do nome (com login) e da lupa (sem login)
+body.pode-instalar-app {
+  @media (max-width: at-most($xx-small)) {
+    #user_tag {
+      max-width: 24vw;
+    }
+  }
+
+  @media (max-width: at-most($xxx-small)) {
+    &:not([data-user]) .site-buttons .link {
+      padding: 0 8px;
+    }
+  }
+}

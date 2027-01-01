@@ -77,6 +77,9 @@ código para outro site deve trocar o nome e o logo pelos seus.
    substitua o arquivo com o mesmo nome. `showdrez/marca/torneios.mjs` é o gerador antigo, sem uso.
 14. **Google Analytics 4 com opção de saída** — link "Não quero ser medido"; nunca no modo infantil (`ui/site/src/medicao.ts`).
    Ligado só se `showdrez.analytics.ga4` tiver um ID no `lila.conf`; o padrão é desligado.
+15. **Botão "Instalar app"** — no cabeçalho e num cartão da página inicial, só para quem não instalou e nunca durante
+   uma partida (`ui/site/src/instalarApp.ts`, janelas de ajuda em `ui/bits/src/bits.instalarApp.ts`). O "Ver vídeo" da
+   ajuda só aparece se existir `public/videos/tutorial-instalar-android.mp4`.
 
 Continuam citando o Lichess de propósito: o link do código-fonte, "Baseado no Lichess", as páginas
 Sobre e Termos, e a origem da base pública de problemas.

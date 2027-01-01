@@ -15,6 +15,7 @@ import { display as announceDisplay } from './announce';
 import { upgradeNag } from './browserSupport';
 import { addDomHandlers } from './domHandlers';
 import OnlineFriends from './friends';
+import instalarApp from './instalarApp';
 import medicao from './medicao';
 import powertip from './powertip';
 import { updateTimeAgo, renderTimeAgo, renderLocalizedTimestamps } from './renderTimeAgo';
@@ -28,6 +29,7 @@ export function boot() {
 
   updateTimeAgo(1000);
   medicao(); // showdrez-play
+  instalarApp(); // showdrez-play
 
   requestAnimationFrame(() => {
     initMiniBoards();

@@ -6,6 +6,21 @@ import type { GameType } from '@/interfaces';
 
 type ButtonInfo = { gameType: GameType | 'dev' | 'bots'; label: string; disabled?: boolean; title?: string };
 
+// showdrez-play: ui/site/src/instalarApp.ts decide quem vê o cartão e cuida dos cliques
+const instalarApp = () =>
+  hl('div.lobby__instalar.instalar-app-cartao', [
+    hl('div.lobby__instalar__texto', [
+      hl('strong', 'App do Showdrez'),
+      hl('small', 'Direto na sua tela inicial'),
+    ]),
+    hl('button.lobby__instalar__botao.instalar-app__abrir', { attrs: { type: 'button' } }, 'Instalar app'),
+    hl(
+      'button.lobby__instalar__fechar.instalar-app__fechar',
+      { attrs: { type: 'button', title: 'Fechar', 'aria-label': 'Fechar' } },
+      '×',
+    ),
+  ]);
+
 export default function table(ctrl: LobbyController) {
   const { data, opts } = ctrl;
   const hasOngoingRealTimeGame = ctrl.hasOngoingRealTimeGame(true);
@@ -42,7 +57,11 @@ export default function table(ctrl: LobbyController) {
     });
 
   return hl('div.lobby__table', [
-    hl('div.lobby__start', [site.blindMode && hl('h2', i18n.site.play), lobbyButtons.map(makeLobbyButton)]),
+    hl('div.lobby__start', [
+      site.blindMode && hl('h2', i18n.site.play),
+      lobbyButtons.map(makeLobbyButton),
+      !site.blindMode && !data.nowPlaying.some(g => g.speed !== 'correspondence') && instalarApp(),
+    ]),
     site.blindMode
       ? undefined
       : // Use a thunk here so that snabbdom does not rerender; we will do so manually after insert

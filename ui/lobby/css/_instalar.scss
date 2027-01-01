@@ -1,0 +1,54 @@
+// showdrez-play: cartão "Instalar app", abaixo dos botões de jogar (ui/site/src/instalarApp.ts decide quem vê)
+.lobby__instalar {
+  @extend %metal-bg;
+
+  align-items: center;
+  gap: 0.8em;
+  padding: 0.6em 0.5em 0.6em 1em;
+  border: 1px solid rgb(232 178 58 / 0.35);
+  border-radius: $box-radius-size;
+  color: $c-font;
+
+  &__texto {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-weight: normal;
+    line-height: 1.3;
+
+    small {
+      display: block;
+      color: $c-font-dim;
+    }
+  }
+
+  &__botao {
+    flex: 0 0 auto;
+    padding: 0.5em 0.9em;
+    background: #e8b23a;
+    border: none;
+    border-radius: 8px;
+    color: #0f2747;
+    font-weight: bold;
+    cursor: pointer;
+
+    &:hover,
+    &:focus {
+      background: #f5c451;
+    }
+  }
+
+  &__fechar {
+    flex: 0 0 auto;
+    padding: 0.3em 0.4em;
+    background: none;
+    border: none;
+    color: $c-font-dim;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover {
+      color: $c-font-clearer;
+    }
+  }
+}
