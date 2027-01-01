@@ -1,3 +1,4 @@
+// SEM USO desde 01/01/2027: as imagens de link agora são artes do Daniel (public/logo/og-*.jpg, ver LEIA-ME).
 // showdrez-play: gera as imagens de link (og:image) dos torneios, uma por ritmo, em public/logo/torneio-*.png.
 // Modelo aprovado em 31/12/2026. A coroa e o nome Showdrez são marca do Showdrez e NÃO estão sob a AGPL.
 // Uso, na raiz do repositório: node showdrez/marca/torneios.mjs <pasta com Montserrat.ttf (variável) e NotoColorEmoji.ttf>

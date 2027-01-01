@@ -10,6 +10,15 @@ final class SwissHomeUi(helpers: Helpers):
   def page(featured: FeaturedSwisses)(using Context) =
     Page(trans.swiss.swissTournaments.txt())
       .css("swiss.home")
+      .graph(
+        OpenGraph(
+          url = routeUrl(routes.Swiss.home),
+          title = trans.swiss.swissTournaments.txt(),
+          description = "Torneios no sistema suíço: todos jogam todas as rodadas, sem eliminação. Xadrez online grátis.",
+          image = assetFullUrl(lila.ui.CartaoPt.imagemListaSuico).some,
+          imagemLarga = true
+        )
+      )
       .hrefLangs(lila.ui.LangPath(routes.Swiss.home)):
         main(cls := "page-small page swiss-home")(
           div(cls := "box")(

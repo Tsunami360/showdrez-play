@@ -29,9 +29,13 @@ final class TournamentList(helpers: Helpers, ui: TournamentUi)(
       .hrefLangs(LangPath(routes.Tournament.home))
       .flag(_.fullScreen)
       .graph(
-        url = routeUrl(routes.Tournament.home),
-        title = trans.site.tournamentHomeTitle.txt(),
-        description = trans.site.tournamentHomeDescription.txt()
+        OpenGraph(
+          url = routeUrl(routes.Tournament.home),
+          title = trans.site.tournamentHomeTitle.txt(),
+          description = trans.site.tournamentHomeDescription.txt(),
+          image = assetFullUrl(lila.ui.CartaoPt.imagemListaArena).some,
+          imagemLarga = true
+        )
       ):
         main(cls := "tour-home")(
           st.aside(cls := "tour-home__side")(
