@@ -50,6 +50,13 @@
     }
   }
 
+  // de 1020px (menu aberto) a 1180px: com o texto, o menu passava até 43px da borda e a página rolava de lado
+  @media (min-width: at-least($topnav-visible)) and (max-width: at-most(1180px)) {
+    &--topo span {
+      display: none;
+    }
+  }
+
   // telas de 320px: só cabe o ícone
   @media (max-width: 350px) {
     &--topo span {
