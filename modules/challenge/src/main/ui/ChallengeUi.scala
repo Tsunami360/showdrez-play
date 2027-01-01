@@ -18,11 +18,17 @@ final class ChallengeUi(helpers: Helpers):
       ctx: Context
   ) =
     val title = challengeTitle(c)
+    // showdrez-play: cartão do link de desafio (WhatsApp etc.), com a arte do duelo. Depois que a partida
+    // começa, o mesmo link mostra a página da partida, com a imagem de sempre.
     Page(title)
       .graph(
-        title = title,
-        url = routeUrl(routes.Round.watcher(c.gameId, Color.white)),
-        description = "Clique para aceitar o desafio ou assistir à partida no Showdrez Play."
+        OpenGraph(
+          title = "Desafio no Showdrez Play",
+          url = routeUrl(routes.Round.watcher(c.gameId, Color.white)),
+          description = s"Você foi desafiado para uma partida de xadrez (${ritmoDoDesafio(c)}). Toque para aceitar.",
+          image = assetFullUrl(CartaoPt.imagemDuelo).some,
+          imagemLarga = true
+        )
       )
       .js(Esm("bits.qrcode"))
       .js(
@@ -36,6 +42,12 @@ final class ChallengeUi(helpers: Helpers):
         )
       )
       .css("challenge.page")
+
+  private def ritmoDoDesafio(c: Challenge) =
+    val speed = c.clock.map(_.config).fold(CartaoPt.ritmo(chess.Speed.Correspondence)) { clock =>
+      s"${CartaoPt.ritmo(chess.Speed(clock))} ${clock.show}"
+    }
+    s"$speed${c.variant.exotic.so(s" ${c.variant.name}")}, ${CartaoPt.modalidade(c.rated)}"
 
   private def challengeTitle(c: Challenge)(using ctx: Context) =
     val speed = c.clock.map(_.config).fold(CartaoPt.ritmo(chess.Speed.Correspondence)) { clock =>

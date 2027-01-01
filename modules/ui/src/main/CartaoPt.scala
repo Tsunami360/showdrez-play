@@ -34,6 +34,8 @@ object CartaoPt:
     s"logo/og-torneio-$nome.jpg"
   val imagemListaArena = "logo/og-torneio-arena.jpg"
   val imagemListaSuico = "logo/og-torneio-suico.jpg"
+  /** Link de desafio ("Desafiar um amigo"), antes de a partida começar. */
+  val imagemDuelo = "logo/og-duelo.jpg"
 
   def modalidade(rated: chess.Rated): String = if rated.yes then "valendo pontos" else "amistosa"
 
