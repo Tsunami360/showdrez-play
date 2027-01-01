@@ -48,7 +48,7 @@ trait AssetFullHelper:
     val localDev = secure.not.so(List("http://127.0.0.1:3000", "http://localhost:8666"))
     val csp = lila.web.ContentSecurityPolicy.page:
       sockets ::: analyseEndpoints.explorer :: analyseEndpoints.tablebase :: localDev
-    if ga4.isDefined then csp.withGoogleAnalytics else csp
+    if ga4.isDefined && ctx.kid.no then csp.withGoogleAnalytics else csp
 
   def defaultCsp(using nonce: Optionce)(using Context): ContentSecurityPolicy =
     nonce.foldLeft(basicCsp)(_.withNonce(_))

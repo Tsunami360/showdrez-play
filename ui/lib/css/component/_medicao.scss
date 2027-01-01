@@ -1,0 +1,5 @@
+// showdrez-play: link "Não quero ser medido" (ui/site/src/medicao.ts). Sem Analytics na página
+// (sem ID no lila.conf ou conta em modo infantil), não há do que sair.
+body:not([data-ga4]) .medicao-sair {
+  display: none;
+}

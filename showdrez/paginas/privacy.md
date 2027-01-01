@@ -35,17 +35,17 @@ O Showdrez Play usa o **lila**, o software livre do Lichess, com alterações no
 - **Sessões de login:** a cada login, guardamos o endereço IP, o navegador (user agent), a data e um código que identifica o navegador (impressão digital em forma de hash). Isso serve para manter você conectado, mostrar suas sessões ativas e investigar contas múltiplas, invasões e trapaças.
 - **Registros de acesso do servidor:** o servidor web registra o IP, o endereço visitado, a data e o navegador de cada acesso, para segurança e diagnóstico de falhas.
 
-**Dados de uso, só se você aceitar:**
+**Estatísticas de uso (Google Analytics):**
 
-- **Estatísticas de uso (Google Analytics):** páginas visitadas, ações como rolar a página e clicar em links, tipo de aparelho e navegador, idioma e localização aproximada. Servem só para entender como o site é usado. Veja como aceitar, recusar ou mudar de ideia em "Cookies e armazenamento no navegador".
+- Usamos o Google Analytics para estatísticas agregadas de uso: páginas visitadas, ações simples (como rolar a página e clicar em links), região aproximada e tipo de dispositivo e navegador. Servem para entender como o site é usado e melhorá-lo. **Não há anúncios, e não montamos perfis de usuários.** Se você não quiser participar, clique em [Não quero ser medido](/privacy#nao-medir). Contas em modo infantil não são medidas.
 
-**Bases legais:** o seu consentimento (estatísticas de uso); a execução do serviço que você pediu (conta, partidas, torneios) e o legítimo interesse em manter o site seguro e as partidas justas (registros de segurança e fair play).
+**Bases legais:** a execução do serviço que você pediu (conta, partidas, torneios) e o legítimo interesse em manter o site seguro e as partidas justas (registros de segurança e fair play) e em medir a audiência do site (estatísticas de uso).
 
 ## Onde os dados ficam: transferência internacional
 
 Os dados ficam num **servidor alugado da Hostinger, localizado nos Estados Unidos** (Boston), num banco de dados **MongoDB**. Por isso, ao usar o site, seus dados são transferidos para fora do Brasil.
 
-A Hostinger atua como operadora: hospeda o servidor e não usa os dados para fins próprios. Os e-mails do site são enviados pelo **Resend**, também nos Estados Unidos. Se você aceitar os cookies de análise, as estatísticas de uso são processadas pelo **Google**, que pode guardá-las nos Estados Unidos e em outros países. [A CONFIRMAR: mecanismo da LGPD que ampara a transferência.]
+A Hostinger atua como operadora: hospeda o servidor e não usa os dados para fins próprios. Os e-mails do site são enviados pelo **Resend**, também nos Estados Unidos. As estatísticas de uso são processadas pelo **Google**, que pode guardá-las nos Estados Unidos e em outros países. [A CONFIRMAR: mecanismo da LGPD que ampara a transferência.]
 
 ## Com quem compartilhamos
 
@@ -53,7 +53,7 @@ A Hostinger atua como operadora: hospeda o servidor e não usa os dados para fin
 - Estes serviços de terceiros recebem dados seus, como operadores:
   - a **Hostinger**, que hospeda o servidor;
   - o **Resend**, que envia os e-mails do site. A cada envio, ele recebe o seu endereço de e-mail e o texto da mensagem (por exemplo, o link de recuperação de senha);
-  - o **Google** (Google Analytics), que recebe as estatísticas de uso, **só se você aceitar**.
+  - o **Google** (Google Analytics), que recebe as estatísticas de uso, a não ser que você tenha saído da medição.
 - **Ficam públicos por natureza do serviço:** seu nome de usuário, perfil, partidas, ratings, participação em torneios e equipes, e o chat público.
 - Podemos fornecer dados a autoridades quando a lei exigir.
 
@@ -61,9 +61,9 @@ A Hostinger atua como operadora: hospeda o servidor e não usa os dados para fin
 
 - Usamos **um cookie essencial** (`lila2`) para manter a sessão de login e guardar preferências. Sem ele, o site não funciona.
 - O navegador também guarda algumas preferências da interface no armazenamento local (localStorage).
-- **Cookies de análise (Google Analytics), só com o seu consentimento:** se você clicar em "Aceitar" no aviso de cookies, o Google Analytics grava os cookies `_ga` e `_ga_8VL8NMBBX5`, que duram até 2 anos e servem para contar visitas e entender como o site é usado. Enquanto você não aceitar, nada é carregado do Google nem enviado a ele.
-- **Como recusar ou mudar a escolha:** clique em "Recusar" no aviso; o site funciona do mesmo jeito. Para mudar depois, use o link [Cookies](/privacy#cookies), que também está no rodapé da página inicial e no menu desta página. Se você recusar depois de ter aceitado, a medição para e os cookies do Google Analytics são apagados. A escolha fica guardada no seu navegador, então vale para cada navegador separadamente.
-- **O que não é medido:** as mensagens privadas, os resultados de busca e as páginas com link secreto, como a de recuperação de senha.
+- **Cookies de estatística (Google Analytics):** `_ga` e `_ga_8VL8NMBBX5`, que duram até 2 anos e guardam um código aleatório, que diferencia um navegador do outro sem usar o seu nome nem o seu e-mail. A base legal é o legítimo interesse em medir a audiência do site.
+- **Como sair da medição:** clique em [Não quero ser medido](/privacy#nao-medir). O mesmo link está no rodapé da página inicial e no menu desta página. A medição para na hora, os cookies do Google Analytics são apagados e o site funciona do mesmo jeito. Para voltar, clique em "Voltar a ser medido". A escolha fica guardada no seu navegador, então vale para cada navegador separadamente.
+- **O que nunca é medido:** as contas em modo infantil, as mensagens privadas, os resultados de busca e as páginas com link secreto, como a de recuperação de senha.
 - **Não usamos cookies de publicidade.** Os recursos de anúncios e o Google Signals ficam sempre desligados.
 
 ## Por quanto tempo guardamos
