@@ -6,6 +6,7 @@ import monocle.syntax.all.*
 import reactivemongo.api.bson.Macros.Annotations.Key
 import scalalib.ThreadLocalRandom
 
+import lila.core.SeloTreinador
 import lila.core.id.{ ImageId, TitleRequestId }
 import lila.core.user.RealName
 
@@ -26,6 +27,8 @@ case class TitleRequest(
 
   def approved = status == Status.approved
 
+  def deTreinador = data.selo.isDefined // showdrez-play
+
   def isRejectedButCanTryAgain = status.is(_.rejected) &&
     history.head.at.isBefore(nowInstant.minus(14.days))
 
@@ -40,8 +43,9 @@ case class TitleRequest(
   )
 
   def update(data: FormData): TitleRequest =
-    copy(data = data).pushStatus:
-      if !isComplete then Status.building
+    val novo = copy(data = data)
+    novo.pushStatus:
+      if !novo.isComplete then Status.building
       else if status.is(_.building) || status.isFeedback then Status.pending(data.comment | "")
       else status
 
@@ -58,12 +62,13 @@ object TitleRequest:
 
   case class FormData(
       realName: RealName,
-      title: PlayerTitle,
+      title: Option[PlayerTitle], // showdrez-play: vazio nos pedidos de selo de treinador
       fideId: Option[FideId],
       federationUrl: Option[URL],
       public: Boolean,
       coach: Boolean,
-      comment: Option[String]
+      comment: Option[String],
+      selo: Option[SeloTreinador] = None // showdrez-play: preenchido só nos pedidos de selo de treinador
   )
   enum Status:
     case building // showdrez-play: até ter o documento e uma comprovação do título
@@ -72,6 +77,7 @@ object TitleRequest:
     case feedback(val text: String)
     case rejected
     case imported
+    case removed // showdrez-play: selo aprovado e depois retirado
     def name = this match
       case pending(_) => "pending"
       case feedback(_) => "feedback"

@@ -84,6 +84,7 @@ final class AccountUi(helpers: Helpers):
             trans.site.changeUsername()
           ),
           a(activeCls("cne"), href := "/account/cne")("Verificar minha CNE"), // showdrez-play
+          a(activeCls("treinador"), href := "/account/coach")("Sou treinador"), // showdrez-play
           Granter
             .opt(_.Coach)
             .option(

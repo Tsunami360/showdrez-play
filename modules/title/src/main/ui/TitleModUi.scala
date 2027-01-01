@@ -8,14 +8,26 @@ import lila.ui.ScalatagsTemplate.{ *, given }
 final class TitleModUi(helpers: Helpers)(ui: TitleUi)(using NetDomain):
   import helpers.{ *, given }
 
-  def queue(reqs: List[TitleRequest])(using ctx: Context): Frag =
+  // showdrez-play: o pedido é de título ou de selo de treinador
+  private def pedido(r: TitleRequest): Frag =
+    r.data.selo.fold[Frag](frag(r.data.title.map(userTitleTag)))(s => frag(userSeloTag(s), " ", s.nome))
+
+  def queue(reqs: List[TitleRequest], treinadores: List[TitleRequest])(using ctx: Context): Frag =
+    frag(
+      tabela(reqs),
+      treinadores.nonEmpty.option(
+        frag(h2(cls := "title-queue__treinadores")("Selos de treinador em vigor"), tabela(treinadores))
+      )
+    )
+
+  private def tabela(reqs: List[TitleRequest])(using ctx: Context): Frag =
     table(cls := "slist slist-pad see title-queue")(
-      thead(tr(th("Conta"), th("Título"), th("Data"), th)),
+      thead(tr(th("Conta"), th("Pedido"), th("Data"), th)),
       tbody(
         reqs.map: r =>
           tr(
             td(userIdLink(r.userId.some, params = "?mod")),
-            td(userTitleTag(r.data.title), " ", r.data.realName),
+            td(pedido(r), " · ", r.data.realName),
             td(momentFromNow(r.history.head.at)),
             td(a(href := routes.TitleVerify.show(r.id), cls := "button button-empty")("Ver"))
           )
@@ -26,16 +38,24 @@ final class TitleModUi(helpers: Helpers)(ui: TitleUi)(using NetDomain):
       using Context
   ) =
     def pictureIfGranted(tag: String) =
-      req.focusImage(tag).get.flatMap: _ =>
-        val u = ui.thumbnail.url(req, tag)
-        Granter.opt(_.TitleRequest).option(a(href := u, targetBlank)(ui.thumbnail(u.some, 500)))
+      req
+        .focusImage(tag)
+        .get
+        .flatMap: _ =>
+          val u = ui.thumbnail.url(req, tag)
+          Granter.opt(_.TitleRequest).option(a(href := u, targetBlank)(ui.thumbnail(u.some, 500)))
     Page(s"${user.username}'s title verification")
       .css("bits.titleRequest")
       .css(Granter.opt(_.AccountInfo).option("mod.user"))
       .js(esmInitBit("titleRequest") ++ Granter.opt(_.AccountInfo).so(Esm("mod.user"))):
         main(cls := "box box-pad page title-mod")(
           div(cls := "box__top")(
-            h1("Verificação de título de ", userLink(user), " ", showStatus(req.status)),
+            h1(
+              if req.deTreinador then "Selo de treinador de " else "Verificação de título de ",
+              userLink(user),
+              " ",
+              showStatus(req.status)
+            ),
             div(cls := "box__top__actions")(
               a(
                 cls := "button button-empty mod-zone-toggle",
@@ -64,7 +84,7 @@ final class TitleModUi(helpers: Helpers)(ui: TitleUi)(using NetDomain):
               similar.map: r =>
                 tr(
                   td(userIdLink(r.userId.some, params = "?mod")),
-                  td(userTitleTag(r.data.title), " ", r.data.realName),
+                  td(pedido(r), " · ", r.data.realName),
                   td(showStatus(r.status), nbsp, momentFromNow(r.history.head.at)),
                   td(a(href := routes.TitleVerify.show(r.id), cls := "button button-empty")("Ver pedido"))
                 )
@@ -74,8 +94,10 @@ final class TitleModUi(helpers: Helpers)(ui: TitleUi)(using NetDomain):
             h2("Pedido"),
             table(cls := "slist")(
               tr(th("Situação"), td(showStatus(req.status))),
-              tr(th("Título pedido"), td(userTitleTag(req.data.title))),
-              tr(th("Nome real público"), td(if req.data.public then goodTag("Sim") else badTag("Não"))),
+              tr(th(if req.deTreinador then "Selo pedido" else "Título pedido"), td(pedido(req))),
+              req.deTreinador.not.option(
+                tr(th("Nome real público"), td(if req.data.public then goodTag("Sim") else badTag("Não")))
+              ),
               // showdrez-play: sem a linha de treinador (opção escondida no formulário)
               tr(th("Nome real"), td(req.data.realName)),
               tr(
@@ -90,7 +112,7 @@ final class TitleModUi(helpers: Helpers)(ui: TitleUi)(using NetDomain):
                 )
               ),
               tr(
-                th("CBX ou outra federação"),
+                th(if req.deTreinador then "Escola, clube ou certificado" else "CBX ou outra federação"),
                 td(req.data.federationUrl match
                   case Some(url) => a(href := url.toString, targetBlank)(url.toString)
                   case None => "Não informado")
@@ -102,14 +124,15 @@ final class TitleModUi(helpers: Helpers)(ui: TitleUi)(using NetDomain):
                 ),
               pictureIfGranted("diploma").map: diplomaPic =>
                 tr(
-                  th("Diploma"),
+                  th(if req.deTreinador then "Certificado" else "Diploma"),
                   td(diplomaPic)
                 ),
               tr(th("Comentário"), td(req.data.comment.map(richText(_))))
             )
           ),
-          Granter
-            .opt(_.TitleRequest)
+          (req.deTreinador && req.approved && Granter.opt(_.TitleRequest)).option(ui.removerSelo(req)),
+          // showdrez-play: selo aprovado ou retirado não volta para decisão (as fotos já foram apagadas)
+          (Granter.opt(_.TitleRequest) && !(req.deTreinador && (req.approved || req.status.is(_.removed))))
             .option(
               div(cls := "title-mod__actions")(
                 postForm(action := routes.TitleVerify.process(req.id))(
@@ -155,7 +178,8 @@ final class TitleModUi(helpers: Helpers)(ui: TitleUi)(using NetDomain):
     "approved" -> "aprovado",
     "rejected" -> "recusado",
     "feedback" -> "alterações pedidas",
-    "imported" -> "arquivado"
+    "imported" -> "arquivado",
+    "removed" -> "selo removido"
   )
   private def showStatus(status: TitleRequest.Status) =
     span(cls := s"title__status title__status--${status.name}")(statusPt.getOrElse(status.name, status.name))

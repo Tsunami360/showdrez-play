@@ -273,7 +273,7 @@ final class TournamentRepo(val coll: Coll, playerCollName: CollName)(using Execu
     coll
       .find(
         createdSelect ++ scheduledButNotHourly ++ bdoc(
-          "startsAt".lt(nowInstant.plusDays(21))
+          "startsAt".lt(nowInstant.plusDays(40)) // showdrez-play: o escudo do mês seguinte aparece na lista
         )
       )
       .sort(bdoc("startsAt" -> 1))
@@ -334,6 +334,14 @@ final class TournamentRepo(val coll: Coll, playerCollName: CollName)(using Execu
         ).flatten
       )
     )
+
+  // showdrez-play: escudos que ainda não terminaram ou que já aconteceram a partir de uma data
+  private[tournament] def escudosDesde(since: Instant): Fu[List[Tournament]] =
+    coll
+      .find(bdoc("schedule.freq" -> Schedule.Freq.Shield, "startsAt".gte(since)))
+      .sort(sort.asc("startsAt"))
+      .cursor[Tournament]()
+      .listAll()
 
   def setSchedule(tourId: TourId, schedule: Option[Scheduled]) =
     coll.updateOrUnsetField(bid(tourId), "schedule", schedule).void

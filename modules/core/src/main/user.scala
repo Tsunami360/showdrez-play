@@ -38,7 +38,8 @@ object user:
       plan: Plan,
       flair: Option[Flair] = None,
       totpSecret: Option[TotpSecret] = None,
-      marks: UserMarks = UserMarks(Nil)
+      marks: UserMarks = UserMarks(Nil),
+      selo: Option[lila.core.SeloTreinador] = None // showdrez-play: selo de treinador
   ):
     import lila.core.user.UserMarks.*
     import lila.core.user.UserEnabled.*
@@ -59,13 +60,14 @@ object user:
 
     def hasTitle: Boolean = title.exists(PlayerTitle.BOT != _)
 
-    def light = LightUser(id, username, title, flair, patronMonths, plan.color)
+    def light = LightUser(id, username, title, flair, patronMonths, plan.color, selo)
 
     def profileOrDefault = profile | Profile.default
 
     def realNameOrUsername: String = profileOrDefault.nonEmptyRealName | username.value
 
-    def titleUsername: String = title.fold(username.value)(t => s"${lila.core.TituloBr.sigla(t)} $username") // showdrez-play
+    def titleUsername: String =
+      title.fold(username.value)(t => s"${lila.core.TituloBr.sigla(t)} $username") // showdrez-play
 
     def everLoggedIn = seenAt.exists(createdAt != _)
 
@@ -319,6 +321,7 @@ object user:
     val marks = "marks"
     val username = "username"
     val flair = "flair"
+    val selo = "selo" // showdrez-play
     val plan = "plan"
     val kid = "kid"
     val createdAt = "createdAt"

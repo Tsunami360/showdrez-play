@@ -12,10 +12,6 @@
 }
 
 .podium {
-  @media (max-width: at-most($xx-small)) {
-    display: none;
-  }
-
   > div {
     @extend %ellipsis;
 
@@ -75,12 +71,6 @@
     background-image: url('../images/trophy/lichess-bronze-2.svg');
   }
 
-  @media (max-width: at-most($xx-small)) {
-    .trophy {
-      display: none;
-    }
-  }
-
   .user-link {
     font-weight: bold;
     letter-spacing: -1px;
@@ -104,5 +94,69 @@
 
   .third .stats {
     font-size: 0.8em;
+  }
+
+  // showdrez-play: no celular em pé, os 3 lado a lado, menores, com o nome inteiro (quebra em vez de cortar)
+  @media (max-width: at-most($x-small)) {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    padding: 0 6px;
+
+    > div {
+      flex: 1 1 0;
+      min-width: 0;
+      overflow: visible;
+      white-space: normal;
+    }
+
+    .first {
+      flex-grow: 1.15;
+      font-size: 1em;
+    }
+
+    .second,
+    .third {
+      font-size: 0.9em;
+    }
+
+    .first .trophy {
+      height: 6em;
+      width: 6em;
+    }
+
+    .second .trophy {
+      height: 5.5em;
+      width: 4.5em;
+    }
+
+    .third .trophy {
+      height: 4.5em;
+      width: 4.5em;
+    }
+
+    .user-link {
+      display: block;
+      max-width: none;
+      overflow: visible;
+      overflow-wrap: anywhere;
+      white-space: normal;
+      line-height: 1.25;
+    }
+
+    .stats,
+    .third .stats {
+      width: 100%;
+      font-size: 0.75em;
+
+      th {
+        white-space: normal;
+        line-height: 1.15;
+      }
+
+      td {
+        padding-inline-start: 3px;
+      }
+    }
   }
 }

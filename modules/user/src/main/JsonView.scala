@@ -54,6 +54,7 @@ final class JsonView(isOnline: lila.core.socket.IsOnline) extends lila.core.user
           case p: KeyedPerf => keyedPerfJson(p)
       )
       .add("title" -> u.title)
+      .add("selo" -> u.selo.map(_.sigla)) // showdrez-play
       .add("flair" -> u.flair)
       .add("tosViolation" -> (u.lame && !me.exists(_.is(u))))
       .add("patron" -> u.isPatron)
@@ -87,6 +88,7 @@ object JsonView:
         )
       )
       .add("title" -> l.user.title)
+      .add("selo" -> l.user.selo.map(_.sigla)) // showdrez-play
       .add("patron" -> l.user.isPatron)
       .add("patronColor" -> l.user.patronAndColor.map(_.color))
 

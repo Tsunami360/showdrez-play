@@ -23,6 +23,10 @@ search.enabled = false
 # showdrez-play: só torneios criados por pessoas (sem a grade automática do Lichess)
 tournament.scheduler.enabled = false
 swiss.official.enabled = false
+# Escudos mensais: a grade fica no banco (showdrez/mongo/escudos.sh)
+showdrez.escudos.enabled = true
+# Página /coach (futura "Encontre um professor")
+showdrez.coach.enabled = false
 
 # Sem e-mail no piloto: nada sai (mock), e a conta não pede confirmação.
 mailer.primary.mock = true

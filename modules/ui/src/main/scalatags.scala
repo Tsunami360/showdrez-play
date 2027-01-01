@@ -77,6 +77,9 @@ trait ScalatagsSnippets:
     title := lila.core.TituloBr.nome(t) // showdrez-play: sigla brasileira na tela
   )(lila.core.TituloBr.sigla(t))
 
+  // showdrez-play: selo de treinador, depois do nome ("MN Fulano · FI"; o "·" vem do CSS)
+  def userSeloTag(s: lila.core.SeloTreinador) = span(cls := "uselo", title := s.dica)(s.sigla)
+
   val utcLink = a(
     href := "https://time.is/UTC",
     targetBlank,

@@ -188,6 +188,7 @@ interface Study {
 interface LightUserNoId {
   name: string;
   title?: string;
+  selo?: string; // showdrez-play: selo de treinador
   flair?: Flair;
   patron?: boolean; // BC
   patronColor?: PatronColor;

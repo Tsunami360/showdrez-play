@@ -76,6 +76,20 @@ a.user-link {
   }
 }
 
+// showdrez-play: selo de treinador ("MN Fulano · FI"), discreto e em cor diferente da do título
+.uselo {
+  color: color-mix(in oklab, var(--c-good) 75%, var(--c-font));
+  font-size: 0.85em;
+  font-weight: normal;
+  letter-spacing: 0;
+  white-space: nowrap;
+
+  &::before {
+    content: '\00a0·\00a0';
+    color: $c-font-dim;
+  }
+}
+
 .utitle {
   color: $c-brag;
   font-weight: bold;

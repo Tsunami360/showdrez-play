@@ -289,8 +289,8 @@ function renderText(t: string, opts?: enhance.EnhanceOpts) {
   return snabH('t', processedText);
 }
 
-const userThunk = (name: string, title?: string, patronColor?: PatronColor, flair?: Flair) =>
-  userLink({ name, title, patronColor, line: !!patronColor, flair, online: !!patronColor });
+const userThunk = (name: string, title?: string, patronColor?: PatronColor, flair?: Flair, selo?: string) =>
+  userLink({ name, title, selo, patronColor, line: !!patronColor, flair, online: !!patronColor });
 
 const actionIcons = (ctrl: ChatCtrl, line: Line): Array<VNode | null> => {
   if (!ctrl.data.userId || !line.u || ctrl.data.userId === line.u) return [];
@@ -318,7 +318,7 @@ function renderLine(ctrl: ChatCtrl, line: Line): VNode {
 
   if (line.c) return li([span('.color', '[' + line.c + ']'), textNode]);
 
-  const userNode = thunk('a', line.u, userThunk, [line.u, line.title, line.pc, line.f]);
+  const userNode = thunk('a', line.u, userThunk, [line.u, line.title, line.pc, line.f, line.selo]);
   const userId = line.u?.toLowerCase();
 
   const myUserId = ctrl.data.userId;

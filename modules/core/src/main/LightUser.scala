@@ -14,7 +14,8 @@ case class LightUser(
     title: Option[PlayerTitle],
     flair: Option[Flair],
     patronMonths: PatronMonths,
-    patronColor: Option[PatronColorChoice]
+    patronColor: Option[PatronColorChoice],
+    selo: Option[SeloTreinador] = None // showdrez-play: selo de treinador
 ):
   def titleName: String = title.fold(name.value)(_.value + " " + name)
   def isBot = title.contains(PlayerTitle.BOT)

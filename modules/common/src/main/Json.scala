@@ -34,6 +34,7 @@ object Json:
     def writeNoId(u: LightUser): JsObject = PlayJson
       .obj("name" -> u.name)
       .add("title", u.title)
+      .add("selo", u.selo.map(_.sigla)) // showdrez-play
       .add("flair", u.flair)
       .add("patron", u.isPatron)
       .add("patronColor", u.patronAndColor.map(_.color))

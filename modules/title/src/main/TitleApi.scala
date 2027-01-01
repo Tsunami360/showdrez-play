@@ -3,7 +3,7 @@ package lila.title
 import chess.FideId
 import reactivemongo.api.bson.*
 
-import lila.core.LightUser
+import lila.core.{ LightUser, SeloTreinador }
 import lila.core.config.BaseUrl
 import lila.core.id.TitleRequestId
 import lila.core.msg.SystemMsg
@@ -31,6 +31,7 @@ final class TitleApi(
         case "rejected" => Status.rejected
         case "feedback" => Status.feedback(r.str("t"))
         case "imported" => Status.imported
+        case "removed" => Status.removed
         case _ => Status.building
     def writes(w: lila.db.BSON.Writer, s: Status) =
       s.textOpt match
@@ -41,9 +42,10 @@ final class TitleApi(
   private val statusField = "history.0.status"
   private val updatedAtField = "history.0.at"
 
-  def getCurrent(using me: Me): Fu[Option[TitleRequest]] =
+  // showdrez-play: o pedido de título e o de selo de treinador andam separados
+  def getCurrent(deTreinador: Boolean)(using me: Me): Fu[Option[TitleRequest]] =
     coll
-      .find(bdoc("userId" -> me.userId, "imported".neq(true)))
+      .find(bdoc("userId" -> me.userId, "imported".neq(true), "data.selo".exists(deTreinador)))
       .sort(sort.desc(updatedAtField))
       .one[TitleRequest]
 
@@ -51,7 +53,9 @@ final class TitleApi(
     coll
       .byId[TitleRequest](id)
       .map:
-        _.filter(_.userId.is(me) || Granter(_.TitleRequest)) // showdrez-play: quem aprova títulos, sem exigir Admin
+        _.filter(
+          _.userId.is(me) || Granter(_.TitleRequest)
+        ) // showdrez-play: quem aprova títulos, sem exigir Admin
 
   def allOf(u: User): Fu[List[TitleRequest]] =
     coll.list[TitleRequest](bdoc("userId" -> u.id))
@@ -94,7 +98,9 @@ final class TitleApi(
   def process(req: TitleRequest, data: TitleForm.ProcessData): Fu[TitleRequest] =
     val newReq = req.pushStatus(data.status)
     newReq.status match
-      case Status.feedback(feedback) => sendFeedback(req.userId, feedback)
+      case Status.feedback(feedback) => sendFeedback(req, feedback)
+      case Status.approved => req.data.selo.foreach(avisaSelo(req.userId, _, aprovado = true))
+      case Status.rejected => req.data.selo.foreach(avisaSelo(req.userId, _, aprovado = false))
       case _ =>
     for
       _ <- coll.update.one(bid(req.id), newReq)
@@ -104,12 +110,28 @@ final class TitleApi(
         case false => fuccess(newReq)
     yield done
 
+  // showdrez-play: selo aprovado e depois retirado (pela administração ou pela própria pessoa)
+  def marcarRetirado(req: TitleRequest): Funit =
+    coll.update.one(bid(req.id), req.pushStatus(Status.removed)).void
+
+  def treinadores(nb: Int): Fu[List[TitleRequest]] =
+    coll
+      .find(bdoc(s"$statusField.n" -> Status.approved.toString, "data.selo".exists(true)))
+      .sort(sort.desc(updatedAtField))
+      .cursor[TitleRequest]()
+      .list(nb)
+
   def tryAgain(req: TitleRequest) =
     coll.update.one(bid(req.id), req.tryAgain).void
 
   def publicUserOf(fideId: FideId): Fu[Option[User]] = for
     ids <- coll.secondary.primitive[UserId](
-      bdoc("data.fideId" -> fideId, s"$statusField.n" -> Status.approved.toString, "data.public" -> true),
+      bdoc(
+        "data.fideId" -> fideId,
+        s"$statusField.n" -> Status.approved.toString,
+        "data.public" -> true,
+        "data.selo".exists(false)
+      ),
       sort.desc(updatedAtField),
       "userId"
     )
@@ -125,7 +147,8 @@ final class TitleApi(
             .find(
               bdoc(
                 "userId" -> id,
-                s"$statusField.n" -> Status.approved.toString
+                s"$statusField.n" -> Status.approved.toString,
+                "data.selo".exists(false) // showdrez-play
               ),
               bdoc("data.fideId" -> true, "data.public" -> true, "data.realName" -> true).some
             )
@@ -148,16 +171,36 @@ final class TitleApi(
 
     def realName(user: LightUser): Fu[Option[RealName]] = get(user).dmap(_._1F)
 
-  private def sendFeedback(to: UserId, feedback: String): Unit =
+  private def avisaSelo(to: UserId, selo: SeloTreinador, aprovado: Boolean): Unit =
+    val pm =
+      if aprovado then s"""
+Seu selo de treinador ${selo.sigla} (${selo.nome}) foi confirmado pela administração do Showdrez Play.
+Ele já aparece ao lado do seu nome.
+As fotos enviadas foram apagadas.
+
+$baseUrl/account/coach
+"""
+      else
+        s"""
+Seu pedido do selo de treinador ${selo.sigla} (${selo.nome}) não foi aprovado pela administração do Showdrez Play.
+As fotos enviadas foram apagadas.
+
+$baseUrl/account/coach
+"""
+    lila.common.Bus.pub(SystemMsg.mustRead(to, pm))
+
+  private def sendFeedback(req: TitleRequest, feedback: String): Unit =
     val pm = s"""
-Seu pedido de título foi analisado pela administração do Showdrez Play.
+Seu pedido de ${
+        if req.deTreinador then "selo de treinador" else "título"
+      } foi analisado pela administração do Showdrez Play.
 Este é o retorno:
 
 $feedback
 
-$baseUrl/verify-title
+$baseUrl/${if req.deTreinador then "account/coach" else "verify-title"}
 """
-    lila.common.Bus.pub(SystemMsg.mustRead(to, pm))
+    lila.common.Bus.pub(SystemMsg.mustRead(req.userId, pm))
 
   object image:
     private val tags = Set("idDocument", "diploma")
@@ -195,7 +238,8 @@ $baseUrl/verify-title
         .byId[TitleRequest](TitleRequestId(reqId))
         .flatMap:
           case None => imageStore.delete(lila.core.id.ImageId(picId))
-          case Some(req) if req.approved || req.status.is(_.rejected) || req.imported => image.deleteAll(req).void
+          case Some(req) if req.approved || req.status.is(_.rejected) || req.imported =>
+            image.deleteAll(req).void
           case Some(req) if at.isBefore(nowInstant.minusDays(30)) => image.deleteAll(req).void
           case _ => funit
   yield ()

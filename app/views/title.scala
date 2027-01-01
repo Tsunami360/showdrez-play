@@ -11,11 +11,12 @@ object mod:
 
   def queue(
       reqs: List[TitleRequest],
+      treinadores: List[TitleRequest],
       scores: lila.report.Room.Scores,
       pending: lila.report.ui.PendingCounts
   )(using Context, Me) =
-    views.report.ui.list.layout("Títulos", "title", scores, pending)(views.mod.ui.reportMenu):
-      modUi.queue(reqs)
+    views.report.ui.list.layout("Títulos e selos", "title", scores, pending)(views.mod.ui.reportMenu):
+      modUi.queue(reqs, treinadores)
 
   def show(req: TitleRequest, similar: List[TitleRequest], data: ModData)(using Context) =
     val modZone =

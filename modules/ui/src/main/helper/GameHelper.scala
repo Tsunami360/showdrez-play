@@ -48,6 +48,7 @@ trait GameHelper:
           frag(
             titleTag(withTitle.so(user.title)),
             user.name,
+            seloTag(withTitle.so(user.selo)),
             user.flair.map(userFlair),
             withRating.option(
               span(cls := "rating")(

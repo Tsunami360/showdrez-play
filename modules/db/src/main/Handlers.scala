@@ -215,6 +215,11 @@ trait Handlers:
     stringAnyValHandler(_.code, play.api.i18n.Lang.apply)
 
   import chess.PlayerTitle
+  // showdrez-play
+  given BSONHandler[lila.core.SeloTreinador] = tryHandler(
+    { case BSONString(s) => lila.core.SeloTreinador.porSigla.get(s).toTry(s"No such selo: $s") },
+    s => BSONString(s.sigla)
+  )
   given BSONHandler[PlayerTitle] = tryHandler(
     { case BSONString(t) => PlayerTitle.get(t).toTry(s"No such player title: $t") },
     t => BSONString(t.value)

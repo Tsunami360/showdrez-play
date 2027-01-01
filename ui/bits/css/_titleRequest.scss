@@ -113,3 +113,17 @@
 .form-actions.title__cancel {
   justify-content: flex-start;
 }
+
+// showdrez-play: selo de treinador
+.title__selos {
+  margin: 0 0 1.5em 1.5em;
+  list-style: disc;
+
+  .uselo::before {
+    content: none;
+  }
+}
+
+.title-queue__treinadores {
+  margin: 2em var(---box-padding) 1em;
+}

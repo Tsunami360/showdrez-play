@@ -80,6 +80,18 @@ código para outro site deve trocar o nome e o logo pelos seus.
 15. **Botão "Instalar app"** — no cabeçalho e num cartão da página inicial, só para quem não instalou e nunca durante
    uma partida (`ui/site/src/instalarApp.ts`, janelas de ajuda em `ui/bits/src/bits.instalarApp.ts`). O "Ver vídeo" da
    ajuda só aparece se existir `public/videos/tutorial-instalar-android.mp4`.
+16. **Torneios de escudo mensais** (`EscudoScheduler.scala`) — Bullet, Blitz e Rápida, com `tournament.scheduler.enabled`
+   desligado. Liga com `showdrez.escudos.enabled = true`; dias, horas, ritmos e exceções ficam na coleção `showdrez_escudo`,
+   lida a cada minuto (sem reinício). Ver e remarcar: `showdrez/mongo/escudos.sh`. Diferente do Lichess, não exigem um
+   mínimo de partidas valendo rating.
+17. **Selo de treinador** (`SeloTreinador.scala`, campo `user4.selo`) — FST, FT, FI, NI, DI e PROF, só exibição, separado do
+   título. Pedido em `/account/coach`, no mesmo fluxo, fila (`/verify-title/queue`) e coleção (`title_request`) da verificação
+   de título; fotos apagadas na decisão. Ao voltar para uma versão anterior a esta, tire antes da coleção os pedidos com
+   `data.selo` (a versão antiga não sabe lê-los).
+18. **Página `/coach` desligada** (404) até `showdrez.coach.enabled = true`. Ligada, cada selo aprovado passa a dar acesso ao
+   perfil de treinador; para quem já tinha selo:
+   `db.user4.updateMany({selo:{$exists:true}},{$addToSet:{roles:"ROLE_COACH"}})`.
+19. **Pódio no celular** — aparece também em telas estreitas, até 650 px (`_podium.scss`).
 
 Continuam citando o Lichess de propósito: o link do código-fonte, "Baseado no Lichess", as páginas
 Sobre e Termos, e a origem da base pública de problemas.

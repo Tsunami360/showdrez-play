@@ -23,7 +23,7 @@ object otherTrophies:
       info.trophies.shields.map { shield =>
         a(
           cls := "shield-trophy combo-trophy",
-          ariaTitle(s"${shield.categ.name} Shield"),
+          ariaTitle(s"Escudo ${shield.categ.i18n.txt()}"),
           href := routes.Tournament.shields
         )(shield.categ.icon)
       },

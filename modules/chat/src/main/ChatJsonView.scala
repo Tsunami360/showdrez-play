@@ -81,6 +81,7 @@ object ChatJsonView:
       .add("pc" -> u.patronAndColor.map(_.color))
       .add("f" -> u.flair)
       .add("title" -> u.title)
+      .add("selo" -> u.selo.map(_.sigla)) // showdrez-play
 
   val playerLineWriter: OWrites[PlayerLine] = OWrites: l =>
     Json.obj(

@@ -1,9 +1,9 @@
 package lila.title
 package ui
 
-import chess.PlayerTitle
 import play.api.data.Form
 
+import lila.core.SeloTreinador
 import lila.ui.*
 import lila.ui.ScalatagsTemplate.{ *, given }
 
@@ -32,6 +32,74 @@ final class TitleUi(helpers: Helpers)(picfitUrl: lila.memo.PicfitUrl):
         )
       )
 
+  // showdrez-play: selo de treinador, dentro de /account
+  def createSelo(page: Frag => Page, form: Form[TitleRequest.FormData])(using Context) =
+    page:
+      div(cls := "box box-pad")(
+        h1(cls := "box__top")("Sou treinador"),
+        p(
+          "Dá aulas de xadrez? Peça o selo de treinador verificado. Ele aparece ao lado do seu nome, ",
+          "separado do título de jogador."
+        ),
+        ul(cls := "title__selos")(
+          SeloTreinador.values.toList.map: s =>
+            li(userSeloTag(s), " ", s.nome, (s == SeloTreinador.PROF).option(" verificado pelo Showdrez"))
+        ),
+        p("Você vai precisar de:"),
+        ul(cls := "title__selos")(
+          li("uma foto de um documento de identidade (RG, CNH ou passaporte);"),
+          li(
+            "uma comprovação: link do seu perfil na FIDE, link da escola ou do clube, ou foto do certificado."
+          )
+        ),
+        p("As fotos são apagadas assim que o pedido é aprovado, recusado ou cancelado."),
+        postForm(cls := "form3", action := routes.TitleVerify.createSelo)(
+          seloForm(form),
+          form3.action(form3.submit("Continuar"))
+        )
+      )
+
+  private def seloForm(form: Form[TitleRequest.FormData])(using Context) =
+    frag(
+      form3.globalError(form),
+      form3.split(
+        form3.group(form("selo"), "Selo", half = true): field =>
+          form3.select(
+            field,
+            SeloTreinador.values.toList.map(s => s.sigla -> s"${s.sigla} — ${s.nome}"),
+            default = "Escolha o seu selo".some
+          ),
+        form3.group(form("realName"), "Nome completo (como no documento)", half = true)(form3.input(_))
+      ),
+      form3.split(
+        form3.group(
+          form("fideId"),
+          "Link do seu perfil na FIDE ou ID FIDE",
+          help = frag("Para FST, FT, FI, NI e DI.").some,
+          half = true
+        )(form3.input(_)),
+        form3.group(
+          form("federationUrl"),
+          "Link da escola, do clube ou do certificado",
+          help = frag("Se tiver. Sem nenhum link, envie a foto do certificado na próxima tela.").some,
+          half = true
+        )(form3.input(_))
+      ),
+      form3.group(
+        form("comment"),
+        "Comentário",
+        help = frag("Opcional: onde dá aulas, há quanto tempo, informações para a análise.").some
+      )(form3.textarea(_)(rows := 4))
+    )
+
+  // botão "Remover selo": para a própria pessoa e para quem aprova pedidos
+  def removerSelo(req: TitleRequest)(using Context) =
+    postForm(action := routes.TitleVerify.removerSelo(req.id))(
+      form3.submit("Remover o selo", icon = Icon.Trash.some)(
+        cls := "button-red button-empty yes-no-confirm"
+      )
+    )
+
   def edit(page: Page, form: Form[TitleRequest.FormData], req: TitleRequest)(using Context) =
     page
       .js(esmInitBit("titleRequest")):
@@ -39,7 +107,13 @@ final class TitleUi(helpers: Helpers)(picfitUrl: lila.memo.PicfitUrl):
           h1(cls := "box__top")(page.title),
           standardFlash,
           showStatus(req),
-          if req.status.is(_.approved)
+          if req.deTreinador && (req.approved || req.status.is(_.removed))
+          then
+            frag(
+              p(a(href := routes.TitleVerify.novoSelo)("Fazer um novo pedido de selo")),
+              req.approved.option(removerSelo(req))
+            )
+          else if req.status.is(_.approved)
           then a(href := routes.TitleVerify.form)("Fazer um novo pedido de título")
           else if req.status.is(_.rejected)
           then emptyFrag
@@ -55,7 +129,9 @@ final class TitleUi(helpers: Helpers)(picfitUrl: lila.memo.PicfitUrl):
           "idDocument",
           name = "Documento de identidade (obrigatório)",
           help = div(
-            p("RG, CNH ou passaporte, com o mesmo nome do título."),
+            p(
+              s"RG, CNH ou passaporte, com o mesmo nome do ${if req.deTreinador then "pedido" else "título"}."
+            ),
             p(s"Tamanho máximo: ${lila.memo.PicfitApi.uploadMaxMb} MB."),
             p("A foto é apagada assim que o pedido for aprovado ou recusado.")
           )
@@ -63,15 +139,18 @@ final class TitleUi(helpers: Helpers)(picfitUrl: lila.memo.PicfitUrl):
         imageByTag(
           req,
           "diploma",
-          name = "Diploma do título",
+          name = if req.deTreinador then "Certificado de treinador" else "Diploma do título",
           help = div(
-            p("Opcional se você informou o ID FIDE ou o link do seu perfil na CBX ou em outra federação."),
+            p(
+              if req.deTreinador then "Opcional se você informou o link da FIDE, da escola ou do clube."
+              else "Opcional se você informou o ID FIDE ou o link do seu perfil na CBX ou em outra federação."
+            ),
             p("Também é apagado depois da análise.")
           )
         )
       ),
       postForm(cls := "form3", action := routes.TitleVerify.update(req.id))(
-        dataForm(form),
+        if req.deTreinador then seloForm(form) else dataForm(form),
         inert.not.option:
           form3.action(form3.submit("Salvar e enviar para análise"))
       ),
@@ -91,14 +170,25 @@ final class TitleUi(helpers: Helpers)(picfitUrl: lila.memo.PicfitUrl):
       div(cls := "title__status__body")(
         req.status match
           case Status.building =>
-            frag("Envie a foto do documento de identidade e uma comprovação do título: ID FIDE, link da CBX ou da federação, ou foto do diploma.")
+            if req.deTreinador then
+              frag(
+                "Envie a foto do documento de identidade e uma comprovação: link da FIDE, da escola ou do clube, ou foto do certificado. Depois, clique em Salvar e enviar para análise."
+              )
+            else
+              frag(
+                "Envie a foto do documento de identidade e uma comprovação do título: ID FIDE, link da CBX ou da federação, ou foto do diploma."
+              )
           case Status.pending(_) =>
             frag(
               h2("Pronto! Seu pedido está na fila."),
               "A administração do Showdrez Play vai analisar o pedido. Você recebe uma mensagem no site quando ele for processado."
             )
           case Status.approved =>
-            h2("Seu título ", nbsp, userTitleTag(req.data.title), nbsp, " foi confirmado!")
+            req.data.selo match
+              case Some(s) =>
+                h2("Seu selo de treinador ", nbsp, userSeloTag(s), nbsp, s" (${s.nome}) foi confirmado!")
+              case None => h2("Seu título ", nbsp, req.data.title.map(userTitleTag), nbsp, " foi confirmado!")
+          case Status.removed => h2("Seu selo de treinador foi removido.")
           case Status.rejected => h2("Seu pedido foi recusado.")
           case Status.imported => h2("Seu pedido foi arquivado.")
           case Status.feedback(t) => frag("Retorno da administração:", br, br, strong(t))

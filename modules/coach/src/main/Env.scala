@@ -13,10 +13,15 @@ final class Env(
     cacheApi: lila.memo.CacheApi,
     db: lila.db.Db,
     picfitApi: lila.memo.PicfitApi,
-    picfitUrl: lila.memo.PicfitUrl
+    picfitUrl: lila.memo.PicfitUrl,
+    appConfig: play.api.Configuration
 )(using Executor, Scheduler):
 
   private lazy val coachColl = db(CollName("coach"))
+
+  // showdrez-play: a página de treinadores (futura "Encontre um professor") fica desligada até
+  // showdrez.coach.enabled = true no lila.conf
+  val ligado: Boolean = appConfig.getOptional[Boolean]("showdrez.coach.enabled").getOrElse(false)
 
   lazy val api = wire[CoachApi]
 

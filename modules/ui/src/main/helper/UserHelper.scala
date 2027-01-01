@@ -31,6 +31,8 @@ trait UserHelper:
       frag(userTitleTag(t), nbsp)
   def titleTag(lu: LightUser): Frag = titleTag(lu.title)
 
+  def seloTag(selo: Option[lila.core.SeloTreinador]): Option[Frag] = selo.map(userSeloTag) // showdrez-play
+
   def userFlair(user: User): Option[Tag] = user.flair.map(userFlair)
   def userFlair(flair: Flair): Tag = img(cls := "uflair", src := flairSrc(flair))
   def userFlairSync(userId: UserId): Option[Tag] = lightUserSync(userId).flatMap(_.flair).map(userFlair)
@@ -71,6 +73,7 @@ trait UserHelper:
           username = user.name,
           patron = user.patronAndColor,
           title = user.title.ifTrue(withTitle),
+          selo = user.selo.ifTrue(withTitle),
           flair = if withFlair then user.flair else none,
           cssClass = cssClass,
           withOnline = withOnline,
@@ -93,6 +96,7 @@ trait UserHelper:
       username = user.name,
       patron = user.patronAndColor,
       title = user.title.ifTrue(withTitle),
+      selo = user.selo.ifTrue(withTitle),
       flair = user.flair,
       cssClass = cssClass,
       withOnline = withOnline,
@@ -113,6 +117,7 @@ trait UserHelper:
       withOnline.so(lineIcon(user.patronAndColor)),
       titleTag(user.title),
       nomeNaTela(user.name),
+      seloTag(user.selo),
       user.flair.map(userFlair)
     )
 
@@ -157,6 +162,7 @@ trait UserHelper:
     withOnline.so(lineIcon(user)),
     withTitle.option(titleTag(user.title)),
     name | nomeNaTela(user.username),
+    withTitle.so(seloTag(user.selo)),
     withFlair.so(userFlair(user)),
     withPerfRating.map(userRating)
   )
@@ -172,7 +178,8 @@ trait UserHelper:
       flair: Option[Flair],
       params: String,
       modIcon: Boolean,
-      withPowerTip: Boolean = true
+      withPowerTip: Boolean = true,
+      selo: Option[lila.core.SeloTreinador] = None
   )(using Translate): Tag =
     a(
       cls := userClass(userId, cssClass, withOnline, withPowerTip),
@@ -181,6 +188,7 @@ trait UserHelper:
       withOnline.so(if modIcon then moderatorIcon else lineIcon(patron)),
       titleTag(title),
       truncate.fold(nomeNaTela(username))(nomeNaTela(username).take),
+      seloTag(selo),
       flair.map(userFlair)
     )
 
@@ -193,7 +201,8 @@ trait UserHelper:
     )(
       withOnline.so(lineIcon(user)),
       user.map(titleTag),
-      nomeNaTela(name)
+      nomeNaTela(name),
+      user.flatMap(u => seloTag(u.selo))
     )
 
   def userUrl(username: UserName, params: String = ""): Option[String] =

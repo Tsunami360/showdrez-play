@@ -178,6 +178,13 @@ final class UserRepo(c: Coll)(using Executor) extends lila.core.user.UserRepo(c)
   def removeTitle(id: UserId): Funit =
     coll.unsetField(bid(id), F.title).void
 
+  // showdrez-play: selo de treinador
+  def setSelo(id: UserId, selo: lila.core.SeloTreinador): Funit =
+    coll.updateField(bid(id), F.selo, selo).void
+
+  def removeSelo(id: UserId, selo: lila.core.SeloTreinador): Funit =
+    coll.update.one(bid(id) ++ bdoc(F.selo -> selo), unset(F.selo)).void
+
   val enabledSelect = bdoc(F.enabled -> true)
   val disabledSelect = bdoc(F.enabled -> false)
   val notForeverClosedSelect = bdoc(F.foreverClosed.neq(true), F.deletedAt.exists(false))
@@ -306,6 +313,9 @@ final class UserRepo(c: Coll)(using Executor) extends lila.core.user.UserRepo(c)
   def addPermission(id: UserId, perm: lila.core.perm.Permission): Funit =
     coll.update.one(bid(id), push(F.roles -> perm.dbKey)).void
 
+  def removePermission(id: UserId, perm: lila.core.perm.Permission): Funit = // showdrez-play
+    coll.update.one(bid(id), pull(F.roles -> perm.dbKey)).void
+
   def accountAge(id: UserId): Fu[Days] =
     coll
       .primitiveOne[Instant](bid(id), F.createdAt)
@@ -360,6 +370,7 @@ final class UserRepo(c: Coll)(using Executor) extends lila.core.user.UserRepo(c)
         kid,
         lang,
         title,
+        selo,
         plan,
         totpSecret,
         changedCase,

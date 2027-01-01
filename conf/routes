@@ -938,6 +938,9 @@ POST  /player-count                    controllers.Main.playerCount
 GET   /account/cne                     controllers.ShowdrezCne.form
 POST  /account/cne                     controllers.ShowdrezCne.verificar
 POST  /account/cne/remover             controllers.ShowdrezCne.remover
+GET   /account/coach                   controllers.TitleVerify.selo
+GET   /account/coach/new               controllers.TitleVerify.novoSelo
+POST  /account/coach                   controllers.TitleVerify.createSelo
 GET   /showdrez/organizador/:tipo/:id  controllers.ShowdrezCne.organizador(tipo, id)
 POST  /showdrez/organizador/:tipo/:id  controllers.ShowdrezCne.organizadorGravar(tipo, id)
 
@@ -949,6 +952,7 @@ GET   /verify-title/:id                controllers.TitleVerify.show(id: TitleReq
 POST  /verify-title/:id                controllers.TitleVerify.update(id: TitleRequestId)
 POST  /verify-title/:id/cancel         controllers.TitleVerify.cancel(id: TitleRequestId)
 POST  /verify-title/:id/process        controllers.TitleVerify.process(id: TitleRequestId)
+POST  /verify-title/:id/remove-badge   controllers.TitleVerify.removerSelo(id: TitleRequestId)
 POST  /upload/image/verify-title/:id   controllers.TitleVerify.image(id: TitleRequestId, tag: String)
 GET   /verify-title/:id/image/:tag     controllers.TitleVerify.imageShow(id: TitleRequestId, tag: String)
 

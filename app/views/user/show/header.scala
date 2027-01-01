@@ -43,6 +43,7 @@ object header:
       u.isPatron.not.so(lineIcon(u)),
       titleTag(u.title),
       u.username,
+      seloTag(u.selo), // showdrez-play
       if ctx.blind
       then s" : ${if isOnline.exec(u.id) then trans.site.online.txt() else trans.site.offline.txt()}"
       else
@@ -157,6 +158,12 @@ object header:
                 showProfile
                   .so(profile.nonEmptyRealName)
                   .map(strong(cls := List("name" -> true, "muted" -> muted))(_)),
+                // showdrez-play: selo de treinador por extenso
+                u.selo.map: s =>
+                  p(cls := "selo-treinador text", dataIcon := Icon.GraduateCap)(
+                    "Treinador verificado: ",
+                    strong(s.nome)
+                  ),
                 info.publicFideId.map: id =>
                   p(a(href := routes.Fide.show(id, u.username.value))("FIDE player #" + id)),
                 (showLinks && showProfile || isGranted(_.AccountInfo))

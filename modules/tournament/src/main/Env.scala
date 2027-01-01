@@ -130,6 +130,10 @@ final class Env(
   if appConfig.getOptional[Boolean]("tournament.scheduler.enabled").getOrElse(true) then
     wire[TournamentScheduler]
 
+  // showdrez-play: só os escudos mensais, com a grade no banco (coleção showdrez_escudo). Padrão: desligado.
+  if appConfig.getOptional[Boolean]("showdrez.escudos.enabled").getOrElse(false) then
+    EscudoScheduler(db(CollName("showdrez_escudo")), tournamentRepo, cached)
+
   scheduler.scheduleWithFixedDelay(1.minute, 1.minute): () =>
     tournamentRepo.countCreated.foreach(lila.mon.tournament.created.update(_))
 

@@ -7,6 +7,7 @@ export type AnyUser = {
   online?: boolean; // light up .line
   attrs?: Attrs;
   title?: string;
+  selo?: string; // showdrez-play: selo de treinador
   flair?: Flair;
   ratingDiff?: number;
   line?: boolean; // display i.line, true by default
@@ -70,16 +71,37 @@ export const userTitle = ({ title }: Pick<AnyUser, 'title'>): VNode | undefined 
   title
     ? h(
         'span.utitle',
-        title === 'BOT' ? { attrs: { 'data-bot': true } } : { attrs: { title: displayTitleName(title) ?? '' } },
+        title === 'BOT'
+          ? { attrs: { 'data-bot': true } }
+          : { attrs: { title: displayTitleName(title) ?? '' } },
         [displayTitle(title), '\xa0'],
       )
     : undefined;
+
+// showdrez-play: selo de treinador, depois do nome. Mesma tabela de modules/core/src/main/SeloTreinador.scala.
+const selosTreinador: Record<string, string> = {
+  FST: 'Treinador Sênior FIDE — verificado',
+  FT: 'Treinador FIDE — verificado',
+  FI: 'Instrutor FIDE — verificado',
+  NI: 'Instrutor Nacional — verificado',
+  DI: 'Instrutor de Desenvolvimento — verificado',
+  PROF: 'Professor de xadrez — verificado pelo Showdrez',
+};
+export const displaySelo = (selo?: string): string | undefined => selo && selosTreinador[selo];
+
+export const userSelo = ({ selo }: Pick<AnyUser, 'selo'>): VNode | undefined =>
+  displaySelo(selo) ? h('span.uselo', { attrs: { title: displaySelo(selo)! } }, selo) : undefined;
 
 // a conta de sistema continua se chamando "lichess" no banco; na tela é a equipe do Showdrez
 export const displayName = (name: string): string =>
   name.toLowerCase() === 'lichess' ? 'Equipe Showdrez' : name;
 
-export const fullName = (u: AnyUser): MaybeVNodes => [userTitle(u), displayName(u.name), userFlair(u)];
+export const fullName = (u: AnyUser): MaybeVNodes => [
+  userTitle(u),
+  displayName(u.name),
+  userSelo(u),
+  userFlair(u),
+];
 
 export const userRating = (u: Pick<AnyUser, 'rating' | 'provisional' | 'brackets'>): string | undefined => {
   if (u.rating) {

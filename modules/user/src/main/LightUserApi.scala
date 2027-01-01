@@ -78,7 +78,8 @@ final class LightUserApi(repo: UserRepo, cacheApi: CacheApi)(using Executor)
             title = doc.getAsOpt[chess.PlayerTitle](F.title),
             flair = doc.getAsOpt[Flair](F.flair).filter(FlairApi.exists),
             patronMonths = patronMonths | PatronMonths.zero,
-            patronColor = patronColor
+            patronColor = patronColor,
+            selo = doc.getAsOpt[lila.core.SeloTreinador](F.selo)
           )
 
   val projection =
@@ -87,7 +88,8 @@ final class LightUserApi(repo: UserRepo, cacheApi: CacheApi)(using Executor)
       F.username -> true,
       F.title -> true,
       F.plan -> true,
-      F.flair -> true
+      F.flair -> true,
+      F.selo -> true
     )
 
   export realNameCache.{ sync as realName, preloadMany as preloadRealNames }

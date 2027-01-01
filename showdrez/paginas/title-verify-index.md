@@ -23,4 +23,6 @@ Não pedimos selfie.
 - **As fotos do documento e do diploma são apagadas assim que o pedido é aprovado ou recusado**, ou quando você cancela o pedido. Fica guardado só o registro do pedido e, se aprovado, o título no seu perfil.
 - O seu nome real só aparece no perfil se você marcar essa opção.
 
+É treinador ou professor? O selo de treinador é pedido em outra página: [Sou treinador](/account/coach).
+
 Detalhes na [Política de Privacidade](/privacy).

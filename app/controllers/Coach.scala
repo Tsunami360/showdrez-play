@@ -13,6 +13,10 @@ final class Coach(env: Env) extends LilaController(env):
 
   import env.coach.api
 
+  // showdrez-play: página desligada (404) até showdrez.coach.enabled = true no lila.conf
+  private def seLigado(f: => Fu[Result])(using Context): Fu[Result] =
+    if env.coach.ligado then f else notFound
+
   def homeLang =
     LangPage(routes.Learn.index)(searchResults("all", CoachPager.Order.Login.key, allFlags, 1))
 
@@ -22,24 +26,25 @@ final class Coach(env: Env) extends LilaController(env):
   def search(l: String, o: String, c: FlagCode, page: Int) = OpenOrScoped():
     searchResults(l, o, c, page)
 
-  private def searchResults(l: String, o: String, c: FlagCode, page: Int)(using Context) =
-    RequireAuthIf(c != allFlags):
-      val order = CoachPager.Order(o)
-      val lang = (l != "all").so(play.api.i18n.Lang.get(l))
-      val country = Flags.info(c)
-      for
-        langCodes <- env.coach.api.allLanguages
-        countries <- env.coach.api.countrySelection
-        pager <- env.coach.pager(lang, order, country, page)
-        res <- negotiate(
-          html =
-            renderPage(views.coach.ui.index(pager, lang, order, langCodes, countries, country)).map(Ok(_)),
-          json = Ok(env.coach.jsonView.pager(pager, lang, order, country, langCodes, countries))
-        )
-      yield res
+  private def searchResults(l: String, o: String, c: FlagCode, page: Int)(using Context): Fu[Result] =
+    seLigado:
+      RequireAuthIf(c != allFlags):
+        val order = CoachPager.Order(o)
+        val lang = (l != "all").so(play.api.i18n.Lang.get(l))
+        val country = Flags.info(c)
+        for
+          langCodes <- env.coach.api.allLanguages
+          countries <- env.coach.api.countrySelection
+          pager <- env.coach.pager(lang, order, country, page)
+          res <- negotiate(
+            html =
+              renderPage(views.coach.ui.index(pager, lang, order, langCodes, countries, country)).map(Ok(_)),
+            json = Ok(env.coach.jsonView.pager(pager, lang, order, country, langCodes, countries))
+          )
+        yield res
 
   def show(username: UserStr) = OpenOrScoped():
-    Found(api.find(username)): c =>
+    Found(env.coach.ligado.so(api.find(username))): c =>
       WithVisibleCoach(c):
         for
           stu <- env.study.api.publicByIds(c.coach.profile.studyIds)
@@ -64,13 +69,13 @@ final class Coach(env: Env) extends LilaController(env):
     else notFound
 
   def edit = Secure(_.Coach) { ctx ?=> me ?=>
-    FoundPage(api.findOrInit): c =>
+    FoundPage(env.coach.ligado.so(api.findOrInit)): c =>
       env.msg.systemMsg.twoFactorReminder(me).inject(views.coach.edit(c, CoachProfileForm.edit(c.coach)))
     .map(_.hasPersonalData)
   }
 
   def editApply = SecureBody(_.Coach) { ctx ?=> me ?=>
-    Found(api.findOrInit): c =>
+    Found(env.coach.ligado.so(api.findOrInit)): c =>
       bindForm(CoachProfileForm.edit(c.coach))(
         _ => BadRequest,
         data => api.update(c, data).inject(Ok)
@@ -78,7 +83,7 @@ final class Coach(env: Env) extends LilaController(env):
   }
 
   def pictureApply = SecureBody(lila.web.HashedMultiPart(parse))(_.Coach) { ctx ?=> me ?=>
-    Found(api.findOrInit): c =>
+    Found(env.coach.ligado.so(api.findOrInit)): c =>
       ctx.body.body.file("picture") match
         case Some(pic) =>
           api

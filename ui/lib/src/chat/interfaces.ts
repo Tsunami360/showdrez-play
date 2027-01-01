@@ -61,6 +61,7 @@ export interface Line {
   pc?: PatronColor;
   f?: Flair;
   title?: string;
+  selo?: string; // showdrez-play
 }
 
 export interface Permissions {
