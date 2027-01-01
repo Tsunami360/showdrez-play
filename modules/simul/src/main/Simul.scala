@@ -35,7 +35,7 @@ case class Simul(
     featurable: Option[Boolean],
     conditions: SimulCondition.All
 ) extends lila.core.simul.Simul:
-  def fullName = s"$name simul"
+  def fullName = s"Simultânea $name"
 
   def isCreated = !isStarted
 

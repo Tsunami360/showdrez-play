@@ -125,7 +125,7 @@ function renderInput(ctrl: ChatCtrl): MaybeVNode {
           enterkeyhint: 'send',
           maxlength: 140,
           disabled: ctrl.vm.timeout || !ctrl.vm.writeable,
-          'aria-label': 'Chat input',
+          'aria-label': 'Mensagem do chat',
           hook: onInsert<HTMLInputElement>(el => setupHooks(ctrl, el)),
         });
 
@@ -298,14 +298,14 @@ const actionIcons = (ctrl: ChatCtrl, line: Line): Array<VNode | null> => {
   if (ctrl.canPostArbitraryText() && !ctrl.data.resourceId.startsWith('game'))
     icons.push(
       snabH('action.reply', {
-        attrs: { 'data-icon': licon.Back, title: 'Reply' },
+        attrs: { 'data-icon': licon.Back, title: 'Responder' },
       }),
     );
   icons.push(
     ctrl.moderation
       ? modLineAction()
       : snabH('action.flag', {
-          attrs: { 'data-icon': licon.CautionTriangle, title: 'Report', 'data-text': line.t },
+          attrs: { 'data-icon': licon.CautionTriangle, title: 'Denunciar', 'data-text': line.t },
         }),
   );
   return icons;

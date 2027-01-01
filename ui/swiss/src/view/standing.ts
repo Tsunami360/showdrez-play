@@ -20,7 +20,7 @@ function playerTr(ctrl: SwissCtrl, player: Player) {
       h(
         'td.rank',
         player.absent && ctrl.data.status !== 'finished'
-          ? icon(licon.Pause)({ title: 'Absent' })
+          ? icon(licon.Pause)({ title: 'Ausente' })
           : player.rank,
       ),
       h('td.player', renderPlayer(player, false, ctrl.opts.showRatings)),
@@ -31,11 +31,11 @@ function playerTr(ctrl: SwissCtrl, player: Player) {
           player.sheet
             .map(p =>
               p === 'absent'
-                ? h(p, title('Absent'), '-')
+                ? h(p, title('Ausente'), '-')
                 : p === 'bye'
-                  ? h(p, title('Bye'), '1')
+                  ? h(p, title('Folga (bye)'), '1')
                   : p === 'late'
-                    ? h(p, title('Late'), '½')
+                    ? h(p, title('Entrou atrasado'), '½')
                     : h(
                         'a.glpt.' + (p.o ? 'ongoing' : p.w ? 'win' : p.w === false ? 'loss' : 'draw'),
                         {
@@ -48,8 +48,8 @@ function playerTr(ctrl: SwissCtrl, player: Player) {
             .concat([...Array(Math.max(0, ctrl.data.nbRounds - player.sheet.length))].map(_ => h('r'))),
         ),
       ),
-      h('td.points', title('Points'), player.points),
-      h('td.tieBreak', title('Tie Break'), player.tieBreak),
+      h('td.points', title('Pontos'), player.points),
+      h('td.tieBreak', title('Desempate'), player.tieBreak),
     ],
   );
 }

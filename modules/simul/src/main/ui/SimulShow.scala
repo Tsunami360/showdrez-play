@@ -50,7 +50,9 @@ final class SimulShow(helpers: Helpers, gathering: GatheringUi):
                       (Granter.opt(_.ManageSimul) || userIsHost).option(
                         frag(
                           " • ",
-                          a(href := routes.Simul.edit(sim.id), title := "Edit simul")(iconTag(Icon.Gear))
+                          a(href := routes.Simul.edit(sim.id), title := "Editar simultânea")(
+                            iconTag(Icon.Gear)
+                          )
                         )
                       )
                     )
@@ -58,15 +60,15 @@ final class SimulShow(helpers: Helpers, gathering: GatheringUi):
                 ),
                 trans.site.extraClockTimeForHost(),
                 " ",
-                pluralize("minute", sim.clock.hostExtraMinutes.value),
+                lila.ui.CartaoPt.quantos(sim.clock.hostExtraMinutes.value, "minuto", "minutos"),
                 br,
                 sim.clock.hostExtraTimePerPlayerForDisplay.map: time =>
                   frag(
                     trans.site.simulHostExtraTimePerPlayer(),
                     ": ",
                     time match
-                      case Left(minutes) => pluralize("minute", minutes.value)
-                      case Right(seconds) => pluralize("second", seconds.value)
+                      case Left(minutes) => lila.ui.CartaoPt.quantos(minutes.value, "minuto", "minutos")
+                      case Right(seconds) => lila.ui.CartaoPt.quantos(seconds.value, "segundo", "segundos")
                     ,
                     br
                   ),
@@ -82,7 +84,7 @@ final class SimulShow(helpers: Helpers, gathering: GatheringUi):
                   .orElse(sim.position.map { fen =>
                     frag(
                       br,
-                      "Custom position • ",
+                      "Posição personalizada • ",
                       lila.ui.bits.fenAnalysisLink(fen)
                     )
                   })

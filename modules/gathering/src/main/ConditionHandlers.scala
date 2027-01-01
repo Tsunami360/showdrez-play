@@ -1,5 +1,4 @@
 package lila.gathering
-import java.time.format.{ DateTimeFormatter, FormatStyle }
 
 import lila.core.i18n.Translate
 import lila.gathering.Condition.*
@@ -34,10 +33,8 @@ object ConditionHandlers:
               case Accepted => JsString("ok")
               case Refused(reason) => reason(translate)
               case RefusedUntil(until) =>
-                val date = DateTimeFormatter
-                  .ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT)
-                  .withLocale(translate.lang.toLocale)
-                s"Because you missed your last Swiss game, you cannot enter a new Swiss tournament until $date"
+                val date = lila.ui.CartaoPt.dataHora(until)
+                s"Você faltou à sua última partida em torneio suíço e só poderá entrar em outro a partir de $date"
           )
         },
         "accepted" -> verdicts.accepted

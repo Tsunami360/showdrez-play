@@ -111,7 +111,7 @@ final class TournamentList(helpers: Helpers, ui: TournamentUi)(
         )
 
   def history(freq: Freq, pager: Paginator[Tournament])(using Context) =
-    Page("Tournament history")
+    Page("Histórico de torneios")
       .js(infiniteScrollEsmInit)
       .css("tournament.history"):
         main(cls := "page-menu arena-history")(
@@ -122,7 +122,7 @@ final class TournamentList(helpers: Helpers, ui: TournamentUi)(
               )
           ),
           div(cls := "page-menu__content box")(
-            boxTop(h1(nameOf(freq), " tournaments")),
+            boxTop(h1("Torneios: ", nameOf(freq))),
             div(cls := "arena-list")(
               table(cls := "slist slist-pad")(
                 tbody(cls := "infinite-scroll")(
@@ -135,7 +135,7 @@ final class TournamentList(helpers: Helpers, ui: TournamentUi)(
         )
 
   def calendar(json: play.api.libs.json.JsObject)(using Context) =
-    Page("Tournament calendar")
+    Page("Calendário de torneios")
       .js(PageModule("tournament.calendar", Json.obj("data" -> json)))
       .css("tournament.calendar"):
         main(cls := "box")(
@@ -202,7 +202,17 @@ final class TournamentList(helpers: Helpers, ui: TournamentUi)(
         )
       )
 
-  private def nameOf(f: Freq) = if f == Freq.Weekend then "Elite" else f.name
+  private def nameOf(f: Freq) = f match
+    case Freq.Hourly => "de hora em hora"
+    case Freq.Daily => "diários"
+    case Freq.Eastern => "do Oriente"
+    case Freq.Weekly => "semanais"
+    case Freq.Weekend => "Elite"
+    case Freq.Monthly => "mensais"
+    case Freq.Shield => "Escudo"
+    case Freq.Marathon | Freq.ExperimentalMarathon => "Maratona"
+    case Freq.Yearly => "anuais"
+    case Freq.Unique => "únicos"
 
   private val allFreqs = List(
     Freq.Unique,
@@ -262,7 +272,7 @@ final class TournamentList(helpers: Helpers, ui: TournamentUi)(
           }
         )
       )
-      Page("Tournament leaderboard")
+      Page("Vencedores de torneios")
         .css("tournament.leaderboard")
         .flag(_.fullScreen):
           main(cls := "page-menu")(

@@ -16,9 +16,9 @@ final class GatheringUi(helpers: Helpers)(prizeTournamentMakers: () => UserIds):
   def userPrizeDisclaimer(ownerId: UserId): Option[Frag] =
     (!prizeTournamentMakers().value.contains(ownerId)).option:
       st.section(cls := "tour__prize")(
-        "This tournament is not organized by Showdrez.",
+        "Este torneio não é organizado pelo Showdrez.",
         br,
-        "If it has prizes, Showdrez is not responsible for paying them."
+        "Se houver prêmios, o Showdrez não é responsável pelo pagamento."
       )
 
   def verdicts(vs: WithVerdicts, pk: PerfKey, relevant: Boolean = true)(using
@@ -56,7 +56,7 @@ final class GatheringUi(helpers: Helpers)(prizeTournamentMakers: () => UserIds):
                     v.verdict match
                       case Condition.RefusedUntil(until) =>
                         frag(
-                          "Because you missed your last Swiss game, you cannot enter a new Swiss tournament until ",
+                          "Você faltou à sua última partida em torneio suíço e só poderá entrar em outro a partir de ",
                           absClientInstant(until),
                           "."
                         )
@@ -66,7 +66,7 @@ final class GatheringUi(helpers: Helpers)(prizeTournamentMakers: () => UserIds):
   def payouts(txt: Payouts) =
     st.section(cls := "description"):
       p(
-        a(href := routes.Cms.lonePage(lila.core.id.CmsPageKey("lichess-prizes")))("Prizes: "),
+        a(href := routes.Cms.lonePage(lila.core.id.CmsPageKey("lichess-prizes")))("Prêmios: "),
         txt
       )
 
@@ -143,13 +143,13 @@ final class GatheringFormUi(helpers: Helpers):
       .option:
         form3.group(
           field,
-          frag("Prize payouts"),
+          frag("Pagamento de prêmios"),
           help = frag(
-            "Only if Showdrez is responsible for the payout",
+            "Só se o Showdrez for responsável pelo pagamento",
             br,
-            "Amounts in USD: e.g. $500/$250/$100/$50/$25",
+            "Valores em dólares. Ex.: $500/$250/$100/$50/$25",
             br,
-            "If set, winners will automatically be sent a DM to claim their prize via the Payment Portal"
+            "Se preenchido, os vencedores recebem automaticamente uma mensagem para solicitar o prêmio"
           ).some,
           half = true
         )(form3.input(_))

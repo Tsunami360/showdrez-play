@@ -17,8 +17,27 @@ FALTAVAM = {
     "onboarding": {"welcomeToLichessX": "Este é o Showdrez, %s!"},
     "study": {"loadGameFromTheWebText": "Cole o endereço de uma partida&lt;br&gt;para carregar os lances no capítulo."},
     "recap": {"shareableTitleLichess": "Meu %s no Showdrez"},
+    "arena": {
+        "monthly": "Mensal", "weekly": "Semanal", "daily": "Diário", "marathon": "Maratona", "eliteArena": "Arena Elite",
+        "allowBotAccountsDescription": "Permita que &lt;a href='%s' target='_blank'&gt;bots&lt;/a&gt; entrem no torneio e joguem com seus programas de xadrez. Isso costuma afastar jogadores humanos.",
+    },
+    "site": {
+        "joined": "Entrou", "xGamesXRated": "%1$s (%2$s valendo pontos)", "timeSpentPlaying": "Tempo jogando",
+        "yourScoreLabel": "Sua pontuação", "hyperBullet": "HyperBullet", "superBlitz": "SuperBlitz",
+        # plural: (um, vários)
+        "nbRatedGames": ("%s partida valendo pontos", "%s partidas valendo pontos"),
+    },
     "ublog": {"opinionsExpressedByContributorsAreTheirOwn": "As opiniões são de quem escreve, não do Showdrez."},
 }
+# erros da tradução pt-BR deles que aparecem nos torneios: (trecho errado, trecho certo)
+CORRIGE = {"site": [
+    ('<plurals name="nbDays">\n    <item quantity="one">%s dias</item>',
+     '<plurals name="nbDays">\n    <item quantity="one">%s dia</item>'),
+    ('≥ %s jogos valendo pontos</item>\n    <item quantity="other">', '≥ %s partida valendo pontos</item>\n    <item quantity="other">'),
+    ('<item quantity="other">≥ %s jogos valendo', '<item quantity="other">≥ %s partidas valendo'),
+    ("≥ %1$s partida %2$s valendo", "≥ %1$s partida de %2$s valendo"),
+    ("≥ %1$s %2$s partidas valendo", "≥ %1$s partidas de %2$s valendo"),
+]}
 conferir = "--conferir" in sys.argv
 raiz = pathlib.Path(__file__).resolve().parent.parent / "translation"
 def troca(txt):
@@ -47,7 +66,16 @@ for area, arq in arqs:
     if arq.name == "pt-BR.xml":
         for nome, texto in FALTAVAM.get(area, {}).items():
             if f'name="{nome}"' not in novo_s:
-                novo_s = novo_s.replace("</resources>", f'  <string name="{nome}">{texto}</string>\n</resources>'); total += 1
+                if isinstance(texto, tuple):
+                    um, varios = texto
+                    item = (f'  <plurals name="{nome}">\n    <item quantity="one">{um}</item>\n'
+                            f'    <item quantity="other">{varios}</item>\n  </plurals>\n')
+                else:
+                    item = f'  <string name="{nome}">{texto}</string>\n'
+                novo_s = novo_s.replace("</resources>", item + "</resources>"); total += 1
+        for errado, certo in CORRIGE.get(area, []):
+            if errado in novo_s:
+                novo_s = novo_s.replace(errado, certo); total += 1
     if novo_s != s and not conferir:
         arq.write_text(novo_s, encoding="utf-8")
 print(("mudariam" if conferir else "mudadas") + f": {total} strings")

@@ -8,7 +8,7 @@ final class SimulUi(helpers: Helpers):
   import helpers.{ *, given }
 
   def link(simulId: SimulId): Tag =
-    a(href := routes.Simul.show(simulId))("Simultaneous exhibition")
+    a(href := routes.Simul.show(simulId))("Exibição simultânea")
 
   def notFound(using Context) =
     Page(trans.site.noSimulFound.txt()):
@@ -22,7 +22,7 @@ final class SimulUi(helpers: Helpers):
     a(href := routes.Simul.show(s.id), cls := "tour-spotlight little")(
       img(cls := "img icon", src := assetPath("images/fire-silhouette.svg")),
       span(cls := "content")(
-        span(cls := "name")(s.name, (!s.name.toLowerCase.endsWith(" simul")).so(" simul")),
+        span(cls := "name")(s.fullName),
         span(cls := "more")(
           trans.site.nbPlayers.plural(s.applicants.size, s.applicants.size.localize),
           " • ",
@@ -54,13 +54,13 @@ final class SimulUi(helpers: Helpers):
 
   def roundOtherGames(s: Simul) =
     span(cls := "simul")(
-      a(href := routes.Simul.show(s.id))("SIMUL"),
-      span(cls := "win")(s.wins, " W"),
+      a(href := routes.Simul.show(s.id))("SIMULTÂNEA"),
+      span(cls := "win")(s.wins, " V"),
       " / ",
-      span(cls := "draw")(s.draws, " D"),
+      span(cls := "draw")(s.draws, " E"),
       " / ",
-      span(cls := "loss")(s.losses, " L"),
+      span(cls := "loss")(s.losses, " D"),
       " / ",
       span(cls := "ongoing")(s.ongoing),
-      " ongoing"
+      " em andamento"
     )

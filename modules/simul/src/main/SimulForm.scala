@@ -58,7 +58,7 @@ object SimulForm:
             chess.PlayerTitle.all.exists: (title, name) =>
               !host.title.contains(title) && (title.value == word || name.toUpperCase == word)
           }
-        then validation.Invalid(validation.ValidationError("Must not contain a title"))
+        then validation.Invalid(validation.ValidationError("Não pode conter um título de xadrez"))
         else validation.Valid
     )
 
@@ -112,7 +112,7 @@ object SimulForm:
         "clockExtraPerPlayer" -> numberIn(clockExtraPerPlayers).into[LimitSeconds],
         "variants" -> list {
           typeIn(Variant.list.all.filter(chess.variant.FromPosition != _).map(_.id).toSet)
-        }.verifying("At least one variant", _.nonEmpty),
+        }.verifying("Escolha pelo menos uma variante", _.nonEmpty),
         "position" -> optional(lila.common.Form.fen.playableStrict),
         "color" -> stringIn(colors.toSet),
         "text" -> cleanText,
@@ -120,7 +120,7 @@ object SimulForm:
         "featured" -> optional(boolean),
         "conditions" -> SimulCondition.form.all(teams)
       )(Setup.apply)(unapply)
-        .verifying("Invalid host extra time.", _.clock.valid)
+        .verifying("Tempo extra do anfitrião inválido.", _.clock.valid)
     )
 
   case class Setup(

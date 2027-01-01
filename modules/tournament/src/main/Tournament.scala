@@ -185,7 +185,7 @@ object Tournament:
     Tournament(
       id = makeId,
       name = setup.name | setup.realPosition.match
-        case Some(pos) => Thematic.byFen(pos).fold("Custom position")(_.name.value)
+        case Some(pos) => Thematic.byFen(pos).fold("Posição personalizada")(_.name.value)
         case None => GreatPlayer.randomName
       ,
       status = Status.created,
@@ -237,14 +237,14 @@ object Tournament:
   enum JoinResult(val error: Option[String]):
     def ok = error.isEmpty
     case Ok extends JoinResult(none)
-    case WrongEntryCode extends JoinResult("Wrong entry code".some)
-    case Paused extends JoinResult("Your pause is not over yet".some)
-    case Verdicts extends JoinResult("Tournament restrictions".some)
-    case MissingTeam extends JoinResult("Missing team".some)
-    case ArenaBanned extends JoinResult("You are not allowed to join arenas".some)
-    case PrizeBanned extends JoinResult("You are not allowed to play in prized tournaments".some)
-    case RateLimited extends JoinResult("You are joining too many tournaments".some)
-    case NotFound extends JoinResult("This tournament no longer exists".some)
-    case Nope extends JoinResult("Couldn't join for some reason?".some)
+    case WrongEntryCode extends JoinResult("Código de entrada incorreto".some)
+    case Paused extends JoinResult("Sua pausa ainda não terminou".some)
+    case Verdicts extends JoinResult("Você não atende às condições do torneio".some)
+    case MissingTeam extends JoinResult("Falta escolher a equipe".some)
+    case ArenaBanned extends JoinResult("Você não tem permissão para entrar em arenas".some)
+    case PrizeBanned extends JoinResult("Você não tem permissão para jogar torneios com prêmio".some)
+    case RateLimited extends JoinResult("Você está entrando em torneios demais".some)
+    case NotFound extends JoinResult("Este torneio não existe mais".some)
+    case Nope extends JoinResult("Não foi possível entrar no torneio".some)
   object JoinResult:
     given Zero[Tournament.JoinResult] = Zero(NotFound)

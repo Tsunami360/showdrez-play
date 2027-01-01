@@ -231,7 +231,7 @@
     <item quantity="other">%s horas</item>
   </plurals>
   <plurals name="nbDays">
-    <item quantity="one">%s dias</item>
+    <item quantity="one">%s dia</item>
     <item quantity="other">%s dias</item>
   </plurals>
   <string name="time">Tempo</string>
@@ -397,12 +397,12 @@
   <string name="noDrawBeforeSwissLimit">Não é possível empatar antes de 30 lances em um torneio suíço.</string>
   <string name="thematic">Temático</string>
   <plurals name="moreThanNbRatedGames">
-    <item quantity="one">≥ %s jogos valendo pontos</item>
-    <item quantity="other">≥ %s jogos valendo pontos</item>
+    <item quantity="one">≥ %s partida valendo pontos</item>
+    <item quantity="other">≥ %s partidas valendo pontos</item>
   </plurals>
   <plurals name="moreThanNbPerfRatedGames">
-    <item quantity="one">≥ %1$s partida %2$s valendo pontos</item>
-    <item quantity="other">≥ %1$s %2$s partidas valendo pontos</item>
+    <item quantity="one">≥ %1$s partida de %2$s valendo pontos</item>
+    <item quantity="other">≥ %1$s partidas de %2$s valendo pontos</item>
   </plurals>
   <plurals name="needNbMorePerfGames">
     <item quantity="one">Você precisa jogar mais %1$s partida de %2$s valendo pontos</item>
@@ -1066,4 +1066,14 @@ Deixe em branco para começar as partidas na posição inicial padrão.</string>
   <string name="write">Escrever</string>
   <string name="preview">Pré-visualizar</string>
   <string name="done">Feito</string>
+  <string name="joined">Entrou</string>
+  <string name="xGamesXRated">%1$s (%2$s valendo pontos)</string>
+  <string name="timeSpentPlaying">Tempo jogando</string>
+  <string name="yourScoreLabel">Sua pontuação</string>
+  <string name="hyperBullet">HyperBullet</string>
+  <string name="superBlitz">SuperBlitz</string>
+  <plurals name="nbRatedGames">
+    <item quantity="one">%s partida valendo pontos</item>
+    <item quantity="other">%s partidas valendo pontos</item>
+  </plurals>
 </resources>

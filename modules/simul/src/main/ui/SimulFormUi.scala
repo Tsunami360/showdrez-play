@@ -36,11 +36,11 @@ final class SimulFormUi(helpers: Helpers)(
         )
 
   def edit(form: EitherForm, teams: List[LightTeam], simul: Simul)(using Context) =
-    Page(s"Edit ${simul.fullName}")
+    Page(s"Editar ${simul.fullName}")
       .css("simul.form")
       .js(Esm("bits.flatpickr")):
         main(cls := "box box-pad page-small simul-form")(
-          h1(cls := "box__top")("Edit ", simul.fullName),
+          h1(cls := "box__top")("Editar ", simul.fullName),
           postForm(cls := "form3", action := routes.Simul.update(simul.id))(
             formContent(form, teams, simul.some),
             form3.actions(
@@ -67,8 +67,8 @@ final class SimulFormUi(helpers: Helpers)(
       globalError(anyForm),
       form3.group(anyForm("name"), trans.site.name()) { f =>
         div(
+          "Simultânea ",
           form3.input(f),
-          " Simul",
           br,
           small(cls := "form-help")(trans.site.inappropriateNameWarning())
         )

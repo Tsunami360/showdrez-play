@@ -158,9 +158,9 @@ export function make(send: RoundSocketSend, ctrl: RoundController): RoundSocket 
       $(`.round__now-playing .now-playing a[href*="/${score.gameId}"]`).remove();
       if (ctrl.data.simul?.id !== score.id) return;
       const $header = $('.round__now-playing .simul');
-      $header.find('.win').text(`${score.wins} W`);
-      $header.find('.draw').text(`${score.draws} D`);
-      $header.find('.loss').text(`${score.losses} L`);
+      $header.find('.win').text(`${score.wins} V`);
+      $header.find('.draw').text(`${score.draws} E`);
+      $header.find('.loss').text(`${score.losses} D`);
       $header.find('.ongoing').text(`${score.ongoing}`);
     },
     simulEnd(simul: Simul) {
@@ -168,8 +168,8 @@ export function make(send: RoundSocketSend, ctrl: RoundController): RoundSocket 
         closeButton: true,
         easyClose: 'clickOutside',
         htmlText:
-          '<div><p>Simul complete!</p><br /><br />' +
-          `<a class="button" href="/simul/${simul.id}">Back to ${simul.name} simul</a></div>`,
+          '<div><p>Simultânea encerrada!</p><br /><br />' +
+          `<a class="button" href="/simul/${simul.id}">Voltar à simultânea ${simul.name}</a></div>`,
       });
     },
   };

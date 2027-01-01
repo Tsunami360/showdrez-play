@@ -10,15 +10,15 @@ final class UserTournament(helpers: Helpers, ui: TournamentUi):
   import helpers.{ *, given }
 
   def best(u: User, pager: Paginator[LeaderboardApi.TourEntry])(using Context) =
-    page(u, s"${u.username} best tournaments", "best").js(infiniteScrollEsmInit):
-      list(u, "best", pager, "BEST")
+    page(u, s"Melhores torneios de ${u.username}", "best").js(infiniteScrollEsmInit):
+      list(u, "best", pager, "MELHORES")
 
   def recent(u: User, pager: Paginator[LeaderboardApi.TourEntry])(using Context) =
-    page(u, s"${u.username} recent tournaments", "recent").js(infiniteScrollEsmInit):
+    page(u, s"Torneios recentes de ${u.username}", "recent").js(infiniteScrollEsmInit):
       list(u, "recent", pager, pager.nbResults.toString)
 
   def created(u: User, pager: Paginator[lila.tournament.Tournament])(using Context) =
-    page(u, s"${u.username} created tournaments", "created")
+    page(u, s"Torneios criados por ${u.username}", "created")
       .js(infiniteScrollEsmInit):
         if pager.nbResults == 0 then
           div(cls := "box-pad")(
@@ -55,7 +55,7 @@ final class UserTournament(helpers: Helpers, ui: TournamentUi):
           )
 
   def upcoming(u: User, pager: Paginator[lila.tournament.Tournament])(using Context) =
-    page(u, s"${u.username} upcoming tournaments", "upcoming"):
+    page(u, s"Próximos torneios de ${u.username}", "upcoming"):
       if pager.nbResults == 0 then div(cls := "box-pad")(trans.site.nothingToSeeHere())
       else
         div(cls := "tournament-list")(

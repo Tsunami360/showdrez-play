@@ -184,26 +184,26 @@ final class SwissApi(
   ): Fu[Option[String]] =
     Sequencing(id)(cache.swissCache.notFinishedById): swiss =>
       if me.marks.prizeban && swiss.looksLikePrize
-      then fuccess("You are not allowed to play in prized tournaments".some)
+      then fuccess("Você não tem permissão para jogar torneios com prêmio".some)
       else if !isInTeam(swiss.teamId)
-      then fuccess("You are not in the team of this tournament".some)
+      then fuccess("Você não faz parte da equipe deste torneio".some)
       else if !swiss.settings.password.forall: p =>
           MessageDigest.isEqual(p.getBytes(UTF_8), (~password).getBytes(UTF_8))
-      then fuccess("Wrong entry code".some)
+      then fuccess("Código de entrada incorreto".some)
       else
         mongo.player // try a rejoin first
           .updateField(bid(SwissPlayer.makeId(swiss.id, me)), SwissPlayer.Fields.absent, false)
           .flatMap: rejoin =>
             if rejoin.n == 1 then fuccess(none) // if the match failed (not the update!), try a join
-            else if !initialJoin.hit(me.userId) then fuccess("You are joining too many tournaments".some)
+            else if !initialJoin.hit(me.userId) then fuccess("Você está entrando em torneios demais".some)
             else
               for
                 user <- userApi.withPerf(me.value, swiss.perfType)
                 given Perf = user.perf
                 verified <- verify(swiss)
                 error =
-                  if !verified.accepted then "You don't satisfy the tournament requirements".some
-                  else if !swiss.isEnterable then "This tournament cannot be entered".some
+                  if !verified.accepted then "Você não atende às condições do torneio".some
+                  else if !swiss.isEnterable then "Não é mais possível entrar neste torneio".some
                   else none
                 _ <- error.isEmpty.so:
                   mongo.player.insert

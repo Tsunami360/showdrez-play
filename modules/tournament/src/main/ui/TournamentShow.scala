@@ -139,7 +139,7 @@ final class TournamentShow(helpers: Helpers, gathering: GatheringUi)(
                     " ",
                     a(
                       href := routes.Tournament.moderation(tour.id, "recentlyCreated"),
-                      title := "Moderation"
+                      title := "Moderação"
                     )(iconTag(Icon.Agent))
                   )
                 )
@@ -205,13 +205,13 @@ final class TournamentShow(helpers: Helpers, gathering: GatheringUi)(
         div(cls := "tour__bots-warning")(
           img(src := staticAssetPath("images/icons/bot.webp")),
           div(
-            h2("Bot tournament"),
+            h2("Torneio com bots"),
             p(
-              "The organizer has decided to let ",
+              "A organização decidiu permitir que contas ",
               userTitleTag(chess.PlayerTitle.BOT),
-              " accounts play in this tournament."
+              " joguem neste torneio."
             ),
-            p("You will have to face ", strong("chess engines"), " in some of your games.")
+            p("Em algumas partidas, você vai enfrentar ", strong("programas de xadrez"), ".")
           )
         )
 

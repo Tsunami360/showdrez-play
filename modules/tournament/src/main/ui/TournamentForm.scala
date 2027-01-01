@@ -68,7 +68,7 @@ final class TournamentForm(val helpers: Helpers, showUi: TournamentShow)(
       .js(Esm("bits.tourForm")):
         main(cls := "page-small")(
           div(cls := "tour__form box box-pad")(
-            h1(cls := "box__top")("Edit ", tour.name()),
+            h1(cls := "box__top")("Editar ", tour.name()),
             postForm(cls := "form3", action := routes.Tournament.update(tour.id))(
               setupEdit(tour, form, myTeams),
               form3.actions(
@@ -210,32 +210,32 @@ final class TournamentForm(val helpers: Helpers, showUi: TournamentShow)(
       form3.split(
         form3.group(
           form("homepageHours"),
-          raw(s"Hours on homepage (0 to ${CrudForm.maxHomepageHours})"),
+          raw(s"Horas na página inicial (0 a ${CrudForm.maxHomepageHours})"),
           half = true,
-          help = raw("Ask on zulip first").some
+          help = raw("Combine antes com a equipe").some
         )(form3.input(_, typ = "number")),
-        form3.group(form("image"), raw("Custom icon"), half = true)(
+        form3.group(form("image"), raw("Ícone personalizado"), half = true)(
           form3.select(_, CrudForm.imageChoices)
         )
       ),
       form3.split(
         form3.group(
           form("headline"),
-          raw("Homepage headline"),
-          help = raw("Keep it VERY short, so it fits on homepage").some,
+          raw("Chamada na página inicial"),
+          help = raw("Bem curta, para caber na página inicial").some,
           half = true
         )(form3.input(_)),
         form3.group(
           form("id"),
-          raw("Tournament ID (in the URL)"),
+          raw("ID do torneio (no endereço)"),
           help =
-            raw("An 8-letter unique tournament ID, can't be changed after the tournament is created.").some,
+            raw("ID único de 8 letras; não pode ser alterado depois que o torneio é criado.").some,
           half = true
         )(f => form3.input(f)(tour.isDefined.option(readonly := true)))
       ),
       form3.checkboxGroup(
         form("teamBattle"),
-        raw("Team battle"),
+        raw("Batalha de equipes"),
         half = true
       )
     )
@@ -250,9 +250,9 @@ final class TournamentForm(val helpers: Helpers, showUi: TournamentShow)(
           main(cls := "page-menu")(modMenu, body)
 
     def create(form: Form[?])(using Context) =
-      page("New tournament").css("mod.form"):
+      page("Novo torneio").css("mod.form"):
         div(cls := "crud page-menu__content box box-pad")(
-          h1(cls := "box__top")("New tournament"),
+          h1(cls := "box__top")("Novo torneio"),
           postForm(cls := "form3", action := routes.TournamentCrud.create)(
             spotlightAndTeamBattle(form, none),
             errMsg(form("setup")),
@@ -262,12 +262,12 @@ final class TournamentForm(val helpers: Helpers, showUi: TournamentShow)(
         )
 
     def index(tours: Paginator[Tournament])(using Context) =
-      page("Tournament manager")
+      page("Gerenciar torneios")
         .css("mod.misc")
         .js(infiniteScrollEsmInit):
           div(cls := "crud page-menu__content box")(
             boxTop(
-              h1("Tournament manager"),
+              h1("Gerenciar torneios"),
               div(cls := "box__top__actions")(
                 a(
                   cls := "button button-green",
@@ -280,10 +280,10 @@ final class TournamentForm(val helpers: Helpers, showUi: TournamentShow)(
               thead(
                 tr(
                   th(),
-                  th("Variant"),
-                  th("Clock"),
-                  th("Duration"),
-                  th(utcLink, " Date"),
+                  th("Variante"),
+                  th("Relógio"),
+                  th("Duração"),
+                  th(utcLink, " Data"),
                   th()
                 )
               ),
@@ -305,7 +305,7 @@ final class TournamentForm(val helpers: Helpers, showUi: TournamentShow)(
                       a(
                         href := routes.Tournament.show(tour.id),
                         dataIcon := Icon.Eye,
-                        title := "View on site"
+                        title := "Ver no site"
                       )
                     )
                   ),
@@ -321,13 +321,13 @@ final class TournamentForm(val helpers: Helpers, showUi: TournamentShow)(
             h1(
               a(href := routes.Tournament.show(tour.id))(tour.name()),
               " ",
-              span("Created by ", titleNameOrId(tour.createdBy), " on ", showDate(tour.createdAt))
+              span("Criado por ", titleNameOrId(tour.createdBy), " em ", showDate(tour.createdAt))
             ),
             st.form(
               cls := "box__top__actions",
               action := routes.TournamentCrud.cloneT(tour.id),
               method := "get"
-            )(form3.submit("Clone", Icon.Trophy.some)(cls := "button-green button-empty"))
+            )(form3.submit("Duplicar", Icon.Trophy.some)(cls := "button-green button-empty"))
           ),
           standardFlash,
           postForm(cls := "form3", action := routes.TournamentCrud.update(tour.id))(

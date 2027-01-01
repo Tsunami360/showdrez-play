@@ -70,5 +70,5 @@ object ConditionForm:
     nonEmptyText(maxLength = 100_1000)
       .transform[String](_.replace(',', '\n'), identity)
       .transform[String](_.linesIterator.map(_.trim).filter(_.nonEmpty).distinct.mkString("\n"), identity)
-      .verifying("5000 usernames max", _.count('\n' == _) <= 5_000)
+      .verifying("Máximo de 5000 nomes de usuário", _.count('\n' == _) <= 5_000)
       .transform(AllowList(_), _.value)

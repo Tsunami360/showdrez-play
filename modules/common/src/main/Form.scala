@@ -39,7 +39,7 @@ object Form:
 
   def pairOf(o: String): PairOf[String] = (o, o)
 
-  def mustBeOneOf[A](choices: Iterable[A]) = s"Must be one of: ${choices.mkString(", ")}"
+  def mustBeOneOf[A](choices: Iterable[A]) = s"Escolha uma destas opções: ${choices.mkString(", ")}"
 
   def numberIn(choices: Options[Int]) =
     number.verifying(mustBeOneOf(choices.map(_._1)), hasKey(choices, _))
@@ -132,7 +132,7 @@ object Form:
 
   private val eventNameConstraint = Constraints.pattern(
     regex = """[\p{L}\p{N}-\s:.,;'°ª\+]+""".r,
-    error = "Invalid characters; only letters, numbers, and common punctuation marks are accepted."
+    error = "Caracteres inválidos: use só letras, números e pontuação comum."
   )
 
   private val symbolsRegex =
@@ -141,7 +141,7 @@ object Form:
   def fewSymbolsConstraint(maxSymbols: Int): V.Constraint[String] = V.Constraint[String] { t =>
     if symbolsRegex.findAllMatchIn(t).size > maxSymbols then
       V.Invalid(
-        V.ValidationError(s"Must not contain more than $maxSymbols emojis or other symbols")
+        V.ValidationError(s"Não pode ter mais de $maxSymbols emojis ou outros símbolos")
       )
     else V.Valid
   }
@@ -149,7 +149,7 @@ object Form:
   val slugConstraint: V.Constraint[String] =
     Constraints.pattern(
       regex = """[\w-]+""".r,
-      error = "Invalid characters; only letters, numbers, and dashes are accepted."
+      error = "Caracteres inválidos: use só letras, números e hífens."
     )
 
   def eventName(minLength: Int, maxLength: Int, verifiedUser: Boolean) =
@@ -249,7 +249,7 @@ object Form:
     import chess.format.Fen
     val mapping = trim(of[String]).into[Fen.Full]
     def playable(strict: Boolean) = mapping
-      .verifying("Invalid position", fen => Fen.read(fen).exists(_.playable(strict)))
+      .verifying("Posição inválida", fen => Fen.read(fen).exists(_.playable(strict)))
       .transform[Fen.Full](if strict then truncateMoveNumber else identity, identity)
     val playableStrict = playable(strict = true)
     def truncateMoveNumber(fen: Fen.Full) =
@@ -365,8 +365,8 @@ object Form:
 
   def inTheFuture(m: Mapping[Instant], max: Instant = nowInstant.plusYears(11)) =
     m
-      .verifying("The date must be set in the future", _.isAfterNow)
-      .verifying(s"The date must be set before ${dateHumanFormatter.print(max)}", _.isBefore(max))
+      .verifying("A data precisa estar no futuro", _.isAfterNow)
+      .verifying(s"A data precisa ser antes de ${dateHumanFormatter.print(max)}", _.isBefore(max))
 
   object ISODate:
     val pattern = "yyyy-MM-dd"

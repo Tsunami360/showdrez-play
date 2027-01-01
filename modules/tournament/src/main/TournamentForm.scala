@@ -75,19 +75,19 @@ final class TournamentForm:
       prev.fold(m): tour =>
         m
           .verifying(
-            "Can't change variant after players have joined",
+            "Não é possível mudar a variante depois que jogadores entraram",
             _.realVariant == tour.variant || tour.nbPlayers == 0
           )
           .verifying(
-            "Can't change time control after players have joined",
+            "Não é possível mudar o ritmo depois que jogadores entraram",
             _.speed == tour.speed || tour.nbPlayers == 0
           )
           .verifying(
-            "Can't change bot entry condition after the tournament started",
+            "Não é possível mudar a regra sobre bots depois que o torneio começou",
             d => (d.conditions.allowsBots == tour.conditions.allowsBots) || tour.isCreated
           )
           .verifying(
-            "Can't change start date of a team battle after 10 players have joined",
+            "Não é possível mudar a data de uma batalha de equipes depois que 10 jogadores entraram",
             d =>
               d.startDate.isEmpty ||
                 d.startDate.contains(tour.startsAt) ||
@@ -121,11 +121,11 @@ final class TournamentForm:
       "payouts" -> (if manager then optional(cleanNonEmptyText.into[Payouts]) else ignored(none)),
       "hasChat" -> optional(boolean)
     )(TournamentSetup.apply)(unapply)
-      .verifying("Invalid clock", _.validClock(prev))
-      .verifying("Invalid clock for bot games", _.validClockForBots(prev))
-      .verifying("15s and 0+1 variant games cannot be rated", _.validRatedVariant(prev))
-      .verifying("Increase tournament duration, or decrease game clock", _.sufficientDuration(prev))
-      .verifying("Reduce tournament duration, or increase game clock", _.excessiveDuration(prev))
+      .verifying("Relógio inválido", _.validClock(prev))
+      .verifying("Relógio inválido para partidas com bots", _.validClockForBots(prev))
+      .verifying("Partidas de variantes em 15s e 0+1 não podem valer pontos", _.validRatedVariant(prev))
+      .verifying("Aumente a duração do torneio ou diminua o tempo das partidas", _.sufficientDuration(prev))
+      .verifying("Reduza a duração do torneio ou aumente o tempo das partidas", _.excessiveDuration(prev))
 
 object TournamentForm:
 

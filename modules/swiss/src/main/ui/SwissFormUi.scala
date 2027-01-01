@@ -57,7 +57,7 @@ final class SwissFormUi(helpers: Helpers)(
         val fields = SwissFields(form, swiss.some)
         main(cls := "page-small")(
           div(cls := "swiss__form box box-pad")(
-            h1(cls := "box__top")("Edit ", swiss.name),
+            h1(cls := "box__top")("Editar ", swiss.name),
             postForm(cls := "form3", action := routes.Swiss.update(swiss.id))(
               fields.tournamentFields,
               fields.gameFields,

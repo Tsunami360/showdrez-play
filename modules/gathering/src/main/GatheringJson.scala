@@ -20,6 +20,6 @@ object GatheringJson:
       case None =>
         Json
           .obj(
-            "name" -> "Custom position",
+            "name" -> "Posição personalizada",
             "fen" -> fen
           )

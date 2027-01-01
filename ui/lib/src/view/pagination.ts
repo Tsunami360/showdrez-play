@@ -48,7 +48,7 @@ function navButton(
 function scrollToMeButton(ctrl: PaginatedCtrl<unknown>): VNode | undefined {
   return ctrl.data.me && myPage(ctrl) !== ctrl.page
     ? h('button.fbt', {
-        attrs: { 'data-icon': licon.Target, title: 'Scroll to your player' },
+        attrs: { 'data-icon': licon.Target, title: 'Ir até você' },
         hook: bind('mousedown', ctrl.userScrollToMe, ctrl.redraw),
       })
     : undefined;
@@ -64,23 +64,23 @@ export function renderPager<A>(ctrl: PaginatedCtrl<A>, searchButton: VNode, sear
           ? [searchInput]
           : [
               navButton(
-                'First',
+                'Primeira página',
                 licon.JumpFirst,
                 () => ctrl.userSetPage(1),
                 enabled && ctrl.page > 1,
                 ctrl.redraw,
               ),
-              navButton('Prev', licon.JumpPrev, ctrl.userPrevPage, enabled && ctrl.page > 1, ctrl.redraw),
+              navButton('Anterior', licon.JumpPrev, ctrl.userPrevPage, enabled && ctrl.page > 1, ctrl.redraw),
               h('span.page', (pag.nbResults ? pag.from + 1 : 0) + '-' + pag.to + ' / ' + pag.nbResults),
               navButton(
-                'Next',
+                'Próxima',
                 licon.JumpNext,
                 ctrl.userNextPage,
                 enabled && ctrl.page < pag.nbPages,
                 ctrl.redraw,
               ),
               navButton(
-                'Last',
+                'Última página',
                 licon.JumpLast,
                 ctrl.userLastPage,
                 enabled && ctrl.page < pag.nbPages,
@@ -115,7 +115,7 @@ export function searchButton(ctrl: PaginatedCtrl<unknown>): VNode {
     'button.fbt',
     {
       class: { active: ctrl.searching },
-      attrs: { ...(ctrl.searching ? { 'data-icon': licon.X } : {}), title: 'Search tournament players' },
+      attrs: { ...(ctrl.searching ? { 'data-icon': licon.X } : {}), title: 'Procurar jogador no torneio' },
       hook: bind('click', ctrl.toggleSearch, ctrl.redraw),
     },
     ctrl.searching ? [] : [svgIcon('search')],

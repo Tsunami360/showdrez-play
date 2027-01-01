@@ -24,7 +24,7 @@ final class SwissForm(using mode: play.api.Mode):
           "limit" -> number.into[LimitSeconds].verifying(clockLimits.contains),
           "increment" -> number(min = 0, max = 120).into[IncrementSeconds]
         )(ClockConfig.apply)(unapply)
-          .verifying("Invalid clock", _.estimateTotalSeconds > 0),
+          .verifying("Relógio inválido", _.estimateTotalSeconds > 0),
         "startsAt" -> optional(inTheFuture(ISOInstantOrTimestamp.mapping)),
         "variant" -> optional(typeIn(Variant.list.all.map(_.key).toSet)),
         "rated" -> optional(boolean.into[Rated]),
@@ -38,23 +38,23 @@ final class SwissForm(using mode: play.api.Mode):
         "conditions" -> SwissCondition.form.all,
         "forbiddenPairings" -> optional(
           cleanNonEmptyText.verifying(
-            s"Maximum forbidden pairings: ${Swiss.maxForbiddenPairings}",
+            s"Máximo de emparceiramentos proibidos: ${Swiss.maxForbiddenPairings}",
             str => str.linesIterator.size <= Swiss.maxForbiddenPairings
           )
         ),
         "manualPairings" -> optional(
           cleanNonEmptyText
             .verifying(
-              s"Maximum manual pairings: ${Swiss.maxManualPairings}",
+              s"Máximo de emparceiramentos manuais: ${Swiss.maxManualPairings}",
               str => str.linesIterator.size <= Swiss.maxManualPairings
             )
             .verifying(
-              "Invalid pairings, maybe a player is paired twice?",
+              "Emparceiramentos inválidos; talvez um jogador apareça duas vezes?",
               SwissManualPairing.validate
             )
         )
       )(SwissData.apply)(unapply)
-        .verifying("15s and 0+1 variant games cannot be rated", _.validRatedVariant)
+        .verifying("Partidas de variantes em 15s e 0+1 não podem valer pontos", _.validRatedVariant)
     )
 
   def create(using Me) =
@@ -156,10 +156,10 @@ object SwissForm:
     )
 
   val chatForChoices = List(
-    Swiss.ChatFor.NONE -> "No chat",
-    Swiss.ChatFor.LEADERS -> "Team leaders only",
-    Swiss.ChatFor.MEMBERS -> "Team members only",
-    Swiss.ChatFor.ALL -> "All Showdrez players"
+    Swiss.ChatFor.NONE -> "Sem chat",
+    Swiss.ChatFor.LEADERS -> "Só líderes da equipe",
+    Swiss.ChatFor.MEMBERS -> "Só membros da equipe",
+    Swiss.ChatFor.ALL -> "Todos os jogadores do Showdrez"
   )
 
   case class SwissData(

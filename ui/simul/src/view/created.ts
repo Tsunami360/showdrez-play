@@ -69,10 +69,13 @@ export default function (showText: (ctrl: SimulCtrl) => VNode | false) {
       ]),
       showText(ctrl),
       ctrl.acceptedContainsMe()
-        ? hl('p.instructions', 'You have been selected! Hold still, the simul is about to begin.')
+        ? hl('p.instructions', 'Você foi escolhido! Aguarde, a simultânea já vai começar.')
         : isHost &&
           ctrl.data.applicants.length < 6 &&
-          hl('p.instructions', 'Share this page URL to let people enter the simul!'),
+          hl(
+            'p.instructions',
+            'Compartilhe o endereço desta página para que mais gente entre na simultânea!',
+          ),
       hl(
         'div.halves',
         { hook: { postpatch: (_old, vnode) => site.powertip.manualUserIn(vnode.elm as HTMLElement) } },
@@ -87,7 +90,7 @@ export default function (showText: (ctrl: SimulCtrl) => VNode | false) {
                   'tr',
                   hl('th', { attrs: { colspan: 3 } }, [
                     hl('strong', candidates.length),
-                    ' candidate players',
+                    candidates.length === 1 ? ' candidato' : ' candidatos',
                   ]),
                 ),
               ),
@@ -104,7 +107,7 @@ export default function (showText: (ctrl: SimulCtrl) => VNode | false) {
                         'td.action',
                         isHost &&
                           hl('a.button', {
-                            attrs: { ...dataIcon(licon.Checkmark), title: 'Accept' },
+                            attrs: { ...dataIcon(licon.Checkmark), title: 'Aceitar' },
                             hook: bind('click', () => xhr.accept(applicant.player.id)(ctrl.data.id)),
                           }),
                       ),
@@ -120,12 +123,15 @@ export default function (showText: (ctrl: SimulCtrl) => VNode | false) {
               hl('thead', [
                 hl(
                   'tr',
-                  hl('th', { attrs: { colspan: 3 } }, [hl('strong', accepted.length), ' accepted players']),
+                  hl('th', { attrs: { colspan: 3 } }, [
+                    hl('strong', accepted.length),
+                    accepted.length === 1 ? ' jogador aceito' : ' jogadores aceitos',
+                  ]),
                 ),
                 isHost &&
                   candidates.length > 0 &&
                   !accepted.length &&
-                  hl('tr.help', hl('th', 'Now you get to accept some players, then start the simul')),
+                  hl('tr.help', hl('th', 'Agora aceite alguns jogadores e depois inicie a simultânea')),
               ]),
               hl(
                 'tbody',
@@ -178,7 +184,7 @@ const randomButton = (ctrl: SimulCtrl) =>
         xhr.accept(randomCandidate.player.id)(ctrl.data.id);
       }),
     },
-    'Accept random candidate',
+    'Aceitar candidato ao acaso',
   );
 
 const startOrCancel = (ctrl: SimulCtrl, accepted: Applicant[]) =>
@@ -186,14 +192,14 @@ const startOrCancel = (ctrl: SimulCtrl, accepted: Applicant[]) =>
     ? hl(
         'a.button.button-green.text',
         { attrs: dataIcon(licon.PlayTriangle), hook: bind('click', () => xhr.start(ctrl.data.id)) },
-        `Start (${accepted.length})`,
+        `Iniciar (${accepted.length})`,
       )
     : hl(
         'a.button.button-red.text',
         {
           attrs: dataIcon(licon.X),
           hook: bind('click', async () => {
-            if (await confirm('Delete this simul?')) xhr.abort(ctrl.data.id);
+            if (await confirm('Excluir esta simultânea?')) xhr.abort(ctrl.data.id);
           }),
         },
         i18n.site.cancel,

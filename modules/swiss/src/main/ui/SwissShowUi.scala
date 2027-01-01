@@ -90,14 +90,14 @@ final class SwissShowUi(helpers: Helpers, ui: SwissBitsUi, gathering: GatheringU
   def round(s: Swiss, r: SwissRoundNumber, team: LightTeam, pairings: Paginator[SwissPairing])(using
       Context
   ) =
-    Page(s"${fullName(s, team)} • Round $r/${s.round}")
+    Page(s"${fullName(s, team)} • Rodada $r/${s.round}")
       .css("swiss.show"):
         val pager = pagination(p => routes.Swiss.round(s.id, p).url, r.value, s.round.value, showPost = true)
         main(cls := "box swiss__round")(
           boxTop(
             h1(
               a(href := routes.Swiss.show(s.id))(s.name),
-              s" • Round $r/${s.round}"
+              s" • Rodada $r/${s.round}"
             )
           ),
           pager(cls := "pagination--top"),
@@ -140,7 +140,7 @@ final class SwissShowUi(helpers: Helpers, ui: SwissBitsUi, gathering: GatheringU
               (Granter.opt(_.ManageTournament) || (ctx.is(s.createdBy) && s.isNotFinished)).option:
                 frag(
                   " ",
-                  a(href := routes.Swiss.edit(s.id), title := "Edit tournament")(iconTag(Icon.Gear))
+                  a(href := routes.Swiss.edit(s.id), title := "Editar torneio")(iconTag(Icon.Gear))
                 )
             ),
             ui.showInterval(s)
