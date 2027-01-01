@@ -9,7 +9,7 @@ object UserWithPerfs:
   extension (p: UserWithPerfs)
     def usernameWithBestRating = s"${p.username} (${p.perfs.bestRating})"
     def hasVariantRating = lila.rating.PerfType.variants.exists(p.perfs.apply(_).latest.nonEmpty)
-    def titleUsernameWithBestRating =
+    def titleUsernameWithBestRating(using play.api.i18n.Lang) =
       p.title.fold(p.usernameWithBestRating): t =>
         s"${lila.core.TituloBr.sigla(t)} ${p.usernameWithBestRating}"
     def lightPerf(key: PerfKey) =

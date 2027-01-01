@@ -47,7 +47,8 @@ export const userLine = (u: Pick<AnyUser, 'line' | 'patronColor' | 'moderator'>)
       })
     : undefined;
 
-// showdrez-play: siglas brasileiras SÓ na tela (API, JSON e PGN seguem com o código internacional).
+// showdrez-play: siglas brasileiras SÓ na tela e só em português; nos outros idiomas, a internacional.
+// API, JSON e PGN seguem sempre com o código internacional.
 // A mesma tabela existe no servidor em modules/core/src/main/TituloBr.scala.
 const titulosBr: Record<string, [string, string]> = {
   GM: ['GM', tres('Grande Mestre', 'Grandmaster', 'Gran Maestro')],
@@ -64,10 +65,10 @@ const titulosBr: Record<string, [string, string]> = {
   WCM: ['WCM', tres('Candidata a Mestre', 'Woman Candidate Master', 'Candidata a Maestra')],
   WNM: ['MNF', tres('Mestre Nacional Feminina', 'Woman National Master', 'Maestra Nacional Femenina')],
 };
-export const displayTitle = (title: string): string => titulosBr[title]?.[0] ?? title;
+export const displayTitle = (title: string): string => tres(titulosBr[title]?.[0] ?? title, title, title);
 export const displayTitleName = (title: string): string | undefined => titulosBr[title]?.[1];
 
-// "NM Fulano" -> "MN Fulano": o lila-ws (oficial) manda título e nome juntos, com o código internacional
+// "NM Fulano" -> "MN Fulano" (em português): o lila-ws (oficial) manda título e nome juntos, com o código internacional
 export const displayTitledName = (s: string): string => {
   const i = s.indexOf(' ');
   return i > 0 && titulosBr[s.slice(0, i)] ? displayTitle(s.slice(0, i)) + s.slice(i) : s;

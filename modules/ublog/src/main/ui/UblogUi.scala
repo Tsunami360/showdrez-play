@@ -579,4 +579,4 @@ final class UblogUi(
       )
 
     private def authorOfBlog(blogId: UblogBlog.Id): String = blogId match
-      case UblogBlog.Id.User(userId) => titleNameOrId(userId)
+      case UblogBlog.Id.User(userId) => titleNameOrId(userId)(using transDefault)

@@ -84,9 +84,7 @@ El equipo de Showdrez"""
         tresEm(lang)(
           s"""Olá,
 
-O seu título de ${lila.core.TituloBr.nome(title)} (${lila.core.TituloBr.sigla(
-              title
-            )}) foi confirmado no Showdrez.
+O seu título de ${lila.core.TituloBr.nome(title)} (${lila.core.TituloBr.sigla(title)(using lang)}) foi confirmado no Showdrez.
 Ele já aparece no seu perfil: ${routeUrl(routes.User.show(user.username))}.
 
 ${regards(lang)}

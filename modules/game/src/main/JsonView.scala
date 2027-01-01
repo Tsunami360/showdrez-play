@@ -75,7 +75,8 @@ final class JsonView(rematches: Rematches):
           .obj(
             "id" -> pov.opponent.userId,
             "username" -> lila.game.Namer
-              .playerTextBlocking(pov.opponent, withRating = false)
+              // showdrez-play: sigla internacional na API; a tela converte (displayTitledName)
+              .playerTextBlocking(pov.opponent, lang = lila.core.TituloBr.internacional)
           )
           .add("rating" -> pov.opponent.rating)
           .add("ratingDiff" -> pov.opponent.ratingDiff)

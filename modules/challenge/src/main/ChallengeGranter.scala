@@ -20,7 +20,8 @@ object ChallengeDenied:
     case BotUltraBullet
     case SelfChallenge
 
-  def translated(d: ChallengeDenied)(using Translate): String =
+  def translated(d: ChallengeDenied)(using t: Translate): String =
+    given play.api.i18n.Lang = t.lang
     d.reason match
       case Reason.YouAreAnon => trans.registerToSendChallenges.txt()
       case Reason.YouAreBlocked | Reason.Isolated => trans.youCannotChallengeX.txt(d.dest.titleUsername)

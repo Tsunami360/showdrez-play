@@ -71,11 +71,11 @@ trait ScalatagsSnippets:
   val boxTop = div(cls := "box__top")
   val decorativeImg = img(emptyAlt)
 
-  def userTitleTag(t: PlayerTitle)(using Translate) = span(
+  def userTitleTag(t: PlayerTitle)(using tr: Translate) = span(
     cls := "utitle",
     (t == PlayerTitle.BOT).option(dataBotAttr),
-    title := SeloNaTela.nomeDoTitulo(t) // showdrez-play: sigla brasileira na tela
-  )(lila.core.TituloBr.sigla(t))
+    title := SeloNaTela.nomeDoTitulo(t) // showdrez-play: sigla e nome conforme o idioma
+  )(lila.core.TituloBr.sigla(t)(using tr.lang))
 
   // showdrez-play: selo de treinador, depois do nome ("MN Fulano · FI"; o "·" vem do CSS)
   def userSeloTag(s: lila.core.SeloTreinador)(using Translate) =

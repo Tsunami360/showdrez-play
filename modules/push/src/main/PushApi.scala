@@ -33,15 +33,15 @@ final class PushApi(
     import NotificationContent.*
     content match
       case PrivateMessage(sender, text) =>
-        lightUser(sender).flatMap(luser => privateMessage(to.head, sender, lila.core.TituloBr.comNome(luser), text))
+        lightUser(sender).flatMap(luser => privateMessage(to.head, sender, lila.core.TituloBr.comNome(luser)(using lila.core.TituloBr.padrao), text))
       case MentionedInThread(mentioner, topic, _, _, postId) =>
-        lightUser(mentioner).flatMap(luser => forumMention(to.head, lila.core.TituloBr.comNome(luser), topic, postId))
+        lightUser(mentioner).flatMap(luser => forumMention(to.head, lila.core.TituloBr.comNome(luser)(using lila.core.TituloBr.padrao), topic, postId))
       case StreamStart(streamerId, streamerName) =>
         streamStart(to, streamerId, streamerName)
       case BroadcastRound(url, title, body) =>
         broadcastRound(to, url, title, body)
       case InvitedToStudy(invitedBy, studyName, studyId) =>
-        lightUser(invitedBy).flatMap(luser => invitedToStudy(to.head, lila.core.TituloBr.comNome(luser), studyName, studyId))
+        lightUser(invitedBy).flatMap(luser => invitedToStudy(to.head, lila.core.TituloBr.comNome(luser)(using lila.core.TituloBr.padrao), studyName, studyId))
       case _ => funit
 
   private val offlineRoundNotif = Data.FirebaseMod.NotifOnly(_.filterNot(_._1 == "round")).some
@@ -255,7 +255,7 @@ final class PushApi(
               PrefEvent.challenge,
               LazyFu.sync:
                 Data(
-                  title = s"${lila.core.TituloBr.comNome(lightChallenger)} (${challenger.rating.show}) desafiou você!",
+                  title = s"${lila.core.TituloBr.comNome(lightChallenger)(using lila.core.TituloBr.padrao)} (${challenger.rating.show}) desafiou você!",
                   body = describeChallenge(c),
                   key = Key.challengeCreate,
                   urgency = Urgency.Normal,
@@ -281,7 +281,7 @@ final class PushApi(
               PrefEvent.challenge,
               LazyFu.sync:
                 Data(
-                  title = s"${lightJoiner.fold("Um jogador")(lila.core.TituloBr.comNome)} aceitou o seu desafio!",
+                  title = s"${lightJoiner.fold("Um jogador")(lila.core.TituloBr.comNome(_)(using lila.core.TituloBr.padrao))} aceitou o seu desafio!",
                   body = describeChallenge(c),
                   key = Key.challengeAccept,
                   urgency = Urgency.Normal,

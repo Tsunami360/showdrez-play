@@ -128,7 +128,10 @@ final class Preload(
     ~povs.collectFirst:
       case p1 if p1.game.nonAi && p1.game.hasClock && p1.isMyTurnOrJustMoved =>
         roundProxy.pov(p1.gameId, me).dmap(_ | p1).map { pov =>
-          val opponent = lila.game.Namer.playerTextBlocking(pov.opponent)(using lightUserApi.sync)
+          val opponent = lila.game.Namer.playerTextBlocking(
+            pov.opponent,
+            lang = me.realLang | lila.core.TituloBr.padrao
+          )(using lightUserApi.sync)
           CurrentGame(pov = pov, opponent = opponent).some
         }
 

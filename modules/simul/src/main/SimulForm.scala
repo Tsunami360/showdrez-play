@@ -65,7 +65,7 @@ object SimulForm:
   def create(teams: List[LightTeam])(using host: Me) =
     baseForm(teams).fill(
       Setup(
-        name = host.titleUsername,
+        name = host.titleUsername(using lila.core.TituloBr.padrao),
         clockTime = clockTimeDefault,
         clockIncrement = clockIncrementDefault,
         clockExtra = clockExtraDefault,

@@ -4,7 +4,7 @@ titulo: Title verification
 ---
 Do you have a chess title? Request to have it shown next to your name on Showdrez Play.
 
-Accepted titles: **GM, IM, FM, CM, NM** and the women's titles **WGM, WIM, WFM, WCM and WNM**. The site shows some of them with their Brazilian abbreviations: IM is **MI**, FM is **MF**, NM is **MN**, WGM is **GMF**, WIM is **MIF**, WFM is **MFF** and WNM is **MNF**.
+Accepted titles: **GM, IM, FM, CM, NM** and the women's titles **WGM, WIM, WFM, WCM and WNM**.
 
 ## What to send
 

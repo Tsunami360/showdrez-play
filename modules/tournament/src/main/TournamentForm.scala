@@ -26,7 +26,7 @@ final class TournamentForm:
 
   private[tournament] def empty(teamBattleId: Option[TeamId] = None, forClas: Boolean)(using me: Me) =
     TournamentSetup(
-      name = teamBattleId.isEmpty.option(me.titleUsername),
+      name = teamBattleId.isEmpty.option(me.titleUsername(using lila.core.TituloBr.padrao)),
       clockTime = if forClas then 5d else timeDefault,
       clockIncrement = incrementDefault,
       minutes = minuteDefault,

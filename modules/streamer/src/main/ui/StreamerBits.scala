@@ -87,7 +87,7 @@ final class StreamerBits(helpers: Helpers)(picfitUrl: lila.memo.PicfitUrl):
     )
 
   object thumbnail:
-    def apply(s: Streamer, u: User, dimensions: Streamer.imageDimensions.type => Dimensions) =
+    def apply(s: Streamer, u: User, dimensions: Streamer.imageDimensions.type => Dimensions)(using Translate) =
       val dims = dimensions(Streamer.imageDimensions)
       img(
         widthA := dims.width,

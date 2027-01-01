@@ -66,7 +66,7 @@ código para outro site deve trocar o nome e o logo pelos seus.
    `logo` da fonte de ícones: `showdrez/marca/gerar-imagens.mjs`, `gerar.mjs` e `fonte.py`.
 10. **Mensagens automáticas em português** — chat de torneio suíço e de partida, avisos de moderação,
    e-mails e notificações. As antigas já gravadas: `showdrez/mongo/chat-em-portugues.js`.
-11. **Siglas brasileiras de títulos só na tela** (`TituloBr.scala` e `userLink.ts`): banco, API, PGN e
+11. **Siglas brasileiras de títulos só na tela, e só em português** (nos outros idiomas, IM, FM, NM…; `TituloBr.scala` e `userLink.ts`): banco, API, PGN e
    CSV continuam com as siglas internacionais.
 12. **Traduções** — `showdrez/traducoes-showdrez.py` troca o nome em todos os idiomas. Ao juntar uma
    versão nova do lila, em conflito dentro de `translation/` fique com a deles e rode o script de novo.

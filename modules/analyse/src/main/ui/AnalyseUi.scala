@@ -117,7 +117,7 @@ final class AnalyseUi(helpers: Helpers)(val endpoints: AnalyseEndpoints):
     val openingName = gameOpening(pov.game, ctx.isAuth).fold(trans.site.analysis.txt())(_.name)
     s"${titlePlayerVs(pov.game)} - $openingName"
 
-  def titlePlayerVs(g: Game) = s"${playerText(g.whitePlayer)} vs ${playerText(g.blackPlayer)}"
+  def titlePlayerVs(g: Game)(using Translate) = s"${playerText(g.whitePlayer)} vs ${playerText(g.blackPlayer)}"
 
   object bits:
 

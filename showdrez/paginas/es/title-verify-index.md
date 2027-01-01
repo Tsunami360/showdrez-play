@@ -4,7 +4,7 @@ titulo: Verificación de título
 ---
 ¿Tienes un título de ajedrez? Pide que aparezca junto a tu nombre en Showdrez Play.
 
-Títulos aceptados: **GM, IM, FM, CM, NM** y los femeninos **WGM, WIM, WFM, WCM y WNM**. El sitio muestra algunos con su sigla brasileña: IM es **MI**, FM es **MF**, NM es **MN**, WGM es **GMF**, WIM es **MIF**, WFM es **MFF** y WNM es **MNF**.
+Títulos aceptados: **GM, IM, FM, CM, NM** y los femeninos **WGM, WIM, WFM, WCM y WNM**.
 
 ## Qué enviar
 

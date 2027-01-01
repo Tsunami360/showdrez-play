@@ -1,5 +1,6 @@
 import { timeago } from 'lib/i18n';
 import { onInsert, initMiniBoard, div, time, a, span } from 'lib/view';
+import { displayTitledName } from 'lib/view/userLink';
 
 import type LobbyController from '@/ctrl';
 import type { NowPlaying } from '@/interfaces';
@@ -21,7 +22,7 @@ export default function ({ data }: LobbyController) {
         span('.meta', [
           pov.opponent.ai
             ? i18n.site.aiNameLevelAiLevel('Stockfish', pov.opponent.ai)
-            : pov.opponent.username,
+            : displayTitledName(pov.opponent.username),
           span(
             '.indicator',
             pov.isMyTurn

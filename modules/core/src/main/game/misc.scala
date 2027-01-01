@@ -156,12 +156,28 @@ trait PgnDump:
   ): Fu[Tags]
 
 trait Namer:
-  def gameVsText(game: Game, withRatings: Boolean = false)(using lightUser: LightUser.Getter): Fu[String]
-  def playerText(player: Player, withRating: Boolean = false)(using lightUser: LightUser.Getter): Fu[String]
-  def gameVsTextBlocking(game: Game, withRatings: Boolean = false)(using
+  def gameVsText(
+      game: Game,
+      withRatings: Boolean = false,
+      lang: play.api.i18n.Lang = lila.core.TituloBr.padrao
+  )(using lightUser: LightUser.Getter): Fu[String]
+  def playerText(
+      player: Player,
+      withRating: Boolean = false,
+      lang: play.api.i18n.Lang = lila.core.TituloBr.padrao
+  )(using lightUser: LightUser.Getter): Fu[String]
+  def gameVsTextBlocking(
+      game: Game,
+      withRatings: Boolean = false,
+      lang: play.api.i18n.Lang = lila.core.TituloBr.padrao
+  )(using
       lightUser: LightUser.GetterSync
   ): String
-  def playerTextBlocking(player: Player, withRating: Boolean = false)(using
+  def playerTextBlocking(
+      player: Player,
+      withRating: Boolean = false,
+      lang: play.api.i18n.Lang = lila.core.TituloBr.padrao
+  )(using
       lightUser: LightUser.GetterSync
   ): String
 

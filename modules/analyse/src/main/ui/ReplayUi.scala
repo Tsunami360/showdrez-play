@@ -21,7 +21,7 @@ final class ReplayUi(helpers: Helpers)(analyseUi: AnalyseUi):
       chessground: Frag,
       gameSide: Option[Frag],
       crosstable: Option[Tag]
-  ) =
+  )(using Translate) =
     Page(analyseUi.titlePlayerVs(pov.game))
       .css("analyse.round")
       .graph(graph):

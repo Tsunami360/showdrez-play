@@ -29,7 +29,7 @@ final class CoachUi(helpers: Helpers)(
       case Some(image) => picfitUrl.thumbnail(image)(Coach.imageDimensions)
       case _ => assetFullUrl("images/placeholder.png")
 
-  def thumbnail(c: Coach.WithUser, cssSize: Int = Coach.imageDimensions.width) =
+  def thumbnail(c: Coach.WithUser, cssSize: Int = Coach.imageDimensions.width)(using Translate) =
     img(
       widthA := cssSize,
       heightA := cssSize,

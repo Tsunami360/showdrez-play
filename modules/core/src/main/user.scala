@@ -66,7 +66,7 @@ object user:
 
     def realNameOrUsername: String = profileOrDefault.nonEmptyRealName | username.value
 
-    def titleUsername: String =
+    def titleUsername(using play.api.i18n.Lang): String =
       title.fold(username.value)(t => s"${lila.core.TituloBr.sigla(t)} $username") // showdrez-play
 
     def everLoggedIn = seenAt.exists(createdAt != _)

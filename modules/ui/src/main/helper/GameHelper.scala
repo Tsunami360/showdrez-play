@@ -66,11 +66,11 @@ trait GameHelper:
     ): level =>
       frag(aiName(level))
 
-  def playerText(player: Player, withRating: Boolean = false): String =
-    namer.playerTextBlocking(player, withRating)(using lightUserSync)
+  def playerText(player: Player, withRating: Boolean = false)(using t: Translate): String =
+    namer.playerTextBlocking(player, withRating, t.lang)(using lightUserSync)
 
-  def gameVsText(game: Game, withRatings: Boolean = false): String =
-    namer.gameVsTextBlocking(game, withRatings)(using lightUserSync)
+  def gameVsText(game: Game, withRatings: Boolean = false)(using t: Translate): String =
+    namer.gameVsTextBlocking(game, withRatings, t.lang)(using lightUserSync)
 
   val berserkIconSpan = iconTag(lila.ui.Icon.Berserk)
 
