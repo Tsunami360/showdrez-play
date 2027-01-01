@@ -61,6 +61,11 @@
     }
   }
 
+  // showdrez-play: de 500 a 519px o ícone já aparece, mas com o botão "Instalar app" o menu passava 3px da borda
+  @media (min-width: at-least($xx-small)) and (max-width: at-most(520px)) {
+    padding: 0 0.5rem;
+  }
+
   @media (min-width: at-least($large)) {
     .site-name {
       display: block;

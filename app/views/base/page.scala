@@ -81,6 +81,7 @@ object page:
             favicons,
             (p.flags(PageFlags.noRobots) || !netConfig.crawlable).option(noRobots),
             noTranslate,
+            (ctx.req.path == "/").option(googleSiteVerification),
             lila.web.ui.OpenGraph.render(
               p.openGraph | lila.web.ui.OpenGraph.padrao(Url(s"$netBaseUrl${ctx.req.path}")),
               assetFullUrl(lila.web.ui.OpenGraph.imagemPadrao)

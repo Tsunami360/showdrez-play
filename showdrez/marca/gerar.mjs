@@ -35,7 +35,7 @@ async function png(nome, w, h, html) {
   await p.evaluate(() => document.fonts.ready)
   await p.screenshot({ path: path.join(LOGO, nome), omitBackground: true, clip: { x: 0, y: 0, width: w, height: h } })
 }
-for (const t of [32, 64, 128, 192, 256, 512, 1024]) await png(`lichess-favicon-${t}.png`, t, t, svgs['lichess-favicon.svg'])
+for (const t of [32, 48, 64, 128, 192, 256, 512, 1024]) await png(`lichess-favicon-${t}.png`, t, t, svgs['lichess-favicon.svg'])
 await png('lichess-favicon-32-invert.png', 32, 32, svgs['lichess-favicon-invert.svg'])
 await png('lichess-mono-128.png', 128, 128, `<div style="padding:14px;box-sizing:border-box;width:128px;height:128px">${mono('#fff')}</div>`) // selo das notificações (Android): branco sem fundo
 

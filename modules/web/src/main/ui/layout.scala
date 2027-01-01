@@ -35,6 +35,9 @@ final class layout(helpers: Helpers, assetHelper: lila.web.ui.AssetFullHelper)(
         isTransparent.so("document.documentElement.classList.add('transp');")
     )(nonce)
   val noTranslate = raw("""<meta name="google" content="notranslate">""")
+  // showdrez-play: prova de posse do site no Google Search Console (público, não é segredo); só na página inicial
+  val googleSiteVerification = raw:
+    """<meta name="google-site-verification" content="I5JDMrmyn9xlfBdOOeA4djZgpLHGNTOrDCcAeXcTqKI" />"""
 
   private def fontPreload(path: String) = preload(assetPath(s"font/$path"), "font", true, "font/woff2".some)
 
@@ -127,10 +130,15 @@ final class layout(helpers: Helpers, assetHelper: lila.web.ui.AssetFullHelper)(
   val manifests = raw("""<link rel="manifest" href="/manifest.json">""")
   val noRobots = raw("""<meta content="noindex,nofollow" name="robots">""")
 
+  // showdrez-play: o Google só mostra ícone quadrado, múltiplo de 48px e de endereço estável; por isso os PNG
+  // com endereço completo. O SVG fica por último, com id, porque ui/round/src/title.ts troca o href dele.
   val favicons = raw:
-    s"""<link rel="alternate icon" type="image/png" href="/assets/logo/lichess-favicon-64.png">""" +
+    List(48, 192)
+      .map: size =>
+        s"""<link rel="icon" type="image/png" sizes="${size}x$size" href="$netBaseUrl/assets/logo/lichess-favicon-$size.png">"""
+      .mkString +
       """<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">""" + // showdrez-play: app no iPhone
-      s"""<link id="favicon" rel="icon" type="image/svg+xml" href="/assets/logo/lichess-favicon.svg">"""
+      """<link id="favicon" rel="icon" type="image/svg+xml" sizes="any" href="/assets/logo/lichess-favicon.svg">"""
 
   def blindModeForm(using ctx: Context) = raw:
     val btnText =
