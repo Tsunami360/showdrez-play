@@ -9,7 +9,9 @@ class RobotsTest extends munit.FunSuite:
     assert(grupos.head.startsWith("User-agent: *\n"))
     assert(grupos.head.contains("\nDisallow: /game/\n"))
     assert(!grupos(1).contains("/game/"))
-    assertEquals(grupos(1).linesIterator.count(_.startsWith("User-agent: ")), 8)
+    assertEquals(grupos(1).linesIterator.count(_.startsWith("User-agent: ")), 7)
+    assert(!grupos(1).contains("Meta-ExternalAgent"))
+    assert(grupos(1).contains("User-agent: facebookexternalhit\n"))
 
   test("o resto continua fechado para todos"):
     grupos.foreach: g =>

@@ -94,11 +94,11 @@ final class StaticContent(net: NetConfig):
 object StaticContent:
 
   // showdrez-play: os robôs que só montam a prévia do link nas redes sociais podem ler a página da partida.
+  // O Meta-ExternalAgent fica fora de propósito: ele coleta dados para IA, e a prévia é do facebookexternalhit.
   // O Google e os demais continuam fora de /game/. Robô com grupo próprio ignora o grupo "*".
   private val robosDePrevia = List(
     "Twitterbot",
     "facebookexternalhit",
-    "Meta-ExternalAgent",
     "TelegramBot",
     "Discordbot",
     "Slackbot",

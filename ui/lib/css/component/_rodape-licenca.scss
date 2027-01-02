@@ -1,0 +1,26 @@
+// showdrez-play: "Código-fonte" e "Baseado no Lichess" no fim de todas as páginas (lobby.scala)
+.rodape-licenca {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: center;
+  gap: 0 1.2em;
+  padding: 1.5em 1em 0.5em;
+  font-size: 0.85em;
+
+  a {
+    @extend %page-text;
+
+    &:hover {
+      color: $c-link;
+    }
+
+    @media (any-pointer: coarse) {
+      padding: 0.5em;
+    }
+  }
+
+  // modo zen: só o tabuleiro
+  body.zen & {
+    display: none;
+  }
+}

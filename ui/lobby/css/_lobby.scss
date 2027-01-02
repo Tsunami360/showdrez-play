@@ -74,12 +74,6 @@
   }
 }
 
-.about-side {
-  @extend %page-text-shadow !optional;
-
-  margin-top: $block-gap;
-}
-
 .lobby__tv .mini-game {
   overflow: visible;
 

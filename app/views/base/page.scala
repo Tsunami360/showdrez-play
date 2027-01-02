@@ -176,6 +176,7 @@ object page:
               "is3d" -> pref.is3d
             )
           )(p.transform(p.body)),
+          Option.unless(p.flags(PageFlags.semRodape))(lila.web.ui.lobby.rodape), // showdrez-play
           bottomHtml,
           ctx.nonce.map(inlineJs(_, allModules)),
           modulesInit(allModules, ctx.nonce),

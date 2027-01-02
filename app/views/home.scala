@@ -57,8 +57,7 @@ def home(homepage: Homepage)(using ctx: Context) =
             )
           ,
           views.clas.ui.lobby(classes),
-          if userTimeline.nonEmpty then views.timeline.lobby(userTimeline)
-          else lobby.about
+          userTimeline.nonEmpty.option(views.timeline.lobby(userTimeline))
         ),
         currentGame
           .map(c => lobby.currentGameInfo(c.pov, c.opponent))

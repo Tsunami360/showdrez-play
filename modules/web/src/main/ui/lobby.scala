@@ -16,36 +16,24 @@ object lobby:
       .copy(fullTitle = s"$siteName • ${trans.site.freeOnlineChess.txt()}".some)
       .i18n(_.variant)
       .css("lobby")
+      .flag(_.semRodape) // showdrez-play: o da página inicial é maior (aboutLinks)
       .hrefLangs(lila.ui.LangPath("/"))
 
-  def about(using ctx: Context)(using Translate) =
-    div(cls := "about-side")(
-      ctx.blind.option(h2(trans.site.about())),
-      // showdrez-play: texto do Showdrez no lugar do "Lichess é um servidor…", com o crédito ao
-      // Lichess e o link do código-fonte (exigência da AGPL)
-      strong("Showdrez Play"),
-      tres(": construído sobre o ", ": built on the ", ": construido sobre el "),
-      a(cls := "about-side__source", href := "https://github.com/Tsunami360/showdrez-play", targetBlank)(
-        tres("código-fonte", "source code", "código fuente")
-      ),
-      tres(" do ", " of ", " de "),
-      a(href := "/about")("Lichess"), // showdrez-play: /about, para o Android não abrir o app do Lichess
-      tres(
-        ", usado conforme a licença AGPL.",
-        ", used under the AGPL license.",
-        ", usado según la licencia AGPL."
-      )
-    )
+  // endereço do código desta versão modificada, à vista em todas as páginas (exigência da AGPL-3.0)
+  private def linksDaLicenca(using Translate) = frag(
+    a(href := "https://github.com/Tsunami360/showdrez-play", targetBlank)(trans.site.sourceCode()),
+    a(href := "/about")(tres("Baseado no Lichess", "Based on Lichess", "Basado en Lichess"))
+  )
+
+  /** Rodapé das outras páginas; a inicial tem o seu, em aboutLinks. */
+  def rodape(using Translate) = footer(cls := "rodape-licenca")(linksDaLicenca)
 
   def aboutLinks(using ctx: Context)(using Translate) =
     div(cls := "lobby__about")(
       ctx.blind.option(h2(trans.site.about())),
       // showdrez-play: sem os links do Lichess (sobre, FAQ, contato, app, termos, anúncios, redes
       // sociais). Ficam o código-fonte desta versão modificada (AGPL-3.0) e o crédito ao Lichess.
-      a(href := "https://github.com/Tsunami360/showdrez-play", targetBlank)(trans.site.sourceCode()),
-      a(href := "/about")(
-        tres("Baseado no Lichess", "Based on Lichess", "Basado en Lichess")
-      ), // showdrez-play: /about (o Sobre dá o crédito ao Lichess)
+      linksDaLicenca,
       ctx.kid.no.option(a(href := urlApoio, targetBlank)(tres("Apoiar", "Support", "Apoyar"))),
       a(cls := "medicao-sair", href := "/privacy#nao-medir")(
         tres("Não quero ser medido", "Opt out of analytics", "No quiero que me midan")

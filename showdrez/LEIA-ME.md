@@ -116,10 +116,12 @@ código para outro site deve trocar o nome e o logo pelos seus.
     `PieceSet.scala`, rode `showdrez/gif/temas.mjs`. Nome desconhecido vira o padrão. Os ajustes de brilho e cor não entram.
     Partida sem relógio nem prazo por lance aparece como "Sem relógio".
 23. **Robôs de prévia** — no `robots.txt`, só os robôs de prévia das redes sociais (WhatsApp, Facebook, X, Telegram, Discord,
-    Slack, LinkedIn e Meta) leem `/game/`; o Google e os demais continuam fora (`StaticContent.scala`).
+    Slack e LinkedIn) leem `/game/`; o Google e os demais continuam fora (`StaticContent.scala`).
 24. **Apoiar o Showdrez** — no menu, no rodapé da página inicial e num cartão que a pessoa pode fechar
     (`ui/lobby/src/view/apoio.ts`). Abre `https://showdrez.com.br/apoie` em outra aba: nenhum pagamento acontece aqui.
     Não aparece no modo infantil.
+25. **Código-fonte em todas as páginas** — um rodapé curto com o link deste repositório e o crédito ao Lichess
+    (`lobby.scala`), como pede a AGPL. Some no modo zen; a página inicial tem o seu próprio.
 
 Continuam citando o Lichess de propósito: o link do código-fonte, "Baseado no Lichess", as páginas
 Sobre e Termos, e a origem da base pública de problemas.
