@@ -27,10 +27,7 @@ object SeloNaTela:
   extension (s: SeloTreinador)
     def nomeNaTela(using Translate): String = tres(s.nome, s.en, s.es)
 
-    /* dica ao passar o mouse */
+    /* dica ao passar o mouse ou tocar (ui/site/src/dicaSelo.ts) */
     def dica(using Translate): String =
       val n = s.nomeNaTela
-      if s == SeloTreinador.PROF
-      then
-        tres(s"$n — verificado pelo Showdrez", s"$n — verified by Showdrez", s"$n — verificado por Showdrez")
-      else tres(s"$n — verificado", s"$n — verified", s"$n — verificado")
+      tres(s"$n — verificado pelo Showdrez", s"$n — verified by Showdrez", s"$n — verificado por Showdrez")

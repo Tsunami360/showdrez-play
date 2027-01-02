@@ -89,6 +89,9 @@ código para outro site deve trocar o nome e o logo pelos seus.
    título. Pedido em `/account/coach`, no mesmo fluxo, fila (`/verify-title/queue`) e coleção (`title_request`) da verificação
    de título; fotos apagadas na decisão. Ao voltar para uma versão anterior a esta, tire antes da coleção os pedidos com
    `data.selo` (a versão antiga não sabe lê-los).
+   Na tela é um selinho desenhado depois do nome (`public/images/showdrez/selo-treinador.svg`, `.uselo`), sem letras; a dica
+   sai ao passar o mouse ou tocar (`ui/site/src/dicaSelo.ts`). Fora da lista de flairs: capelo, professores, estudantes,
+   escola e letras que imitem títulos (`ignoredEmoji` em `bin/flair/generate.ts`); quem usar um deles perde o flair.
 18. **Página `/coach` desligada** (404) até `showdrez.coach.enabled = true`. Ligada, cada selo aprovado passa a dar acesso ao
    perfil de treinador; para quem já tinha selo:
    `db.user4.updateMany({selo:{$exists:true}},{$addToSet:{roles:"ROLE_COACH"}})`.

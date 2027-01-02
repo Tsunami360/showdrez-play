@@ -77,9 +77,10 @@ trait ScalatagsSnippets:
     title := SeloNaTela.nomeDoTitulo(t) // showdrez-play: sigla e nome conforme o idioma
   )(lila.core.TituloBr.sigla(t)(using tr.lang))
 
-  // showdrez-play: selo de treinador, depois do nome ("MN Fulano · FI"; o "·" vem do CSS)
+  // showdrez-play: selo de treinador, depois do nome: selinho desenhado (vem do CSS), sem letras
   def userSeloTag(s: lila.core.SeloTreinador)(using Translate) =
-    span(cls := "uselo", title := SeloNaTela.dica(s))(s.sigla)
+    val dica = SeloNaTela.dica(s)
+    span(cls := "uselo", title := dica, role := "img", attr("aria-label") := dica)
 
   val utcLink = a(
     href := "https://time.is/UTC",

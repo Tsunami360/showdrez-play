@@ -60,6 +60,8 @@ final class FlairApi(getFile: lila.common.config.GetRelativeFile)(using Executor
       lila.log.system.info(s"Updated flair db with ${db.size} flairs")
     finally source.close()
 
+  // showdrez-play: já na partida, para não aceitar flair fora da lista nos primeiros 18 s
+  Try(refresh())
   scheduler.scheduleOnce(18.seconds)(refresh())
 
   lila.common.Bus.sub[lila.core.net.AssetVersion.Changed]:

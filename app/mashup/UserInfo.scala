@@ -30,6 +30,7 @@ case class UserInfo(
     isStreamer: Boolean,
     isCoach: Boolean,
     publicFideId: Option[chess.FideId],
+    seloAprovadoEm: Option[Instant], // showdrez-play: selo de treinador
     insightVisible: Boolean
 ):
   export trophies.ranks
@@ -117,6 +118,7 @@ object UserInfo:
       teamCache: lila.team.TeamCached,
       coachApi: lila.coach.CoachApi,
       fideIdOf: lila.core.user.PublicFideIdOf,
+      titleApi: lila.title.TitleApi,
       insightShare: lila.insight.Share
   )(using Executor):
     def fetch(user: User, nbs: NbGames, restricted: Boolean, withBlog: Boolean = true)(using
@@ -144,7 +146,8 @@ object UserInfo:
         streamerApi.isActualStreamer(user).mon(lila.mon.user.segment("streamer")),
         coachApi.isListedCoach(user).mon(lila.mon.user.segment("coach")),
         fideIdOf(user.light),
+        titleApi.seloAprovadoEm(user),
         fuccess(Granter.opt(_.SeeInsight)) >>| (user.count.rated >= 50).so(insightShare.grant(user))
-      ).mapN(UserInfo(nbs, _, _, _, _, _, _, _, _, _, _, _, _, _, _))
+      ).mapN(UserInfo(nbs, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _))
 
     def preloadTeams(info: UserInfo) = teamCache.lightCache.preloadMany(info.teamIds)

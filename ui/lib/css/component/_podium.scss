@@ -71,9 +71,16 @@
     background-image: url('../images/trophy/lichess-bronze-2.svg');
   }
 
+  // showdrez-play: nome comprido quebra a linha em vez de cortar, senão some o selo de treinador
   .user-link {
+    display: block;
+    max-width: none;
+    overflow: visible;
+    overflow-wrap: anywhere;
+    white-space: normal;
     font-weight: bold;
     letter-spacing: -1px;
+    line-height: 1.25;
   }
 
   .stats {
@@ -133,15 +140,6 @@
     .third .trophy {
       height: 4.5em;
       width: 4.5em;
-    }
-
-    .user-link {
-      display: block;
-      max-width: none;
-      overflow: visible;
-      overflow-wrap: anywhere;
-      white-space: normal;
-      line-height: 1.25;
     }
 
     .stats,

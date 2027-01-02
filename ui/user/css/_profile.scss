@@ -53,10 +53,16 @@
 
     // showdrez-play: selo de treinador por extenso
     .selo-treinador {
-      margin: 0.3em 0;
+      display: flex;
+      align-items: center;
+      gap: 0.6em;
+      margin: 0.5em 0;
 
-      &::before {
-        color: $c-good;
+      .uselo {
+        width: 2.4em;
+        height: 2.4em;
+        margin: 0;
+        transform: none;
       }
     }
 

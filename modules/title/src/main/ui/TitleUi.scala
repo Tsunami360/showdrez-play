@@ -55,8 +55,7 @@ final class TitleUi(helpers: Helpers)(picfitUrl: lila.memo.PicfitUrl):
           SeloTreinador.values.toList.map: s =>
             li(
               userSeloTag(s),
-              " ",
-              s.nomeNaTela,
+              s" ${s.nomeNaTela} (${s.sigla})",
               (s == SeloTreinador.PROF).option(
                 tres(" verificado pelo Showdrez", " verified by Showdrez", " verificado por Showdrez")
               )

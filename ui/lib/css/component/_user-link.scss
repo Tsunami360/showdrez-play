@@ -76,18 +76,40 @@ a.user-link {
   }
 }
 
-// showdrez-play: selo de treinador ("MN Fulano · FI"), discreto e em cor diferente da do título
+// showdrez-play: selo de treinador, desenhado, do tamanho do texto; a dica de toque é de ui/site/src/dicaSelo.ts
 .uselo {
-  color: color-mix(in oklab, var(--c-good) 75%, var(--c-font));
-  font-size: 0.85em;
-  font-weight: normal;
-  letter-spacing: 0;
-  white-space: nowrap;
+  display: inline-block;
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  margin-inline-start: 0.35em;
+  vertical-align: middle;
+  position: relative;
+  transform: translateY(-0.08em);
+  background: url('../images/showdrez/selo-treinador.svg') center / contain no-repeat;
 
-  &::before {
-    content: '\00a0·\00a0';
-    color: $c-font-dim;
+  // área de toque um pouco maior que o desenho
+  @media (hover: none) and (pointer: coarse) {
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -0.5em -0.2em;
+    }
   }
+}
+
+.dica-selo {
+  position: fixed;
+  z-index: $z-powertip-120;
+  max-width: calc(100vw - 16px);
+  padding: 0.5em 0.8em;
+  border: 1px solid #e8b23a;
+  border-radius: 6px;
+  background: #161d2b;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.3;
+  pointer-events: none;
 }
 
 .utitle {

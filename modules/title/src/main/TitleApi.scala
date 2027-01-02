@@ -123,6 +123,16 @@ final class TitleApi(
       .cursor[TitleRequest]()
       .list(nb)
 
+  /* quando o selo que a pessoa usa hoje foi aprovado (linha do perfil) */
+  def seloAprovadoEm(user: User): Fu[Option[Instant]] = user.selo.so: selo =>
+    coll
+      .find(
+        bdoc("userId" -> user.id, s"$statusField.n" -> Status.approved.toString, "data.selo" -> selo.sigla)
+      )
+      .sort(sort.desc(updatedAtField))
+      .one[TitleRequest]
+      .dmap(_.map(_.history.head.at))
+
   def tryAgain(req: TitleRequest) =
     coll.update.one(bid(req.id), req.tryAgain).void
 

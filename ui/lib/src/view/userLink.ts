@@ -85,35 +85,25 @@ export const userTitle = ({ title }: Pick<AnyUser, 'title'>): VNode | undefined 
       )
     : undefined;
 
-// showdrez-play: selo de treinador, depois do nome. Mesma tabela de modules/core/src/main/SeloTreinador.scala.
+// showdrez-play: selo de treinador, depois do nome: selinho desenhado (vem do CSS), sem letras.
+// Mesma tabela de modules/core/src/main/SeloTreinador.scala.
 const selosTreinador: Record<string, string> = {
-  FST: tres(
-    'Treinador Sênior FIDE — verificado',
-    'FIDE Senior Trainer — verified',
-    'Entrenador Sénior FIDE — verificado',
-  ),
-  FT: tres('Treinador FIDE — verificado', 'FIDE Trainer — verified', 'Entrenador FIDE — verificado'),
-  FI: tres('Instrutor FIDE — verificado', 'FIDE Instructor — verified', 'Instructor FIDE — verificado'),
-  NI: tres(
-    'Instrutor Nacional — verificado',
-    'National Instructor — verified',
-    'Instructor Nacional — verificado',
-  ),
-  DI: tres(
-    'Instrutor de Desenvolvimento — verificado',
-    'Developmental Instructor — verified',
-    'Instructor de Desarrollo — verificado',
-  ),
-  PROF: tres(
-    'Professor de xadrez — verificado pelo Showdrez',
-    'Chess teacher — verified by Showdrez',
-    'Profesor de ajedrez — verificado por Showdrez',
-  ),
+  FST: tres('Treinador Sênior FIDE', 'FIDE Senior Trainer', 'Entrenador Sénior FIDE'),
+  FT: tres('Treinador FIDE', 'FIDE Trainer', 'Entrenador FIDE'),
+  FI: tres('Instrutor FIDE', 'FIDE Instructor', 'Instructor FIDE'),
+  NI: tres('Instrutor Nacional', 'National Instructor', 'Instructor Nacional'),
+  DI: tres('Instrutor de Desenvolvimento', 'Developmental Instructor', 'Instructor de Desarrollo'),
+  PROF: tres('Professor de xadrez', 'Chess teacher', 'Profesor de ajedrez'),
 };
-export const displaySelo = (selo?: string): string | undefined => selo && selosTreinador[selo];
+export const dicaSelo = (selo?: string): string | undefined =>
+  selo && selosTreinador[selo]
+    ? `${selosTreinador[selo]} — ${tres('verificado pelo Showdrez', 'verified by Showdrez', 'verificado por Showdrez')}`
+    : undefined;
 
-export const userSelo = ({ selo }: Pick<AnyUser, 'selo'>): VNode | undefined =>
-  displaySelo(selo) ? h('span.uselo', { attrs: { title: displaySelo(selo)! } }, selo) : undefined;
+export const userSelo = ({ selo }: Pick<AnyUser, 'selo'>): VNode | undefined => {
+  const dica = dicaSelo(selo);
+  return dica ? h('span.uselo', { attrs: { title: dica, role: 'img', 'aria-label': dica } }) : undefined;
+};
 
 // a conta de sistema continua se chamando "lichess" no banco; na tela é a equipe do Showdrez
 export const displayName = (name: string): string =>

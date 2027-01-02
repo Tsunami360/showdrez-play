@@ -15,6 +15,10 @@ object header:
   private val dataToints = attr("data-toints")
   private val dataTab = attr("data-tab")
 
+  // showdrez-play: data de aprovação do selo de treinador, no dia do Brasil
+  private val seloFuso = java.time.ZoneId.of("America/Sao_Paulo")
+  private val seloDia = java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")
+
   private def possibleSeoBot(u: User) =
     !u.isVerified && !u.hasTitle && u.count.game < 5 && u.profile.exists(_.hasLinks)
 
@@ -160,9 +164,20 @@ object header:
                   .map(strong(cls := List("name" -> true, "muted" -> muted))(_)),
                 // showdrez-play: selo de treinador por extenso
                 u.selo.map: s =>
-                  p(cls := "selo-treinador text", dataIcon := Icon.GraduateCap)(
-                    tres("Treinador verificado: ", "Verified coach: ", "Entrenador verificado: "),
-                    strong(s.nomeNaTela)
+                  p(cls := "selo-treinador")(
+                    userSeloTag(s),
+                    span(
+                      tres("Treinador verificado: ", "Verified coach: ", "Entrenador verificado: "),
+                      strong(s"${s.nomeNaTela} (${s.sigla})"),
+                      info.seloAprovadoEm.map: em =>
+                        val data = em.atZone(seloFuso).toLocalDate
+                        val dia = seloDia.format(data)
+                        tres(
+                          s" · aprovado em $dia",
+                          s" · approved on ${showDate(data)}",
+                          s" · aprobado el $dia"
+                        )
+                    )
                   ),
                 info.publicFideId.map: id =>
                   p(a(href := routes.Fide.show(id, u.username.value))("FIDE player #" + id)),

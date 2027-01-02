@@ -13,6 +13,7 @@ import * as xhr from 'lib/xhr';
 
 import { display as announceDisplay } from './announce';
 import { upgradeNag } from './browserSupport';
+import dicaSelo from './dicaSelo';
 import { addDomHandlers } from './domHandlers';
 import OnlineFriends from './friends';
 import instalarApp from './instalarApp';
@@ -30,6 +31,7 @@ export function boot() {
   updateTimeAgo(1000);
   medicao(); // showdrez-play
   instalarApp(); // showdrez-play
+  dicaSelo(); // showdrez-play
 
   requestAnimationFrame(() => {
     initMiniBoards();
