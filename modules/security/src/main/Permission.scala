@@ -57,6 +57,7 @@ object Permission:
       MonitoredCommMod
     ),
     "Broadcast" -> List(
+      CriarTransmissao,
       Relay,
       RelayStream,
       BroadcastTimeout,

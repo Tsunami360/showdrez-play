@@ -93,7 +93,13 @@ final class RelayTourUi(helpers: Helpers, ui: RelayUi, card: RelayCardUi, pageMe
     yield (card, errors)
     errored.nonEmpty.option:
       div(cls := "relay-index__admin")(
-        h2("Ongoing broadcasts with errors"),
+        h2(
+          tres(
+            "Transmissões em andamento com erro",
+            "Ongoing broadcasts with errors",
+            "Transmisiones en curso con errores"
+          )
+        ),
         st.section(cls := "relay-cards"):
           errored.map: (tr, errors) =>
             card.render(
@@ -127,11 +133,19 @@ final class RelayTourUi(helpers: Helpers, ui: RelayUi, card: RelayCardUi, pageMe
           then trc.myBroadcasts()
           else frag(lightUserLink(owner), " ", trc.liveBroadcasts())
         ),
-        div(cls := "box__top__actions")(
-          a(href := routes.RelayTour.form, cls := "button button-green text", dataIcon := Icon.PlusButton)(
-            trc.newBroadcast()
+        Granter
+          .opt(_.CriarTransmissao)
+          .option(
+            div(cls := "box__top__actions")(
+              a(
+                href := routes.RelayTour.form,
+                cls := "button button-green text",
+                dataIcon := Icon.PlusButton
+              )(
+                trc.newBroadcast()
+              )
+            )
           )
-        )
       ),
       standardFlash,
       renderPager(tourPager(pager), owner = owner.some)
@@ -145,14 +159,20 @@ final class RelayTourUi(helpers: Helpers, ui: RelayUi, card: RelayCardUi, pageMe
     )
 
   def allPrivate(pager: Paginator[RelayTour | WithLastRound])(using Context) =
-    listLayout("Private Broadcasts", pageMenu("allPrivate"))(
-      boxTop(h1("Private Broadcasts")),
+    listLayout(
+      tres("Transmissões privadas", "Private Broadcasts", "Transmisiones privadas"),
+      pageMenu("allPrivate")
+    )(
+      boxTop(h1(tres("Transmissões privadas", "Private Broadcasts", "Transmisiones privadas"))),
       renderPager(tourPager(pager))(routes.RelayTour.pager("all-private", _))
     )
 
   def nonOfficial(pager: Paginator[RelayTour | WithLastRound])(using Context) =
-    listLayout("Non-Official Broadcasts", pageMenu("nonOfficial"))(
-      boxTop(h1("Non-Official Broadcasts")),
+    listLayout(
+      tres("Transmissões não oficiais", "Non-Official Broadcasts", "Transmisiones no oficiales"),
+      pageMenu("nonOfficial")
+    )(
+      boxTop(h1(tres("Transmissões não oficiais", "Non-Official Broadcasts", "Transmisiones no oficiales"))),
       renderPager(tourPager(pager))(routes.RelayTour.pager("non-official", _))
     )
 

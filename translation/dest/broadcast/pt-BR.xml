@@ -17,7 +17,7 @@
   <string name="aboutBroadcasts">Sobre as transmissões</string>
   <string name="howToUseLichessBroadcasts">Como usar as Transmissões do Showdrez.</string>
   <string name="theNewRoundHelp">A nova rodada terá os mesmos membros e colaboradores que a anterior.</string>
-  <string name="addRound">Adicionar uma ronda</string>
+  <string name="addRound">Adicionar uma rodada</string>
   <string name="ongoing">Em andamento</string>
   <string name="upcoming">Próximos</string>
   <string name="roundName">Nome da rodada</string>
@@ -113,4 +113,7 @@
   <string name="underXAgeTournament" comment="%s is the maximum age set by the organiser for a tournament. e.g.  'U18' will mean it is an tournament for under-18 years.  Please use your language's conventions in sporting activities for how the 'U' should be translated and keep it short.">Sub %s</string>
   <string name="underXEloTournament" comment="%s is the maximum Elo rating set by the organiser for a tournament.  e.g. 'U2000' will mean it is an tournament for players with Elo under 2000.  Please use your language's conventions in sporting activities for how the 'U' should be translated and keep it short.">Sub %s</string>
   <string name="mentionPositionInChat" comment="Title of a button next to the broadcast chat input. It adds the board number and current move, e.g. &quot;board 5 23... Nf6&quot;, to the chat message, so others can click it to see that move.">Mencionar essa posição no chat</string>
+  <string name="shareThisBroadcastByUrl">Compartilhe esta transmissão pelo link</string>
+  <string name="pinned">Fixados</string>
+  <string name="pinPlayersHint">Fixe jogadores da transmissão para ver só as partidas deles aqui</string>
 </resources>

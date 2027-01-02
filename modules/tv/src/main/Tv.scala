@@ -33,7 +33,9 @@ final class Tv(
       .flatMap:
         case GameIdAndHistory(gameId, historyIds) =>
           for
-            game <- gameId.so(gameProxy.game).orElse(gameRepo.random)
+            game <- gameId.so(
+              gameProxy.game
+            ) // showdrez-play: sem sortear partida antiga; sem partida, sai o aviso
             games <-
               historyIds
                 .traverse: id =>

@@ -104,7 +104,7 @@ final class RelayUi(helpers: Helpers)(
   def spotlight(trs: List[RelayCard])(using ctx: Context): List[Tag] =
     trs
       .filter:
-        _.tour.spotlight.map(_.language).exists(ctx.acceptLanguages)
+        _.tour.spotlight.exists(_.specialLanguage.forall(ctx.acceptLanguages))
       .map(spotlight)
 
   def spotlight(tr: RelayCard)(using Translate): Tag =
@@ -120,7 +120,7 @@ final class RelayUi(helpers: Helpers)(
           " • ",
           if tr.display.hasStarted
           then trans.site.eventInProgress()
-          else tr.display.startsAtTime.map(momentFromNow(_)) | "Soon"
+          else tr.display.startsAtTime.map(momentFromNow(_)) | tres("Em breve", "Soon", "Pronto")
         )
       )
     )

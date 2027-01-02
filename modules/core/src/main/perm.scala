@@ -90,8 +90,10 @@ enum Permission(val key: String, val alsoGrants: List[Permission], val name: Str
   case ModMessage extends Permission("MOD_MESSAGE", "Send mod messages")
   case Impersonate extends Permission("IMPERSONATE", "Impersonate")
   case PayPal extends Permission("PAYPAL", "PayPal")
+  // showdrez-play: criar transmissão é só para quem a equipe autorizou (/broadcast/authorized)
+  case CriarTransmissao extends Permission("CRIAR_TRANSMISSAO", "Pode criar transmissões")
   // Set the tier of own broadcasts, making them official. Group own broadcasts.
-  case Relay extends Permission("RELAY", "Broadcast official")
+  case Relay extends Permission("RELAY", List(CriarTransmissao), "Broadcast official")
   case RelayStream extends Permission("RELAY_STREAM", "Broadcast Live stream")
   case FidePlayer extends Permission("FIDE_PLAYER", "Edit FIDE players")
   case Cli extends Permission("CLI", "Command line base permission") // tho most commands require SUPER_ADMIN
@@ -281,6 +283,7 @@ object Permission:
       Verified,
       ContentTeam,
       BroadcastTeam,
+      CriarTransmissao, // showdrez-play: vale sem a verificação em duas etapas
       ApiHog,
       BotEditor,
       PuzzleCurator

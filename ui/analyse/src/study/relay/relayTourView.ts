@@ -7,6 +7,7 @@ import { commonDateFormat, timeago } from 'lib/i18n';
 import { licon } from 'lib/licon';
 import { pubsub } from 'lib/pubsub';
 import { innerHTML, richHTML } from 'lib/richText';
+import { tres } from 'lib/tres';
 import { bind, dataIcon, onInsert, hl, svgIcon, type LooseVNode, copyMeInput } from 'lib/view';
 import { cmnToggleWrap } from 'lib/view/cmn-toggle';
 import { radioGroup } from 'lib/view/radio';
@@ -243,20 +244,49 @@ const share = (ctx: RelayViewContext) => {
             hl('code', '?clocks=false&comments=false'),
           ]),
         ]),
-        link('This round: ' + roundName, `${ctx.relay.roundPath()}.pgn`),
         link(
-          'This tournament: ' + tour.name,
-          `/api/broadcast/${tour.id}.pgn`,
-          hl('div.form-help', 'All games of all rounds of this tournament. It may take a while to download.'),
+          tres('Esta rodada: ', 'This round: ', 'Esta ronda: ') + roundName,
+          `${ctx.relay.roundPath()}.pgn`,
         ),
-        hl('p.form-group', 'Individual game download is available on each game page.'),
+        link(
+          tres('Este torneio: ', 'This tournament: ', 'Este torneo: ') + tour.name,
+          `/api/broadcast/${tour.id}.pgn`,
+          hl(
+            'div.form-help',
+            tres(
+              'Todas as partidas de todas as rodadas. Pode demorar um pouco.',
+              'All games of all rounds of this tournament. It may take a while to download.',
+              'Todas las partidas de todas las rondas. Puede tardar un poco.',
+            ),
+          ),
+        ),
+        hl(
+          'p.form-group',
+          tres(
+            'O download de uma partida só fica na página dela.',
+            'Individual game download is available on each game page.',
+            'La descarga de una sola partida está en su página.',
+          ),
+        ),
       ]),
       hl('fieldset.relay-tour__share.toggle-box.toggle-box--toggle.toggle-box--toggle-off', [
         hl('legend', { attrs: { tabindex: 0 } }, i18n.broadcast.embedThisBroadcast),
         group &&
-          link('Follow ongoing tournament', relayIframe(`/broadcast/${group.slug}/${group.id}`), iframeHelp),
-        link('This tournament: ' + tour.name, relayIframe(ctx.relay.tourPath()), iframeHelp),
-        link('This round: ' + roundName, relayIframe(ctx.relay.roundPath()), iframeHelp),
+          link(
+            tres('Torneio em andamento', 'Follow ongoing tournament', 'Torneo en curso'),
+            relayIframe(`/broadcast/${group.slug}/${group.id}`),
+            iframeHelp,
+          ),
+        link(
+          tres('Este torneio: ', 'This tournament: ', 'Este torneo: ') + tour.name,
+          relayIframe(ctx.relay.tourPath()),
+          iframeHelp,
+        ),
+        link(
+          tres('Esta rodada: ', 'This round: ', 'Esta ronda: ') + roundName,
+          relayIframe(ctx.relay.roundPath()),
+          iframeHelp,
+        ),
       ]),
     ],
   );
@@ -407,13 +437,7 @@ const games = (ctx: RelayViewContext) => [
   ctx.study.chapters.list.looksNew()
     ? renderNote(
         hl('div', i18n.broadcast.noBoardsYet),
-        ctx.study.members.myMember() &&
-          hl(
-            'small',
-            i18n.broadcast.boardsCanBeLoaded.asArray(
-              'API',
-            ),
-          ),
+        ctx.study.members.myMember() && hl('small', i18n.broadcast.boardsCanBeLoaded.asArray('API')),
       )
     : multiBoardView(ctx.study.multiBoard, ctx.study),
 ];
@@ -478,8 +502,18 @@ const delayedUntil = (ctx: RelayViewContext) => {
   return (
     date &&
     renderNote(
-      hl('div', ['Transmission will start ', date > Date.now() ? timeago(date) : 'momentarily']),
-      hl('small', 'The tournament organizers have requested that moves be delayed.'),
+      hl('div', [
+        tres('A transmissão começa ', 'Transmission will start ', 'La transmisión empieza '),
+        date > Date.now() ? timeago(date) : tres('daqui a pouco', 'momentarily', 'en un momento'),
+      ]),
+      hl(
+        'small',
+        tres(
+          'A organização do torneio pediu que os lances apareçam com atraso.',
+          'The tournament organizers have requested that moves be delayed.',
+          'La organización del torneo pidió que las jugadas aparezcan con retraso.',
+        ),
+      ),
     )
   );
 };

@@ -131,3 +131,24 @@
     }
   }
 }
+
+// showdrez-play: painel de quem pode criar transmissões
+.relay-autorizar {
+  @extend %flex-center;
+
+  gap: 1em;
+  margin: 2em 0;
+
+  input[type='text'] {
+    flex: 1 1 14em;
+    width: auto;
+  }
+
+  + table {
+    width: 100%;
+  }
+
+  &__tirar {
+    text-align: end;
+  }
+}

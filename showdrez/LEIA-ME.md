@@ -122,6 +122,12 @@ código para outro site deve trocar o nome e o logo pelos seus.
     Não aparece no modo infantil.
 25. **Código-fonte em todas as páginas** — um rodapé curto com o link deste repositório e o crédito ao Lichess
     (`lobby.scala`), como pede a AGPL. Some no modo zen; a página inicial tem o seu próprio.
+26. **TV sem partida** — `/tv`, os canais e `/games` mostram "Nenhuma partida ao vivo agora" com o botão de jogar, no lugar
+    do 404 (`TvUi.scala`).
+27. **Transmissões** — no menu Assistir. Só cria transmissão quem tem a permissão `CRIAR_TRANSMISSAO`, dada em
+    `/broadcast/authorized` por quem tem `STUDY_ADMIN`; ela vale sem a verificação em duas etapas, ao contrário das permissões
+    de moderação. `RELAY` e `STUDY_ADMIN` já a incluem. Página de ajuda: `showdrez/paginas/broadcasts.md`. O formulário tem
+    os três idiomas, e o destaque na página inicial usa português por padrão, que aparece para todos.
 
 Continuam citando o Lichess de propósito: o link do código-fonte, "Baseado no Lichess", as páginas
 Sobre e Termos, e a origem da base pública de problemas.

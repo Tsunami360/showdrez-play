@@ -64,6 +64,23 @@ final class TvUi(helpers: lila.ui.Helpers)(
           )
         )
 
+  // showdrez-play: o que aparece na TV e em "partidas atuais" quando ninguém está jogando
+  def vazia(channel: Tv.Channel, champions: Tv.Champions)(using Context) =
+    Page(s"${channel.translate} • TV")
+      .css("bits.tv.games")
+      .hrefLangs(lila.ui.LangPath(routes.Tv.index)):
+        main(cls := "page-menu tv-games")(
+          st.aside(cls := "page-menu__menu")(side.channels(channel, champions, _.tvCall)),
+          div(cls := "page-menu__content box box-pad tv-vazia")(avisoVazio)
+        )
+
+  private def avisoVazio(using Context) = frag(
+    iconTag(Icon.AnalogTv),
+    h1(tres("Nenhuma partida ao vivo agora.", "No live games right now.", "No hay partidas en vivo ahora.")),
+    p(tres("Que tal jogar uma?", "How about playing one?", "¿Qué tal si juegas una?")),
+    a(cls := "button button-fat", href := langHref("/"))(tres("Jogar agora", "Play now", "Jugar ahora"))
+  )
+
   def games(channel: Tv.Channel, povs: List[Pov], champions: Tv.Champions)(using Context) =
     Page(s"${channel.translate} • ${trans.site.currentGames.txt()}")
       .css("bits.tv.games")
@@ -75,8 +92,10 @@ final class TvUi(helpers: lila.ui.Helpers)(
           st.aside(cls := "page-menu__menu"):
             side.channels(channel, champions, _.gamesCall)
           ,
-          div(cls := "page-menu__content now-playing"):
-            povs.map(gameUi.mini(_))
+          if povs.isEmpty then div(cls := "page-menu__content box box-pad tv-vazia")(avisoVazio)
+          else
+            div(cls := "page-menu__content now-playing"):
+              povs.map(gameUi.mini(_))
         )
 
   object side:

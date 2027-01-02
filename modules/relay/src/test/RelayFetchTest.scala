@@ -39,6 +39,19 @@ class RelayFetchTest extends munit.FunSuite:
   given Mode = Mode.Prod
   def parseUrl(str: String) = lila.common.url.parse(str).toOption
 
+  test("showdrez-play: fontes do Showdrez Live e da DGT são aceitas"):
+    List(
+      "https://live.showdrez.com/api/live/v1/aberto-2027/rodada/1.pgn",
+      "https://view.livechesscloud.com/#a42d785d-fa38-421e-9c48-34902021636c/1"
+    ).foreach: url =>
+      assertEquals(cleanUrl(url), parseUrl(url))
+
+  test("showdrez-play: português é o idioma padrão do destaque"):
+    import lila.core.i18n.Language
+    def destaque(l: String) = RelayTour.Spotlight(enabled = false, Language(l), none)
+    assert(destaque("pt").isEmpty)
+    assertEquals(destaque("es").specialLanguage, Language("es").some)
+
   test("clean source urls"):
     assertEquals(
       cleanUrl("https://example.com/games.pgn"),

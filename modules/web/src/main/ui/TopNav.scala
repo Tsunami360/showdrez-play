@@ -77,11 +77,11 @@ final class TopNav(helpers: Helpers):
         )
       ),
       st.section:
-        // showdrez-play: sem transmissões, streamers e biblioteca de vídeos (dependem de
-        // fontes externas do Lichess: PGN ao vivo, Twitch/YouTube, catálogo de vídeos)
+        // showdrez-play: sem streamers e biblioteca de vídeos (dependem de Twitch/YouTube e do catálogo do Lichess)
         frag(
           linkTitle(routes.Tv.games.url, trans.site.watch()),
           div(role := "group")(
+            a(href := langHref(routes.RelayTour.index()))(trans.broadcast.broadcasts()),
             a(href := langHref(routes.Tv.index))("TV"), // showdrez-play
             a(href := routes.Tv.games)(trans.site.currentGames())
           )

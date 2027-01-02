@@ -12,12 +12,14 @@ final class RelayMenuUi(helpers: Helpers):
   def apply(menu: String, by: Option[LightUser] = none)(using ctx: Context): Tag =
     lila.ui.bits.pageMenuSubnav(
       a(href := routes.RelayTour.index(), cls := menu.activeO("index"))(trc.broadcasts()),
-      ctx.me.map: me =>
-        a(
-          href := routes.RelayTour.by(me.username, 1),
-          cls := (menu == "new" || by.exists(_.is(me))).option("active")
-        ):
-          trc.myBroadcasts()
+      ctx.me
+        .filter(_ => Granter.opt(_.CriarTransmissao))
+        .map: me => // showdrez-play
+          a(
+            href := routes.RelayTour.by(me.username, 1),
+            cls := (menu == "new" || by.exists(_.is(me))).option("active")
+          ):
+            trc.myBroadcasts()
       ,
       by.filterNot(ctx.is)
         .map: user =>
@@ -31,17 +33,19 @@ final class RelayMenuUi(helpers: Helpers):
       ),
       a(href := routes.RelayTour.calendar, cls := menu.activeO("calendar"))(trc.broadcastCalendar()),
       a(href := routes.RelayTour.help, cls := menu.activeO("help"))(trc.aboutBroadcasts()),
-      a(href := routes.RelayTour.app, cls := menu.activeO("app"))("Broadcaster App"),
       Granter
         .opt(_.StudyAdmin)
         .option:
           frag(
             div(cls := "sep"),
             a(href := routes.RelayTour.pager("all-private"), cls := menu.activeO("allPrivate"))(
-              "Private Broadcasts"
+              tres("Transmissões privadas", "Private Broadcasts", "Transmisiones privadas")
             ),
             a(href := routes.RelayTour.pager("non-official"), cls := menu.activeO("nonOfficial"))(
-              "Non-Official Broadcasts"
+              tres("Transmissões não oficiais", "Non-Official Broadcasts", "Transmisiones no oficiales")
+            ),
+            a(href := routes.RelayTour.autorizados, cls := menu.activeO("autorizados"))(
+              tres("Autorizar organizadores", "Authorize organizers", "Autorizar organizadores")
             )
           )
       ,

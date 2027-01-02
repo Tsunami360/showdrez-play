@@ -36,25 +36,36 @@ final class Tv(env: Env, apiC: => Api, gameC: => Game) extends LilaController(en
       .dmap(Api.ApiResult.Data.apply)
 
   private def lichessTv(channel: Channel)(using Context) =
-    Found(env.tv.tv.getGameAndHistory(channel)): (game, history) =>
-      val flip = getBool("flip")
-      val natural = Pov.naturalOrientation(game)
-      val pov = if flip then !natural else natural
-      val onTv = lila.round.OnTv.Lichess(channel.key, flip)
-      env.user.api
-        .gamePlayers(game.userIdPair, game.perfKey)
-        .flatMap: users =>
-          gameC.preloadUsers(users)
+    env.tv.tv
+      .getGameAndHistory(channel)
+      .flatMap:
+        case Some(game, history) => mostraPartida(channel, game, history)
+        case None => // showdrez-play: aviso no lugar do 404
           negotiateApi(
-            html = for
-              tour <- env.tournament.api.gameView.watcher(pov.game)
-              data <- env.api.roundApi.watcher(pov, users, tour, tv = onTv.some, details = true)
-              cross <- env.game.crosstableApi.withMatchup(game)
-              champs <- env.tv.tv.getChampions
-              page <- renderPage(views.tv.index(channel, champs, pov, data, cross, history))
-            yield Ok(page).noCache.withCanonical(channel.tvCall),
-            api = _ => env.api.roundApi.watcher(pov, users, none, tv = onTv.some, details = true).dmap(Ok(_))
+            html = env.tv.tv.getChampions.flatMap: champs =>
+              Ok.page(views.tv.ui.vazia(channel, champs)).map(_.noCache.withCanonical(channel.tvCall)),
+            api = _ => notFoundJson()
           )
+
+  private def mostraPartida(channel: Channel, game: lila.core.game.Game, history: List[Pov])(using Context) =
+    val flip = getBool("flip")
+    val natural = Pov.naturalOrientation(game)
+    val pov = if flip then !natural else natural
+    val onTv = lila.round.OnTv.Lichess(channel.key, flip)
+    env.user.api
+      .gamePlayers(game.userIdPair, game.perfKey)
+      .flatMap: users =>
+        gameC.preloadUsers(users)
+        negotiateApi(
+          html = for
+            tour <- env.tournament.api.gameView.watcher(pov.game)
+            data <- env.api.roundApi.watcher(pov, users, tour, tv = onTv.some, details = true)
+            cross <- env.game.crosstableApi.withMatchup(game)
+            champs <- env.tv.tv.getChampions
+            page <- renderPage(views.tv.index(channel, champs, pov, data, cross, history))
+          yield Ok(page).noCache.withCanonical(channel.tvCall),
+          api = _ => env.api.roundApi.watcher(pov, users, none, tv = onTv.some, details = true).dmap(Ok(_))
+        )
 
   def games = gamesChannel(Channel.Best.key)
 

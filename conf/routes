@@ -281,6 +281,8 @@ POST  /api/study/$id<\w{8}>/$chapterId<\w{8}>/moves controllers.Study.apiChapter
 GET   /broadcast                              controllers.RelayTour.index(page: Int ?= 1, q ?= "")
 GET   /broadcast/new                          controllers.RelayTour.form
 POST  /broadcast/new                          controllers.RelayTour.create
+GET   /broadcast/authorized                   controllers.RelayTour.autorizados
+POST  /broadcast/authorized                   controllers.RelayTour.autorizar
 GET   /broadcast/calendar                     controllers.RelayTour.calendar
 GET   /broadcast/calendar/:year/:month        controllers.RelayTour.calendarMonth(year: Int, month: Int)
 GET   /broadcast/help                         controllers.RelayTour.help

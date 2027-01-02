@@ -52,7 +52,7 @@ final class RelayTour(env: Env, apiC: => Api, roundC: => RelayRound, studyC: => 
       yield JsonOk(tours.map(jsonView.tourWithAnyRound)).publicCache(env.relay.calendar.ttl)
 
   def help = page("broadcasts", "help")
-  def app = Anon(Redirect("/about")) // showdrez-play
+  def app = Anon(Redirect(routes.RelayTour.help)) // showdrez-play
 
   def by(owner: UserStr, page: Int) = Open:
     Reasonable(page, Max(20)):
@@ -108,28 +108,77 @@ final class RelayTour(env: Env, apiC: => Api, roundC: => RelayRound, studyC: => 
 
   def form = Auth { ctx ?=> _ ?=>
     NoLameOrBot:
-      Ok.page(views.relay.form.tour.create(env.relay.tourForm.create))
+      PodeCriar:
+        Ok.page(views.relay.form.tour.create(env.relay.tourForm.create))
+  }
+
+  // showdrez-play: só contas autorizadas criam transmissões
+  private def PodeCriar(f: => Fu[Result])(using ctx: Context): Fu[Result] =
+    if isGrantedOpt(_.CriarTransmissao) then f
+    else
+      negotiate(
+        Forbidden.page(views.relay.form.semAutorizacao),
+        forbiddenJson("This account is not authorized to create broadcasts. See /broadcast/help")
+      )
+
+  private val autorizarForm =
+    import play.api.data.*
+    import play.api.data.Forms.*
+    Form(
+      tuple(
+        "username" -> lila.common.Form.username.historicalField,
+        "autorizar" -> boolean
+      )
+    )
+
+  private def paginaAutorizados(erro: Option[String])(using Context): Fu[lila.ui.Page] = for
+    ids <- env.user.repo.userIdsWithRoles(List(lila.core.perm.Permission.CriarTransmissao.dbKey))
+    users <- env.user.lightUserApi.asyncManyFallback(ids.toList.sortBy(_.value))
+  yield views.relay.form.autorizados(users.toList, erro)
+
+  def autorizados = Secure(_.StudyAdmin) { _ ?=> _ ?=>
+    Ok.async(paginaAutorizados(none))
+  }
+
+  def autorizar = SecureBody(_.StudyAdmin) { _ ?=> _ ?=>
+    val perm = lila.core.perm.Permission.CriarTransmissao
+    bindForm(autorizarForm)(
+      _ => BadRequest.async(paginaAutorizados("?".some)),
+      (username, autorizar) =>
+        env.user.repo
+          .enabledById(username)
+          .flatMap:
+            case None => BadRequest.async(paginaAutorizados(username.value.some))
+            case Some(user) =>
+              val tem = user.roles.contains(perm.dbKey)
+              for
+                _ <- (autorizar && !tem).so(env.user.repo.addPermission(user.id, perm))
+                _ <- (!autorizar && tem).so(env.user.repo.removePermission(user.id, perm))
+                _ <- (autorizar != tem).so(env.mod.logApi.setPermissions(user.light, Map(perm -> autorizar)))
+              yield Redirect(routes.RelayTour.autorizados).flashSuccess
+    )
   }
 
   def create = AuthOrScopedBody(_.Study.Write) { ctx ?=> me ?=>
     NoLameOrBot:
-      def whenRateLimited = negotiate(Redirect(routes.RelayTour.index()), rateLimited)
-      bindForm(env.relay.tourForm.create)(
-        err =>
-          negotiate(
-            BadRequest.page(views.relay.form.tour.create(err)),
-            jsonFormError(err)
-          ),
-        setup =>
-          limit.relay.tourCreate(me.userId -> req.ipAddress, () => whenRateLimited): () =>
-            for
-              tour <- api.tourCreate(setup)
-              result <- negotiate(
-                Redirect(routes.RelayRound.form(tour.id)).flashSuccess,
-                JsonOk(jsonView.fullTourWithRounds(tour.withRounds(Nil), group = none))
-              )
-            yield result
-      )
+      PodeCriar:
+        def whenRateLimited = negotiate(Redirect(routes.RelayTour.index()), rateLimited)
+        bindForm(env.relay.tourForm.create)(
+          err =>
+            negotiate(
+              BadRequest.page(views.relay.form.tour.create(err)),
+              jsonFormError(err)
+            ),
+          setup =>
+            limit.relay.tourCreate(me.userId -> req.ipAddress, () => whenRateLimited): () =>
+              for
+                tour <- api.tourCreate(setup)
+                result <- negotiate(
+                  Redirect(routes.RelayRound.form(tour.id)).flashSuccess,
+                  JsonOk(jsonView.fullTourWithRounds(tour.withRounds(Nil), group = none))
+                )
+              yield result
+        )
   }
 
   def edit(id: RelayTourId) = Auth { ctx ?=> _ ?=>

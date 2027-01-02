@@ -1,10 +1,10 @@
 import { memoize } from 'lib';
 import { licon } from 'lib/licon';
+import { tres } from 'lib/tres';
 import { hl, bind, onInsert, dataIcon, type MaybeVNode } from 'lib/view';
 
 import type StudyCtrl from '../studyCtrl';
 import { studySideNodes } from '../studyView';
-import { broadcasterDeepLink } from './deepLink';
 import type { LogEvent } from './interfaces';
 import type RelayCtrl from './relayCtrl';
 
@@ -16,7 +16,11 @@ export default function (ctrl: RelayCtrl, study: StudyCtrl): MaybeVNode {
         contributor &&
           hl('div.relay-admin', { hook: onInsert(_ => site.asset.loadCss({ key: 'analyse.relay-admin' })) }, [
             hl('h2', [
-              hl('span.text', { attrs: dataIcon(licon.RadioTower) }, 'Broadcast manager'),
+              hl(
+                'span.text',
+                { attrs: dataIcon(licon.RadioTower) },
+                tres('Painel da transmissão', 'Broadcast manager', 'Panel de la transmisión'),
+              ),
               hl('a', {
                 attrs: { href: `/broadcast/round/${study.data.id}/edit`, 'data-icon': licon.Gear },
               }),
@@ -32,7 +36,14 @@ export default function (ctrl: RelayCtrl, study: StudyCtrl): MaybeVNode {
 }
 
 const logSuccess = (e: LogEvent) =>
-  e.moves ? [hl('strong', e.moves), ` new move${e.moves > 1 ? 's' : ''}`] : ['Nothing new'];
+  e.moves
+    ? [
+        hl('strong', e.moves),
+        e.moves > 1
+          ? tres(' lances novos', ' new moves', ' jugadas nuevas')
+          : tres(' lance novo', ' new move', ' jugada nueva'),
+      ]
+    : [tres('Nada de novo', 'Nothing new', 'Nada nuevo')];
 
 function renderLog(ctrl: RelayCtrl) {
   const url = ctrl.data.sync?.url;
@@ -48,7 +59,13 @@ function renderLog(ctrl: RelayCtrl) {
         [hl('div', [err ? [err] : logSuccess(e), hl('time', dateFormatter()(new Date(e.at)))])],
       );
     });
-  if (ctrl.loading()) logLines.unshift(hl('div.load', [hl('icon.ddloader'), 'Polling source...']));
+  if (ctrl.loading())
+    logLines.unshift(
+      hl('div.load', [
+        hl('icon.ddloader'),
+        tres('Consultando a fonte...', 'Polling source...', 'Consultando la fuente...'),
+      ]),
+    );
   return hl('div.log', logLines);
 }
 
@@ -59,22 +76,39 @@ function stateOn(ctrl: RelayCtrl) {
     { hook: bind('click', _ => ctrl.setSync(false)), attrs: dataIcon(licon.ChasingArrows) },
     [
       hl('span', [
-        'Connected ',
+        tres('Conectado ', 'Connected ', 'Conectado '),
         sync && [
-          !!sync.delay && `with ${sync.delay}s delay `,
+          !!sync.delay &&
+            tres(
+              `com ${sync.delay}s de atraso `,
+              `with ${sync.delay}s delay `,
+              `con ${sync.delay}s de retraso `,
+            ),
           sync.url
-            ? ['to', hl('br'), 'single URL source']
+            ? [tres('a', 'to', 'a'), hl('br'), tres('um link', 'single URL source', 'un enlace')]
             : sync.ids
-              ? ['to', hl('br'), sync.ids.length, ' game(s)']
+              ? [
+                  tres('a', 'to', 'a'),
+                  hl('br'),
+                  sync.ids.length,
+                  tres(' partida(s)', ' game(s)', ' partida(s)'),
+                ]
               : sync.users
                 ? [
-                    'to',
+                    tres('a', 'to', 'a'),
                     hl('br'),
-                    sync.users.length > 4 ? `${sync.users.length} users` : sync.users.join(' '),
+                    sync.users.length > 4
+                      ? `${sync.users.length} ${tres('jogadores', 'users', 'jugadores')}`
+                      : sync.users.join(' '),
                   ]
-                : sync.urls && ['to', hl('br'), sync.urls.length, ' sources'],
-          !!sync.filter && ` (round ${sync.filter})`,
-          !!sync.slices && ` (slice ${sync.slices})`,
+                : sync.urls && [
+                    tres('a', 'to', 'a'),
+                    hl('br'),
+                    sync.urls.length,
+                    tres(' fontes', ' sources', ' fuentes'),
+                  ],
+          !!sync.filter && ` (${tres('rodada', 'round', 'ronda')} ${sync.filter})`,
+          !!sync.slices && ` (${tres('mesas', 'slice', 'tableros')} ${sync.slices})`,
         ],
       ]),
     ],
@@ -85,17 +119,20 @@ const stateOff = (ctrl: RelayCtrl) =>
   hl(
     'button.state.off.clickable',
     { hook: bind('click', _ => ctrl.setSync(true)), attrs: dataIcon(licon.PlayTriangle) },
-    [hl('span.fat', 'Connect to source')],
+    [hl('span.fat', tres('Conectar à fonte', 'Connect to source', 'Conectar a la fuente'))],
   );
 
 const statePush = (ctrl: RelayCtrl) =>
   hl('div.state.push', { attrs: dataIcon(licon.UploadCloud) }, [
     hl('span', [
-      'Listening to ',
-      'API',
+      tres('Esperando lances pela API', 'Listening to API', 'Esperando jugadas por la API'),
       hl('br'),
       hl('small', [
-        hl('a', { attrs: { href: broadcasterDeepLink(ctrl.round.url) } }, 'Open this round in the app'),
+        hl(
+          'a',
+          { attrs: { href: `/broadcast/round/${ctrl.round.id}/edit` } },
+          tres('Ver o endereço de envio', 'See the push address', 'Ver la dirección de envío'),
+        ),
       ]),
     ]),
   ]);
