@@ -1,0 +1,17 @@
+# showdrez-play: o lila-gif (github.com/lichess-org/lila-gif, AGPL-3.0) com a nossa mudança (showdrez.patch):
+# cada tema é carregado só quando pedido, em vez dos 240 de uma vez, e as siglas MI, MF, MN… saem em dourado.
+# docker build -t showdrez-play-gif:<tag> showdrez/gif
+FROM rust:1-trixie@sha256:6b610a3d7898d4531aee71ec90b7ac072f128c323e5719af8ff8a97fd1fbe663 AS build
+WORKDIR /app
+RUN git init -q && git fetch -q --depth 1 https://github.com/lichess-org/lila-gif.git d2665934f2467e570ccc325e943bcecc0a72fe3b && git checkout -q FETCH_HEAD
+COPY showdrez.patch /tmp/
+RUN git apply --check /tmp/showdrez.patch && git apply /tmp/showdrez.patch
+ENV CARGO_BUILD_JOBS=3
+RUN cargo test --locked && cargo build --release --locked
+
+FROM debian:trixie-slim
+COPY --from=build /app/target/release/lila-gif /usr/local/bin/lila-gif
+COPY --from=build /app/LICENSE /usr/share/doc/lila-gif/LICENSE
+USER 1001:1001
+ENTRYPOINT ["/usr/local/bin/lila-gif"]
+CMD ["--bind", "0.0.0.0:6175"]

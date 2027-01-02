@@ -26,7 +26,7 @@ O Showdrez Play usa o **lila**, o software livre do Lichess, com alterações no
 
 **Dados gerados pelo uso:**
 
-- **Partidas:** lances, tempos de relógio, resultado, rating e data. **As partidas são públicas:** qualquer visitante pode ver e baixar as partidas de qualquer jogador.
+- **Partidas:** lances, tempos de relógio, resultado, rating e data. **As partidas são públicas:** qualquer visitante pode ver e baixar as partidas de qualquer jogador. Quem baixa uma partida como GIF recebe uma imagem com os nomes, os ratings e os lances. **O GIF é criado no nosso próprio servidor, sem enviar nada a outro serviço**, e uma cópia fica guardada nele por até 7 dias depois do último pedido.
 - **Torneios e equipes:** inscrições, resultados e equipes de que você participa.
 - **Mensagens:** o chat das partidas, dos torneios e das equipes, e as mensagens privadas entre usuários. As mensagens privadas não são públicas, mas ficam guardadas no servidor, e o administrador tem acesso técnico ao banco de dados.
 - **Denúncias** que você fizer ou que forem feitas sobre você.

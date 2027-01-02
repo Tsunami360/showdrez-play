@@ -3,9 +3,10 @@ package lila.study
 import org.apache.pekko.stream.scaladsl.*
 import org.apache.pekko.util.ByteString
 import play.api.libs.json.*
-import play.api.libs.ws.JsonBodyWritables.*
+import play.api.libs.ws.DefaultBodyWritables.*
 import play.api.libs.ws.StandaloneWSClient
 
+import lila.common.GifProprio
 import lila.common.Json.given
 import lila.core.lilaism.LilaInvalid
 import lila.tree.Node
@@ -24,28 +25,31 @@ final class GifExport(
     // showdrez-play: sem gerador de GIF configurado, nada sai do servidor
     if url.isEmpty then fufail(LilaInvalid("GIF export is not available"))
     else
+      val corpo = Json.stringify:
+        Json.obj(
+          "delay" -> 80,
+          "orientation" -> chapter.setup.orientation.name,
+          "white" -> List(
+            chapter.tags(_.WhiteTitle),
+            chapter.tags(_.White),
+            chapter.tags(_.WhiteElo).map(elo => s"($elo)")
+          ).flatten.mkString(" "),
+          "black" -> List(
+            chapter.tags(_.BlackTitle),
+            chapter.tags(_.Black),
+            chapter.tags(_.BlackElo).map(elo => s"($elo)")
+          ).flatten.mkString(" "),
+          "frames" -> framesRec(chapter.root :: chapter.root.mainline, showGlyphs, Json.arr()),
+          "theme" -> GifProprio.tabuleiro(theme | "purple"),
+          "piece" -> GifProprio.peca(piece | "cburnett")
+        )
       ws.url(s"$url/game.gif")
         .withMethod("POST")
-        .addHttpHeaders("Content-Type" -> "application/json")
-        .withBody(
-          Json.obj(
-            "delay" -> 80,
-            "orientation" -> chapter.setup.orientation.name,
-            "white" -> List(
-              chapter.tags(_.WhiteTitle),
-              chapter.tags(_.White),
-              chapter.tags(_.WhiteElo).map(elo => s"($elo)")
-            ).flatten.mkString(" "),
-            "black" -> List(
-              chapter.tags(_.BlackTitle),
-              chapter.tags(_.Black),
-              chapter.tags(_.BlackElo).map(elo => s"($elo)")
-            ).flatten.mkString(" "),
-            "frames" -> framesRec(chapter.root :: chapter.root.mainline, showGlyphs, Json.arr()),
-            "theme" -> theme.|("brown"),
-            "piece" -> piece.|("cburnett")
-          )
+        .addHttpHeaders(
+          "Content-Type" -> "application/json",
+          GifProprio.cabecalhoChave -> GifProprio.chave(corpo)
         )
+        .withBody(corpo)
         .stream()
         .flatMap:
           case res if res.status == 200 => fuccess(res.bodyAsSource)

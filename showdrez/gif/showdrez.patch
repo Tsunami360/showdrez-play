@@ -1,0 +1,326 @@
+diff --git a/src/assets.rs b/src/assets.rs
+index 067a8a2..f6c711e 100644
+--- a/src/assets.rs
++++ b/src/assets.rs
+@@ -31,26 +31,6 @@ pub enum BoardTheme {
+     Purple,
+ }
+ 
+-pub struct ByBoardTheme<T> {
+-    inner: [T; 6],
+-}
+-
+-impl<T> ByBoardTheme<T> {
+-    pub fn new<F>(f: F) -> ByBoardTheme<T>
+-    where
+-        F: FnMut(BoardTheme) -> T,
+-    {
+-        use BoardTheme::*;
+-        ByBoardTheme {
+-            inner: [Blue, Brown, Green, Ic, Pink, Purple].map(f),
+-        }
+-    }
+-
+-    pub fn by_board_theme(&self, board: BoardTheme) -> &T {
+-        &self.inner[board as usize]
+-    }
+-}
+-
+ #[derive(Deserialize, Debug, Default, Copy, Clone, Eq, PartialEq)]
+ #[serde(rename_all = "lowercase")]
+ pub enum PieceSet {
+@@ -98,68 +78,6 @@ pub enum PieceSet {
+     Xkcd,
+ }
+ 
+-pub struct ByPieceSet<T> {
+-    inner: [T; 40],
+-}
+-
+-impl<T> ByPieceSet<T> {
+-    pub fn new<F>(f: F) -> ByPieceSet<T>
+-    where
+-        F: FnMut(PieceSet) -> T,
+-    {
+-        use PieceSet::*;
+-        ByPieceSet {
+-            inner: [
+-                Alpha,
+-                Anarcandy,
+-                Caliente,
+-                California,
+-                Cardinal,
+-                Cburnett,
+-                Celtic,
+-                Chess7,
+-                Chessnut,
+-                Companion,
+-                Cooke,
+-                Disguised,
+-                Dubrovny,
+-                Fantasy,
+-                Firi,
+-                Fresca,
+-                Gioco,
+-                Governor,
+-                Horsey,
+-                Icpieces,
+-                KiwenSuwi,
+-                Kosal,
+-                Leipzig,
+-                Letter,
+-                Maestro,
+-                Merida,
+-                Monarchy,
+-                Mpchess,
+-                Papercut,
+-                Pirouetti,
+-                Pixel,
+-                Reillycraig,
+-                Rhosgfx,
+-                Riohacha,
+-                Shapes,
+-                Spatial,
+-                Staunty,
+-                Tatiana,
+-                Totoy,
+-                Xkcd,
+-            ]
+-            .map(f),
+-        }
+-    }
+-
+-    pub fn by_piece_set(&self, piece_set: PieceSet) -> &T {
+-        &self.inner[piece_set as usize]
+-    }
+-}
+-
+ pub fn sprite_data(board: BoardTheme, pieces: PieceSet) -> &'static [u8] {
+     use PieceSet::*;
+     match board {
+@@ -422,18 +340,3 @@ pub fn sprite_data(board: BoardTheme, pieces: PieceSet) -> &'static [u8] {
+         },
+     }
+ }
+-
+-#[cfg(test)]
+-mod tests {
+-    use std::convert::identity;
+-
+-    use super::*;
+-
+-    #[test]
+-    fn test_by_piece_set() {
+-        assert_eq!(
+-            ByPieceSet::new(identity).by_piece_set(PieceSet::Tatiana),
+-            &PieceSet::Tatiana
+-        );
+-    }
+-}
+diff --git a/src/main.rs b/src/main.rs
+index 93356cf..7caaec6 100644
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -1,12 +1,12 @@
+ use std::{convert::Infallible, net::SocketAddr};
+ 
+ use axum::{
++    Json, Router,
+     body::Body,
+     extract::Query,
+     http::header::CONTENT_TYPE,
+     response::{IntoResponse, Response},
+     routing::{get, post},
+-    Json, Router,
+ };
+ use clap::Parser;
+ use futures::stream;
+diff --git a/src/render.rs b/src/render.rs
+index 3dcedcd..7d35bcc 100644
+--- a/src/render.rs
++++ b/src/render.rs
+@@ -1,4 +1,4 @@
+-use std::{iter::FusedIterator, vec};
++use std::{iter::FusedIterator, sync::Arc, vec};
+ 
+ use bytes::{BufMut, Bytes, BytesMut};
+ use gift::{Encoder, block};
+@@ -74,7 +74,7 @@ impl RenderFrame {
+ }
+ 
+ pub struct Render {
+-    theme: &'static Theme,
++    theme: Arc<Theme>,
+     font: &'static Font<'static>,
+     state: RenderState,
+     buffer: Vec<u8>,
+@@ -92,9 +92,9 @@ impl Render {
+         let bars = PlayerBars::from(params.white, params.black, false);
+         let theme = themes.get(params.theme, params.piece);
+         Render {
+-            theme,
+             font: themes.font(),
+             buffer: vec![0; theme.height(bars.is_some()) * theme.width()],
++            theme,
+             state: RenderState::Preamble,
+             comment: params.comment,
+             bars,
+@@ -128,9 +128,9 @@ impl Render {
+         let default_delay = params.delay;
+         let theme = themes.get(params.theme, params.piece);
+         Render {
+-            theme,
+             font: themes.font(),
+             buffer: vec![0; theme.height(bars.is_some()) * theme.width()],
++            theme,
+             state: RenderState::Preamble,
+             comment: params.comment,
+             bars,
+@@ -217,7 +217,7 @@ impl Iterator for Render {
+                     for (name, bar_top) in bar_names {
+                         render_bar(
+                             view.slice_mut(s!(bar_top..(bar_top + bar_height), ..)),
+-                            self.theme,
++                            &self.theme,
+                             self.font,
+                             name,
+                         );
+@@ -232,7 +232,7 @@ impl Iterator for Render {
+                         if let Some(centis) = clock {
+                             let (region_width, clock_left) = render_clock_region(
+                                 &mut clock_buffer,
+-                                self.theme,
++                                &self.theme,
+                                 self.font,
+                                 centis,
+                                 self.clock_widths[idx],
+@@ -264,7 +264,7 @@ impl Iterator for Render {
+ 
+                 render_diff(
+                     board_view.as_slice_mut().expect("continguous"),
+-                    self.theme,
++                    &self.theme,
+                     self.orientation,
+                     self.coordinates,
+                     None,
+@@ -308,7 +308,7 @@ impl Iterator for Render {
+ 
+                             let (region_width, clock_left) = render_clock_region(
+                                 &mut self.buffer,
+-                                self.theme,
++                                &self.theme,
+                                 self.font,
+                                 centis,
+                                 self.clock_widths[idx],
+@@ -344,7 +344,7 @@ impl Iterator for Render {
+ 
+                     let ((left, y), (w, h)) = render_diff(
+                         &mut self.buffer,
+-                        self.theme,
++                        &self.theme,
+                         self.orientation,
+                         self.coordinates,
+                         Some(prev),
+@@ -640,6 +640,8 @@ fn render_bar(mut view: ArrayViewMut2<u8>, theme: &Theme, font: &Font, player_na
+ 
+     let titles = [
+         "GM ", "WGM ", "IM ", "WIM ", "FM ", "WFM ", "NM ", "CM ", "WCM ", "WNM ", "LM ",
++        // Showdrez: siglas brasileiras
++        "MI ", "MF ", "MN ", "GMF ", "MIF ", "MFF ", "MNF ",
+     ];
+     let prefix_color = if player_name.starts_with("BOT ") {
+         Gradient::BotBar
+diff --git a/src/theme.rs b/src/theme.rs
+index 771bbe9..92dd9de 100644
+--- a/src/theme.rs
++++ b/src/theme.rs
+@@ -1,3 +1,5 @@
++use std::sync::{Arc, Mutex};
++
+ use gift::block::{ColorTableConfig, GlobalColorTable};
+ use ndarray::{Array2, ArrayView2, s};
+ use rusttype::Font;
+@@ -5,7 +7,7 @@ use shakmaty::{Piece, Role};
+ 
+ use crate::{
+     api::MoveGlyph,
+-    assets::{BoardTheme, ByBoardTheme, ByPieceSet, PieceSet, sprite_data},
++    assets::{BoardTheme, PieceSet, sprite_data},
+ };
+ 
+ const SQUARE: usize = 90;
+@@ -178,8 +180,14 @@ impl Theme {
+     }
+ }
+ 
++// Showdrez: the original decodes all 240 themes at startup (over 300 MB). Here each one is
++// decoded on first use and only the most recently used are kept (about 1.4 MB each).
++const MAX_THEMES: usize = 12;
++
++type ThemeKey = (u8, u8);
++
+ pub struct Themes {
+-    map: ByBoardTheme<ByPieceSet<Theme>>,
++    recent: Mutex<Vec<(ThemeKey, Arc<Theme>)>>,
+     font: Font<'static>,
+ }
+ 
+@@ -189,9 +197,7 @@ impl Themes {
+         let font = Font::try_from_bytes(font_data).expect("parse font");
+ 
+         Themes {
+-            map: ByBoardTheme::new(|board| {
+-                ByPieceSet::new(|pieces| Theme::new(sprite_data(board, pieces)))
+-            }),
++            recent: Mutex::new(Vec::with_capacity(MAX_THEMES)),
+             font,
+         }
+     }
+@@ -200,7 +206,45 @@ impl Themes {
+         &self.font
+     }
+ 
+-    pub fn get(&self, board: BoardTheme, pieces: PieceSet) -> &Theme {
+-        self.map.by_board_theme(board).by_piece_set(pieces)
++    pub fn get(&self, board: BoardTheme, pieces: PieceSet) -> Arc<Theme> {
++        let key = (board as u8, pieces as u8);
++        let mut recent = self.recent.lock().expect("themes lock");
++        let entry = match recent.iter().position(|(k, _)| *k == key) {
++            Some(i) => recent.remove(i),
++            None => {
++                recent.truncate(MAX_THEMES - 1);
++                (key, Arc::new(Theme::new(sprite_data(board, pieces))))
++            }
++        };
++        let theme = Arc::clone(&entry.1);
++        recent.insert(0, entry);
++        theme
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn keeps_only_recent_themes() {
++        use PieceSet::*;
++        let themes = Themes::new();
++        let first = themes.get(BoardTheme::Purple, Cburnett);
++        assert!(Arc::ptr_eq(
++            &first,
++            &themes.get(BoardTheme::Purple, Cburnett)
++        ));
++        for pieces in [
++            Alpha, Caliente, California, Cardinal, Celtic, Chess7, Chessnut, Companion, Cooke,
++            Dubrovny, Fantasy, Firi, Fresca, Gioco,
++        ] {
++            themes.get(BoardTheme::Blue, pieces);
++        }
++        assert_eq!(themes.recent.lock().unwrap().len(), MAX_THEMES);
++        assert!(!Arc::ptr_eq(
++            &first,
++            &themes.get(BoardTheme::Purple, Cburnett)
++        ));
+     }
+ }

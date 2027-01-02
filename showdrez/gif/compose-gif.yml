@@ -1,0 +1,29 @@
+# showdrez-play: GIFs de partida. Colar em services: do compose.yml, pôr "networks: [default, gif]" no lila
+# e, no lila.conf, game.gifUrl = "http://lila_gif_guarda:6175".
+# Rede "gif" é interna: estes dois não têm porta aberta nem saída para a internet.
+  lila_gif:
+    image: showdrez-play-gif:TAG
+    restart: unless-stopped
+    mem_limit: 128m
+    memswap_limit: 128m
+    cpus: 0.5
+    cpu_shares: 64
+    cgroup_parent: showdrezplay.slice
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [gif]
+    logging: { driver: json-file, options: { max-size: "5m", max-file: "2" } }
+  lila_gif_guarda:
+    image: nginx@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
+    restart: unless-stopped
+    mem_limit: 48m
+    memswap_limit: 48m
+    cpu_shares: 64
+    cgroup_parent: showdrezplay.slice
+    volumes: ["./conf/gif-cache.conf:/etc/nginx/nginx.conf:ro", "gif-prontos:/cache"]
+    networks: [gif]
+    depends_on: [lila_gif]
+    logging: { driver: json-file, options: { max-size: "5m", max-file: "2" } }
+# volumes:  gif-prontos:
+# networks: gif: { internal: true }

@@ -552,15 +552,17 @@ final class Study(
     Found(env.study.api.byIdWithChapter(id, chapterId)):
       case WithChapter(study, chapter) =>
         CanView(study):
-          env.study.gifExport
-            .ofChapter(chapter, theme, piece, showGlyphs)
-            .map: stream =>
-              Ok.chunked(stream)
-                .asAttachmentStream(s"${pgnDump.filename(study, chapter)}.gif")
-                .as("image/gif")
-                .publicCache(Option.unless(study.isPrivate)(1.day))
-            .recover:
-              case lila.core.lilaism.LilaInvalid(msg) => BadRequest(msg)
+          limit.exportGif(((), req.ipAddress), rateLimited):
+            env.study.gifExport
+              .ofChapter(chapter, theme, piece, showGlyphs)
+              .map: stream =>
+                Ok.chunked(stream)
+                  .asAttachmentStream(s"${pgnDump.filename(study, chapter)}.gif")
+                  .as("image/gif")
+                  .publicCache(Option.unless(study.isPrivate)(1.day))
+              .recover:
+                case lila.core.lilaism.LilaInvalid(msg) => BadRequest(msg)
+                case _: (java.io.IOException | lila.core.lilaism.LilaException) => ServiceUnavailable
 
   def apiChapterTagsUpdate(studyId: StudyId, chapterId: StudyChapterId) =
     AuthOrScopedBody(_.Study.Write, _.Web.Mobile) { _ ?=> _ ?=>

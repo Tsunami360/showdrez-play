@@ -108,6 +108,13 @@ final class Limiters(using Executor, lila.core.config.RateLimit):
     RateLimit[IpAddress](15, 1.minute, "export.image.ip")
   )
 
+  // showdrez-play: GIF animado custa bem mais que uma imagem; o gerador divide um núcleo com as partidas.
+  // 10 por minuto por IP, e não menos, porque uma escola inteira pode sair por um IP só.
+  val exportGif: RateLimiter[(Unit, IpAddress)] = combine(
+    RateLimit[Unit](30, 1.minute, "export.gif.global"),
+    RateLimit[IpAddress](10, 1.minute, "export.gif.ip")
+  )
+
   val gameImport = RateLimit
     .composite[IpAddress](
       key = "import.game.ip"

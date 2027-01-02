@@ -6,11 +6,12 @@ import chess.{ Centis, Color, Ply, Position }
 import org.apache.pekko.stream.scaladsl.*
 import org.apache.pekko.util.ByteString
 import play.api.libs.json.*
-import play.api.libs.ws.JsonBodyWritables.*
+import play.api.libs.ws.DefaultBodyWritables.*
 import play.api.libs.ws.{ StandaloneWSClient, StandaloneWSResponse }
 import scalalib.Maths
 
 import lila.common.HTTPRequest.queryStringBoolOpt
+import lila.common.GifProprio
 import lila.common.Json.given
 import lila.core.config.RouteUrl
 import lila.core.game.{ ClockHistory, Game, Pov }
@@ -56,23 +57,18 @@ final class GifExport(
         )
     upstreamResponse(s"pov ${pov.game.id}"):
       lightUserApi.preloadMany(pov.game.userIds) >>
-        ws.url(s"$url/game.gif")
-          .withMethod("POST")
-          .addHttpHeaders("Content-Type" -> "application/json")
-          .withBody(
-            Json
-              .obj(
-                "comment" -> s"${routeUrl(routes.Round.watcher(pov.game.id, pov.color))} rendered with https://github.com/lichess-org/lila-gif",
-                "orientation" -> pov.color.name,
-                "delay" -> targetMedianTime.centis, // default delay for frames
-                "frames" -> frames(pov.game, initialFen, analysis, options),
-                "theme" -> theme,
-                "piece" -> piece
-              )
-              .add("white", showPlayer(Color.White))
-              .add("black", showPlayer(Color.Black))
-          )
-          .stream()
+        enviaPartida:
+          Json
+            .obj(
+              "comment" -> s"${routeUrl(routes.Round.watcher(pov.game.id, pov.color))} rendered with https://github.com/lichess-org/lila-gif",
+              "orientation" -> pov.color.name,
+              "delay" -> targetMedianTime.centis, // default delay for frames
+              "frames" -> frames(pov.game, initialFen, analysis, options),
+              "theme" -> GifProprio.tabuleiro(theme),
+              "piece" -> GifProprio.peca(piece)
+            )
+            .add("white", showPlayer(Color.White))
+            .add("black", showPlayer(Color.Black))
 
   def gameThumbnail(game: Game, theme: String, piece: String): Fu[Source[ByteString, ?]] =
     lightUserApi.preloadMany(game.userIds) >>
@@ -104,8 +100,8 @@ final class GifExport(
           List(
             "fen" -> Fen.write(position).value,
             "orientation" -> orientation.name,
-            "theme" -> theme,
-            "piece" -> piece
+            "theme" -> GifProprio.tabuleiro(theme),
+            "piece" -> GifProprio.peca(piece)
           ) ::: List(
             white.map("white" -> _),
             black.map("black" -> _),
@@ -114,6 +110,17 @@ final class GifExport(
           ).flatten*
         )
         .stream()
+
+  private def enviaPartida(json: JsObject): Fu[StandaloneWSResponse] =
+    val corpo = Json.stringify(json)
+    ws.url(s"$url/game.gif")
+      .withMethod("POST")
+      .addHttpHeaders(
+        "Content-Type" -> "application/json",
+        GifProprio.cabecalhoChave -> GifProprio.chave(corpo)
+      )
+      .withBody(corpo)
+      .stream()
 
   private def upstreamResponse(
       description: String
