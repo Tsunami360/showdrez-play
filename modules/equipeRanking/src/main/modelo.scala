@@ -85,6 +85,14 @@ object Regras:
     val alvo = ultimoMesFechavel(agora)
     Iterator.iterate(fechado.plusMonths(1))(_.plusMonths(1)).takeWhile(!_.isAfter(alvo)).toList
 
+  /* escudo e troféu só valem com pelo menos 5 jogadores diferentes no mês ou na temporada */
+  val minimoDeJogadores = 5
+  def faltam(linhas: List[Linha]): Int = (minimoDeJogadores - linhas.size).max(0)
+
+  /* exigeMinimo = false ao refazer um troféu já entregue: a marcação do campeão não pode tirá-lo do seguinte */
+  def campeao(linhas: List[Linha], exigeMinimo: Boolean): Option[Linha] =
+    linhas.headOption.filterNot(_ => exigeMinimo && faltam(linhas) > 0)
+
   /* fora: contas marcadas por trapaça. Elas somem, e quem ficou atrás sobe nos torneios delas.
    * Desempate: mais torneios vencidos, menos partidas, melhor colocação. */
   def classifica(torneios: List[TorneioDaEquipe], fora: Set[UserId]): List[Linha] =

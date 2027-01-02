@@ -78,8 +78,28 @@ final class EquipeRankingUi(helpers: Helpers):
         s"Disputa de ${nomeDoMes(p.mes)}"
       )
     ),
+    faltam(Regras.faltam(p.linhas)): (n, jogadores) =>
+      tres(
+        s"$n $jogadores para valer o escudo deste mês",
+        s"$n more $jogadores needed for this month's shield to count",
+        s"$n $jogadores para que valga el escudo de este mes"
+      ),
     tabela(p.linhas, nb)
   )
+
+  /* aviso do mínimo de jogadores; some quando o mínimo é atingido */
+  private def faltam(n: Int)(texto: (String, String) => String)(using Translate): Option[Frag] =
+    (n > 0).option:
+      val um = n == 1
+      p(cls := "eqr-faltam"):
+        texto(
+          tres(if um then "Falta 1" else s"Faltam $n", n.toString, if um then "Falta 1" else s"Faltan $n"),
+          tres(
+            if um then "jogador" else "jogadores",
+            if um then "player" else "players",
+            if um then "jugador" else "jugadores"
+          )
+        )
 
   // ---- tabela ----
 
@@ -210,9 +230,9 @@ final class EquipeRankingUi(helpers: Helpers):
       ,
       p(cls := "eqr-regra")(
         tres(
-          "Somam os pontos de todos os torneios da equipe, no dia em que terminam (horário de Brasília). Desempate: mais torneios vencidos, depois menos partidas.",
-          "Adds up the points of every team tournament, on the day it ends (Brasília time). Tie-break: more tournaments won, then fewer games.",
-          "Suma los puntos de todos los torneos del equipo, el día en que terminan (hora de Brasilia). Desempate: más torneos ganados, luego menos partidas."
+          "Somam os pontos de todos os torneios da equipe, no dia em que terminam (horário de Brasília). Desempate: mais torneios vencidos, depois menos partidas. O escudo do mês só vale com pelo menos 5 jogadores diferentes.",
+          "Adds up the points of every team tournament, on the day it ends (Brasília time). Tie-break: more tournaments won, then fewer games. The monthly shield needs at least 5 different players.",
+          "Suma los puntos de todos los torneos del equipo, el día en que terminan (hora de Brasilia). Desempate: más torneos ganados, luego menos partidas. El escudo del mes solo vale con al menos 5 jugadores diferentes."
         )
       )
     )
@@ -267,6 +287,7 @@ final class EquipeRankingUi(helpers: Helpers):
       linhas: List[Linha],
       torneios: List[TorneioDaEquipe],
       campeao: Option[Trofeu],
+      faltamNaTemporada: Int,
       lider: Boolean
   )(using Context) =
     pagina(eq, t.nome)(
@@ -286,6 +307,23 @@ final class EquipeRankingUi(helpers: Helpers):
             span(cls := "eqr-campeao__nota")(t.nome)
           )
         ),
+      t.aberta.so:
+        faltam(faltamNaTemporada): (n, jogadores) =>
+          tres(
+            s"$n $jogadores para valer o troféu desta temporada",
+            s"$n more $jogadores needed for this season's trophy to count",
+            s"$n $jogadores para que valga el trofeo de esta temporada"
+          )
+      ,
+      (!t.aberta && campeao.isEmpty).option:
+        p(cls := "eqr-faltam")(
+          tres(
+            "Temporada sem campeão: não chegou a 5 jogadores diferentes.",
+            "No champion this season: it did not reach 5 different players.",
+            "Temporada sin campeón: no llegó a 5 jugadores diferentes."
+          )
+        )
+      ,
       t.etapas.nonEmpty.option:
         div(cls := "eqr-periodos eqr-etapas")(
           a(href := routes.EquipeRanking.temporada(eq.id, t._id), cls := etapa.isEmpty.option("active"))(
@@ -317,9 +355,9 @@ final class EquipeRankingUi(helpers: Helpers):
       ,
       p(cls := "eqr-regra")(
         tres(
-          "Soma os pontos dos torneios desta temporada, sem descarte.",
-          "Adds up the points of this season's tournaments; no results are dropped.",
-          "Suma los puntos de los torneos de esta temporada, sin descartes."
+          "Soma os pontos dos torneios desta temporada, sem descarte. O troféu só vale com pelo menos 5 jogadores diferentes.",
+          "Adds up the points of this season's tournaments; no results are dropped. The trophy needs at least 5 different players.",
+          "Suma los puntos de los torneos de esta temporada, sin descartes. El trofeo solo vale con al menos 5 jugadores diferentes."
         )
       ),
       (lider && t.aberta).option:
@@ -330,11 +368,19 @@ final class EquipeRankingUi(helpers: Helpers):
           postForm(action := routes.EquipeRanking.encerrar(eq.id, t._id)):
             submitButton(
               cls := "button yes-no-confirm",
-              title := tres(
-                "Encerrar a temporada e entregar o troféu? Não dá para desfazer.",
-                "End the season and award the trophy? This cannot be undone.",
-                "¿Terminar la temporada y entregar el trofeo? No se puede deshacer."
-              )
+              title :=
+                (if faltamNaTemporada > 0 then
+                   tres(
+                     "Encerrar a temporada SEM campeão? Ela ainda não tem 5 jogadores diferentes. Não dá para desfazer.",
+                     "End the season WITHOUT a champion? It does not have 5 different players yet. This cannot be undone.",
+                     "¿Terminar la temporada SIN campeón? Aún no tiene 5 jugadores diferentes. No se puede deshacer."
+                   )
+                 else
+                   tres(
+                     "Encerrar a temporada e entregar o troféu? Não dá para desfazer.",
+                     "End the season and award the trophy? This cannot be undone.",
+                     "¿Terminar la temporada y entregar el trofeo? No se puede deshacer."
+                   ))
             )(tres("Encerrar temporada", "End season", "Terminar temporada"))
         )
     )
@@ -361,9 +407,9 @@ final class EquipeRankingUi(helpers: Helpers):
             half = true,
             help = frag(
               tres(
-                "No dia seguinte ela se encerra sozinha e o campeão ganha o troféu, se todos os torneios já tiverem acabado.",
-                "The day after, it ends by itself and the champion gets the trophy, once all its tournaments are over.",
-                "Al día siguiente se cierra sola y el campeón recibe el trofeo, si todos los torneos ya terminaron."
+                "No dia seguinte ela se encerra sozinha e o campeão ganha o troféu, se todos os torneios já tiverem acabado e houver pelo menos 5 jogadores diferentes.",
+                "The day after, it ends by itself and the champion gets the trophy, once all its tournaments are over and with at least 5 different players.",
+                "Al día siguiente se cierra sola y el campeón recibe el trofeo, si todos los torneos ya terminaron y hay al menos 5 jugadores diferentes."
               )
             ).some
           )(form3.input(_, typ = "date")(required))
@@ -427,9 +473,9 @@ final class EquipeRankingUi(helpers: Helpers):
       h2(tres("Ranking da equipe", "Team ranking", "Ranking del equipo")),
       p(
         tres(
-          "Classificação do mês, do ano e geral com todos os torneios da equipe, escudo dourado para o campeão do mês e temporadas com troféu.",
-          "Monthly, yearly and all-time standings from every team tournament, a golden shield for the monthly champion, and seasons with a trophy.",
-          "Clasificación del mes, del año y general con todos los torneos del equipo, escudo dorado para el campeón del mes y temporadas con trofeo."
+          "Classificação do mês, do ano e geral com todos os torneios da equipe, escudo dourado para o campeão do mês e temporadas com troféu. Escudo e troféu exigem pelo menos 5 jogadores diferentes.",
+          "Monthly, yearly and all-time standings from every team tournament, a golden shield for the monthly champion, and seasons with a trophy. Shield and trophy need at least 5 different players.",
+          "Clasificación del mes, del año y general con todos los torneos del equipo, escudo dorado para el campeón del mes y temporadas con trofeo. El escudo y el trofeo exigen al menos 5 jugadores diferentes."
         )
       ),
       escondeMembros.option:

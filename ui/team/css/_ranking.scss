@@ -200,6 +200,13 @@ $eqr-ouro: #e8b23a;
   }
 }
 
+.eqr-faltam {
+  margin-bottom: 1em;
+  padding: 0.6em 0.9em;
+  border-inline-start: 3px solid $eqr-ouro;
+  background: rgb(232 178 58 / 0.1);
+}
+
 .eqr-vazio {
   color: $c-font-dim;
   padding: 1em 0;

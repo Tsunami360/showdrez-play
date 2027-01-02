@@ -114,29 +114,31 @@ final class EquipeRankingApi private[equipeRanking] (
       eq: TeamId,
       id: String,
       tipo: String,
-      chave: String
+      chave: String,
+      exigeMinimo: Boolean
   ): Funit =
     for
       linhas <- t(p)
       nome <- fontes.equipe(eq).dmap(_.map(_.name))
-      _ <- linhas.headOption match
+      _ <- campeao(linhas, exigeMinimo) match
         case Some(l) =>
           val trofeu = Trofeu(id, tipo, eq, nome | eq.value, l.user, chave, nowInstant)
           colls.trofeu.update.one(bid(id), trofeu, upsert = true).void
         case None => colls.trofeu.delete.one(bid(id)).void
     yield ()
 
-  private def premiaMes(eq: TeamId, m: YearMonth): Funit =
-    premia(calcula(eq, _), Periodo.Mes(m), eq, Trofeu.idDoMes(eq, m), Trofeu.mes, m.toString)
+  private def premiaMes(eq: TeamId, m: YearMonth, exigeMinimo: Boolean = true): Funit =
+    premia(calcula(eq, _), Periodo.Mes(m), eq, Trofeu.idDoMes(eq, m), Trofeu.mes, m.toString, exigeMinimo)
 
-  private def premiaTemporada(t: Temporada): Funit =
+  private def premiaTemporada(t: Temporada, exigeMinimo: Boolean = true): Funit =
     premia(
       calcula(t.eq, _),
       Periodo.DaTemporada(t._id, none),
       t.eq,
       Trofeu.idDaTemporada(t._id),
       Trofeu.temporada,
-      t.nome
+      t.nome,
+      exigeMinimo
     )
 
   private def fechaMeses(c: Config): Fu[Boolean] =
@@ -316,11 +318,11 @@ final class EquipeRankingApi private[equipeRanking] (
     trofeus <- colls.trofeu.list[Trofeu](bdoc("u" -> user))
     _ <- trofeus.sequentiallyVoid: t =>
       t.mes match
-        case Some(m) => premiaMes(t.eq, m)
+        case Some(m) => premiaMes(t.eq, m, exigeMinimo = false)
         case None =>
           colls.temporada
             .byId[Temporada](t._id.stripPrefix(Trofeu.idDaTemporada("")))
-            .flatMapz(premiaTemporada)
+            .flatMapz(premiaTemporada(_, exigeMinimo = false))
     _ <- recarregaEscudos()
   yield cache.synchronous().invalidateAll()
 

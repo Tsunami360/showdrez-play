@@ -6,7 +6,7 @@ import java.time.YearMonth
 
 import lila.app.{ *, given }
 import lila.core.team.LightTeam
-import lila.equipeRanking.{ Periodo, Temporada, TemporadaForm }
+import lila.equipeRanking.{ Periodo, Regras, Temporada, TemporadaForm }
 import lila.team.Team as TeamModel
 
 /* showdrez-play: ranking da equipe (módulo equipeRanking) */
@@ -54,11 +54,16 @@ final class EquipeRanking(env: Env) extends LilaController(env):
         val e = etapa.flatMap(temporada.etapa)
         for
           linhas <- api.classificacao(team.id, Periodo.DaTemporada(temporada._id, e.map(_.id)))
+          todos <-
+            if e.isEmpty then fuccess(linhas)
+            else api.classificacao(team.id, Periodo.DaTemporada(temporada._id, none))
           torneios <- api.torneiosDe(temporada, e.map(_.id))
           campeao <- api.campeaoDa(temporada)
           _ <- env.user.lightUserApi.preloadMany(campeao.map(_.u).toList)
           lider <- souLider(team)
-          page <- renderPage(ui.temporada(team, temporada, e, linhas, torneios, campeao, lider))
+          page <- renderPage(
+            ui.temporada(team, temporada, e, linhas, torneios, campeao, Regras.faltam(todos), lider)
+          )
         yield Ok(page)
 
   def nova(id: TeamId) = Auth { ctx ?=> _ ?=>

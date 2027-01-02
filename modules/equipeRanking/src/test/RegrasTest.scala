@@ -36,5 +36,22 @@ class RegrasTest extends munit.FunSuite:
     val dez = YearMonth.of(2026, 12)
     assertEquals(mesesAFechar(dez, em("2027-03-10T12:00:00Z")), List(dez.plusMonths(1), dez.plusMonths(2)))
 
+  test("campeão só com 5 jogadores diferentes; conta marcada não conta"):
+    val cinco = t(("a", 9, 1, 3), ("b", 8, 2, 3), ("c", 7, 3, 3), ("d", 6, 4, 3), ("e", 5, 5, 3))
+    val todos = classifica(List(cinco, cinco), Set.empty)
+    assertEquals(faltam(todos), 0)
+    assertEquals(campeao(todos, exigeMinimo = true).map(_.user.value), Some("a"))
+    val semA = classifica(List(cinco, cinco), Set(u("a")))
+    assertEquals(faltam(semA), 1)
+    assertEquals(campeao(semA, exigeMinimo = true), None)
+
+  test("troféu já entregue passa ao seguinte mesmo se sobrarem 4"):
+    val l = classifica(
+      List(t(("a", 9, 1, 3), ("b", 8, 2, 3), ("c", 7, 3, 3), ("d", 6, 4, 3), ("e", 5, 5, 3))),
+      Set(u("a"))
+    )
+    assertEquals(campeao(l, exigeMinimo = false).map(_.user.value), Some("b"))
+    assertEquals(campeao(Nil, exigeMinimo = false), None)
+
   test("meio ponto"):
     assertEquals(List(0, 1, 2, 7).map(mostraPontos), List("0", "½", "1", "3½"))

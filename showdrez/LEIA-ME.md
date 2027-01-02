@@ -134,6 +134,8 @@ código para outro site deve trocar o nome e o logo pelos seus.
     `equipe_ranking*`. Ao fim de cada torneio guarda uma cópia do resultado de quem era membro naquela hora. O torneio conta no
     mês em que termina, no horário de Brasília; confronto entre equipes não conta. Uma rotina a cada minuto vira o mês e
     encerra as temporadas vencidas. Equipe que esconde os membros: só eles veem, sem selo nem troféu; turma escolar não liga.
+    Escudo e taça só valem com 5 jogadores diferentes no período (`Regras.minimoDeJogadores`), sem contar contas marcadas.
+    Se o campeão é marcado depois, o prêmio já entregue passa ao seguinte sem exigir o mínimo de novo.
     Telas: `EquipeRankingUi.scala`, `ui/team/css/_ranking.scss`. Campo "Vale para": `ui/bits/src/valePara.ts`.
 
 Continuam citando o Lichess de propósito: o link do código-fonte, "Baseado no Lichess", as páginas
