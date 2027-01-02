@@ -109,7 +109,10 @@ final class TournamentShow(helpers: Helpers, gathering: GatheringUi)(
                 s"Winner: ${titleNameOrId(winnerId)}.",
                 s"Campeón: ${titleNameOrId(winnerId)}."
               ),
-          image = assetFullUrl(lila.ui.CartaoPt.imagemTorneio(tour.speed)).some,
+          image = assetFullUrl(
+            if tour.isShield then lila.ui.CartaoPt.imagemEscudo(tour.speed)
+            else lila.ui.CartaoPt.imagemTorneio(tour.speed)
+          ).some,
           imagemLarga = true
         )
 

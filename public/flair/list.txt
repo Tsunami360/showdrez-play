@@ -493,7 +493,6 @@ objects.closed-mailbox-with-raised-flag
 objects.clutch-bag
 objects.coat
 objects.coffin
-objects.coin
 objects.computer-disk
 objects.computer-mouse
 objects.control-knobs

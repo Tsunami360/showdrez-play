@@ -49,6 +49,14 @@ object CartaoPt:
       case chess.Speed.Rapid => "rapida"
       case chess.Speed.Classical | chess.Speed.Correspondence => "classico"
     s"logo/og-torneio-$nome.jpg"
+
+  /** Torneio de escudo: a arte do escudo do seu ritmo. Ritmo sem arte de escudo usa a do torneio comum. */
+  def imagemEscudo(speed: chess.Speed): String = speed match
+    case chess.Speed.Bullet => "logo/og-escudo-bullet.jpg"
+    case chess.Speed.Blitz => "logo/og-escudo-blitz.jpg"
+    case chess.Speed.Rapid => "logo/og-escudo-rapida.jpg"
+    case _ => imagemTorneio(speed)
+
   val imagemListaArena = "logo/og-torneio-arena.jpg"
   val imagemListaSuico = "logo/og-torneio-suico.jpg"
 

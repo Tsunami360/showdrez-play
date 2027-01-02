@@ -42,6 +42,7 @@ const ignoredEmoji = [
   'symbols.registered',
   'symbols.trade-mark',
   'symbols.water-closet',
+  'objects.coin', // moeda dourada: de longe parece o selo de treinador
   'flags.',
   'food-drink.eggplant',
   'food-drink.peach',

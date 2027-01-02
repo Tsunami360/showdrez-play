@@ -73,6 +73,7 @@ código para outro site deve trocar o nome e o logo pelos seus.
 13. **Imagens de link (og:image)** — artes do Daniel, 1200×630, JPEG abaixo de 300 KB (o WhatsApp falha com
    imagem pesada). Padrão do site: `public/logo/og-padrao.jpg`. Torneios (arena e suíço), pelo ritmo:
    `og-torneio-{ultrabullet,bullet,blitz,rapida,classico}.jpg` (clássico e correspondência usam `classico`);
+   torneios de escudo: `og-escudo-{bullet,blitz,rapida}.jpg`;
    listas `/tournament` e `/swiss`: `og-torneio-arena.jpg` e `og-torneio-suico.jpg`. Link de desafio (antes de a
    partida começar): `og-duelo.jpg`. Para trocar uma arte,
    substitua o arquivo com o mesmo nome. `showdrez/marca/torneios.mjs` é o gerador antigo, sem uso.
