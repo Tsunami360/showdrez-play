@@ -57,7 +57,8 @@ final class GifExport(
         )
     upstreamResponse(s"pov ${pov.game.id}"):
       lightUserApi.preloadMany(pov.game.userIds) >>
-        enviaPartida:
+        envia(
+          "game.gif",
           Json
             .obj(
               "comment" -> s"${routeUrl(routes.Round.watcher(pov.game.id, pov.color))} rendered with https://github.com/lichess-org/lila-gif",
@@ -69,6 +70,7 @@ final class GifExport(
             )
             .add("white", showPlayer(Color.White))
             .add("black", showPlayer(Color.Black))
+        )
 
   def gameThumbnail(game: Game, theme: String, piece: String): Fu[Source[ByteString, ?]] =
     lightUserApi.preloadMany(game.userIds) >>
@@ -82,6 +84,12 @@ final class GifExport(
         piece = piece,
         description = s"gameThumbnail ${game.id}"
       )
+
+  /* showdrez-play: cartão 1200×630 (JPEG) do link da partida */
+  def cartao(game: Game)(using lila.core.i18n.Translate): Fu[Source[ByteString, ?]] =
+    upstreamResponse(s"cartao ${game.id}"):
+      lightUserApi.preloadMany(game.userIds) >>
+        envia("cartao.jpg", CartaoPartida(game)(using lightUserApi.sync).json)
 
   def thumbnail(
       position: Position,
@@ -111,9 +119,9 @@ final class GifExport(
         )
         .stream()
 
-  private def enviaPartida(json: JsObject): Fu[StandaloneWSResponse] =
+  private def envia(rota: String, json: JsObject): Fu[StandaloneWSResponse] =
     val corpo = Json.stringify(json)
-    ws.url(s"$url/game.gif")
+    ws.url(s"$url/$rota")
       .withMethod("POST")
       .addHttpHeaders(
         "Content-Type" -> "application/json",

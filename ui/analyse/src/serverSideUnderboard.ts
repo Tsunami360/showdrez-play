@@ -1,6 +1,7 @@
 import type { ChartGame, AcplChart } from 'chart';
 
 import { escapeHtml } from 'lib';
+import { compartilharPartida } from 'lib/game/compartilhar';
 import { licon } from 'lib/licon';
 import { pubsub } from 'lib/pubsub';
 import { storage } from 'lib/storage';
@@ -174,6 +175,9 @@ export default function (element: HTMLElement, ctrl: AnalyseCtrl) {
     selection!.removeAllRanges();
     if (currentlyUnselected) selection!.addRange(range);
   });
+
+  // showdrez-play
+  $panels.on('click', '.compartilhar-partida', () => compartilharPartida(data));
 
   $panels.on('click', '.embed-howto', function (this: HTMLElement) {
     // location.hash is percent encoded, so no need to escape and make &bg=...

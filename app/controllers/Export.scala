@@ -50,6 +50,20 @@ final class Export(env: Env) extends LilaController(env):
         .pipe(stream(filename, cache = if game.finishedOrAborted then 10.days else 10.seconds))
     }
 
+  // showdrez-play: og:image da partida (CartaoPartida). Fora de /game/, que o robots.txt fecha.
+  def cartaoPartida(id: GameId, l: Option[String]) = Anon:
+    exportImageOf(env.round.proxyRepo.game(id)): game =>
+      env.game.gifExport
+        .cartao(game)(using env.translator.to(lila.game.CartaoPartida.lang(l)))
+        .map: imagem =>
+          Ok.chunked(imagem)
+            .publicCache(if game.finishedOrAborted then 10.days else 10.seconds)
+            .as("image/jpeg")
+        .recover:
+          // gerador parado: o link fica com a arte padrão, e não sem imagem
+          case _: lila.game.GifExport.UpstreamStatus | _: java.io.IOException =>
+            Redirect(UiEnv.assetFullUrl(lila.web.ui.OpenGraph.imagemPadrao).value)
+
   def puzzleThumbnail(id: PuzzleId) = Anon: ctx ?=>
     exportImageOf(env.puzzle.api.puzzle.find(id)): puzzle =>
       env.game.gifExport

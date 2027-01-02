@@ -1,7 +1,9 @@
 import { toggle } from 'lib';
 import { displayColumns, isTouchDevice } from 'lib/device';
+import { compartilhavel, compartilharPartida, rotuloCompartilhar } from 'lib/game/compartilhar';
+import { licon } from 'lib/licon';
 import { storage } from 'lib/storage';
-import { hl, type LooseVNode, boardMenu as menuDropdown, boolPrefXhrToggle } from 'lib/view';
+import { bind, dataIcon, hl, type LooseVNode, boardMenu as menuDropdown, boolPrefXhrToggle } from 'lib/view';
 import { cmnToggleWrap } from 'lib/view/cmn-toggle';
 
 import type RoundController from '../ctrl';
@@ -18,6 +20,20 @@ export default function (ctrl: RoundController): LooseVNode {
           ctrl.flipNow();
           ctrl.menu.toggle();
         }),
+        // showdrez-play
+        compartilhavel(d) &&
+          hl(
+            'button.button.text.compartilhar-partida',
+            {
+              attrs: dataIcon(licon.ShareAndroid),
+              hook: bind('click', () => {
+                ctrl.menu(false);
+                compartilharPartida(d);
+                ctrl.redraw();
+              }),
+            },
+            rotuloCompartilhar(),
+          ),
       ]),
       hl('section', [
         menu.zenMode(true),

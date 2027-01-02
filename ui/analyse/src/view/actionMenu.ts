@@ -1,6 +1,7 @@
 import { isEmpty } from 'lib';
 import { displayColumns } from 'lib/device';
 import type { ContinueMode, GameData } from 'lib/game';
+import { compartilhavel, compartilharPartida, rotuloCompartilhar } from 'lib/game/compartilhar';
 import { licon } from 'lib/licon';
 import { structuredCloneLite } from 'lib/tree/ops';
 import { domDialog, bind, dataIcon, hl, type VNode } from 'lib/view';
@@ -104,6 +105,23 @@ export function view(ctrl: AnalyseCtrl): VNode {
         },
         i18n.site.flipBoard,
       ),
+      // showdrez-play
+      !ctrl.synthetic &&
+        !ctrl.study &&
+        !ctrl.isEmbed &&
+        compartilhavel(d) &&
+        hl(
+          'button.compartilhar-partida',
+          {
+            attrs: dataIcon(licon.ShareAndroid),
+            hook: bind('click', () => {
+              ctrl.actionMenu(false);
+              compartilharPartida(d);
+              ctrl.redraw();
+            }),
+          },
+          rotuloCompartilhar(),
+        ),
       !ctrl.ongoing &&
         hl(
           'a',

@@ -115,6 +115,13 @@ $col2-panel-height: 240px;
       margin-bottom: 1em;
     }
 
+    /* showdrez-play: com o botão Compartilhar, a linha não cabe no celular */
+    @include mq-is-col1 {
+      > div:has(.compartilhar-partida) {
+        flex-wrap: wrap;
+      }
+    }
+
     .copy-me {
       flex: 1 1 auto;
     }

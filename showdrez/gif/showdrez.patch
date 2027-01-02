@@ -1,3 +1,60 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 35fdeff..77767ac 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -701,6 +701,12 @@ dependencies = [
+  "jiff-tzdb",
+ ]
+ 
++[[package]]
++name = "jpeg-encoder"
++version = "0.6.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "b454d911ac55068f53495488d8ccd0646eaa540c033a28ee15b07838afafb01f"
++
+ [[package]]
+ name = "js-sys"
+ version = "0.3.97"
+@@ -729,10 +735,12 @@ dependencies = [
+  "clap",
+  "futures",
+  "gift",
++ "jpeg-encoder",
+  "listenfd",
+  "ndarray",
+  "rusttype",
+  "serde",
++ "serde_json",
+  "serde_with",
+  "shakmaty",
+  "strum",
+@@ -1079,9 +1087,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "serde_json"
+-version = "1.0.154"
++version = "1.0.158"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
++checksum = "32677bed4724cf5acfc0a6e253be59bdf934239bd35e0e5f7c67966db69bf39a"
+ dependencies = [
+  "itoa",
+  "memchr",
+diff --git a/Cargo.toml b/Cargo.toml
+index 9eb2c51..157e5d4 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -25,6 +25,10 @@ gift = "0.13"
+ futures = "0.3"
+ tikv-jemallocator = { version = "0.7", features = ["unprefixed_malloc_on_supported_platforms"] }
+ listenfd = "1"
++jpeg-encoder = "0.6"
+ 
+ [profile.release]
+ lto = true
++
++[dev-dependencies]
++serde_json = "1.0.158"
 diff --git a/src/assets.rs b/src/assets.rs
 index 067a8a2..f6c711e 100644
 --- a/src/assets.rs
@@ -118,7 +175,7 @@ index 067a8a2..f6c711e 100644
 -    }
 -}
 diff --git a/src/main.rs b/src/main.rs
-index 93356cf..7caaec6 100644
+index 93356cf..c98717c 100644
 --- a/src/main.rs
 +++ b/src/main.rs
 @@ -1,12 +1,12 @@
@@ -135,17 +192,48 @@ index 93356cf..7caaec6 100644
  };
  use clap::Parser;
  use futures::stream;
+@@ -16,6 +16,7 @@ use tokio::net::{TcpListener, UnixListener};
+ 
+ mod api;
+ mod assets;
++mod cartao;
+ mod render;
+ mod theme;
+ 
+@@ -64,6 +65,7 @@ async fn main() {
+     let app = Router::new()
+         .route("/image.gif", get(move |req| image(themes, req)))
+         .route("/game.gif", post(move |req| game(themes, req)))
++        .route("/cartao.jpg", post(move |req| cartao::cartao(themes, req)))
+         .route("/example.gif", get(move || example(themes)));
+ 
+     let mut fds = ListenFd::from_env();
 diff --git a/src/render.rs b/src/render.rs
-index 3dcedcd..7d35bcc 100644
+index 3dcedcd..cdc45e2 100644
 --- a/src/render.rs
 +++ b/src/render.rs
-@@ -1,4 +1,4 @@
+@@ -1,13 +1,17 @@
 -use std::{iter::FusedIterator, vec};
 +use std::{iter::FusedIterator, sync::Arc, vec};
  
  use bytes::{BufMut, Bytes, BytesMut};
  use gift::{Encoder, block};
-@@ -74,7 +74,7 @@ impl RenderFrame {
+ use ndarray::{ArrayView2, ArrayViewMut2, s};
+ use rusttype::{Font, PositionedGlyph, Scale};
+-use shakmaty::{Bitboard, Board, File, Rank, Square, uci::UciMove};
++use shakmaty::{Bitboard, Board, File, Rank, Square, fen::Fen, uci::UciMove};
+ 
+ use crate::{
+-    api::{Comment, Coordinates, MoveGlyph, Orientation, PlayerName, RequestBody, RequestParams},
++    api::{
++        CheckSquare, Comment, Coordinates, MoveGlyph, Orientation, PlayerName, RequestBody,
++        RequestParams,
++    },
++    assets::{BoardTheme, PieceSet},
+     theme::{Gradient, Sprite, SpriteKey, Theme, Themes},
+ };
+ 
+@@ -74,7 +78,7 @@ impl RenderFrame {
  }
  
  pub struct Render {
@@ -154,7 +242,7 @@ index 3dcedcd..7d35bcc 100644
      font: &'static Font<'static>,
      state: RenderState,
      buffer: Vec<u8>,
-@@ -92,9 +92,9 @@ impl Render {
+@@ -92,9 +96,9 @@ impl Render {
          let bars = PlayerBars::from(params.white, params.black, false);
          let theme = themes.get(params.theme, params.piece);
          Render {
@@ -165,7 +253,7 @@ index 3dcedcd..7d35bcc 100644
              state: RenderState::Preamble,
              comment: params.comment,
              bars,
-@@ -128,9 +128,9 @@ impl Render {
+@@ -128,9 +132,9 @@ impl Render {
          let default_delay = params.delay;
          let theme = themes.get(params.theme, params.piece);
          Render {
@@ -176,7 +264,7 @@ index 3dcedcd..7d35bcc 100644
              state: RenderState::Preamble,
              comment: params.comment,
              bars,
-@@ -217,7 +217,7 @@ impl Iterator for Render {
+@@ -217,7 +221,7 @@ impl Iterator for Render {
                      for (name, bar_top) in bar_names {
                          render_bar(
                              view.slice_mut(s!(bar_top..(bar_top + bar_height), ..)),
@@ -185,7 +273,7 @@ index 3dcedcd..7d35bcc 100644
                              self.font,
                              name,
                          );
-@@ -232,7 +232,7 @@ impl Iterator for Render {
+@@ -232,7 +236,7 @@ impl Iterator for Render {
                          if let Some(centis) = clock {
                              let (region_width, clock_left) = render_clock_region(
                                  &mut clock_buffer,
@@ -194,7 +282,7 @@ index 3dcedcd..7d35bcc 100644
                                  self.font,
                                  centis,
                                  self.clock_widths[idx],
-@@ -264,7 +264,7 @@ impl Iterator for Render {
+@@ -264,7 +268,7 @@ impl Iterator for Render {
  
                  render_diff(
                      board_view.as_slice_mut().expect("continguous"),
@@ -203,7 +291,7 @@ index 3dcedcd..7d35bcc 100644
                      self.orientation,
                      self.coordinates,
                      None,
-@@ -308,7 +308,7 @@ impl Iterator for Render {
+@@ -308,7 +312,7 @@ impl Iterator for Render {
  
                              let (region_width, clock_left) = render_clock_region(
                                  &mut self.buffer,
@@ -212,7 +300,7 @@ index 3dcedcd..7d35bcc 100644
                                  self.font,
                                  centis,
                                  self.clock_widths[idx],
-@@ -344,7 +344,7 @@ impl Iterator for Render {
+@@ -344,7 +348,7 @@ impl Iterator for Render {
  
                      let ((left, y), (w, h)) = render_diff(
                          &mut self.buffer,
@@ -221,7 +309,53 @@ index 3dcedcd..7d35bcc 100644
                          self.orientation,
                          self.coordinates,
                          Some(prev),
-@@ -640,6 +640,8 @@ fn render_bar(mut view: ArrayViewMut2<u8>, theme: &Theme, font: &Font, player_na
+@@ -480,6 +484,45 @@ fn render_glyph_badge(
+     );
+ }
+ 
++/// Showdrez: the board alone, in RGB, for the link preview card. Returns the pixels and the side.
++pub fn board_rgb(
++    themes: &'static Themes,
++    board: BoardTheme,
++    pieces: PieceSet,
++    orientation: Orientation,
++    fen: Fen,
++    last_move: Option<UciMove>,
++    check: CheckSquare,
++) -> (Vec<u8>, usize) {
++    let theme = themes.get(board, pieces);
++    let side = theme.width();
++    let frame = RenderFrame {
++        highlighted: highlight_uci(last_move),
++        checked: check.to_square(fen.as_setup()).into_iter().collect(),
++        board: fen.into_setup().board,
++        ..RenderFrame::default()
++    };
++    let mut pixels = vec![0; side * side];
++    render_diff(
++        &mut pixels,
++        &theme,
++        orientation,
++        Coordinates::Yes,
++        None,
++        &frame,
++        themes.font(),
++    );
++    let colors = theme.global_color_table().colors();
++    let rgb = pixels
++        .iter()
++        .flat_map(|p| {
++            let i = usize::from(*p) * 3;
++            [colors[i], colors[i + 1], colors[i + 2]]
++        })
++        .collect();
++    (rgb, side)
++}
++
+ fn render_diff(
+     buffer: &mut [u8],
+     theme: &Theme,
+@@ -640,6 +683,8 @@ fn render_bar(mut view: ArrayViewMut2<u8>, theme: &Theme, font: &Font, player_na
  
      let titles = [
          "GM ", "WGM ", "IM ", "WIM ", "FM ", "WFM ", "NM ", "CM ", "WCM ", "WNM ", "LM ",

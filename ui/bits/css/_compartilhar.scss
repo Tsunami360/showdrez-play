@@ -1,0 +1,47 @@
+/* showdrez-play: janela do botão "Compartilhar" da partida (ui/lib/src/game/compartilhar.ts) */
+.compartilhar {
+  width: 30rem;
+  max-width: 94vw;
+  padding: 2rem;
+  text-align: center;
+
+  h2 {
+    margin-bottom: 1rem;
+  }
+
+  &__texto {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    border-radius: 8px;
+    background: $c-bg-zebra;
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+
+  &__botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+
+    .button {
+      flex: 1 1 11rem;
+      min-height: 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  &__whatsapp.button {
+    background: #0b7a4b; /* verde do WhatsApp, escurecido: contraste de 5:1 com o texto branco */
+
+    &:hover {
+      background: #096440;
+    }
+  }
+
+  &__copiar--manual {
+    text-transform: none;
+    user-select: all;
+  }
+}

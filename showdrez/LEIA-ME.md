@@ -104,6 +104,12 @@ código para outro site deve trocar o nome e o logo pelos seus.
     para 1 MB parado) e siglas brasileiras em dourado. `lila_gif` desenha, `lila_gif_guarda` (nginx) guarda os prontos por
     7 dias, até 300 MB. Os dois ficam numa rede interna, sem porta nem saída para a internet. Limites: 10 GIFs por minuto por IP
     e 30 no site todo (`Limiters.scala`). Tema que o gerador não conhece vira roxo e cburnett (`GifProprio.scala`).
+22. **Compartilhar partida** — o link da partida mostra um cartão 1200×630 (JPEG, ~160 KB) desenhado pelo nosso gerador
+    (`showdrez/gif/cartao.rs`), em `/cartao/partida/<id>.jpg`, fora de `/game/`, que o `robots.txt` fecha. Título, descrição e
+    dados do cartão: `CartaoPartida.scala`. O endereço leva `?v=<lance>` (com `f` no fim), porque as redes guardam a imagem pelo
+    endereço; `?l=en|es` muda o idioma. Gerador parado: o link usa `og-padrao.jpg`. Botão "Compartilhar" no fim da partida, no
+    menu dela e na análise (`ui/lib/src/game/compartilhar.ts`): Web Share no celular, WhatsApp e "Copiar link" no computador.
+    As frases existem nos dois lados, com testes iguais: mudou uma, mude a outra. Letra do cartão: Montserrat (licença OFL).
 
 Continuam citando o Lichess de propósito: o link do código-fonte, "Baseado no Lichess", as páginas
 Sobre e Termos, e a origem da base pública de problemas.

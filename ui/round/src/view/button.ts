@@ -2,6 +2,7 @@ import type { VNode, Hooks } from 'snabbdom';
 
 import { finished, aborted, replayable, rematchable, moretimeable, type PlayerUser } from 'lib/game';
 import type { ClockData } from 'lib/game/clock/clockCtrl';
+import { compartilhavel, compartilharPartida, rotuloCompartilhar } from 'lib/game/compartilhar';
 import { game as gameRoute } from 'lib/game/router';
 import { licon, type LiconValue } from 'lib/licon';
 import { pubsub } from 'lib/pubsub';
@@ -56,6 +57,22 @@ function analysisButton(ctrl: RoundController): VNode | false {
         ),
       },
       i18n.site.analysis,
+    )
+  );
+}
+
+// showdrez-play
+function botaoCompartilhar(ctrl: RoundController): LooseVNode {
+  return (
+    compartilhavel(ctrl.data) &&
+    !aborted(ctrl.data) &&
+    hl(
+      'button.fbt.text.compartilhar-partida',
+      {
+        attrs: dataIcon(licon.ShareAndroid),
+        hook: bind('click', () => compartilharPartida(ctrl.data)),
+      },
+      rotuloCompartilhar(),
     )
   );
 }
@@ -221,6 +238,7 @@ export function backToTournament(ctrl: RoundController): LooseVNode {
         hl('button.text.fbt.weak', { attrs: dataIcon(licon.Pause) }, i18n.site.pause),
       ]),
       analysisButton(ctrl),
+      botaoCompartilhar(ctrl),
     ])
   );
 }
@@ -239,6 +257,7 @@ export function backToSwiss(ctrl: RoundController): LooseVNode {
         i18n.site.backToTournament,
       ),
       analysisButton(ctrl),
+      botaoCompartilhar(ctrl),
     ])
   );
 }
@@ -288,6 +307,7 @@ export function followUp(ctrl: RoundController): VNode {
         i18n.site.newOpponent,
       ),
     analysisButton(ctrl),
+    botaoCompartilhar(ctrl),
   ]);
 }
 
@@ -305,6 +325,7 @@ export function watcherFollowUp(ctrl: RoundController): LooseVNode {
 
     d.swiss && hl('a.fbt', { attrs: { href: '/swiss/' + d.swiss.id } }, i18n.site.viewTournament),
     analysisButton(ctrl),
+    botaoCompartilhar(ctrl),
   ];
   return content.find(x => !!x) && hl('div.follow-up', content);
 }

@@ -22,12 +22,17 @@ final class RoundUi(helpers: Helpers, gameUi: lila.game.ui.GameUi):
       .flag(_.zoom)
       .csp(_.withWebAssembly)
 
+  // showdrez-play: o cartão da partida no WhatsApp e nas redes sociais
   def povOpenGraph(pov: Pov)(using Translate) =
+    import lila.game.CartaoPartida
+    val cartao = CartaoPartida(pov.game)(using lightUserSync)
+    val imagem = routeUrl(routes.Export.cartaoPartida(pov.gameId, CartaoPartida.idioma)).value
     OpenGraph(
-      image = routeUrl(routes.Export.gameThumbnail(pov.gameId, None, None)).some,
-      title = titleGame(pov.game),
+      image = Url(s"$imagem${if imagem.contains('?') then "&" else "?"}v=${cartao.versao}").some,
+      imagemLarga = true,
+      title = cartao.titulo,
       url = routeUrl(routes.Round.watcher(pov.gameId, pov.color)),
-      description = describePov(pov)
+      description = cartao.descricao
     )
 
   def others(playing: UrgentGames, simul: Option[Frag])(using Context) =
@@ -65,50 +70,6 @@ final class RoundUi(helpers: Helpers, gameUi: lila.game.ui.GameUi):
                 )
               )
             )
-    )
-
-  // showdrez-play: em pt, en ou es (é o texto do cartão quando alguém compartilha a partida)
-  def describePov(pov: Pov)(using Translate) =
-    import pov.*
-    import lila.ui.CartaoPt
-    val p1 = CartaoPt.jogador(playerText(game.whitePlayer, withRating = true))
-    val p2 = CartaoPt.jogador(playerText(game.blackPlayer, withRating = true))
-    def nome(p: lila.core.game.Player) = CartaoPt.jogador(playerText(p))
-    val tipo =
-      if game.sourceIs(_.Import) then tres("importada", "imported", "importada")
-      else
-        val ritmo = CartaoPt.ritmo(chess.Speed(game.clock.map(_.config))).toLowerCase
-        val relogio = game.clock.so(c => s" (${c.config.show})")
-        s"$ritmo$relogio, ${CartaoPt.modalidade(game.rated)}"
-    val variant =
-      if game.variant == chess.variant.FromPosition then
-        tres(", a partir de uma posição", ", from a custom position", ", a partir de una posición")
-      else game.variant.exotic.so(s", ${game.variant.name}")
-    import chess.Status.*
-    val result = (game.winner, game.loser, game.status) match
-      case (Some(w), _, Mate) =>
-        tres(
-          s"${nome(w)} venceu por xeque-mate",
-          s"${nome(w)} won by checkmate",
-          s"${nome(w)} ganó por jaque mate"
-        )
-      case (_, _, Aborted | NoStart) => gameUi.abortReason(game).txt()
-      case (_, Some(l), Resign | Timeout | Cheat | NoStart) =>
-        tres(s"${nome(l)} abandonou", s"${nome(l)} resigned", s"${nome(l)} abandonó")
-      case (_, Some(l), Outoftime) =>
-        tres(s"${nome(l)} perdeu no tempo", s"${nome(l)} ran out of time", s"${nome(l)} perdió por tiempo")
-      case (Some(w), _, _) => tres(s"${nome(w)} venceu", s"${nome(w)} won", s"${nome(w)} ganó")
-      case (_, _, Draw | Stalemate | UnknownFinish) => tres("Empate", "Draw", "Tablas")
-      case _ if game.finished => tres("Partida encerrada", "Game over", "Partida finalizada")
-      case _ => tres("Partida em andamento", "Game in progress", "Partida en curso")
-    val moves = CartaoPt.lances((game.ply.value - game.startedAtPly.value + 1) / 2)
-    val convite = if game.finishedOrAborted then
-      tres("Veja e analise a partida.", "Replay and analyse the game.", "Mira y analiza la partida.")
-    else tres("Clique para assistir.", "Click to watch.", "Haz clic para mirar.")
-    tres(
-      s"$p1 x $p2. Partida $tipo$variant. $result, $moves. $convite",
-      s"$p1 vs $p2. Game: $tipo$variant. $result, $moves. $convite",
-      s"$p1 vs $p2. Partida $tipo$variant. $result, $moves. $convite"
     )
 
   def povChessground(pov: Pov)(using ctx: Context): Frag =

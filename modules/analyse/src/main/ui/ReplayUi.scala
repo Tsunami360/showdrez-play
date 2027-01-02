@@ -67,6 +67,12 @@ final class ReplayUi(helpers: Helpers)(analyseUi: AnalyseUi):
     )
 
     val shareLinks = frag(
+      // showdrez-play: celular abre o compartilhamento do aparelho; computador, WhatsApp e copiar link
+      button(
+        tpe := "button",
+        dataIcon := Icon.ShareAndroid,
+        cls := "button button-thin text compartilhar-partida"
+      )(lila.core.i18n.tres("Compartilhar", "Share", "Compartir")),
       a(dataIcon := Icon.Expand, cls := "text embed-howto")(trans.site.embedInYourWebsite()),
       copyMeInput(routeUrl(routes.Round.watcher(pov.gameId, pov.color)).value)
     )
