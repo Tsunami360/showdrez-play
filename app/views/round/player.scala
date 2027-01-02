@@ -15,7 +15,8 @@ def player(
     cross: Option[lila.game.Crosstable.WithMatchup],
     playing: UrgentGames,
     chatOption: Option[lila.chat.Chat.GameOrEvent],
-    bookmarked: Boolean
+    bookmarked: Boolean,
+    tema: lila.game.CartaoPartida.Tema
 )(using ctx: Context) =
 
   val chatJson = chatOption
@@ -58,7 +59,7 @@ def player(
           )
           .add("noab" -> (pov.game.hasAi || ctx.userIs(_.marks.engine)))
       )
-    .graph(ui.povOpenGraph(pov))
+    .graph(ui.povOpenGraph(pov, tema))
     .flag(_.zen)
     .flag(_.playing, pov.game.playable):
       main(cls := "round")(

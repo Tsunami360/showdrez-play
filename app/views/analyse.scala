@@ -17,12 +17,13 @@ object replay:
       initialFen: Option[chess.format.Fen.Full],
       pgn: PgnStr,
       simul: Option[lila.simul.Simul],
-      cross: Option[lila.game.Crosstable.WithMatchup]
+      cross: Option[lila.game.Crosstable.WithMatchup],
+      tema: lila.game.CartaoPartida.Tema
   )(using Context) =
     replayUi.forCrawler(
       pov,
       pgn,
-      views.round.ui.povOpenGraph(pov),
+      views.round.ui.povOpenGraph(pov, tema),
       chessground = views.round.ui.povChessground(pov),
       gameSide = views.game.side(pov, initialFen, none, simul = simul, bookmarked = false),
       crosstable = cross.map: c =>
@@ -40,7 +41,8 @@ object replay:
       cross: Option[lila.game.Crosstable.WithMatchup],
       userTv: Option[User],
       chatOption: Option[lila.chat.UserChat.Mine],
-      bookmarked: Boolean
+      bookmarked: Boolean,
+      tema: lila.game.CartaoPartida.Tema
   )(using ctx: Context) =
 
     val chatOpt = chatOption.map: c =>
@@ -62,7 +64,7 @@ object replay:
       pgn,
       analysable = lila.game.GameExt.analysable(pov.game),
       hasAnalysis = analysis.isDefined || analysisStarted,
-      graph = views.round.ui.povOpenGraph(pov),
+      graph = views.round.ui.povOpenGraph(pov, tema),
       gameSide = side,
       crosstable = cross.map: c =>
         views.game.ui.crosstable(pov.player.userId.fold(c)(c.fromPov), pov.gameId.some),

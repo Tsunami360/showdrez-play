@@ -12,21 +12,7 @@ final class StaticContent(net: NetConfig):
 
   import StaticContent.*
 
-  val robotsTxt = """User-agent: *
-Allow: /
-Disallow: /game/
-Disallow: /@/*/download
-Disallow: /games/export/
-Disallow: /api/
-Disallow: /opening/config/
-Disallow: /study/search
-Disallow: /study/embed/
-Disallow: /embed/
-Disallow: /video?*
-Disallow: /*/video?*
-Disallow: /training/of-player
-Allow: /game/export/gif/thumbnail/
-"""
+  val robotsTxt = StaticContent.robots
 
   val manifest = Json.obj(
     "name" -> net.domain,
@@ -106,6 +92,39 @@ Allow: /game/export/gif/thumbnail/
   val organizationScript: Option[Frag] = none
 
 object StaticContent:
+
+  // showdrez-play: os robôs que só montam a prévia do link nas redes sociais podem ler a página da partida.
+  // O Google e os demais continuam fora de /game/. Robô com grupo próprio ignora o grupo "*".
+  private val robosDePrevia = List(
+    "Twitterbot",
+    "facebookexternalhit",
+    "Meta-ExternalAgent",
+    "TelegramBot",
+    "Discordbot",
+    "Slackbot",
+    "LinkedInBot",
+    "WhatsApp"
+  )
+
+  val robots: String =
+    val fechado = """Disallow: /@/*/download
+Disallow: /games/export/
+Disallow: /api/
+Disallow: /opening/config/
+Disallow: /study/search
+Disallow: /study/embed/
+Disallow: /embed/
+Disallow: /video?*
+Disallow: /*/video?*
+Disallow: /training/of-player
+"""
+    s"""User-agent: *
+Allow: /
+Disallow: /game/
+${fechado}Allow: /game/export/gif/thumbnail/
+
+${robosDePrevia.map(r => s"User-agent: $r\n").mkString}Allow: /
+$fechado"""
 
   val mobileAndroidId = "org.lichess.mobileV2"
   val mobileAndroidUrl = Url(s"https://play.google.com/store/apps/details?id=$mobileAndroidId")

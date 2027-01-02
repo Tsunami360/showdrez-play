@@ -37,6 +37,9 @@ object CartaoPt:
     case chess.Speed.Classical => tres("Clássica", "Classical", "Clásica")
     case chess.Speed.Correspondence => tres("Por correspondência", "Correspondence", "Por correspondencia")
 
+  /** Sem relógio nem prazo por lance, como contra o computador: não é por correspondência. */
+  def semRelogio(using Translate): String = tres("Sem relógio", "No clock", "Sin reloj")
+
   /** Imagem de link (og:image) de arena e suíço, por ritmo: artes do Daniel, 1200×630, JPEG < 300 KB, em
     * public/logo/og-torneio-*.jpg. O nome é a função, não o texto da arte: trocar a arte = substituir o
     * arquivo.

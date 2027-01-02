@@ -86,10 +86,12 @@ final class GifExport(
       )
 
   /* showdrez-play: cartão 1200×630 (JPEG) do link da partida */
-  def cartao(game: Game)(using lila.core.i18n.Translate): Fu[Source[ByteString, ?]] =
+  def cartao(game: Game, tema: CartaoPartida.Tema)(using
+      lila.core.i18n.Translate
+  ): Fu[Source[ByteString, ?]] =
     upstreamResponse(s"cartao ${game.id}"):
       lightUserApi.preloadMany(game.userIds) >>
-        envia("cartao.jpg", CartaoPartida(game)(using lightUserApi.sync).json)
+        envia("cartao.jpg", CartaoPartida(game)(using lightUserApi.sync).json(tema))
 
   def thumbnail(
       position: Position,

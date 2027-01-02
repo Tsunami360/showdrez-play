@@ -51,10 +51,13 @@ final class Export(env: Env) extends LilaController(env):
     }
 
   // showdrez-play: og:image da partida (CartaoPartida). Fora de /game/, que o robots.txt fecha.
-  def cartaoPartida(id: GameId, l: Option[String]) = Anon:
+  @annotation.nowarn("msg=unused") // b e p (tema) são lidos do pedido em TemaDoCartao
+  def cartaoPartida(id: GameId, l: Option[String], b: Option[String], p: Option[String]) = Anon:
     exportImageOf(env.round.proxyRepo.game(id)): game =>
-      env.game.gifExport
-        .cartao(game)(using env.translator.to(lila.game.CartaoPartida.lang(l)))
+      lila.app.mashup
+        .TemaDoCartao(game, env.pref.api)
+        .flatMap: tema =>
+          env.game.gifExport.cartao(game, tema)(using env.translator.to(lila.game.CartaoPartida.lang(l)))
         .map: imagem =>
           Ok.chunked(imagem)
             .publicCache(if game.finishedOrAborted then 10.days else 10.seconds)

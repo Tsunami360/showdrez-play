@@ -52,6 +52,8 @@ class CartaoPartidaTest extends munit.FunSuite:
     given Translate = Translate(null, CartaoPartida.lang(lang.some))
     CartaoPartida(g)
 
+  private val tema = CartaoPartida.Tema("brown", "merida")
+
   test("mate, nos três idiomas"):
     val g = jogo(Status.Mate, Color.Black.some)
     assertEquals(em("pt")(g).titulo, "fulano (1500) × MN ciclano (1620)")
@@ -88,7 +90,7 @@ class CartaoPartidaTest extends munit.FunSuite:
     )
 
   test("trapaça não vai no link"):
-    val json = em("pt")(jogo(Status.Cheat, Color.White.some)).json
+    val json = em("pt")(jogo(Status.Cheat, Color.White.some)).json(tema)
     assertEquals((json \ "detalhe").as[String], "")
     assertEquals((json \ "resultado").as[String], "fulano venceu")
 
@@ -97,11 +99,42 @@ class CartaoPartidaTest extends munit.FunSuite:
     assertEquals(em("pt")(jogo(Status.Resign, Color.White.some, 24)).versao, "24f")
 
   test("cartão de partida em andamento e terminada"):
-    val vivo = em("pt")(jogo(Status.Started)).json
+    val vivo = em("pt")(jogo(Status.Started)).json(tema)
     assertEquals((vivo \ "aoVivo").as[String], "AO VIVO")
     assertEquals((vivo \ "white" \ "placar").as[String], "")
-    val fim = em("pt")(jogo(Status.Mate, Color.Black.some)).json
+    val fim = em("pt")(jogo(Status.Mate, Color.Black.some)).json(tema)
     assertEquals((fim \ "aoVivo").toOption, None)
     assertEquals((fim \ "black" \ "placar").as[String], "1")
     assertEquals((fim \ "black" \ "titulo").as[String], "MN")
     assertEquals((fim \ "black" \ "venceu").as[Boolean], true)
+
+  test("sem relógio não é por correspondência"):
+    val g = jogo(Status.Started)
+    val sem = g.copy(chess = g.chess.copy(clock = none))
+    assertEquals(em("pt")(sem).ritmo, "Sem relógio")
+    assertEquals(em("en")(sem).ritmo, "No clock")
+    assertEquals(em("es")(sem).ritmo, "Sin reloj")
+    assertEquals(
+      em("pt")(sem.copy(daysPerTurn = scalalib.model.Days(3).some)).ritmo,
+      "Por correspondência"
+    )
+
+  test("tema: o do pedido vai ao gerador"):
+    val json = em("pt")(jogo(Status.Started)).json(tema)
+    assertEquals((json \ "theme").as[String], "brown")
+    assertEquals((json \ "piece").as[String], "merida")
+
+  test("tema sem parâmetro: vencedor, ou brancas, ou quem tem conta"):
+    def dono(g: Game) = CartaoPartida.donoDoTema(g).map(_.value)
+    assertEquals(dono(jogo(Status.Mate, Color.Black.some)), "ciclano".some)
+    assertEquals(dono(jogo(Status.Mate, Color.White.some)), "fulano".some)
+    assertEquals(dono(jogo(Status.Draw)), "fulano".some)
+    assertEquals(dono(jogo(Status.Started)), "fulano".some)
+    assertEquals(dono(jogo(Status.Mate, Color.White.some, anonimos = true)), none)
+    val soPretas = jogo(Status.Mate, Color.White.some)
+    assertEquals(
+      dono(
+        soPretas.copy(players = soPretas.players.map(p => if p.color.white then p.copy(userId = none) else p))
+      ),
+      "ciclano".some
+    )

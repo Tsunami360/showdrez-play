@@ -15,8 +15,13 @@ import { insufficientMaterial } from './view/status';
 export const compartilhavel = (d: GameData): boolean =>
   d.game.source !== 'local' && /^\w{8}$/.test(d.game.id) && d.game.id !== 'synthetic';
 
-// sempre o endereço público: o da barra pode ter o código secreto de quem joga
-export const linkDaPartida = (d: GameData): string => `${location.origin}/${d.game.id}`;
+// sempre o endereço público: o da barra pode ter o código secreto de quem joga.
+// Leva o tabuleiro e as peças de quem compartilha, para o cartão sair igual à tela (app/mashup/TemaDoCartao.scala)
+export const linkDaPartida = (d: GameData): string => {
+  const { board, pieceSet } = document.body.dataset;
+  const tema = board && pieceSet ? `?b=${board}&p=${pieceSet}` : '';
+  return `${location.origin}/${d.game.id}${tema}`;
+};
 
 const nome = (p: Player): string =>
   p.ai

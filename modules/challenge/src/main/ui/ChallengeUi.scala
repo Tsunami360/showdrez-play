@@ -47,14 +47,17 @@ final class ChallengeUi(helpers: Helpers):
       )
       .css("challenge.page")
 
+  private def ritmoSemRelogio(c: Challenge)(using Translate) =
+    if c.unlimited then CartaoPt.semRelogio else CartaoPt.ritmo(chess.Speed.Correspondence)
+
   private def ritmoDoDesafio(c: Challenge)(using Translate) =
-    val speed = c.clock.map(_.config).fold(CartaoPt.ritmo(chess.Speed.Correspondence)) { clock =>
+    val speed = c.clock.map(_.config).fold(ritmoSemRelogio(c)) { clock =>
       s"${CartaoPt.ritmo(chess.Speed(clock))} ${clock.show}"
     }
     s"$speed${c.variant.exotic.so(s" ${c.variant.name}")}, ${CartaoPt.modalidade(c.rated)}"
 
   private def challengeTitle(c: Challenge)(using ctx: Context) =
-    val speed = c.clock.map(_.config).fold(CartaoPt.ritmo(chess.Speed.Correspondence)) { clock =>
+    val speed = c.clock.map(_.config).fold(ritmoSemRelogio(c)) { clock =>
       s"${CartaoPt.ritmo(chess.Speed(clock))} (${clock.show})"
     }
     val variant = c.variant.exotic.so(s" ${c.variant.name}")

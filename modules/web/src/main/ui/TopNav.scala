@@ -12,6 +12,19 @@ final class TopNav(helpers: Helpers):
   private def linkTitle(url: String, name: Frag)(using ctx: Context) =
     if ctx.blind then h3(name) else a(href := url)(name)
 
+  // showdrez-play: leva à página de apoio do showdrez.com.br (nenhum pagamento aqui dentro); nunca no modo infantil
+  private def apoiar(using Context) =
+    val rotulo = tres("Apoiar o Showdrez", "Support Showdrez", "Apoyar a Showdrez")
+    st.section(cls := "topnav-apoiar")(
+      a(href := lobby.urlApoio, targetBlank, title := rotulo, aria.label := rotulo)(
+        raw(
+          """<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-9.5-5.7-9.5-12A5.2 5.2 0 0 1 12 6.1 5.2 5.2 0 0 1 21.5 9c0 6.3-9.5 12-9.5 12z"/></svg>"""
+        ),
+        span(cls := "topnav-apoiar__curto")(tres("Apoiar", "Support", "Apoyar")),
+        span(cls := "topnav-apoiar__inteiro")(rotulo)
+      )
+    )
+
   def apply(seesClassMenu: Boolean, hasDgt: Boolean)(using ctx: Context) =
     st.nav(id := "topnav", cls := "hover")(
       st.section(
@@ -93,5 +106,6 @@ final class TopNav(helpers: Helpers):
           a(href := routes.Importer.importGame)(trans.site.importGame()),
           a(href := routes.Search.index())(trans.search.advancedSearch())
         )
-      )
+      ),
+      ctx.kid.no.option(apoiar)
     )

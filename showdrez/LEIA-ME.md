@@ -110,6 +110,16 @@ código para outro site deve trocar o nome e o logo pelos seus.
     endereço; `?l=en|es` muda o idioma. Gerador parado: o link usa `og-padrao.jpg`. Botão "Compartilhar" no fim da partida, no
     menu dela e na análise (`ui/lib/src/game/compartilhar.ts`): Web Share no celular, WhatsApp e "Copiar link" no computador.
     As frases existem nos dois lados, com testes iguais: mudou uma, mude a outra. Letra do cartão: Montserrat (licença OFL).
+    Tabuleiro e peças: o botão põe no link o tema de quem compartilha (`?b=brown&p=cburnett`); sem isso, vale o tema salvo do
+    vencedor (sem vencedor, das brancas; se só um tem conta, dele) e, sem conta, o padrão (`app/mashup/TemaDoCartao.scala`). O
+    gerador traz os 26 tabuleiros 2D e os 43 conjuntos de peças do site em `showdrez/gif/temas/`; mudou `Theme.scala` ou
+    `PieceSet.scala`, rode `showdrez/gif/temas.mjs`. Nome desconhecido vira o padrão. Os ajustes de brilho e cor não entram.
+    Partida sem relógio nem prazo por lance aparece como "Sem relógio".
+23. **Robôs de prévia** — no `robots.txt`, só os robôs de prévia das redes sociais (WhatsApp, Facebook, X, Telegram, Discord,
+    Slack, LinkedIn e Meta) leem `/game/`; o Google e os demais continuam fora (`StaticContent.scala`).
+24. **Apoiar o Showdrez** — no menu, no rodapé da página inicial e num cartão que a pessoa pode fechar
+    (`ui/lobby/src/view/apoio.ts`). Abre `https://showdrez.com.br/apoie` em outra aba: nenhum pagamento acontece aqui.
+    Não aparece no modo infantil.
 
 Continuam citando o Lichess de propósito: o link do código-fonte, "Baseado no Lichess", as páginas
 Sobre e Termos, e a origem da base pública de problemas.

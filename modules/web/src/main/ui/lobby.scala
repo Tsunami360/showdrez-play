@@ -8,6 +8,9 @@ import lila.core.i18n.I18nKey as trans
 
 object lobby:
 
+  // showdrez-play: a única página de apoio do Showdrez. Mesmo endereço em ui/lobby/src/view/apoio.ts
+  val urlApoio = "https://showdrez.com.br/apoie"
+
   def page(siteName: String)(using Translate) =
     Page("")
       .copy(fullTitle = s"$siteName • ${trans.site.freeOnlineChess.txt()}".some)
@@ -43,6 +46,7 @@ object lobby:
       a(href := "/about")(
         tres("Baseado no Lichess", "Based on Lichess", "Basado en Lichess")
       ), // showdrez-play: /about (o Sobre dá o crédito ao Lichess)
+      ctx.kid.no.option(a(href := urlApoio, targetBlank)(tres("Apoiar", "Support", "Apoyar"))),
       a(cls := "medicao-sair", href := "/privacy#nao-medir")(
         tres("Não quero ser medido", "Opt out of analytics", "No quiero que me midan")
       )

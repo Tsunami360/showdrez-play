@@ -13,7 +13,8 @@ def watcher(
     cross: Option[lila.game.Crosstable.WithMatchup],
     userTv: Option[User] = None,
     chatOption: Option[lila.chat.UserChat.Mine],
-    bookmarked: Boolean
+    bookmarked: Boolean,
+    tema: lila.game.CartaoPartida.Tema
 )(using ctx: Context) =
 
   val chatJson = chatOption.map: c =>
@@ -39,7 +40,7 @@ def watcher(
         )
       )
     )
-    .graph(ui.povOpenGraph(pov))
+    .graph(ui.povOpenGraph(pov, tema))
     .flag(_.zen):
       main(cls := "round")(
         st.aside(cls := "round__side")(

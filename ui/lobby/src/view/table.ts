@@ -5,6 +5,8 @@ import { bind, onInsert, hl, thunk } from 'lib/view';
 import type LobbyController from '@/ctrl';
 import type { GameType } from '@/interfaces';
 
+import { apoio, mostraApoio } from './apoio';
+
 type ButtonInfo = { gameType: GameType | 'dev' | 'bots'; label: string; disabled?: boolean; title?: string };
 
 // showdrez-play: ui/site/src/instalarApp.ts decide quem vê o cartão e cuida dos cliques
@@ -40,6 +42,7 @@ export default function table(ctrl: LobbyController) {
   const hasOngoingRealTimeGame = ctrl.hasOngoingRealTimeGame(true);
   const hookDisabled =
     opts.playban || opts.hasUnreadLichessMessage || ctrl.me?.isBot || hasOngoingRealTimeGame;
+  const cartoes = !site.blindMode && !data.nowPlaying.some(g => g.speed !== 'correspondence');
   const { members, rounds } = data.counters;
   const lobbyButtons: ButtonInfo[] = [
     {
@@ -74,7 +77,8 @@ export default function table(ctrl: LobbyController) {
     hl('div.lobby__start', [
       site.blindMode && hl('h2', i18n.site.play),
       lobbyButtons.map(makeLobbyButton),
-      !site.blindMode && !data.nowPlaying.some(g => g.speed !== 'correspondence') && instalarApp(),
+      cartoes && instalarApp(),
+      cartoes && mostraApoio() && apoio(ctrl.redraw),
     ]),
     site.blindMode
       ? undefined

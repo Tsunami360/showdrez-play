@@ -16,7 +16,9 @@ trait GameHelper:
   val gameLink = a(noFollow)
 
   def titleGame(g: Game)(using Translate) =
-    val speed = CartaoPt.ritmo(chess.Speed(g.clock.map(_.config)))
+    val speed =
+      if g.clock.isEmpty && g.daysPerTurn.isEmpty && !g.sourceIs(_.Import) then CartaoPt.semRelogio
+      else CartaoPt.ritmo(chess.Speed(g.clock.map(_.config)))
     val variant = g.variant.exotic.so(s" ${g.variant.name}")
     CartaoPt.jogador(
       s"$speed$variant • ${playerText(g.whitePlayer)} ${tres("x", "vs", "vs")} ${playerText(g.blackPlayer)}"

@@ -55,6 +55,13 @@ test('empates e em andamento', () => {
   assert.equal(fim(partida('cheat', { winner: 'white' })), `fulano venceu em 15 lances. ${link}`);
 });
 
+test('o link leva o tema de quem compartilha', () => {
+  Object.assign(document.body.dataset, { board: 'blue-marble', pieceSet: 'merida' });
+  assert.ok(textoDaPartida(partida('mate')).endsWith(` ${link}?b=blue-marble&p=merida`));
+  delete document.body.dataset.board;
+  delete document.body.dataset.pieceSet;
+});
+
 test('partida só do aparelho não tem link', () => {
   assert.equal(compartilhavel(partida('mate')), true);
   assert.equal(compartilhavel(partida('mate', { source: 'local' })), false);

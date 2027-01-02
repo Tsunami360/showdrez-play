@@ -44,6 +44,7 @@ final class CartaoPartida(game: Game)(using lightUser: LightUser.GetterSync)(usi
     val base = game.clock match
       case Some(c) => s"${CartaoPt.ritmo(game.speed)} ${c.config.show}"
       case None if game.isPgnImport => tres("Partida importada", "Imported game", "Partida importada")
+      case None if game.daysPerTurn.isEmpty => CartaoPt.semRelogio
       case None => CartaoPt.ritmo(game.speed)
     base + game.variant.exotic.so(s" · ${game.variant.name}")
 
@@ -105,7 +106,7 @@ final class CartaoPartida(game: Game)(using lightUser: LightUser.GetterSync)(usi
   def versao: String = s"${game.ply}${game.finishedOrAborted.so("f")}"
 
   /* O pedido ao gerador. Mesmo conteúdo, mesma imagem: é por ele que a guarda reconhece o cartão pronto. */
-  def json: JsObject =
+  def json(tema: CartaoPartida.Tema): JsObject =
     val posicao = game.chess.position
     def placar(cor: Color) =
       if empate then "½" else game.winnerColor.so(v => if v == cor then "1" else "0")
@@ -119,8 +120,8 @@ final class CartaoPartida(game: Game)(using lightUser: LightUser.GetterSync)(usi
     Json
       .obj(
         "fen" -> Fen.write(posicao).value,
-        "theme" -> "purple",
-        "piece" -> "cburnett",
+        "theme" -> tema.tabuleiro,
+        "piece" -> tema.pecas,
         "white" -> lado(brancas, Color.White),
         "black" -> lado(pretas, Color.Black),
         "ritmo" -> ritmo,
@@ -133,6 +134,15 @@ final class CartaoPartida(game: Game)(using lightUser: LightUser.GetterSync)(usi
       .add("aoVivo" -> aoVivo.option(tres("AO VIVO", "LIVE", "EN VIVO")))
 
 object CartaoPartida:
+
+  /** @param doLink o link trouxe o tema (?b=…&p=…), e o endereço da página precisa mantê-lo */
+  case class Tema(tabuleiro: String, pecas: String, doLink: Boolean = false):
+    def parametros = s"b=$tabuleiro&p=$pecas"
+
+  /* De quem é o tema quando o link não diz: do vencedor ou, sem vencedor, das brancas; se um só tem conta, dele. */
+  def donoDoTema(game: Game): Option[UserId] =
+    val cor = game.winnerColor | Color.White
+    game.player(cor).userId.orElse(game.player(!cor).userId)
 
   /* Idioma no endereço da imagem. Sem ele é português, como na prévia, que não informa idioma. */
   def idioma(using t: Translate): Option[String] = tres("", "en", "es").some.filter(_.nonEmpty)

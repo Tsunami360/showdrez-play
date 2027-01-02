@@ -1,8 +1,77 @@
 diff --git a/Cargo.lock b/Cargo.lock
-index 35fdeff..77767ac 100644
+index 35fdeff..5ce689c 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
-@@ -701,6 +701,12 @@ dependencies = [
+@@ -8,6 +8,18 @@ version = "0.1.10"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "366ffbaa4442f4684d91e2cd7c5ea7c4ed8add41959a31447066e279e432b618"
+ 
++[[package]]
++name = "adler2"
++version = "2.0.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
++
++[[package]]
++name = "adler32furious"
++version = "0.1.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "50728490b66730cd4c31f60e94bcc7e28cbbecd088a0896fa4356eae549dbcaf"
++
+ [[package]]
+ name = "android_system_properties"
+ version = "0.1.5"
+@@ -268,6 +280,15 @@ version = "0.8.7"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "773648b94d0e5d620f64f280777445740e61fe701025087ec8b57f45c791888b"
+ 
++[[package]]
++name = "crc32fast"
++version = "1.5.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "fd9ae8fcb3ea71b0b26338b4ffb13006bb175de8fd07921089a906ce7e5e6945"
++dependencies = [
++ "cfg-if",
++]
++
+ [[package]]
+ name = "darling"
+ version = "0.24.1"
+@@ -365,12 +386,33 @@ dependencies = [
+  "windows-sys",
+ ]
+ 
++[[package]]
++name = "fdeflate"
++version = "0.3.7"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1e6853b52649d4ac5c0bd02320cddc5ba956bdb407c4b75a2c6b75bf51500f8c"
++dependencies = [
++ "simd-adler32",
++]
++
+ [[package]]
+ name = "find-msvc-tools"
+ version = "0.1.9"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "5baebc0774151f905a1a2cc41989300b1e6fbb29aff0ceffa1064fdd3088d582"
+ 
++[[package]]
++name = "flate2"
++version = "1.2.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "975a0ab832310b6b56696e262b2e54af2f39ef6bdf51a5b82a2f559d5e3986c7"
++dependencies = [
++ "crc32fast",
++ "miniz_oxide 0.9.1",
++ "sirocco",
++ "zlib-rs",
++]
++
+ [[package]]
+ name = "form_urlencoded"
+ version = "1.2.2"
+@@ -701,6 +743,12 @@ dependencies = [
   "jiff-tzdb",
  ]
  
@@ -15,20 +84,74 @@ index 35fdeff..77767ac 100644
  [[package]]
  name = "js-sys"
  version = "0.3.97"
-@@ -729,10 +735,12 @@ dependencies = [
+@@ -729,15 +777,19 @@ dependencies = [
   "clap",
   "futures",
   "gift",
 + "jpeg-encoder",
   "listenfd",
   "ndarray",
++ "png",
   "rusttype",
   "serde",
 + "serde_json",
   "serde_with",
   "shakmaty",
   "strum",
-@@ -1079,9 +1087,9 @@ dependencies = [
+  "tikv-jemallocator",
+  "tokio",
++ "zune-jpeg",
+ ]
+ 
+ [[package]]
+@@ -794,6 +846,26 @@ version = "0.3.17"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "6877bb514081ee2a7ff5ef9de3281f14a4dd4bceac4c09388074a6b5df8a139a"
+ 
++[[package]]
++name = "miniz_oxide"
++version = "0.8.9"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1fa76a2c86f704bdb222d66965fb3d63269ce38518b83cb0575fca855ebb6316"
++dependencies = [
++ "adler2",
++ "simd-adler32",
++]
++
++[[package]]
++name = "miniz_oxide"
++version = "0.9.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "b63fbc4a50860e98e7b2aa7804ded1db5cbc3aff9193adaff57a6931bf7c4b4c"
++dependencies = [
++ "adler2",
++ "simd-adler32",
++]
++
+ [[package]]
+ name = "mio"
+ version = "1.2.0"
+@@ -921,6 +993,19 @@ version = "1.0.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "193abc7f41904036e50a389a6298b3f4f49f0be03756bbfa1b3d3f3cb34be3ee"
+ 
++[[package]]
++name = "png"
++version = "0.18.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "60769b8b31b2a9f263dae2776c37b1b28ae246943cf719eb6946a1db05128a61"
++dependencies = [
++ "bitflags 2.11.1",
++ "crc32fast",
++ "fdeflate",
++ "flate2",
++ "miniz_oxide 0.8.9",
++]
++
+ [[package]]
+ name = "portable-atomic"
+ version = "1.13.1"
+@@ -1079,9 +1164,9 @@ dependencies = [
  
  [[package]]
  name = "serde_json"
@@ -40,15 +163,70 @@ index 35fdeff..77767ac 100644
  dependencies = [
   "itoa",
   "memchr",
+@@ -1175,6 +1260,22 @@ dependencies = [
+  "libc",
+ ]
+ 
++[[package]]
++name = "simd-adler32"
++version = "0.3.10"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "3a219298ac11a56ea9a6d2120044824d6f01aeb034955e7af7bc16858527deea"
++
++[[package]]
++name = "sirocco"
++version = "0.4.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "fe0bb60b4d32f2b470fe03345e9595395ea33f6ae1e41d2b2d83a8d7efe03fab"
++dependencies = [
++ "adler32furious",
++ "crc32fast",
++]
++
+ [[package]]
+ name = "slab"
+ version = "0.4.12"
+@@ -1583,8 +1684,29 @@ dependencies = [
+  "windows-link",
+ ]
+ 
++[[package]]
++name = "zlib-rs"
++version = "0.6.10"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "7e4ed0bf7436019eef56a2c8f4a7a7b420b63852ef94040b93a82877682feb14"
++
+ [[package]]
+ name = "zmij"
+ version = "1.0.21"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "b8848ee67ecc8aedbaf3e4122217aff892639231befc6a1b58d29fff4c2cabaa"
++
++[[package]]
++name = "zune-core"
++version = "0.5.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "7a0c9618cb48dd637f299644aee840956c4e0a4c758e53740bed4f0a780c595a"
++
++[[package]]
++name = "zune-jpeg"
++version = "0.5.19"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e39092388c778273591853da532df6a144145767ed5e4f7ab7c909e1bd59ca15"
++dependencies = [
++ "zune-core",
++]
 diff --git a/Cargo.toml b/Cargo.toml
-index 9eb2c51..157e5d4 100644
+index 9eb2c51..abe6445 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
-@@ -25,6 +25,10 @@ gift = "0.13"
+@@ -25,6 +25,12 @@ gift = "0.13"
  futures = "0.3"
  tikv-jemallocator = { version = "0.7", features = ["unprefixed_malloc_on_supported_platforms"] }
  listenfd = "1"
 +jpeg-encoder = "0.6"
++png = "0.18.1"
++zune-jpeg = "0.5.19"
  
  [profile.release]
  lto = true
@@ -175,7 +353,7 @@ index 067a8a2..f6c711e 100644
 -    }
 -}
 diff --git a/src/main.rs b/src/main.rs
-index 93356cf..c98717c 100644
+index 93356cf..a256155 100644
 --- a/src/main.rs
 +++ b/src/main.rs
 @@ -1,12 +1,12 @@
@@ -192,48 +370,35 @@ index 93356cf..c98717c 100644
  };
  use clap::Parser;
  use futures::stream;
-@@ -16,6 +16,7 @@ use tokio::net::{TcpListener, UnixListener};
+@@ -16,7 +16,9 @@ use tokio::net::{TcpListener, UnixListener};
  
  mod api;
  mod assets;
 +mod cartao;
  mod render;
++mod temas;
  mod theme;
  
-@@ -64,6 +65,7 @@ async fn main() {
+ use api::{RequestBody, RequestParams};
+@@ -64,6 +66,7 @@ async fn main() {
      let app = Router::new()
          .route("/image.gif", get(move |req| image(themes, req)))
          .route("/game.gif", post(move |req| game(themes, req)))
-+        .route("/cartao.jpg", post(move |req| cartao::cartao(themes, req)))
++        .route("/cartao.jpg", post(cartao::cartao))
          .route("/example.gif", get(move || example(themes)));
  
      let mut fds = ListenFd::from_env();
 diff --git a/src/render.rs b/src/render.rs
-index 3dcedcd..cdc45e2 100644
+index 3dcedcd..7d35bcc 100644
 --- a/src/render.rs
 +++ b/src/render.rs
-@@ -1,13 +1,17 @@
+@@ -1,4 +1,4 @@
 -use std::{iter::FusedIterator, vec};
 +use std::{iter::FusedIterator, sync::Arc, vec};
  
  use bytes::{BufMut, Bytes, BytesMut};
  use gift::{Encoder, block};
- use ndarray::{ArrayView2, ArrayViewMut2, s};
- use rusttype::{Font, PositionedGlyph, Scale};
--use shakmaty::{Bitboard, Board, File, Rank, Square, uci::UciMove};
-+use shakmaty::{Bitboard, Board, File, Rank, Square, fen::Fen, uci::UciMove};
- 
- use crate::{
--    api::{Comment, Coordinates, MoveGlyph, Orientation, PlayerName, RequestBody, RequestParams},
-+    api::{
-+        CheckSquare, Comment, Coordinates, MoveGlyph, Orientation, PlayerName, RequestBody,
-+        RequestParams,
-+    },
-+    assets::{BoardTheme, PieceSet},
-     theme::{Gradient, Sprite, SpriteKey, Theme, Themes},
- };
- 
-@@ -74,7 +78,7 @@ impl RenderFrame {
+@@ -74,7 +74,7 @@ impl RenderFrame {
  }
  
  pub struct Render {
@@ -242,7 +407,7 @@ index 3dcedcd..cdc45e2 100644
      font: &'static Font<'static>,
      state: RenderState,
      buffer: Vec<u8>,
-@@ -92,9 +96,9 @@ impl Render {
+@@ -92,9 +92,9 @@ impl Render {
          let bars = PlayerBars::from(params.white, params.black, false);
          let theme = themes.get(params.theme, params.piece);
          Render {
@@ -253,7 +418,7 @@ index 3dcedcd..cdc45e2 100644
              state: RenderState::Preamble,
              comment: params.comment,
              bars,
-@@ -128,9 +132,9 @@ impl Render {
+@@ -128,9 +128,9 @@ impl Render {
          let default_delay = params.delay;
          let theme = themes.get(params.theme, params.piece);
          Render {
@@ -264,7 +429,7 @@ index 3dcedcd..cdc45e2 100644
              state: RenderState::Preamble,
              comment: params.comment,
              bars,
-@@ -217,7 +221,7 @@ impl Iterator for Render {
+@@ -217,7 +217,7 @@ impl Iterator for Render {
                      for (name, bar_top) in bar_names {
                          render_bar(
                              view.slice_mut(s!(bar_top..(bar_top + bar_height), ..)),
@@ -273,7 +438,7 @@ index 3dcedcd..cdc45e2 100644
                              self.font,
                              name,
                          );
-@@ -232,7 +236,7 @@ impl Iterator for Render {
+@@ -232,7 +232,7 @@ impl Iterator for Render {
                          if let Some(centis) = clock {
                              let (region_width, clock_left) = render_clock_region(
                                  &mut clock_buffer,
@@ -282,7 +447,7 @@ index 3dcedcd..cdc45e2 100644
                                  self.font,
                                  centis,
                                  self.clock_widths[idx],
-@@ -264,7 +268,7 @@ impl Iterator for Render {
+@@ -264,7 +264,7 @@ impl Iterator for Render {
  
                  render_diff(
                      board_view.as_slice_mut().expect("continguous"),
@@ -291,7 +456,7 @@ index 3dcedcd..cdc45e2 100644
                      self.orientation,
                      self.coordinates,
                      None,
-@@ -308,7 +312,7 @@ impl Iterator for Render {
+@@ -308,7 +308,7 @@ impl Iterator for Render {
  
                              let (region_width, clock_left) = render_clock_region(
                                  &mut self.buffer,
@@ -300,7 +465,7 @@ index 3dcedcd..cdc45e2 100644
                                  self.font,
                                  centis,
                                  self.clock_widths[idx],
-@@ -344,7 +348,7 @@ impl Iterator for Render {
+@@ -344,7 +344,7 @@ impl Iterator for Render {
  
                      let ((left, y), (w, h)) = render_diff(
                          &mut self.buffer,
@@ -309,53 +474,7 @@ index 3dcedcd..cdc45e2 100644
                          self.orientation,
                          self.coordinates,
                          Some(prev),
-@@ -480,6 +484,45 @@ fn render_glyph_badge(
-     );
- }
- 
-+/// Showdrez: the board alone, in RGB, for the link preview card. Returns the pixels and the side.
-+pub fn board_rgb(
-+    themes: &'static Themes,
-+    board: BoardTheme,
-+    pieces: PieceSet,
-+    orientation: Orientation,
-+    fen: Fen,
-+    last_move: Option<UciMove>,
-+    check: CheckSquare,
-+) -> (Vec<u8>, usize) {
-+    let theme = themes.get(board, pieces);
-+    let side = theme.width();
-+    let frame = RenderFrame {
-+        highlighted: highlight_uci(last_move),
-+        checked: check.to_square(fen.as_setup()).into_iter().collect(),
-+        board: fen.into_setup().board,
-+        ..RenderFrame::default()
-+    };
-+    let mut pixels = vec![0; side * side];
-+    render_diff(
-+        &mut pixels,
-+        &theme,
-+        orientation,
-+        Coordinates::Yes,
-+        None,
-+        &frame,
-+        themes.font(),
-+    );
-+    let colors = theme.global_color_table().colors();
-+    let rgb = pixels
-+        .iter()
-+        .flat_map(|p| {
-+            let i = usize::from(*p) * 3;
-+            [colors[i], colors[i + 1], colors[i + 2]]
-+        })
-+        .collect();
-+    (rgb, side)
-+}
-+
- fn render_diff(
-     buffer: &mut [u8],
-     theme: &Theme,
-@@ -640,6 +683,8 @@ fn render_bar(mut view: ArrayViewMut2<u8>, theme: &Theme, font: &Font, player_na
+@@ -640,6 +640,8 @@ fn render_bar(mut view: ArrayViewMut2<u8>, theme: &Theme, font: &Font, player_na
  
      let titles = [
          "GM ", "WGM ", "IM ", "WIM ", "FM ", "WFM ", "NM ", "CM ", "WCM ", "WNM ", "LM ",

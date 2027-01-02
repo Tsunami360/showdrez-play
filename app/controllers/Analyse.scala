@@ -40,6 +40,7 @@ final class Analyse(
         initialFen <- env.game.gameRepo.initialFen(pov.game)
         users <- env.user.api.gamePlayers(pov.game.players.map(_.userId), pov.game.perfKey)
         _ = gameC.preloadUsers(users)
+        tema <- lila.app.mashup.TemaDoCartao(pov.game, env.pref.api)
         res <- RedirectAtFen(pov, initialFen):
           val pgnFlags = PgnDump.WithFlags(
             clocks = false,
@@ -93,7 +94,8 @@ final class Analyse(
                     crosstable,
                     userTv,
                     chat,
-                    bookmarked = bookmarked
+                    bookmarked = bookmarked,
+                    tema = tema
                   )
                 ).map(_.enforceCrossSiteIsolation)
       yield res
@@ -141,13 +143,15 @@ final class Analyse(
     simul <- pov.game.simulId.so(env.simul.repo.find)
     crosstable <- env.game.crosstableApi.withMatchup(pov.game)
     pgn <- env.api.pgnDump(pov.game, initialFen, analysis, none, PgnDump.WithFlags(clocks = false))
+    tema <- lila.app.mashup.TemaDoCartao(pov.game, env.pref.api)
     page <- renderPage:
       views.analyse.replay.forCrawler(
         pov,
         initialFen,
         env.analyse.annotator(pgn, pov.game, analysis, none).render,
         simul,
-        crosstable
+        crosstable,
+        tema
       )
   yield Ok(page)
 

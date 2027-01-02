@@ -44,6 +44,7 @@ final class Round(
                     env.bookmark.api.exists(pov.game, ctx.me),
                     env.api.roundApi.player(pov, Preload(users), tour)
                   ).tupled
+                tema <- lila.app.mashup.TemaDoCartao(pov.game, env.pref.api)
                 _ = simul.foreach(env.simul.api.onPlayerConnection(pov.game, ctx.me))
                 page <- renderPage(
                   views.round.player(
@@ -54,7 +55,8 @@ final class Round(
                     cross = crosstable,
                     playing = playing,
                     chatOption = chatOption,
-                    bookmarked = bookmarked
+                    bookmarked = bookmarked,
+                    tema = tema
                   )
                 )
               yield Ok(page).noCache
@@ -145,6 +147,7 @@ final class Round(
                       bookmarked <- env.bookmark.api.exists(pov.game, ctx.me)
                       tv = userTv.map(u => lila.round.OnTv.User(u.id))
                       data <- env.api.roundApi.watcher(pov, users, tour, tv, details = details)
+                      tema <- lila.app.mashup.TemaDoCartao(pov.game, env.pref.api)
                       page <- renderPage:
                         views.round.watcher(
                           pov,
@@ -154,7 +157,8 @@ final class Round(
                           crosstable,
                           userTv = userTv,
                           chatOption = chat,
-                          bookmarked = bookmarked
+                          bookmarked = bookmarked,
+                          tema = tema
                         )
                     yield Ok(page)
                 ,

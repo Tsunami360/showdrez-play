@@ -655,7 +655,9 @@ final class User(
         .pathRedirect(path)
         .flatMapz:
           case lichobilePov: Pov => roundC.renderPlayer(lichobilePov).dmap(some)
-          case call: Call => fuccess(MovedPermanently(call).some)
+          case call: Call =>
+            // showdrez-play: mantém ?b=…&p=… (o tema do cartão de quem compartilhou)
+            fuccess(MovedPermanently(call.url + req.rawQueryString.nonEmptyOption.so("?" + _)).some)
         .orElse(env.challenge.api.redirect(path).map2(Redirect(_)))
         .orElse(UserStr.read(path).so(tryRedirect))
         .getOrElse(notFound)

@@ -1,0 +1,60 @@
+// showdrez-play: "Apoiar o Showdrez" no menu (TopNav.scala)
+#topnav .topnav-apoiar {
+  svg {
+    width: 1.15em;
+    height: 1.15em;
+    flex: 0 0 auto;
+    vertical-align: -0.2em;
+    color: #ff5c7a;
+  }
+
+  > a {
+    gap: 0.4em;
+  }
+}
+
+.topnav-apoiar__curto {
+  display: none;
+}
+
+@include mq-topnav-hidden {
+  #topnav .topnav-apoiar {
+    flex-basis: 100%;
+
+    svg {
+      margin-inline-end: 0.4em;
+    }
+  }
+}
+
+// no computador o menu é apertado: coração, depois "Apoiar", depois o nome inteiro
+@include mq-topnav-visible {
+  .topnav-apoiar > a {
+    white-space: nowrap;
+  }
+
+  @media (max-width: at-most(1500px)) {
+    .topnav-apoiar__inteiro {
+      display: none;
+    }
+  }
+
+  @media (max-width: at-most(1320px)) {
+    #topnav .topnav-apoiar > a {
+      padding-inline: 0.4rem;
+    }
+  }
+
+  @media (min-width: at-least(1320px)) and (max-width: at-most(1500px)) {
+    .topnav-apoiar__curto {
+      display: inline;
+    }
+  }
+}
+
+// idiomas de menu mais comprido (alemão, russo…): nesta faixa não cabe; ficam o rodapé e o cartão
+@media (min-width: at-least($topnav-visible)) and (max-width: at-most(1160px)) {
+  html:not(:lang(pt), :lang(es), :lang(en)) .topnav-apoiar {
+    display: none;
+  }
+}

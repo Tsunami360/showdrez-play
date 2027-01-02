@@ -23,15 +23,19 @@ final class RoundUi(helpers: Helpers, gameUi: lila.game.ui.GameUi):
       .csp(_.withWebAssembly)
 
   // showdrez-play: o cartão da partida no WhatsApp e nas redes sociais
-  def povOpenGraph(pov: Pov)(using Translate) =
+  def povOpenGraph(pov: Pov, tema: lila.game.CartaoPartida.Tema)(using Translate) =
     import lila.game.CartaoPartida
     val cartao = CartaoPartida(pov.game)(using lightUserSync)
-    val imagem = routeUrl(routes.Export.cartaoPartida(pov.gameId, CartaoPartida.idioma)).value
+    // as redes guardam a imagem pelo endereço: nele vão o tema e o lance
+    val imagem = routeUrl:
+      routes.Export.cartaoPartida(pov.gameId, CartaoPartida.idioma, tema.tabuleiro.some, tema.pecas.some)
+    val pagina = routeUrl(routes.Round.watcher(pov.gameId, pov.color))
     OpenGraph(
-      image = Url(s"$imagem${if imagem.contains('?') then "&" else "?"}v=${cartao.versao}").some,
+      image = Url(s"${imagem.value}&v=${cartao.versao}").some,
       imagemLarga = true,
       title = cartao.titulo,
-      url = routeUrl(routes.Round.watcher(pov.gameId, pov.color)),
+      // o Facebook relê a página por este endereço: sem o tema, ele trocaria o cartão
+      url = if tema.doLink then Url(s"${pagina.value}?${tema.parametros}") else pagina,
       description = cartao.descricao
     )
 

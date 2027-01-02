@@ -11,20 +11,25 @@ use jpeg_encoder::{ColorType, Encoder, SamplingFactor};
 use rusttype::{Font, Scale, point};
 use serde::Deserialize;
 use serde_with::{DisplayFromStr, serde_as};
-use shakmaty::{fen::Fen, uci::UciMove};
+use shakmaty::{Color, Square, fen::Fen, uci::UciMove};
+
+use zune_jpeg::{
+    JpegDecoder,
+    zune_core::{bytestream::ZCursor, colorspace::ColorSpace, options::DecoderOptions},
+};
 
 use crate::{
     api::{CheckSquare, Orientation},
-    assets::{BoardTheme, PieceSet},
-    render::board_rgb,
-    theme::Themes,
+    temas::{LANCE_HORSEY, PECAS, TABULEIROS},
 };
 
 const W: usize = 1200;
 const H: usize = 630;
-const BOARD: usize = 540;
-const BOARD_LEFT: usize = 45;
-const BOARD_TOP: usize = 45;
+/// side of a square; the boards and pieces in temas/ were drawn at this size
+const SQUARE: usize = 68;
+const BOARD: usize = SQUARE * 8;
+const BOARD_LEFT: usize = 43;
+const BOARD_TOP: usize = 43;
 const LEFT: f32 = 636.0;
 const RIGHT: f32 = 1156.0;
 
@@ -41,6 +46,9 @@ static BOLD: LazyLock<Font<'static>> =
     LazyLock::new(|| font(include_bytes!("../theme/font/Montserrat-Bold.ttf")));
 static SEMI: LazyLock<Font<'static>> =
     LazyLock::new(|| font(include_bytes!("../theme/font/Montserrat-SemiBold.ttf")));
+
+static NOTO: LazyLock<Font<'static>> =
+    LazyLock::new(|| font(include_bytes!("../theme/font/NotoSans-Regular.ttf")));
 
 fn font(data: &'static [u8]) -> Font<'static> {
     Font::try_from_bytes(data).expect("parse font")
@@ -72,10 +80,11 @@ pub struct Cartao {
     check: CheckSquare,
     #[serde(default)]
     orientation: Orientation,
+    /// unknown names fall back to the defaults of the site
     #[serde(default)]
-    theme: BoardTheme,
+    theme: String,
     #[serde(default)]
-    piece: PieceSet,
+    piece: String,
     white: Jogador,
     black: Jogador,
     ritmo: String,
@@ -171,11 +180,6 @@ impl Canvas {
 
 /// Montserrat lacks some letters (Greek, for instance): falls back to the font of the GIFs.
 fn glyph<'a>(font: &'a Font, c: char) -> rusttype::Glyph<'a> {
-    static NOTO: LazyLock<Font<'static>> =
-        LazyLock::new(|| font_noto(include_bytes!("../theme/font/NotoSans-Regular.ttf")));
-    fn font_noto(data: &'static [u8]) -> Font<'static> {
-        Font::try_from_bytes(data).expect("parse font")
-    }
     let g = font.glyph(c);
     if g.id().0 == 0 { NOTO.glyph(c) } else { g }
 }
@@ -253,7 +257,34 @@ fn background() -> &'static [u8] {
     })
 }
 
-fn draw_board(canvas: &mut Canvas, board: &[u8], side: usize) {
+/// RGBA pixels and width
+fn png(data: &[u8]) -> (Vec<u8>, usize) {
+    let mut reader = png::Decoder::new(std::io::Cursor::new(data))
+        .read_info()
+        .expect("png header");
+    let mut pixels = vec![0; reader.output_buffer_size().expect("png size")];
+    let info = reader.next_frame(&mut pixels).expect("png data");
+    assert_eq!(info.color_type, png::ColorType::Rgba);
+    (pixels, info.width as usize)
+}
+
+impl Canvas {
+    /// Paints one square of a strip of sprites.
+    fn sprite(&mut self, (pixels, width): &(Vec<u8>, usize), column: usize, x: usize, y: usize) {
+        for row in 0..SQUARE {
+            for col in 0..SQUARE {
+                let i = (row * width + column * SQUARE + col) * 4;
+                let p = &pixels[i..i + 4];
+                let color = [f32::from(p[0]), f32::from(p[1]), f32::from(p[2])];
+                let alpha = f32::from(p[3]) / 255.0;
+                self.blend((x + col) as i32, (y + row) as i32, color, alpha);
+            }
+        }
+    }
+}
+
+/// The board exactly as the site shows it, with the board and the pieces of the chosen theme.
+fn draw_board(canvas: &mut Canvas, card: &Cartao) {
     let area = (
         BOARD_LEFT as f32,
         BOARD_TOP as f32,
@@ -261,39 +292,97 @@ fn draw_board(canvas: &mut Canvas, board: &[u8], side: usize) {
         (BOARD_TOP + BOARD) as f32,
     );
     let frame = (area.0 - 5.0, area.1 - 5.0, area.2 + 5.0, area.3 + 5.0);
-    canvas.glow(frame, 8.0, 38.0, PURPLE, 0.8);
+    canvas.glow(frame, 8.0, 36.0, PURPLE, 0.8);
     canvas.rect(frame, 8.0, 1.0, |d, x| {
         let shine = 1.0 - (x - 0.3).abs() * 1.3;
         let gold = mix([160.0, 108.0, 22.0], [255.0, 222.0, 128.0], shine);
         (gold, (0.5 - d).clamp(0.0, 1.0))
     });
 
-    // area average, so that the pieces stay smooth
-    let ratio = side as f32 / BOARD as f32;
-    let spans: Vec<Vec<(usize, f32)>> = (0..BOARD)
-        .map(|i| {
-            let (from, to) = (i as f32 * ratio, (i + 1) as f32 * ratio);
-            (from as usize..(to.ceil() as usize).min(side))
-                .map(|s| (s, to.min(s as f32 + 1.0) - from.max(s as f32)))
-                .filter(|(_, weight)| *weight > 0.0)
-                .collect()
-        })
-        .collect();
-    for (y, rows) in spans.iter().enumerate() {
-        for (x, cols) in spans.iter().enumerate() {
-            let mut sum = [0.0f32; 3];
-            for (sy, wy) in rows {
-                for (sx, wx) in cols {
-                    let i = (sy * side + sx) * 3;
-                    for (s, p) in sum.iter_mut().zip(&board[i..i + 3]) {
-                        *s += f32::from(*p) * wx * wy;
+    let find = |name: &str| TABULEIROS.iter().find(|t| t.nome == name);
+    let theme = find(&card.theme)
+        .or_else(|| find("purple"))
+        .expect("purple board");
+    let find = |name: &str| PECAS.iter().find(|(n, _)| *n == name);
+    let (_, pieces) = find(&card.piece)
+        .or_else(|| find("cburnett"))
+        .expect("cburnett pieces");
+    let pieces = png(pieces);
+
+    let options = DecoderOptions::default().jpeg_set_out_colorspace(ColorSpace::RGB);
+    let board = JpegDecoder::new_with_options(ZCursor::new(theme.jpeg), options)
+        .decode()
+        .expect("board image");
+    for (y, row) in board.as_chunks::<{ BOARD * 3 }>().0.iter().enumerate() {
+        let i = ((BOARD_TOP + y) * W + BOARD_LEFT) * 3;
+        canvas.0[i..i + BOARD * 3].copy_from_slice(row);
+    }
+
+    let setup = card.fen.as_setup();
+    let check = card.check.to_square(setup);
+    let moved = match card.last_move {
+        Some(UciMove::Normal { from, to, .. }) => vec![from, to],
+        Some(UciMove::Put { to, .. }) => vec![to],
+        _ => vec![],
+    };
+    let horsey = (theme.nome == "horsey").then(|| png(LANCE_HORSEY));
+    for square in Square::ALL {
+        let x = BOARD_LEFT + card.orientation.x(square) * SQUARE;
+        let y = BOARD_TOP + card.orientation.y(square) * SQUARE;
+        if moved.contains(&square) {
+            match &horsey {
+                Some(image) => canvas.sprite(image, 0, x, y),
+                None => {
+                    let color = if theme.lance_azul {
+                        [0.0, 155.0, 199.0]
+                    } else {
+                        [155.0, 199.0, 0.0]
+                    };
+                    for py in y..y + SQUARE {
+                        for px in x..x + SQUARE {
+                            canvas.blend(px as i32, py as i32, color, 0.41);
+                        }
                     }
                 }
             }
-            let i = ((BOARD_TOP + y) * W + BOARD_LEFT + x) * 3;
-            for (p, s) in canvas.0[i..i + 3].iter_mut().zip(sum) {
-                *p = (s / (ratio * ratio) + 0.5) as u8;
+        }
+        if check == Some(square) {
+            // the same gradient as the site: to the corner of the square
+            let half = SQUARE as f32 / 2.0;
+            for py in 0..SQUARE {
+                for px in 0..SQUARE {
+                    let d = (px as f32 + 0.5 - half).hypot(py as f32 + 0.5 - half)
+                        / (half * std::f32::consts::SQRT_2);
+                    let (color, alpha) = if d < 0.25 {
+                        (mix([255.0, 0.0, 0.0], [231.0, 0.0, 0.0], d * 4.0), 1.0)
+                    } else {
+                        let t = ((d - 0.25) / 0.64).min(1.0);
+                        (mix([231.0, 0.0, 0.0], [169.0, 0.0, 0.0], t), 1.0 - t)
+                    };
+                    canvas.blend((x + px) as i32, (y + py) as i32, color, alpha);
+                }
             }
+        }
+        // coordinates like those of the site: numbers on the right, letters at the bottom
+        let ink = if square.is_dark() {
+            theme.claro
+        } else {
+            theme.escuro
+        };
+        if card.orientation.x(square) == 7 {
+            let text = square.rank().char().to_string();
+            let w = width(&NOTO, 18.0, 0.0, &text);
+            let at = ((x + SQUARE) as f32 - w - 3.0, y as f32 + 16.0);
+            canvas.text(&NOTO, 18.0, at, ink, 0.0, &text);
+        }
+        if card.orientation.y(square) == 7 {
+            let text = square.file().char().to_string();
+            let at = (x as f32 + 3.0, (y + SQUARE) as f32 - 5.0);
+            canvas.text(&NOTO, 18.0, at, ink, 0.0, &text);
+        }
+        if let Some(piece) = setup.board.piece_at(square) {
+            let side = if piece.color == Color::White { 0 } else { 6 };
+            canvas.sprite(&pieces, side + piece.role as usize - 1, x, y);
         }
     }
 }
@@ -370,19 +459,10 @@ fn draw_player(canvas: &mut Canvas, player: &Jogador, white: bool, top: f32) {
     }
 }
 
-fn draw(themes: &'static Themes, card: Cartao) -> Vec<u8> {
+fn draw(card: &Cartao) -> Vec<u8> {
     let mut canvas = Canvas(background().to_vec());
 
-    let (board, side) = board_rgb(
-        themes,
-        card.theme,
-        card.piece,
-        card.orientation,
-        card.fen,
-        card.last_move,
-        card.check,
-    );
-    draw_board(&mut canvas, &board, side);
+    draw_board(&mut canvas, card);
 
     // pace on the left, number of moves (or the live badge) on the right
     let moves_w = width(&SEMI, 30.0, 0.0, &card.lances);
@@ -445,8 +525,8 @@ fn draw(themes: &'static Themes, card: Cartao) -> Vec<u8> {
     canvas.0
 }
 
-pub async fn cartao(themes: &'static Themes, Json(card): Json<Cartao>) -> Response {
-    let pixels = draw(themes, card);
+pub async fn cartao(Json(card): Json<Cartao>) -> Response {
+    let pixels = draw(&card);
     let mut jpeg = Vec::with_capacity(160 * 1024);
     let mut encoder = Encoder::new(&mut jpeg, 90);
     encoder.set_sampling_factor(SamplingFactor::F_1_1);
@@ -462,8 +542,38 @@ mod tests {
     use super::*;
 
     fn card(json: &str) -> Vec<u8> {
-        let themes: &'static Themes = Box::leak(Box::new(Themes::new()));
-        draw(themes, serde_json::from_str(json).expect("card"))
+        draw(&serde_json::from_str(json).expect("card"))
+    }
+
+    fn themed(board: &str, pieces: &str) -> Vec<u8> {
+        card(&format!(
+            r#"{{"fen":"rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3","lastMove":"d8h4","check":true,
+            "theme":"{board}","piece":"{pieces}","ritmo":"","lances":"","resultado":"","white":{{"nome":"a"}},"black":{{"nome":"b"}}}}"#
+        ))
+    }
+
+    #[test]
+    fn every_theme_draws_and_differs() {
+        let mut seen = std::collections::HashSet::new();
+        for board in &TABULEIROS {
+            assert!(
+                seen.insert(themed(board.nome, "cburnett")),
+                "{}",
+                board.nome
+            );
+        }
+        for (pieces, _) in &PECAS {
+            assert!(
+                *pieces == "cburnett" || seen.insert(themed("purple", pieces)),
+                "{pieces}"
+            );
+        }
+    }
+
+    #[test]
+    fn unknown_theme_is_the_default() {
+        assert_eq!(themed("nope", "../x"), themed("purple", "cburnett"));
+        assert_eq!(themed("", ""), themed("purple", "cburnett"));
     }
 
     #[test]
