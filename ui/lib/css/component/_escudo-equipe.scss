@@ -1,0 +1,21 @@
+// showdrez-play: escudo do campeão do mês da equipe, ao lado do nome. Irmão do .uselo, mesma dica no toque.
+.uescudo {
+  display: inline-block;
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  margin-inline-start: 0.3em;
+  vertical-align: middle;
+  position: relative;
+  transform: translateY(-0.08em);
+  background: url('../images/showdrez/escudo-equipe.svg') center / contain no-repeat;
+
+  // área de toque um pouco maior que o desenho
+  @media (hover: none) and (pointer: coarse) {
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -0.5em -0.2em;
+    }
+  }
+}

@@ -727,6 +727,19 @@ GET   /api/mobile/my-games             controllers.Api.mobileGames
 GET   /api/mobile/sockets              controllers.Api.mobileSockets
 GET   /api/mobile/following            controllers.Relation.apiMobileFollowing
 
+# showdrez-play: ranking da equipe (antes das rotas de /team)
+GET   /team/:id/ranking                controllers.EquipeRanking.show(id: TeamId, de: String ?= "mes", qual: Option[String] ?= None)
+GET   /team/:id/ranking/placar         controllers.EquipeRanking.placar(id: TeamId, nb: Int ?= 5)
+POST  /team/:id/ranking/ligar          controllers.EquipeRanking.ligar(id: TeamId, sim: Boolean)
+GET   /team/:id/ranking/temporadas     controllers.EquipeRanking.temporadas(id: TeamId)
+GET   /team/:id/ranking/nova           controllers.EquipeRanking.nova(id: TeamId)
+POST  /team/:id/ranking/nova           controllers.EquipeRanking.criar(id: TeamId)
+GET   /team/:id/ranking/temporada/:t   controllers.EquipeRanking.temporada(id: TeamId, t: String, etapa: Option[String] ?= None)
+GET   /team/:id/ranking/temporada/:t/editar   controllers.EquipeRanking.editar(id: TeamId, t: String)
+POST  /team/:id/ranking/temporada/:t/editar   controllers.EquipeRanking.gravar(id: TeamId, t: String)
+POST  /team/:id/ranking/temporada/:t/encerrar controllers.EquipeRanking.encerrar(id: TeamId, t: String)
+POST  /team/:id/ranking/temporada/:t/apagar   controllers.EquipeRanking.apagar(id: TeamId, t: String)
+
 ->    /team                            team.Routes
 ->    /appeal                          appeal.Routes
 ->    /report                          report.Routes

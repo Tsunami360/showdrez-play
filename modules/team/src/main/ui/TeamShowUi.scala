@@ -22,7 +22,8 @@ final class TeamShowUi(helpers: Helpers, teamUi: TeamUi, requestUi: TeamRequestU
       toursFrag: Option[Frag],
       forumFrag: Frag,
       asMod: Boolean = false,
-      modLog: List[Frag] = Nil
+      modLog: List[Frag] = Nil,
+      ranking: Option[(Frag, Frag)] = None // showdrez-play: abas e ranking da equipe
   )(using ctx: Context) =
     import s.*
     teamUi
@@ -41,6 +42,7 @@ final class TeamShowUi(helpers: Helpers, teamUi: TeamUi, requestUi: TeamRequestU
             .add("socketVersion" -> chatOption.map(_._2))
         )
       )
+      .js(ranking.isDefined.so(Esm("team.ranking"): EsmList))
       .flag(_.noRobots, !team.enabled):
         val canManage = asMod && Granter.opt(_.ManageTeam)
         val canSeeMembers = canManage || (team.enabled && (team.publicMembers || mine))
@@ -53,6 +55,7 @@ final class TeamShowUi(helpers: Helpers, teamUi: TeamUi, requestUi: TeamRequestU
                 canSeeMembers.option(a(href := routes.Team.members(team.slug)):
                   trt.nbMembers.plural(team.nbMembers, strong(team.nbMembers.localize)))
           ),
+          ranking.map(_._1),
           div(cls := "team-show__content")(
             div(cls := "team-show__content__col1")(
               (team.enabled || ledByMe || canManage).option(
@@ -82,6 +85,7 @@ final class TeamShowUi(helpers: Helpers, teamUi: TeamUi, requestUi: TeamRequestU
             ),
             div(cls := "team-show__content__col2")(
               standardFlash,
+              ranking.map(_._2),
               (team.intro.isEmpty && havePerm(_.Settings)).option(
                 div(cls := "flash flash-warning")(
                   div(cls := "flash__content"):

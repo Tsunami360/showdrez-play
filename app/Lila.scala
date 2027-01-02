@@ -181,6 +181,7 @@ final class LilaComponents(
   lazy val cms: Cms = wire[Cms]
   lazy val fide: Fide = wire[Fide]
   lazy val titleVerify: TitleVerify = wire[TitleVerify]
+  lazy val equipeRanking: EquipeRanking = wire[EquipeRanking] // showdrez-play
   lazy val showdrezCne: ShowdrezCne = wire[ShowdrezCne]
 
   // eagerly wire up all controllers

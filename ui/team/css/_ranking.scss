@@ -1,0 +1,347 @@
+// showdrez-play: ranking da equipe (modules/equipeRanking)
+$eqr-ouro: #e8b23a;
+
+.eqr-escudo,
+.eqr-taca {
+  display: inline-block;
+  flex: none;
+  width: 2.4em;
+  height: 2.4em;
+  background: url('../images/showdrez/escudo-equipe.svg') center / contain no-repeat;
+}
+
+.eqr-taca {
+  background-image: url('../images/showdrez/taca-temporada.svg');
+}
+
+.eqr-abas {
+  display: flex;
+  gap: 0.3em;
+  margin: 0 $box-padding 1.5em;
+  border-bottom: 1px solid $c-border;
+
+  a {
+    padding: 0.7em 1.2em;
+    color: $c-font-dim;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1px;
+
+    &:hover {
+      color: $c-font;
+    }
+
+    &.active {
+      color: $c-font-clear;
+      font-weight: bold;
+      border-color: $eqr-ouro;
+    }
+  }
+}
+
+.eqr--equipe {
+  margin-bottom: 3vh;
+}
+
+// no celular o campeão e a disputa vêm antes do chat
+@media (max-width: at-most($small)) {
+  .team-show__content:has(.eqr--equipe) {
+    display: flex;
+    flex-flow: column;
+
+    .team-show__content__col2 {
+      display: contents;
+    }
+
+    .eqr--equipe {
+      order: -1;
+    }
+  }
+}
+
+.eqr-miolo {
+  padding: 0 $box-padding $box-padding;
+}
+
+.eqr-campeao {
+  display: flex;
+  align-items: center;
+  gap: 1.2em;
+  padding: 1.1em 1.4em;
+  margin-bottom: 1.5em;
+  border: 1px solid $eqr-ouro;
+  border-radius: 10px;
+  color: #fff;
+  background: radial-gradient(circle at 0 0, rgb(232 178 58 / 0.38), transparent 62%), #161d2b;
+  box-shadow: 0 2px 14px rgb(232 178 58 / 0.22);
+
+  .eqr-escudo,
+  .eqr-taca {
+    font-size: 1.9em;
+    filter: drop-shadow(0 0 6px rgb(232 178 58 / 0.55));
+  }
+
+  @media (max-width: at-most($x-small)) {
+    gap: 0.8em;
+    padding: 1em 0.8em;
+  }
+
+  > div {
+    display: flex;
+    flex-flow: column;
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__titulo {
+    color: #ffd978;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.9em;
+  }
+
+  &__nome {
+    font-size: 1.6em;
+    line-height: 1.35;
+    contain: inline-size; // nome comprido quebra a linha, não alarga a página
+
+    @media (max-width: at-most($x-small)) {
+      font-size: 1.4em;
+    }
+
+    .user-link {
+      display: block;
+      color: #fff;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &__nota {
+    color: #c3cad8;
+    font-size: 0.9em;
+  }
+}
+
+.eqr-placar {
+  &__titulo {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    font-size: 1.3em;
+    margin-bottom: 0.6em;
+  }
+}
+
+.eqr-aovivo {
+  font-size: 0.55em;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 0.25em 0.6em;
+  border-radius: 3px;
+  background: #b3261e;
+  color: #fff;
+}
+
+.eqr-tabela {
+  width: 100%;
+
+  th,
+  td {
+    padding: 0.6em 0.5em;
+    text-align: center;
+  }
+
+  th {
+    font-size: 0.85em;
+    color: $c-font-dim;
+  }
+
+  .eqr-nome {
+    text-align: start;
+    width: 99%;
+    max-width: 0;
+
+    .user-link {
+      display: block;
+    }
+  }
+
+  .eqr-pos {
+    font-weight: bold;
+    color: $c-font-dim;
+  }
+
+  .eqr-top--1 .eqr-pos {
+    color: $eqr-ouro;
+  }
+
+  .eqr-eu {
+    background: rgb(232 178 58 / 0.14);
+  }
+
+  .eqr-curto {
+    display: none;
+  }
+
+  @media (max-width: at-most($small)) {
+    th,
+    td {
+      padding: 0.6em 0.3em;
+    }
+
+    .eqr-longo {
+      display: none;
+    }
+
+    .eqr-curto {
+      display: inline;
+    }
+  }
+}
+
+.eqr-vazio {
+  color: $c-font-dim;
+  padding: 1em 0;
+}
+
+.eqr-mais {
+  display: block;
+  text-align: end;
+  margin-top: 0.7em;
+}
+
+.eqr-periodos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin-bottom: 1.2em;
+
+  a {
+    padding: 0.45em 1em;
+    border: 1px solid $c-border;
+    border-radius: 99px;
+    color: $c-font;
+
+    &.active {
+      background: $eqr-ouro;
+      border-color: $eqr-ouro;
+      color: #161d2b;
+      font-weight: bold;
+    }
+  }
+}
+
+.eqr-etapas {
+  font-size: 0.9em;
+}
+
+.eqr-setas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.8em;
+
+  h2 {
+    font-size: 1.3em;
+  }
+
+  a,
+  span {
+    min-width: 2.5em;
+    padding: 0.5em;
+    text-align: center;
+  }
+}
+
+.eqr-regra {
+  margin-top: 1.2em;
+  color: $c-font-dim;
+  font-size: 0.9em;
+}
+
+.eqr-subtitulo {
+  margin: 1.5em 0 0.5em;
+  font-size: 1.2em;
+}
+
+.eqr-torneios li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.5em 0;
+  border-bottom: 1px solid $c-border;
+
+  span {
+    color: $c-font-dim;
+    white-space: nowrap;
+  }
+}
+
+.eqr-temporadas {
+  display: grid;
+  gap: 0.8em;
+  margin-top: 1.2em;
+}
+
+.eqr-temporada,
+.eqr-cabeca {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+
+  > div {
+    display: flex;
+    flex-flow: column;
+    min-width: 0;
+  }
+}
+
+.eqr-cabeca {
+  margin-bottom: 1.2em;
+}
+
+.eqr-temporada {
+  padding: 0.9em 1.2em;
+  border: 1px solid $c-border;
+  border-radius: 8px;
+  color: $c-font;
+
+  &:hover {
+    border-color: $eqr-ouro;
+  }
+
+  strong {
+    font-size: 1.2em;
+  }
+
+  span {
+    color: $c-font-dim;
+  }
+
+  .eqr-temporada__campeao {
+    color: $c-brag;
+  }
+}
+
+.eqr-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em;
+  margin-top: 2em;
+}
+
+.eqr-etapa {
+  margin-bottom: 0.5em;
+}
+
+.eqr-ajustes {
+  margin-top: 2em;
+
+  form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1em;
+    margin-top: 1em;
+  }
+}

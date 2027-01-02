@@ -1,4 +1,4 @@
-// showdrez-play: no toque não existe "passar o mouse", então tocar no selinho de treinador mostra a dica
+// showdrez-play: no toque não existe "passar o mouse", então tocar no selinho de treinador (ou no escudo da equipe) mostra a dica
 // (em vez de abrir o perfil; o nome ao lado continua abrindo). Com mouse vale o title normal.
 const semMouse = window.matchMedia('(hover: none)');
 
@@ -16,7 +16,7 @@ export default function dicaSelo(): void {
     'click',
     e => {
       fecha();
-      const selo = (e.target as Element | null)?.closest?.<HTMLElement>('.uselo');
+      const selo = (e.target as Element | null)?.closest?.<HTMLElement>('.uselo, .uescudo');
       const toque = (e as PointerEvent).pointerType
         ? (e as PointerEvent).pointerType === 'touch'
         : semMouse.matches;

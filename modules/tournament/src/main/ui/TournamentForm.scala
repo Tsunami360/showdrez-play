@@ -31,7 +31,8 @@ final class TournamentForm(val helpers: Helpers, showUi: TournamentShow)(
   private val gatheringFormUi = GatheringFormUi(helpers)
   import gatheringFormUi.*
 
-  def create(form: Form[?], leaderTeams: List[LightTeam])(using Context) =
+  // valePara: campo do ranking da equipe (showdrez-play)
+  def create(form: Form[?], leaderTeams: List[LightTeam], valePara: Option[Frag] = None)(using Context) =
     given prefix: FormPrefix = FormPrefix.empty
     val fields = tourFields(form, none)
     Page(trans.site.newTournament.txt())
@@ -52,6 +53,7 @@ final class TournamentForm(val helpers: Helpers, showUi: TournamentShow)(
                 )(trans.site.ourEventTips())
               ),
               setupCreate(form, leaderTeams),
+              valePara,
               form3.actions(
                 a(href := routes.Tournament.home)(trans.site.cancel()),
                 form3.submit(trans.site.create(), icon = Icon.Trophy.some)
@@ -61,7 +63,9 @@ final class TournamentForm(val helpers: Helpers, showUi: TournamentShow)(
           div(cls := "box box-pad tour__faq page")(div(cls := "body")(showUi.faq()))
         )
 
-  def edit(tour: Tournament, form: Form[?], myTeams: List[LightTeam])(using Context) =
+  def edit(tour: Tournament, form: Form[?], myTeams: List[LightTeam], valePara: Option[Frag] = None)(using
+      Context
+  ) =
     given prefix: FormPrefix = FormPrefix.empty
     Page(tour.name())
       .css("tournament.form")
@@ -71,6 +75,7 @@ final class TournamentForm(val helpers: Helpers, showUi: TournamentShow)(
             h1(cls := "box__top")(tres("Editar ", "Edit ", "Editar "), tour.name()),
             postForm(cls := "form3", action := routes.Tournament.update(tour.id))(
               setupEdit(tour, form, myTeams),
+              valePara,
               form3.actions(
                 a(href := routes.Tournament.show(tour.id))(trans.site.cancel()),
                 form3.submit(trans.site.save(), icon = Icon.Trophy.some)

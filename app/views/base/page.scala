@@ -141,6 +141,7 @@ object page:
           dataPieceSet := pref.currentPieceSet.name,
           dataBoard3d := pref.is3d.option(pref.currentTheme3d.name),
           dataPieceSet3d := pref.is3d.option(pref.currentPieceSet3d.name),
+          attr("data-escudos") := lila.ui.EscudoNaTela.json, // showdrez-play: campeões do mês das equipes
           dataAnnounce := lila.web.AnnounceApi.get.map(a => safeStringify(a.json)),
           attr("data-i18n-catalog") := assetHelper.manifest
             .js(s"i18n/${ctx.lang.code}")

@@ -93,7 +93,7 @@ lazy val modules = Seq(
   // and then the smaller ones
   pool, lobby, relation, tv, coordinate, feed, history, recap,
   shutup, appeal, irc, explorer, learn, event, coach,
-  practice, evalCache, irwin, bot, racer, cms, i18n, jsBot,
+  practice, evalCache, irwin, bot, racer, cms, i18n, jsBot, equipeRanking,
   socket, bookmark, studySearch, gameSearch, forumSearch, teamSearch, irc
 )
 
@@ -463,6 +463,12 @@ lazy val forumSearch = module("forumSearch",
 lazy val team = module("team",
   Seq(memo, room, ui),
   Seq()
+)
+
+// showdrez-play: ranking da equipe
+lazy val equipeRanking = module("equipeRanking",
+  Seq(memo, ui),
+  tests.bundle ++ macwire.bundle
 )
 
 lazy val teamSearch = module("teamSearch",

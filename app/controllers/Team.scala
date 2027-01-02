@@ -72,7 +72,8 @@ final class Team(env: Env) extends LilaController(env):
     hasChat = canHaveChat(info, asMod)
     chat <- hasChat.optionFu(env.chat.api.userChat.cached.findMine(team.id.into(ChatId)))
     version <- hasChat.optionFu(env.team.version(team.id))
-    page <- renderPage(views.team.show(info, members, chat, version, asMod, log))
+    ranking <- views.equipeRanking.naEquipe(team) // showdrez-play
+    page <- renderPage(views.team.show(info, members, chat, version, asMod, log, ranking))
   yield Ok(page).withCanonical(routes.Team.show(team.id))
 
   private def canEnterModView(using Context) =
@@ -108,7 +109,8 @@ final class Team(env: Env) extends LilaController(env):
   private def renderEdit(team: TeamModel, form: Form[?])(using me: Me, ctx: Context) = for
     member <- env.team.memberRepo.get(team.id, me)
     _ <- env.msg.systemMsg.twoFactorReminder(me)
-  yield views.team.form.edit(team, form, member)
+    ranking <- views.equipeRanking.ajustes(team) // showdrez-play
+  yield views.team.form.edit(team, form, member, ranking)
 
   def edit(id: TeamId) = Auth { ctx ?=> me ?=>
     WithOwnedTeamEnabled(id, _.Settings): team =>

@@ -3,6 +3,7 @@ import debounce from 'debounce-promise';
 import * as xhr from '@/xhr';
 
 import { complete } from './complete';
+import { dicaEscudo } from './escudoEquipe';
 import { profileUrl, dicaSelo, displayTitle } from './userLink';
 
 export interface UserCompleteResult {
@@ -69,6 +70,10 @@ export const renderUserEntry = (o: LightUserOnline, tag = 'a'): string => {
     : '';
   const dica = dicaSelo(o.selo);
   const selo = dica ? `<span class="uselo" title="${dica}" role="img" aria-label="${dica}"></span>` : '';
+  const dicaE = dicaEscudo(o.name)?.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const escudo = dicaE
+    ? `<span class="uescudo" title="${dicaE}" role="img" aria-label="${dicaE}"></span>`
+    : '';
   const flair = o.flair ? `<img class="uflair" src="${site.asset.flairSrc(o.flair)}" alt="" />` : '';
-  return `<${tag} class="complete-result ulpt user-link${o.online ? ' online' : ''}" ${hrefAttr}="${profileUrl(o.name)}"><icon class="line${o.patron ? ' patron' : ''}${patronClass}"></icon>${title}${o.name}${selo}${flair}</${tag}>`;
+  return `<${tag} class="complete-result ulpt user-link${o.online ? ' online' : ''}" ${hrefAttr}="${profileUrl(o.name)}"><icon class="line${o.patron ? ' patron' : ''}${patronClass}"></icon>${title}${o.name}${selo}${escudo}${flair}</${tag}>`;
 };

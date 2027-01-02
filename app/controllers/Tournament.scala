@@ -227,7 +227,10 @@ final class Tournament(env: Env, apiC: => Api)(using org.apache.pekko.stream.Mat
   def form = Auth { ctx ?=> me ?=>
     NoBot:
       env.team.api.lightsByTourLeader(me).flatMap { teams =>
-        Ok.page(views.tournament.form.create(forms.create(teams, forClas = getBool("clas")), teams))
+        Ok.async:
+          views.equipeRanking // showdrez-play
+            .valePara(teams.map(_.id), none)
+            .map(views.tournament.form.create(forms.create(teams, forClas = getBool("clas")), teams, _))
       }
   }
 
@@ -258,7 +261,11 @@ final class Tournament(env: Env, apiC: => Api)(using org.apache.pekko.stream.Mat
         bindForm(forms.create(teams))(
           err =>
             negotiate(
-              BadRequest.page(views.tournament.form.create(err, teams)),
+              BadRequest.async:
+                views.equipeRanking
+                  .valePara(teams.map(_.id), none)
+                  .map(views.tournament.form.create(err, teams, _))
+              ,
               doubleJsonFormError(err)
             ),
           setup =>
@@ -267,6 +274,7 @@ final class Tournament(env: Env, apiC: => Api)(using org.apache.pekko.stream.Mat
               for
                 tour <- api.createTournament(setup, teams, andJoin = ctx.isWebAuth)
                 _ <- env.api.clas.onArenaCreate(tour)
+                _ <- views.equipeRanking.gravaVale(tour.id.value, tour.singleTeamId) // showdrez-play
                 tourUrl = routes.Tournament.show(tour.id)
                 _ = env.report.api.automodComms(setup.automodText, tourUrl.url).discard
                 result <- negotiate(
@@ -400,11 +408,18 @@ final class Tournament(env: Env, apiC: => Api)(using org.apache.pekko.stream.Mat
       }
     }
 
+  // showdrez-play: com o campo "Vale para" do ranking da equipe
+  private def renderEdit(tour: Tour, form: play.api.data.Form[?], teams: List[lila.core.team.LightTeam])(using
+      Context
+  ) =
+    views.equipeRanking
+      .valePara(tour.isFinished.not.so(tour.singleTeamId.toList), tour.id.value.some)
+      .map(views.tournament.form.edit(tour, form, teams, _))
+
   def edit(id: TourId) = Auth { ctx ?=> me ?=>
     WithEditableTournament(id): tour =>
       env.team.api.lightsByTourLeader(me).flatMap { teams =>
-        val form = forms.edit(teams, tour)
-        Ok.page(views.tournament.form.edit(tour, form, teams))
+        Ok.async(renderEdit(tour, forms.edit(teams, tour), teams))
       }
   }
 
@@ -412,8 +427,13 @@ final class Tournament(env: Env, apiC: => Api)(using org.apache.pekko.stream.Mat
     WithEditableTournament(id): tour =>
       env.team.api.lightsByTourLeader(me).flatMap { teams =>
         bindForm(forms.edit(teams, tour))(
-          err => BadRequest.page(views.tournament.form.edit(tour, err, teams)),
-          data => api.update(tour, data).inject(Redirect(routes.Tournament.show(id)).flashSuccess)
+          err => BadRequest.async(renderEdit(tour, err, teams)),
+          data =>
+            for
+              _ <- api.update(tour, data)
+              _ <- tour.isFinished.not.so: // showdrez-play
+                views.equipeRanking.gravaVale(tour.id.value, tour.singleTeamId)
+            yield Redirect(routes.Tournament.show(id)).flashSuccess
         )
       }
   }

@@ -2,7 +2,10 @@ import flatpickr from 'flatpickr';
 
 import { use24h } from 'lib/i18n';
 
+import valePara from './valePara';
+
 site.load.then(() => {
+  valePara();
   const $variant = $('#form3-variant');
   const showPosition = () =>
     $('.form3 .position').toggleClass('none', !['1', 'standard'].includes($variant.val() as string));

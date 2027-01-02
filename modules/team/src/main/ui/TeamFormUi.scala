@@ -37,7 +37,10 @@ final class TeamFormUi(helpers: Helpers, bits: TeamUi)(
         )
       )
 
-  def edit(t: Team, form: Form[?], member: Option[TeamMember])(using Context, Me) =
+  def edit(t: Team, form: Form[?], member: Option[TeamMember], ranking: Option[Frag] = None)(using
+      Context,
+      Me
+  ) =
     TeamPage(s"${t.name} • ${trl.editTeam.txt()}").markdownTextarea.js(Esm("team")):
       main(cls := "page-menu page-small team-edit")(
         menu(none),
@@ -57,6 +60,7 @@ final class TeamFormUi(helpers: Helpers, bits: TeamUi)(
               )
             )
           ),
+          ranking, // showdrez-play
           hr,
           (t.enabled && (member.exists(_.hasPerm(_.Admin)) || Granter.opt(_.ManageTeam))).option(
             postForm(cls := "inline", action := routes.Team.disable(t.id))(

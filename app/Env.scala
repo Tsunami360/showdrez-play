@@ -64,6 +64,7 @@ final class Env(
   val team: lila.team.Env = wire[lila.team.Env]
   val tournament: lila.tournament.Env = wire[lila.tournament.Env]
   val swiss: lila.swiss.Env = wire[lila.swiss.Env]
+  val equipeRanking: lila.equipeRanking.Env = wire[lila.equipeRanking.Env] // showdrez-play
   val appeal: lila.appeal.Env = wire[lila.appeal.Env]
   val mod: lila.mod.Env = wire[lila.mod.Env]
   val teamSearch: lila.teamSearch.Env = wire[lila.teamSearch.Env]

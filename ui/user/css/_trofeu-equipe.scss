@@ -1,0 +1,66 @@
+// showdrez-play: escudos do mês e taças de temporada conquistados nas equipes (modules/equipeRanking)
+.trofeus-equipe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7em;
+  padding: 0.9em 1.5em 1.2em;
+
+  details {
+    flex: 1 0 100%;
+
+    summary {
+      cursor: pointer;
+      color: $c-font-dim;
+      padding: 0.3em 0;
+    }
+
+    .trofeus-equipe {
+      padding: 0.5em 0 0;
+    }
+  }
+}
+
+.trofeu-equipe {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  max-width: 100%;
+  padding: 0.5em 0.9em 0.5em 0.6em;
+  border: 1px solid #e8b23a;
+  border-radius: 8px;
+  background: radial-gradient(circle at 0 0, rgb(232 178 58 / 0.32), transparent 65%), #161d2b;
+
+  &,
+  &:hover {
+    color: #fff;
+  }
+
+  > span:last-child {
+    display: flex;
+    flex-flow: column;
+    min-width: 0;
+    line-height: 1.3;
+  }
+
+  strong {
+    color: #ffd978;
+  }
+
+  em {
+    font-style: normal;
+    font-size: 0.9em;
+    color: #c3cad8;
+  }
+
+  .eqr-escudo,
+  .eqr-taca {
+    flex: none;
+    width: 2.4em;
+    height: 2.4em;
+    background: url('../images/showdrez/escudo-equipe.svg') center / contain no-repeat;
+  }
+
+  .eqr-taca {
+    background-image: url('../images/showdrez/taca-temporada.svg');
+  }
+}

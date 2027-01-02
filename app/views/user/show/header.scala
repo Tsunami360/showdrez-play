@@ -48,6 +48,7 @@ object header:
       titleTag(u.title),
       u.username,
       seloTag(u.selo), // showdrez-play
+      lila.ui.EscudoNaTela.tag(u.id),
       if ctx.blind
       then s" : ${if isOnline.exec(u.id) then trans.site.online.txt() else trans.site.offline.txt()}"
       else
@@ -81,6 +82,7 @@ object header:
         views.showdrez.seloPerfil(u.id), // showdrez-play: selo "CNE verificada · AAAA"
         u.enabled.no.option(span(cls := "closed")("CLOSED"))
       ),
+      views.equipeRanking.noPerfil(info.trofeusEquipe), // showdrez-play
       div(cls := "user-show__social")(
         div(cls := "number-menu")(
           u.noBot.option(

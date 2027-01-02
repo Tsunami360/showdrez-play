@@ -118,19 +118,26 @@ final class Swiss(
   def form(teamId: TeamId) = Auth { ctx ?=> me ?=>
     NoLameOrBot:
       CheckTeamLeader(teamId):
-        Ok.page(views.swiss.form.create(env.swiss.forms.create, teamId))
+        for
+          vale <- views.equipeRanking.valePara(List(teamId), none) // showdrez-play
+          page <- renderPage(views.swiss.form.create(env.swiss.forms.create, teamId, vale))
+        yield Ok(page)
   }
 
   def create(teamId: TeamId) = AuthBody { ctx ?=> me ?=>
     NoLameOrBot:
       CheckTeamLeader(teamId):
         bindForm(env.swiss.forms.create)(
-          err => BadRequest.page(views.swiss.form.create(err, teamId)),
+          err =>
+            BadRequest.async:
+              views.equipeRanking.valePara(List(teamId), none).map(views.swiss.form.create(err, teamId, _))
+          ,
           data =>
             tourC.rateLimitCreation(isPrivate = true, Redirect(routes.Team.show(teamId))):
               for
                 swiss <- env.swiss.api.create(data, teamId)
                 _ <- env.api.clas.onSwissCreate(swiss)
+                _ <- views.equipeRanking.gravaVale(swiss.id.value, teamId.some) // showdrez-play
               yield Redirect(routes.Swiss.show(swiss.id))
         )
   }
@@ -177,16 +184,27 @@ final class Swiss(
       negotiate(Redirect(routes.Swiss.show(id)), jsonOkResult)
   }
 
+  // showdrez-play: com o campo "Vale para" do ranking da equipe
+  private def renderEdit(swiss: SwissModel, form: play.api.data.Form[SwissForm.SwissData])(using Context) =
+    views.equipeRanking
+      .valePara(swiss.isFinished.not.so(List(swiss.teamId)), swiss.id.value.some)
+      .map(views.swiss.form.edit(swiss, form, _))
+
   def edit(id: SwissId) = Auth { ctx ?=> me ?=>
     WithEditableSwiss(id): swiss =>
-      Ok.page(views.swiss.form.edit(swiss, env.swiss.forms.edit(swiss)))
+      Ok.async(renderEdit(swiss, env.swiss.forms.edit(swiss)))
   }
 
   def update(id: SwissId) = AuthBody { ctx ?=> me ?=>
     WithEditableSwiss(id): swiss =>
       bindForm(env.swiss.forms.edit(swiss))(
-        err => BadRequest.page(views.swiss.form.edit(swiss, err)),
-        data => for _ <- env.swiss.api.update(swiss.id, data) yield Redirect(routes.Swiss.show(id))
+        err => BadRequest.async(renderEdit(swiss, err)),
+        data =>
+          for
+            _ <- env.swiss.api.update(swiss.id, data)
+            _ <- swiss.isFinished.not.so: // showdrez-play
+              views.equipeRanking.gravaVale(swiss.id.value, swiss.teamId.some)
+          yield Redirect(routes.Swiss.show(id))
       )
   }
 

@@ -1,6 +1,7 @@
 import { type Attrs, h, type VNode, type VNodeData } from 'snabbdom';
 
 import { tres } from '../tres';
+import { userEscudo } from './escudoEquipe';
 import { type MaybeVNodes } from './snabbdom';
 
 export type AnyUser = {
@@ -113,6 +114,7 @@ export const fullName = (u: AnyUser): MaybeVNodes => [
   userTitle(u),
   displayName(u.name),
   userSelo(u),
+  userEscudo(u.name),
   userFlair(u),
 ];
 

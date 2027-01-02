@@ -22,7 +22,8 @@ def show(
     chatOption: Option[lila.chat.UserChat.Mine],
     socketVersion: Option[SocketVersion],
     asMod: Boolean = false,
-    log: List[Modlog] = Nil
+    log: List[Modlog] = Nil,
+    ranking: Option[(Frag, Frag)] = None
 )(using ctx: Context) =
 
   import info.show.team
@@ -63,7 +64,7 @@ def show(
         p(shorten(Markdown(post.post.text).unlink, 210))
       )
 
-  showUi(info.show, members, chat, toursFrag, forumFrag, asMod, modLog)
+  showUi(info.show, members, chat, toursFrag, forumFrag, asMod, modLog, ranking)
 
 def updateEventLinks(
     tours: List[lila.tournament.Tournament],

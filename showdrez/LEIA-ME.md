@@ -128,6 +128,13 @@ código para outro site deve trocar o nome e o logo pelos seus.
     `/broadcast/authorized` por quem tem `STUDY_ADMIN`; ela vale sem a verificação em duas etapas, ao contrário das permissões
     de moderação. `RELAY` e `STUDY_ADMIN` já a incluem. Página de ajuda: `showdrez/paginas/broadcasts.md`. O formulário tem
     os três idiomas, e o destaque na página inicial usa português por padrão, que aparece para todos.
+28. **Ranking da equipe** — módulo nosso, `modules/equipeRanking`, desligado até o líder ligar nas configurações da equipe.
+    Classificação do mês, do ano e geral; escudo do campeão do mês ao lado do nome; temporadas com ou sem etapas, com taça no
+    fim. Só lê as coleções do lila, todas em `Fontes.scala` (é lá que se ajusta se o Lichess mudar o formato), e grava nas suas,
+    `equipe_ranking*`. Ao fim de cada torneio guarda uma cópia do resultado de quem era membro naquela hora. O torneio conta no
+    mês em que termina, no horário de Brasília; confronto entre equipes não conta. Uma rotina a cada minuto vira o mês e
+    encerra as temporadas vencidas. Equipe que esconde os membros: só eles veem, sem selo nem troféu; turma escolar não liga.
+    Telas: `EquipeRankingUi.scala`, `ui/team/css/_ranking.scss`. Campo "Vale para": `ui/bits/src/valePara.ts`.
 
 Continuam citando o Lichess de propósito: o link do código-fonte, "Baseado no Lichess", as páginas
 Sobre e Termos, e a origem da base pública de problemas.

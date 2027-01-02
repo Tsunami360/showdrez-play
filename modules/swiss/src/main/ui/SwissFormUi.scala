@@ -20,7 +20,8 @@ final class SwissFormUi(helpers: Helpers)(
   private val gatheringFormUi = GatheringFormUi(helpers)
   import gatheringFormUi.*
 
-  def create(form: Form[SwissForm.SwissData], teamId: TeamId)(using Context) =
+  // valePara: campo do ranking da equipe (showdrez-play)
+  def create(form: Form[SwissForm.SwissData], teamId: TeamId, valePara: Option[Frag] = None)(using Context) =
     Page(trans.swiss.newSwiss.txt())
       .css("swiss.form")
       .js(Esm("bits.tourForm")):
@@ -37,6 +38,7 @@ final class SwissFormUi(helpers: Helpers)(
                 )(trans.site.ourEventTips())
               ),
               fields.tournamentFields,
+              valePara,
               fields.gameFields,
               fields.featuresFields,
               fields.conditionFields,
@@ -50,7 +52,7 @@ final class SwissFormUi(helpers: Helpers)(
           )
         )
 
-  def edit(swiss: Swiss, form: Form[SwissForm.SwissData])(using Context) =
+  def edit(swiss: Swiss, form: Form[SwissForm.SwissData], valePara: Option[Frag] = None)(using Context) =
     Page(swiss.name)
       .css("swiss.form")
       .js(Esm("bits.tourForm")):
@@ -60,6 +62,7 @@ final class SwissFormUi(helpers: Helpers)(
             h1(cls := "box__top")(tres("Editar ", "Edit ", "Editar "), swiss.name),
             postForm(cls := "form3", action := routes.Swiss.update(swiss.id))(
               fields.tournamentFields,
+              valePara,
               fields.gameFields,
               fields.featuresFields,
               fields.conditionFields,

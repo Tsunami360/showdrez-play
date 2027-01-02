@@ -2,6 +2,7 @@ import { h } from 'snabbdom';
 
 import { licon } from 'lib/licon';
 import { dataIcon, type MaybeVNodes } from 'lib/view';
+import { userEscudo } from 'lib/view/escudoEquipe';
 import { userFlair, userLine, userRating, userSelo, userTitle, profileUrl } from 'lib/view/userLink';
 
 import type { SimplePlayer } from '../interfaces';
@@ -35,5 +36,6 @@ export const fullName = (p: LightUserNoId & { realName?: string }): MaybeVNodes 
   userTitle(p),
   ...(p.realName ? [p.realName, h('br'), h('span.username-low', `(${p.name})`)] : [p.name]),
   userSelo(p),
+  userEscudo(p.name),
   userFlair(p),
 ];

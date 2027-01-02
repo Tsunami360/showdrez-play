@@ -120,6 +120,7 @@ trait UserHelper:
       titleTag(user.title),
       nomeDaConta(user.name),
       seloTag(user.selo),
+      EscudoNaTela.tag(user.id),
       user.flair.map(userFlair)
     )
 
@@ -165,6 +166,7 @@ trait UserHelper:
     withTitle.option(titleTag(user.title)),
     name | nomeDaConta(user.username),
     withTitle.so(seloTag(user.selo)),
+    EscudoNaTela.tag(user.id),
     withFlair.so(userFlair(user)),
     withPerfRating.map(userRating)
   )
@@ -191,6 +193,7 @@ trait UserHelper:
       titleTag(title),
       truncate.fold(nomeDaConta(username))(nomeDaConta(username).take),
       seloTag(selo),
+      EscudoNaTela.tag(userId), // showdrez-play: campeão do mês da equipe
       flair.map(userFlair)
     )
 
@@ -204,7 +207,8 @@ trait UserHelper:
       withOnline.so(lineIcon(user)),
       user.map(titleTag),
       nomeDaConta(name),
-      user.flatMap(u => seloTag(u.selo))
+      user.flatMap(u => seloTag(u.selo)),
+      EscudoNaTela.tag(userId)
     )
 
   def userUrl(username: UserName, params: String = ""): Option[String] =
